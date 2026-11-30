@@ -23,7 +23,7 @@ const signIn = (page, user = 'tsudev') => signInAs(page, MAIN, user);
 test('trang chủ dựng được và mang thương hiệu TsuMIND', async ({ page }) => {
   await page.goto(MAIN, { waitUntil: 'networkidle' });
   await expect(page.locator('header')).toBeVisible();
-  await expect(page).toHaveTitle(/tsudev/i);
+  await expect(page).toHaveTitle(/tsumind/i);
 });
 
 test('blog: danh sách có bài thật và mở được bài chi tiết', async ({ page }) => {
