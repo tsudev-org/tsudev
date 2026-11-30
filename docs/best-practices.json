@@ -56,7 +56,10 @@
       "Met",
       "Actively maintained: dozens of merged pull requests in the last month: https://github.com/tsumind-org/tsumind/pulls?q=is%3Apr+is%3Amerged"
     ],
-    "repo_public": ["Met", "Public git repository on GitHub: https://github.com/tsumind-org/tsumind"],
+    "repo_public": [
+      "Met",
+      "Public git repository on GitHub: https://github.com/tsumind-org/tsumind"
+    ],
     "repo_track": [
       "Met",
       "git records who changed what and when; every change goes through a pull request: https://github.com/tsumind-org/tsumind/commits/main"
