@@ -12,7 +12,7 @@
       "id": "E2",
       "name": "OpenSSF Scorecard",
       "status": "7.9 / 10",
-      "url": "https://scorecard.dev/viewer/?uri=github.com/tsudev-org/tsudev",
+      "url": "https://scorecard.dev/viewer/?uri=github.com/tsumind-org/tsumind",
       "measured": "2026-11-25"
     },
     {
@@ -54,7 +54,7 @@
       "id": "E10",
       "name": "Báo lỗ hổng riêng tư trên GitHub",
       "status": "đã bật",
-      "url": "https://github.com/tsudev-org/tsudev/security",
+      "url": "https://github.com/tsumind-org/tsumind/security",
       "measured": "2026-11-25"
     }
   ],

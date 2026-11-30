@@ -28,7 +28,7 @@ const { ipPrefix, purgeSecurityAudit, resetSecurityAuditState } = require('../sr
 const stamp = Date.now().toString(36)
 const SP = `test-gate-${stamp}`
 const LATEST = '26.11.2601'
-const URL_GH = `https://github.com/tsudev-org/${SP}/releases/tag/v${LATEST}`
+const URL_GH = `https://github.com/tsumind-org/${SP}/releases/tag/v${LATEST}`
 
 const waitFor = async <T>(fn: () => Promise<T | null | undefined>, ms = 3000): Promise<T> => {
   const end = Date.now() + ms

@@ -48,14 +48,14 @@ const CHANNELS: { name: string; os: string; icon: IconName; setup: string; note:
     name: 'Scoop',
     os: 'Windows',
     icon: 'windows',
-    setup: 'scoop bucket add tsudev https://github.com/tsudev-org/scoop-bucket',
+    setup: 'scoop bucket add tsudev https://github.com/tsumind-org/scoop-bucket',
     note: 'Cài không cần quyền quản trị; cập nhật: scoop update *.',
   },
   {
     name: 'Homebrew',
     os: 'macOS / Linux',
     icon: 'apple',
-    setup: 'brew tap tsudev-org/tap',
+    setup: 'brew tap tsumind-org/tap',
     note: 'Cập nhật cùng mọi gói khác: brew upgrade.',
   },
   {
@@ -68,9 +68,9 @@ const CHANNELS: { name: string; os: string; icon: IconName; setup: string; note:
 ];
 
 const SOURCES: [string, string][] = [
-  ['tsudev-org/scoop-bucket', 'https://github.com/tsudev-org/scoop-bucket'],
-  ['tsudev-org/homebrew-tap', 'https://github.com/tsudev-org/homebrew-tap'],
-  ['tsudev-org/linux-packages', PKG_REPO.source],
+  ['tsumind-org/scoop-bucket', 'https://github.com/tsumind-org/scoop-bucket'],
+  ['tsumind-org/homebrew-tap', 'https://github.com/tsumind-org/homebrew-tap'],
+  ['tsumind-org/linux-packages', PKG_REPO.source],
 ];
 
 const PLATFORMS: EcoPlatform[] = ['windows', 'android', 'apple', 'linux'];

@@ -45,10 +45,10 @@ xuất tại repo `tsudev-standards` theo `.standards/docs/SYNC.md` mục 1.
 
 ### B.1a. ⛔ Tên repo GitHub cũ là bất khả xâm phạm
 
-Repo nằm ở **`github.com/tsudev-org/tsudev`** (chuyển từ `tsudev-tsudev` ngày 09/11/2026). Không agent nào
+Repo nằm ở **`github.com/tsumind-org/tsumind`** (chuyển từ `tsudev-tsudev` ngày 09/11/2026). Không agent nào
 được tạo, fork hay đổi tên repo thành một tên repo cũ dưới tài khoản `tsudev-tsudev` - GitHub bỏ chuyển hướng
 ngay khi tên bị chiếm lại, và mọi URL cũ (updater bản đã cài, winget, `git remote`) gãy không báo lỗi. Repo mới
-cho hệ tsudev tạo trong `tsudev-org`. Repo đang có phiên khác làm việc: viết phiếu yêu cầu vào `logs/handover/`
+cho hệ tsudev tạo trong `tsumind-org`. Repo đang có phiên khác làm việc: viết phiếu yêu cầu vào `logs/handover/`
 của repo đó, không tự sửa hộ.
 
 ### B.1b. ⛔ Bản quyền, giấy phép, nhãn hiệu - KHÔNG agent nào được tự đổi

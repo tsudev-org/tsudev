@@ -4,7 +4,7 @@ Website cá nhân để **phát hành file cài đặt của các app tự phát
 do máy chủ tính + chữ ký Ed25519), kèm dự án & bản quyền, blog, tài liệu, xác
 thực. Monorepo npm workspaces. Toà soạn Agent AI (gỡ 29/10/2026) và Con dấu tín
 nhiệm (gỡ 04/11/2026, dữ liệu DROP 05/11/2026) KHÔNG còn tồn tại - đừng dựng lại.
-Repo: Public (từ 21/08/2026), `github.com/tsudev-org/tsudev`.
+Repo: Public (từ 21/08/2026), `github.com/tsumind-org/tsumind`.
 
 > File này là NGỮ CẢNH TĨNH được nạp + cache ở đầu MỌI phiên. Đọc kỹ một lần,
 > tuân thủ suốt phiên. **Đừng sửa file này giữa phiên** - sửa là bust cache toàn
@@ -240,7 +240,7 @@ nguồn là hiện trạng; TSD là đích đến.
   `tsudev-cwico`, `tsudev-swico`/`swico`, `tsudev-contact`, `tsudev-standards`, `tsudev-files`,
   `tsudev-trafficmonitor`) - kể cả fork hay đổi tên. Repo đã chuyển sang `tsudev-org` (09/11/2026);
   GitHub bỏ chuyển hướng ngay khi tên cũ bị chiếm lại ⇒ updater của bản app đã cài, winget, `git remote`,
-  raw/codeload của bộ quy ước gãy IM LẶNG. Repo mới tạo trong `tsudev-org`. Trong `tsudev-org` cũng KHÔNG tạo lại
+  raw/codeload của bộ quy ước gãy IM LẶNG. Repo mới tạo trong `tsumind-org` (đổi tên từ `tsudev-org` 30/11/2026). Trong `tsumind-org` cũng KHÔNG tạo lại
   `tsudev-files`, `tsudev-contact`, `tsudev-swico`, `tsudev-cwico`, `tsudev-trafficmonitor` (đã đổi thành `tsufiles`,
   `tsucontact`, `tsuswico`, `tsucwico` 13-16/11/2026 và `tsutramon` 24/11/2026 - updater, Scoop, winget, link Release cũ
   sống nhờ chuyển hướng của các tên đó). Chuyển thêm repo: việc chuyển

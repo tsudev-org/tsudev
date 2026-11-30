@@ -49,7 +49,7 @@ export default function SecurityPage() {
               Kênh riêng tư (ưu tiên):{' '}
               <a
                 className={link}
-                href="https://github.com/tsudev-org/tsudev/security/advisories/new"
+                href="https://github.com/tsumind-org/tsumind/security/advisories/new"
                 {...ext}
               >
                 GitHub Security Advisory

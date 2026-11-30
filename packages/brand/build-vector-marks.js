@@ -36,7 +36,7 @@ const sharp = require('sharp');
 const { optimize } = require('svgo');
 
 const OUT = path.join(__dirname, '..', '..', 'apps', 'frontend-main', 'public', 'eco');
-const RAW = 'https://raw.githubusercontent.com/tsudev-org';
+const RAW = 'https://raw.githubusercontent.com/tsumind-org';
 const BG_DARK = [10, 10, 10]; // #0A0A0A - bg-base Tối (tokens v3.0.0)
 const BG_LIGHT = [255, 255, 255];
 const MIN_CONTRAST = 3;

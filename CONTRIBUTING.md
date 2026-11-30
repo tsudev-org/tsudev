@@ -8,7 +8,7 @@ TsuDEV is the website `tsudev.com` (Next.js on Cloudflare Workers) and its backe
 PostgreSQL). It is deployed continuously from `main`.
 
 - **Bugs and feature requests**: open an issue with the _Bug report_ or _Feature request_ form:
-  <https://github.com/tsudev-org/tsudev/issues/new/choose>.
+  <https://github.com/tsumind-org/tsumind/issues/new/choose>.
 - **Security vulnerabilities**: never in a public issue - report privately as described in
   [`.github/SECURITY.md`](.github/SECURITY.md).
 

@@ -2,17 +2,17 @@
 
 # Tái cấu trúc toàn diện hệ thống website TsuDEV (tsudev.com) - v2.0
 
-| Thuộc tính          | Giá trị                                                                                                                      |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Mã tài liệu         | TSU-TDD-2026-001                                                                                                             |
-| Phiên bản           | **2.0** (thay v1.0 cùng ngày; v1.0 giữ nguyên làm hồ sơ)                                                                     |
-| Ngày lập            | 19/11/2026                                                                                                                   |
-| Chủ sở hữu sản phẩm | TsuDEV (vai trò OWNER)                                                                                                       |
-| Đối tượng đọc       | Lập trình viên full-stack, kỹ sư hạ tầng/bảo mật, UI/UX                                                                      |
-| Nguồn hiện trạng    | `docs/thiet-ke/ra-quet-20261119.md` (rà quét P1, mã F-xx / F-P1-xx) + mã nguồn repo `tsudev-org/tsudev` tại commit `f1d6225` |
-| Kế hoạch thực thi   | phiếu `logs/handover/20261119-65_ke-hoach-tai-cau-truc-toan-dien.md` (phase P4-P9)                                           |
-| Trạng thái          | **Hoàn chỉnh** chương 1-23 (P2: 1-13, P3: 14-23, 19/11/2026); thực thi theo chương 23 (P4-P9)                                |
-| Bản sao review      | `docs/thiet-ke/tsu-tdd-v2.md` trong repo (qua PR). Tệp này và bản sao phải giống nhau                                        |
+| Thuộc tính          | Giá trị                                                                                                                        |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Mã tài liệu         | TSU-TDD-2026-001                                                                                                               |
+| Phiên bản           | **2.0** (thay v1.0 cùng ngày; v1.0 giữ nguyên làm hồ sơ)                                                                       |
+| Ngày lập            | 19/11/2026                                                                                                                     |
+| Chủ sở hữu sản phẩm | TsuDEV (vai trò OWNER)                                                                                                         |
+| Đối tượng đọc       | Lập trình viên full-stack, kỹ sư hạ tầng/bảo mật, UI/UX                                                                        |
+| Nguồn hiện trạng    | `docs/thiet-ke/ra-quet-20261119.md` (rà quét P1, mã F-xx / F-P1-xx) + mã nguồn repo `tsumind-org/tsumind` tại commit `f1d6225` |
+| Kế hoạch thực thi   | phiếu `logs/handover/20261119-65_ke-hoach-tai-cau-truc-toan-dien.md` (phase P4-P9)                                             |
+| Trạng thái          | **Hoàn chỉnh** chương 1-23 (P2: 1-13, P3: 14-23, 19/11/2026); thực thi theo chương 23 (P4-P9)                                  |
+| Bản sao review      | `docs/thiet-ke/tsu-tdd-v2.md` trong repo (qua PR). Tệp này và bản sao phải giống nhau                                          |
 
 > **Quy ước từ khoá**: **PHẢI** = bắt buộc; **NÊN** = khuyến nghị mạnh, bỏ qua phải ghi lý do; **CÓ THỂ** = tuỳ chọn.
 > Mỗi yêu cầu có mã để truy vết trong PR và test nghiệm thu:

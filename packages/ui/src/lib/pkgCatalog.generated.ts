@@ -1,5 +1,5 @@
 // SINH TỰ ĐỘNG bởi scripts/pkg-catalog-sync.js - ĐỪNG SỬA TAY. Cập nhật: `npm run pkg:catalog`.
-// Nguồn: https://pkg.tsudev.com/catalog.json · https://raw.githubusercontent.com/tsudev-org/scoop-bucket/main/catalog.json · https://raw.githubusercontent.com/tsudev-org/homebrew-tap/main/catalog.json
+// Nguồn: https://pkg.tsudev.com/catalog.json · https://raw.githubusercontent.com/tsumind-org/scoop-bucket/main/catalog.json · https://raw.githubusercontent.com/tsumind-org/homebrew-tap/main/catalog.json
 // Chỉ gồm gói ĐÃ cài thử được trong từng kho (PACKAGING.md mục 8); bỏ gói có replacedBy.
 /* eslint-disable */
 export const PKG_CATALOG = {
