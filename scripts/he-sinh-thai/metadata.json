@@ -1,5 +1,5 @@
 {
-  "_ghi_chu": "Metadata GitHub của mọi repo công khai tsudev-org - NGUỒN DUY NHẤT. Sửa ở đây rồi `npm run he-sinh-thai:metadata -- --apply`; `--check` (mặc định) báo lệch. Mô tả: tiếng Anh trước (người đánh giá + tìm kiếm GitHub), tiếng Việt sau dấu ' · '. topics: chữ thường, nối bằng '-', tối đa 20. Script CHỈ THÊM topics, không xoá topic repo tự đặt.",
+  "_ghi_chu": "Metadata GitHub của mọi repo công khai tsumind-org - NGUỒN DUY NHẤT. Sửa ở đây rồi `npm run he-sinh-thai:metadata -- --apply`; `--check` (mặc định) báo lệch. Mô tả: tiếng Anh trước (người đánh giá + tìm kiếm GitHub), tiếng Việt sau dấu ' · '. topics: chữ thường, nối bằng '-', tối đa 20. Script CHỈ THÊM topics, không xoá topic repo tự đặt.",
   "org": {
     "name": "tsudev",
     "description": "Small, honest open-source tools for Windows, Linux, macOS and Android - Vietnamese-first, installable with one command.",
@@ -110,7 +110,7 @@
       "topics": ["homebrew", "homebrew-tap", "macos", "package-manager"]
     },
     ".github": {
-      "description": "Organization profile and default community health files for tsudev-org · Hồ sơ tổ chức và tệp cộng đồng mặc định",
+      "description": "Organization profile and default community health files for tsumind-org · Hồ sơ tổ chức và tệp cộng đồng mặc định",
       "homepage": "https://tsudev.com",
       "topics": ["community-health", "code-of-conduct", "organization-profile"]
     }

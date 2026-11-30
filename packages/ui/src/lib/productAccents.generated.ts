@@ -13,4 +13,5 @@ export const PRODUCT_PRIMARY: Readonly<Record<string, { light: string; dark: str
   swico: { light: '#955C04', dark: '#E49324' },
   trafficmonitor: { light: '#716A04', dark: '#B3A90F' },
   tsudev: { light: '#0868C4', dark: '#38BDF8' },
+  tsumind: { light: '#046CB6', dark: '#4DAAFF' },
 };

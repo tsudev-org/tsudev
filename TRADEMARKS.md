@@ -22,7 +22,7 @@ cover copyright, not trademarks (Apache-2.0 section 6 says so explicitly).
 
 A fork must use its own name and logo and keep the original `LICENSE` and `NOTICE` files.
 
-Permission requests: open an issue in [tsudev-org/.github](https://github.com/tsudev-org/.github/issues).
+Permission requests: open an issue in [tsumind-org/.github](https://github.com/tsumind-org/.github/issues).
 
 ---
 

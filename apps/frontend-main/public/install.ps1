@@ -12,9 +12,9 @@
 #   1. winget (có sẵn trong Windows) nếu gói có mã winget - `winget` tự kiểm SHA-256 của bản cài;
 #   2. nếu không: Scoop, CHỈ khi máy đã có Scoop và gói có trong catalog.json của bucket tsudev
 #      (script KHÔNG tự cài Scoop - như vậy là chạy mã tải về khác);
-#   3. còn lại: chỉ đường tải tay từ trang phát hành GitHub của tsudev-org (kiểm SHA-256).
+#   3. còn lại: chỉ đường tải tay từ trang phát hành GitHub của tsumind-org (kiểm SHA-256).
 #
-# Mã nguồn: https://github.com/tsudev-org/tsudev/blob/main/apps/frontend-main/public/install.ps1
+# Mã nguồn: https://github.com/tsumind-org/tsumind/blob/main/apps/frontend-main/public/install.ps1
 param(
   [Parameter(Position = 0, ValueFromRemainingArguments = $true)][string[]]$Package,
   [switch]$List
@@ -28,8 +28,8 @@ $Winget = [ordered]@{
   'tsudev-cwico' = 'tsudev.cwico'
   'tsudev-swico' = 'tsudev.SWICO'
 }
-$ScoopCatalog = 'https://raw.githubusercontent.com/tsudev-org/scoop-bucket/main/catalog.json'
-$ScoopBucket = 'https://github.com/tsudev-org/scoop-bucket'
+$ScoopCatalog = 'https://raw.githubusercontent.com/tsumind-org/scoop-bucket/main/catalog.json'
+$ScoopBucket = 'https://github.com/tsumind-org/scoop-bucket'
 
 function Say([string]$m) { Write-Host "tsudev: $m" }
 # KHÔNG dùng `exit`: script chạy bằng `irm | iex` / `& ([scriptblock]...)` NGAY TRONG cửa sổ
