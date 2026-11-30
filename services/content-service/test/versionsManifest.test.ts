@@ -23,8 +23,8 @@ const v = require('../src/versionsManifest')
 const P = 'test-vm-app'
 const MEMBER = 'test-vm-member'
 const TOKEN = { 'x-versions-token': process.env.VERSIONS_RAISE_TOKEN as string }
-const TAG = 'https://github.com/tsudev-org/test-vm-app/releases/tag/v26.11.2601'
-const LATEST = 'https://github.com/tsudev-org/test-vm-app/releases/latest'
+const TAG = 'https://github.com/tsumind-org/test-vm-app/releases/tag/v26.11.2601'
+const LATEST = 'https://github.com/tsumind-org/test-vm-app/releases/latest'
 
 type FakeRes = { status: number; headers: { get: (k: string) => string | null }; body: null }
 const res = (status: number, location?: string): FakeRes => ({

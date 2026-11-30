@@ -190,7 +190,7 @@ proxy `apps/frontend-main/pages/api/versions/[...path].ts`, bảng `AppVersionCh
 - trên byte TẢI VỀ, không parse rồi serialize lại. `expires_at` = `issued_at` + 7 ngày; bản kê dựng lại khi có lượt
   nâng hoặc sau 1 ngày, nên bản đang phát còn ≥ 6 ngày và `issued_at` chỉ tăng.
 
-**Nâng `latest`** (body `{"latest":"26.11.2601","url":"https://github.com/tsudev-org/<repo>/releases/latest"}`):
+**Nâng `latest`** (body `{"latest":"26.11.2601","url":"https://github.com/tsumind-org/<repo>/releases/latest"}`):
 
 1. `latest` phải là bản chính thức `YY.M.DDNN`; không hạ phiên bản (409 `version_not_newer`).
 2. Chốt chặn theo kênh: máy chủ GET thật `url` (chỉ https, chỉ host phát hành: GitHub, Play, Microsoft Store, App
@@ -205,7 +205,7 @@ Ví dụ bước cuối của workflow phát hành (secret `TSU_VERSIONS_TOKEN` 
 ```bash
 curl -fsS -X POST "https://tsudev.com/api/versions/raise/<ma-san-pham>/github" \
   -H "x-versions-token: $TSU_VERSIONS_TOKEN" -H 'content-type: application/json' \
-  -d "{\"latest\":\"$VERSION\",\"url\":\"https://github.com/tsudev-org/<repo>/releases/tag/v$VERSION\"}"
+  -d "{\"latest\":\"$VERSION\",\"url\":\"https://github.com/tsumind-org/<repo>/releases/tag/v$VERSION\"}"
 ```
 
 **Khoá**: `VERSIONS_SIGNING_KEY` (PEM PKCS#8 base64) + `VERSIONS_SIGNING_KEY_ID` + `VERSIONS_SIGNING_KEYS_RETIRED`, KHÔNG

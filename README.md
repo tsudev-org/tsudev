@@ -2,9 +2,9 @@
 
 # TsuDEV
 
-[![CI](https://github.com/tsudev-org/tsudev/actions/workflows/ci.yml/badge.svg)](https://github.com/tsudev-org/tsudev/actions/workflows/ci.yml)
+[![CI](https://github.com/tsumind-org/tsumind/actions/workflows/ci.yml/badge.svg)](https://github.com/tsumind-org/tsumind/actions/workflows/ci.yml)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16731/badge)](https://www.bestpractices.dev/projects/16731)
-[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/tsudev-org/tsudev/badge)](https://scorecard.dev/viewer/?uri=github.com/tsudev-org/tsudev)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/tsumind-org/tsumind/badge)](https://scorecard.dev/viewer/?uri=github.com/tsumind-org/tsumind)
 
 Website cá nhân của TsuDEV để **phát hành file cài đặt của các app tự phát
 triển**: mỗi bản có SHA-256 do máy chủ tính và chữ ký Ed25519 người tải tự kiểm
@@ -34,7 +34,7 @@ passkey 2FA, OpenID Connect sign-in for ecosystem apps). Licensed under [Apache-
 - Architecture: [`docs/architecture.md`](docs/architecture.md); security design and threat model:
   [`docs/security-plan.md`](docs/security-plan.md); OpenSSF Best Practices answers:
   [`docs/best-practices.md`](docs/best-practices.md) (project [16731](https://www.bestpractices.dev/projects/16731), passing).
-- Every production deployment is tagged `vYYYY.MM.DD.N`: <https://github.com/tsudev-org/tsudev/tags>.
+- Every production deployment is tagged `vYYYY.MM.DD.N`: <https://github.com/tsumind-org/tsumind/tags>.
 
 ## Bắt đầu
 
@@ -124,7 +124,7 @@ Không có lệnh `test` ở gốc - test chạy theo từng service.
 
 `main` có branch protection: mọi thay đổi đi qua PR, cập nhật theo `main` và qua đủ check bắt buộc (gồm `Bảo vệ bản
 quyền` - xem [`docs/ban-quyen.md`](docs/ban-quyen.md)). Hook `.husky/pre-push` (tự cài khi `npm install`) chặn sớm
-hơn ở máy. Quy tắc đóng góp chung của tổ chức: [tsudev-org/.github](https://github.com/tsudev-org/.github).
+hơn ở máy. Quy tắc đóng góp chung của tổ chức: [tsumind-org/.github](https://github.com/tsumind-org/.github).
 
 Trước khi commit:
 

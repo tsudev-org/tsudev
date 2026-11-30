@@ -47,7 +47,7 @@ Danh bạ đầy đủ, có tìm kiếm và lọc theo nền tảng: [/apps](/ap
 ## Tải ở đâu cho an toàn
 
 - Bằng trình quản lý gói - winget, Scoop, Homebrew, APT/DNF: trình quản lý tự kiểm SHA-256 (và chữ ký GPG với APT/DNF). Xem [Cài bằng lệnh](/docs/cai-ung-dung-bang-winget).
-- Từ website riêng của từng ứng dụng hoặc trang phát hành GitHub của \`tsudev-org\` - rồi đối chiếu SHA-256 theo [Kiểm tra tệp tải về](/docs/kiem-tra-tep-tai-ve-sha256-ed25519).`,
+- Từ website riêng của từng ứng dụng hoặc trang phát hành GitHub của \`tsumind-org\` - rồi đối chiếu SHA-256 theo [Kiểm tra tệp tải về](/docs/kiem-tra-tep-tai-ve-sha256-ed25519).`,
   },
   {
     // Slug giữ từ thời chỉ có winget - đã có link trỏ vào, đổi slug là gãy link.
@@ -55,7 +55,7 @@ Danh bạ đầy đủ, có tìm kiếm và lọc theo nền tảng: [/apps](/ap
     title: 'Cài ứng dụng tsudev bằng lệnh: winget, Scoop, Homebrew, APT/DNF',
     category: 'install',
     position: 1,
-    contentMd: `Mọi ứng dụng tsudev đã đóng gói đều cài được bằng một dòng lệnh. Gói dựng từ đúng tệp đã phát hành trên GitHub của \`tsudev-org\`, kèm SHA-256; trình quản lý gói tự kiểm trước khi cài. Lệnh cụ thể của từng ứng dụng nằm trên thẻ của nó ở [/apps](/apps) - chỉ kênh đã có gói thật mới hiện.
+    contentMd: `Mọi ứng dụng tsudev đã đóng gói đều cài được bằng một dòng lệnh. Gói dựng từ đúng tệp đã phát hành trên GitHub của \`tsumind-org\`, kèm SHA-256; trình quản lý gói tự kiểm trước khi cài. Lệnh cụ thể của từng ứng dụng nằm trên thẻ của nó ở [/apps](/apps) - chỉ kênh đã có gói thật mới hiện.
 
 ## Một lệnh cho mọi máy
 
@@ -76,7 +76,7 @@ Có sẵn trong Windows, không cần thêm nguồn:
 ## Scoop (Windows, không cần quyền quản trị)
 
 \`\`\`powershell
-scoop bucket add tsudev https://github.com/tsudev-org/scoop-bucket
+scoop bucket add tsudev https://github.com/tsumind-org/scoop-bucket
 scoop install tsudev/tsudev-trafficmonitor
 \`\`\`
 
@@ -85,7 +85,7 @@ Có trong bucket: tsudev-trafficmonitor, tsuswico, tsucwico, tsucontact, tsudev-
 ## Homebrew (macOS)
 
 \`\`\`bash
-brew install --cask tsudev-org/tap/tsudev-files
+brew install --cask tsumind-org/tap/tsudev-files
 \`\`\`
 
 Có trong tap: tsudev-files, lotus-share.
@@ -125,7 +125,7 @@ Hoặc \`certutil -hashfile ten-tep.exe SHA256\`. macOS/Linux: \`sha256sum ten-t
 
 ## 2. So với mã băm công bố
 
-- Tải từ trang phát hành GitHub của \`tsudev-org\`: so với tệp \`SHA256SUMS\` (hoặc \`SHA256SUMS.txt\`) đính kèm cùng bản phát hành.
+- Tải từ trang phát hành GitHub của \`tsumind-org\`: so với tệp \`SHA256SUMS\` (hoặc \`SHA256SUMS.txt\`) đính kèm cùng bản phát hành.
 - Tải bản phát hành đăng trên tsudev.com: so với SHA-256 trong hộp thoại tải về - mã do máy chủ tính, kèm chữ ký Ed25519 (khoá công khai: [/.well-known/tsudev-release-jwks.json](/.well-known/tsudev-release-jwks.json)).
 
 Khác dù một ký tự thì KHÔNG cài.`,
@@ -139,7 +139,7 @@ Khác dù một ký tự thì KHÔNG cài.`,
 
 ## Trước khi bỏ qua cảnh báo
 
-1. Chỉ tải từ website \`*.tsudev.com\`, trang phát hành GitHub của \`tsudev-org\`, hoặc winget.
+1. Chỉ tải từ website \`*.tsudev.com\`, trang phát hành GitHub của \`tsumind-org\`, hoặc winget.
 2. Đối chiếu SHA-256 theo [Kiểm tra tệp tải về](/docs/kiem-tra-tep-tai-ve-sha256-ed25519).
 
 ## Windows

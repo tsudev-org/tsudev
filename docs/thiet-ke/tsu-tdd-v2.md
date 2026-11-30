@@ -9,7 +9,7 @@
 | Ngày lập            | 19/11/2026                                                                                                                   |
 | Chủ sở hữu sản phẩm | TsuDEV (vai trò OWNER)                                                                                                       |
 | Đối tượng đọc       | Lập trình viên full-stack, kỹ sư hạ tầng/bảo mật, UI/UX                                                                      |
-| Nguồn hiện trạng    | `docs/thiet-ke/ra-quet-20261119.md` (rà quét P1, mã F-xx / F-P1-xx) + mã nguồn repo `tsudev-org/tsudev` tại commit `f1d6225` |
+| Nguồn hiện trạng    | `docs/thiet-ke/ra-quet-20261119.md` (rà quét P1, mã F-xx / F-P1-xx) + mã nguồn repo `tsumind-org/tsumind` tại commit `f1d6225` |
 | Kế hoạch thực thi   | phiếu `logs/handover/20261119-65_ke-hoach-tai-cau-truc-toan-dien.md` (phase P4-P9)                                           |
 | Trạng thái          | **Hoàn chỉnh** chương 1-23 (P2: 1-13, P3: 14-23, 19/11/2026); thực thi theo chương 23 (P4-P9)                                |
 | Bản sao review      | `docs/thiet-ke/tsu-tdd-v2.md` trong repo (qua PR). Tệp này và bản sao phải giống nhau                                        |

@@ -18,7 +18,7 @@ const CONTRIBUTORS: {
 describe('lệnh cài từ kho APT/RPM pkg.tsudev.com', () => {
   const lotus = ECOSYSTEM_APPS.find((a) => a.id === 'lotus');
 
-  it('vân tay khóa là 40 ký tự hex, khớp keys/ của tsudev-org/linux-packages', () => {
+  it('vân tay khóa là 40 ký tự hex, khớp keys/ của tsumind-org/linux-packages', () => {
     expect(PKG_REPO.fingerprint.replace(/\s/g, '')).toBe(
       '388310F47FA8224D76C0A9C79745B6AF3EA33C74'
     );
@@ -131,7 +131,7 @@ describe('biểu tượng phân biệt được từng sản phẩm (13/11/2026)
     // Tsu Tramon từ 24/11/2026 (phiếu 20261124-TM1); repo/website cũ chỉ còn sống nhờ chuyển hướng.
     expect(tm?.name).toBe('Tsu Tramon');
     expect(tm?.website).toBe('https://tramon.tsudev.com');
-    expect(tm?.releases).toMatch(/^https:\/\/github\.com\/tsudev-org\/tsutramon\//);
+    expect(tm?.releases).toMatch(/^https:\/\/github\.com\/tsumind-org\/tsutramon\//);
     expect(JSON.stringify(ECOSYSTEM_APPS)).not.toMatch(/TrafficMonitor-VN/i);
   });
 });
@@ -185,7 +185,7 @@ describe('lệnh cài GỘP theo hệ điều hành (khay chọn nhiều ở /ap
     const p = installPlan([a, b, d], 'windows');
     expect(p.cmd).toBe(
       'winget install --id tsudev.A -e --accept-package-agreements --accept-source-agreements; ' +
-        'scoop bucket add tsudev https://github.com/tsudev-org/scoop-bucket; scoop install tsudev/b'
+        'scoop bucket add tsudev https://github.com/tsumind-org/scoop-bucket; scoop install tsudev/b'
     );
     expect(p.covered).toEqual([
       { name: 'A', channel: 'winget' },
@@ -203,7 +203,7 @@ describe('lệnh cài GỘP theo hệ điều hành (khay chọn nhiều ở /ap
 
   it('macOS: một lệnh brew cho mọi cask, không lẫn winget/apt', () => {
     const p = installPlan([a, c, b], 'macos');
-    expect(p.cmd).toBe('brew install --cask tsudev-org/tap/a tsudev-org/tap/c');
+    expect(p.cmd).toBe('brew install --cask tsumind-org/tap/a tsumind-org/tap/c');
     expect(p.missing).toEqual(['B']);
   });
 
@@ -250,11 +250,11 @@ describe('Author/Contributors trên thẻ app (ECO1-a)', () => {
     'swico',
   ];
 
-  it('mọi `repo` là tsudev-org/* hoặc tsudev-tsudev/*, không mang tên cũ đã chuyển', () => {
+  it('mọi `repo` là tsumind-org/* hoặc tsudev-tsudev/*, không mang tên cũ đã chuyển', () => {
     for (const app of ECOSYSTEM_APPS.filter((a) => a.repo)) {
       expect({ id: app.id, repo: app.repo }).toEqual({
         id: app.id,
-        repo: expect.stringMatching(/^(tsudev-org|tsudev-tsudev)\/[A-Za-z0-9._-]+$/),
+        repo: expect.stringMatching(/^(tsumind-org|tsudev-tsudev)\/[A-Za-z0-9._-]+$/),
       });
       const [owner, name] = app.repo!.split('/');
       expect(OLD_NAMES).not.toContain(name);

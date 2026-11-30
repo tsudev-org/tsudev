@@ -27,11 +27,11 @@ const path = require('path');
 // sinh lại catalog SAU bước cài thử thật - catalog = gói đã cài được.
 const SOURCES = {
   pkg: 'https://pkg.tsudev.com/catalog.json',
-  scoop: 'https://raw.githubusercontent.com/tsudev-org/scoop-bucket/main/catalog.json',
-  brew: 'https://raw.githubusercontent.com/tsudev-org/homebrew-tap/main/catalog.json',
+  scoop: 'https://raw.githubusercontent.com/tsumind-org/scoop-bucket/main/catalog.json',
+  brew: 'https://raw.githubusercontent.com/tsumind-org/homebrew-tap/main/catalog.json',
 };
 // PHẢI khớp PKG_REPO.fingerprint ở packages/ui/src/lib/ecosystem.ts và keys/ của
-// tsudev-org/linux-packages (test ecosystem.test.ts canh cả hai).
+// tsumind-org/linux-packages (test ecosystem.test.ts canh cả hai).
 const FINGERPRINT = '388310F47FA8224D76C0A9C79745B6AF3EA33C74';
 const OUT = path.join(__dirname, '..', 'packages', 'ui', 'src', 'lib', 'pkgCatalog.generated.ts');
 

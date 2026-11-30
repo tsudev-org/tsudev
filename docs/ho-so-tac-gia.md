@@ -44,7 +44,7 @@
 
 ## 7. Liên kết công khai
 
-- GitHub: https://github.com/tsudev-org
+- GitHub: https://github.com/tsumind-org
 - Email liên hệ công khai: contact@tsudev.com
 - Mạng xã hội khác (nếu muốn): ...
 
