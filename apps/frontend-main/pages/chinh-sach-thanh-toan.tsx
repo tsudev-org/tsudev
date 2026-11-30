@@ -35,11 +35,11 @@ const SECTIONS = [
       <>
         <ul>
           <li>
-            <strong>TsuDEV Pro - 1 năm</strong>: gói dịch vụ trả phí <strong>không bắt buộc</strong>
-            , người dùng tự chọn để ủng hộ tác giả duy trì và phát triển dự án, đổi lại tài khoản
-            nhận thêm quyền lợi. {PRO}, giá đã gồm thuế, trả trước một lần cho 12 tháng,{' '}
-            <strong>không tự gia hạn</strong>. Gia hạn sớm cộng thêm 1 năm vào thời hạn còn lại.
-            Quyền lợi chi tiết ở <a href="/pro">trang Pro</a>.
+            <strong>TsuMIND Pro - 1 năm</strong>: gói dịch vụ trả phí{' '}
+            <strong>không bắt buộc</strong>, người dùng tự chọn để ủng hộ tác giả duy trì và phát
+            triển dự án, đổi lại tài khoản nhận thêm quyền lợi. {PRO}, giá đã gồm thuế, trả trước
+            một lần cho 12 tháng, <strong>không tự gia hạn</strong>. Gia hạn sớm cộng thêm 1 năm vào
+            thời hạn còn lại. Quyền lợi chi tiết ở <a href="/pro">trang Pro</a>.
           </li>
           <li>
             <strong>Ủng hộ</strong> (20.000 ₫ - 200.000 ₫): khoản đóng góp tự nguyện cho nhà phát
@@ -48,7 +48,7 @@ const SECTIONS = [
           </li>
         </ul>
         <p>
-          Ứng dụng TsuDEV miễn phí; dự án gắn nhãn OPEN công khai mã nguồn trên GitHub. Không mua
+          Ứng dụng TsuMIND miễn phí; dự án gắn nhãn OPEN công khai mã nguồn trên GitHub. Không mua
           Pro vẫn dùng được đầy đủ tính năng cốt lõi. Phần mềm miễn phí trên tsudev.com không thu
           phí và không bị giới hạn bởi văn bản này.
         </p>
@@ -143,7 +143,7 @@ const SECTIONS = [
     body: (
       <p>
         Khi thanh toán, chúng tôi chỉ lưu mã thanh toán, số tiền, thời điểm, trạng thái đối chiếu và
-        tài khoản TsuDEV liên quan, để kích hoạt quyền lợi và giải quyết khiếu nại. Cách xử lý dữ
+        tài khoản TsuMIND liên quan, để kích hoạt quyền lợi và giải quyết khiếu nại. Cách xử lý dữ
         liệu theo <a href="/privacy">Chính sách quyền riêng tư</a>.
       </p>
     ),
@@ -156,7 +156,7 @@ export default function PaymentPolicyPage() {
       active="/chinh-sach-thanh-toan"
       eyebrow="Pháp lý"
       title="Chính sách thanh toán, hoàn tiền và khiếu nại"
-      lead="Giá, cách thanh toán, điều kiện hoàn tiền và quy trình giải quyết khiếu nại cho TsuDEV Pro và khoản Ủng hộ trên tsudev.com."
+      lead="Giá, cách thanh toán, điều kiện hoàn tiền và quy trình giải quyết khiếu nại cho TsuMIND Pro và khoản Ủng hộ trên tsudev.com."
       effective={PAYMENT_DOC_DATES.effective}
       updated={PAYMENT_DOC_DATES.updated}
       sections={SECTIONS}

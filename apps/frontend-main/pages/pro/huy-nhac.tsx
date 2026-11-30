@@ -5,7 +5,7 @@ import { Button } from '@tsudev/ui';
 import { AuthShell, Notice } from '../../components/AuthShell';
 
 /**
- * Huỷ nhận thư nhắc gia hạn TsuDEV Pro (PRO2 2.4) - đích của link trong thư.
+ * Huỷ nhận thư nhắc gia hạn TsuMIND Pro (PRO2 2.4) - đích của link trong thư.
  *
  * Cố ý PHẢI BẤM NÚT, không tự gọi API khi mở trang: trình quét link của hộp thư (Outlook Safe
  * Links, máy quét chống lừa đảo) mở mọi link trong thư, và trang tự huỷ khi mở nghĩa là thư bị
@@ -38,11 +38,11 @@ export default function ProUnsubscribePage() {
     return (
       <AuthShell title="Đã huỷ nhận thư nhắc" noindex>
         <Notice kind="ok">
-          Bạn sẽ không nhận thư nhắc gia hạn TsuDEV Pro nữa. Thư bảo mật và giao dịch vẫn gửi bình
+          Bạn sẽ không nhận thư nhắc gia hạn TsuMIND Pro nữa. Thư bảo mật và giao dịch vẫn gửi bình
           thường.
         </Notice>
         <Button as="a" href="/pro" variant="secondary" className="mt-4 w-full">
-          Xem TsuDEV Pro
+          Xem TsuMIND Pro
         </Button>
       </AuthShell>
     );
@@ -61,7 +61,7 @@ export default function ProUnsubscribePage() {
   return (
     <AuthShell
       title="Huỷ nhận thư nhắc gia hạn"
-      description="Ngừng nhận thư nhắc khi TsuDEV Pro sắp hết hạn và khi đã hết hạn."
+      description="Ngừng nhận thư nhắc khi TsuMIND Pro sắp hết hạn và khi đã hết hạn."
       noindex
     >
       <Button

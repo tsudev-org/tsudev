@@ -5,7 +5,7 @@ import Head from 'next/head';
 export default function Seo({ title }: { title: string; path?: string; noindex?: boolean }) {
   return (
     <Head>
-      <title>{`${title} · Trạm điều hành TsuDEV`}</title>
+      <title>{`${title} · Trạm điều hành TsuMIND`}</title>
       <meta key="robots" name="robots" content="noindex, nofollow, noarchive" />
     </Head>
   );

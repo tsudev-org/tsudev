@@ -1,0 +1,21 @@
+# allowlist-legacy.txt - dòng được phép giữ tên cũ tsudev/TsuDEV (check-naming.sh, NAMING_LEGACY=full).
+# Mỗi dòng là biểu thức grep BRE (KHÔNG phải ERE) đầu dòng khớp "<tệp>:<số dòng>:<nội dung>".
+# Phiếu TM7 mục 1 B2. Xoá dần nhóm TẠM khi các mục TM7b xong.
+
+# --- VĨNH VIỄN: nhật ký, lịch sử, tài liệu đặc tả/ADR đã chốt (trích nguyên văn) ---
+logs/
+CHANGELOG.md:
+HANDOFF.md:
+docs/adr/
+docs/thiet-ke/
+documents-tsudev.md:
+packages/db/prisma/migrations/
+# Logo và tên cũ vẫn là nhãn hiệu được bảo vệ (thông báo pháp lý giữ nguyên văn).
+NOTICE:
+TRADEMARKS.md:
+# Nguyên văn bộ quy ước (PRODUCT_POLICY 3.7/7.5/7.6, APP_INTEGRITY 2.2-2.3) - đổi ở trung tâm trước, test đối chiếu.
+apps/frontend-main/lib/pay.ts:
+apps/frontend-main/lib/proRenewal.ts:
+packages/ui/src/lib/appGate.ts:
+services/auth-service/src/proReminders.ts:
+services/auth-service/test/proReminders.test.ts:

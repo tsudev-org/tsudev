@@ -1,5 +1,5 @@
 #!/bin/sh
-# Cài ứng dụng tsudev bằng một lệnh (Linux, macOS).
+# Cài ứng dụng TsuMIND bằng một lệnh (Linux, macOS).
 #
 #   curl -fsSL https://tsudev.com/install.sh | sh -s -- <tên-gói> [tên-gói ...]
 #   curl -fsSL https://tsudev.com/install.sh | sh -s -- --list
@@ -34,7 +34,7 @@ has() { command -v "$1" >/dev/null 2>&1; }
 
 usage() {
   cat <<'EOF'
-Cài ứng dụng tsudev bằng trình quản lý gói của máy.
+Cài ứng dụng TsuMIND bằng trình quản lý gói của máy.
 
   curl -fsSL https://tsudev.com/install.sh | sh -s -- <tên-gói> [tên-gói ...]
   curl -fsSL https://tsudev.com/install.sh | sh -s -- --list     # liệt kê gói có thể cài

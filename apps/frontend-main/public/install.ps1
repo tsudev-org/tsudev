@@ -1,4 +1,4 @@
-﻿# Cài ứng dụng tsudev bằng một lệnh (Windows 10/11, PowerShell 5.1+).
+﻿# Cài ứng dụng TsuMIND bằng một lệnh (Windows 10/11, PowerShell 5.1+).
 #
 #   & ([scriptblock]::Create((irm https://tsudev.com/install.ps1))) <tên-gói> [tên-gói ...]
 #   & ([scriptblock]::Create((irm https://tsudev.com/install.ps1))) -List

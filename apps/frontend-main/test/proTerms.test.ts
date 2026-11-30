@@ -87,7 +87,7 @@ describe('/pro - gói tự nguyện ủng hộ tác giả (PRODUCT_POLICY 3.7)',
     expect(src('pages/chinh-sach-thanh-toan.tsx')).toMatch(
       /gói dịch vụ trả phí(\{' '\}|\s)*<strong>không bắt buộc/
     );
-    expect(src('pages/terms.tsx')).toContain('không được dùng tên &quot;TsuDEV Pro&quot;');
+    expect(src('pages/terms.tsx')).toContain('không được dùng tên &quot;TsuMIND Pro&quot;');
   });
 
   it('không chữ "phi lợi nhuận/non-profit/từ thiện/tax-deductible" ở trang công khai', () => {

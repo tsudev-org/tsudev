@@ -25,7 +25,7 @@ type Linked = { provider: string; createdAt: string };
 
 const LINK_ERRORS: Record<string, string> = {
   oauth_linked_elsewhere:
-    'Tài khoản này đã gắn với một tài khoản TsuDEV khác. Đăng nhập tài khoản đó và gỡ liên kết trước.',
+    'Tài khoản này đã gắn với một tài khoản TsuMIND khác. Đăng nhập tài khoản đó và gỡ liên kết trước.',
   oauth_provider_already_linked:
     'Tài khoản của bạn đã liên kết một tài khoản khác của nhà cung cấp này.',
   unauthenticated: 'Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại rồi thử lại.',

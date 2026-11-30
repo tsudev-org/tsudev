@@ -36,7 +36,7 @@ export default function OAuthStart() {
   return (
     <>
       <Head>
-        <title>Đang chuyển tới nhà cung cấp đăng nhập - TsuDEV</title>
+        <title>Đang chuyển tới nhà cung cấp đăng nhập - TsuMIND</title>
         <meta name="robots" content="noindex, nofollow" />
       </Head>
       <main className="mx-auto max-w-md p-8 text-sm text-fg-secondary" aria-live="polite">

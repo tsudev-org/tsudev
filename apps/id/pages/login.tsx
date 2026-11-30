@@ -226,7 +226,7 @@ export default function LoginPage({ oauth }: LoginProps) {
   return (
     <AuthShell
       title="Đăng nhập"
-      description="Dùng tài khoản TsuDEV của bạn."
+      description="Dùng tài khoản TsuMIND của bạn."
       footer={
         <>
           Chưa có tài khoản?{' '}
@@ -341,7 +341,7 @@ export default function LoginPage({ oauth }: LoginProps) {
             Đồng ý Điều khoản để tiếp tục
           </p>
           <p className="mt-1 text-sm text-fg-muted">
-            TsuDEV chỉ dùng tài khoản của bạn để đăng nhập các sản phẩm của hệ sinh thái, không bán
+            TsuMIND chỉ dùng tài khoản của bạn để đăng nhập các sản phẩm của hệ sinh thái, không bán
             dữ liệu, không quảng cáo.
           </p>
           <div className="mt-3 grid grid-cols-2 gap-2">

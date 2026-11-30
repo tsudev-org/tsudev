@@ -10,8 +10,8 @@ const SECTIONS = [
     body: (
       <>
         <p>
-          Chính sách này mô tả cách TsuDEV thu thập, sử dụng, lưu trữ, chia sẻ và bảo vệ dữ liệu cá
-          nhân của bạn khi bạn truy cập và sử dụng các dịch vụ tại TsuDEV: trang dự án và tải phần
+          Chính sách này mô tả cách TsuMIND thu thập, sử dụng, lưu trữ, chia sẻ và bảo vệ dữ liệu cá
+          nhân của bạn khi bạn truy cập và sử dụng các dịch vụ tại TsuMIND: trang dự án và tải phần
           mềm, kho tài liệu, blog và tài khoản người dùng.
         </p>
         <p>
@@ -68,7 +68,7 @@ const SECTIONS = [
         </ul>
         <h3>Dữ liệu cá nhân nhạy cảm</h3>
         <p>
-          TsuDEV không chủ động thu thập dữ liệu cá nhân nhạy cảm. Nếu một tính năng cụ thể cần đến
+          TsuMIND không chủ động thu thập dữ liệu cá nhân nhạy cảm. Nếu một tính năng cụ thể cần đến
           loại dữ liệu này, chúng tôi sẽ thông báo riêng và chỉ xử lý sau khi có sự đồng ý rõ ràng,
           tách bạch của bạn cho đúng mục đích đó. Bạn không nên đăng dữ liệu nhạy cảm của mình hoặc
           của người khác vào nội dung công khai.
@@ -85,22 +85,22 @@ const SECTIONS = [
   },
   {
     id: 'dang-nhap',
-    heading: 'Đăng nhập tài khoản và dữ liệu trong ứng dụng TsuDEV',
+    heading: 'Đăng nhập tài khoản và dữ liệu trong ứng dụng TsuMIND',
     body: (
       <>
         <p>
-          Dữ liệu bạn tạo trong các ứng dụng TsuDEV <strong>chỉ nằm trên thiết bị của bạn</strong>.
-          Chúng tôi không tải dữ liệu, tệp, ảnh, danh bạ hay vị trí của bạn lên máy chủ TsuDEV hoặc
+          Dữ liệu bạn tạo trong các ứng dụng TsuMIND <strong>chỉ nằm trên thiết bị của bạn</strong>.
+          Chúng tôi không tải dữ liệu, tệp, ảnh, danh bạ hay vị trí của bạn lên máy chủ TsuMIND hoặc
           dịch vụ lưu trữ của bên thứ ba. Muốn mang dữ liệu sang máy khác, bạn đồng bộ trực tiếp
           giữa hai thiết bị trong cùng mạng Wi-Fi/Bluetooth sau khi ghép đôi bằng mã QR, hoặc xuất
           ra tệp sao lưu do chính bạn giữ.
         </p>
         <p>
-          Đăng nhập tài khoản TsuDEV (trực tiếp hoặc qua Google/GitHub) là tuỳ chọn và chỉ phục vụ:
-          (1) định danh bạn; (2) ghi nhận đóng góp, ủng hộ và quyền lợi TsuDEV Pro; (3) ghi nhận sản
-          phẩm TsuDEV bạn đã dùng; (4) chống lạm dụng, tấn công và truy cập trái phép. Với Google và
-          GitHub, chúng tôi chỉ xin quyền đọc định danh cơ bản (tên, email, ảnh đại diện) - không
-          xin quyền truy cập Drive, ảnh, danh bạ hay kho mã của bạn.
+          Đăng nhập tài khoản TsuMIND (trực tiếp hoặc qua Google/GitHub) là tuỳ chọn và chỉ phục vụ:
+          (1) định danh bạn; (2) ghi nhận đóng góp, ủng hộ và quyền lợi TsuMIND Pro; (3) ghi nhận
+          sản phẩm TsuMIND bạn đã dùng; (4) chống lạm dụng, tấn công và truy cập trái phép. Với
+          Google và GitHub, chúng tôi chỉ xin quyền đọc định danh cơ bản (tên, email, ảnh đại diện)
+          - không xin quyền truy cập Drive, ảnh, danh bạ hay kho mã của bạn.
         </p>
         <div className="overflow-x-auto">
           <table>
@@ -126,7 +126,7 @@ const SECTIONS = [
                 <td>Tới khi gỡ liên kết</td>
               </tr>
               <tr>
-                <td>Giao dịch TsuDEV Pro / Ủng hộ</td>
+                <td>Giao dịch TsuMIND Pro / Ủng hộ</td>
                 <td>(2), nghĩa vụ kế toán và thuế</td>
                 <td>Theo thời hạn pháp luật kế toán yêu cầu</td>
               </tr>
@@ -339,7 +339,7 @@ const SECTIONS = [
     heading: 'Cookie và công nghệ tương tự',
     body: (
       <>
-        <p>TsuDEV sử dụng cookie ở mức tối thiểu cần thiết:</p>
+        <p>TsuMIND sử dụng cookie ở mức tối thiểu cần thiết:</p>
         <ul>
           <li>
             <strong>Cookie thiết yếu:</strong> duy trì phiên đăng nhập và chống giả mạo yêu cầu
@@ -395,7 +395,7 @@ export default function PrivacyPage() {
       active="/privacy"
       eyebrow="Pháp lý"
       title="Chính sách quyền riêng tư và bảo vệ dữ liệu cá nhân"
-      lead="Cách TsuDEV thu thập, sử dụng và bảo vệ dữ liệu cá nhân của bạn, cùng các quyền bạn có thể thực hiện bất cứ lúc nào theo Luật Bảo vệ dữ liệu cá nhân 2025."
+      lead="Cách TsuMIND thu thập, sử dụng và bảo vệ dữ liệu cá nhân của bạn, cùng các quyền bạn có thể thực hiện bất cứ lúc nào theo Luật Bảo vệ dữ liệu cá nhân 2025."
       effective={PRIVACY_DOC_DATES.effective}
       updated={PRIVACY_DOC_DATES.updated}
       sections={SECTIONS}

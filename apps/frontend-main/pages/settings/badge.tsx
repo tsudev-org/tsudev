@@ -103,7 +103,7 @@ export default function BadgeSettings() {
     setMe((m) => (m ? { ...m, badgeDisplay: r.data.badgeDisplay, badge: r.data.badge } : m));
     setMsg({
       kind: 'ok',
-      text: 'Đã lưu - mọi ứng dụng TsuDEV nhận lựa chọn này ở lần làm mới quyền lợi kế tiếp.',
+      text: 'Đã lưu - mọi ứng dụng TsuMIND nhận lựa chọn này ở lần làm mới quyền lợi kế tiếp.',
     });
   };
 
@@ -113,7 +113,7 @@ export default function BadgeSettings() {
       <div className="mx-auto max-w-2xl">
         <h1 className="text-2xl font-semibold text-fg">Huy hiệu và Pro</h1>
         <p className="mt-1 text-sm text-fg-muted">
-          Quyền lợi gắn với tài khoản, dùng chung cho mọi ứng dụng TsuDEV.
+          Quyền lợi gắn với tài khoản, dùng chung cho mọi ứng dụng TsuMIND.
         </p>
 
         {msg && (
@@ -135,7 +135,7 @@ export default function BadgeSettings() {
             <p className="mt-2 text-sm text-fg-muted">Đang tải…</p>
           ) : (
             <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-[10rem_1fr]">
-              <dt className="text-fg-secondary">TsuDEV Pro</dt>
+              <dt className="text-fg-secondary">TsuMIND Pro</dt>
               <dd className="text-fg">
                 {pro ? (
                   <>Pro tới {formatDateVN(me.proUntil)}</>

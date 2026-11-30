@@ -3,7 +3,7 @@ const { test, expect } = require('@playwright/test');
 const { loadTopology, publicUrl } = require('../../scripts/topology/load');
 
 // Nghiệm thu ECO1-a (phiếu 20261125-ECO1): thẻ app ở trang chủ + /apps mang dải chéo góc
-// "Open"/"Private" và dòng "Author: TsuDEV…" dưới tên app; axe 0 critical/serious ở CẢ HAI chế
+// "Open"/"Private" và dòng "Author: TsuMIND…" dưới tên app; axe 0 critical/serious ở CẢ HAI chế
 // độ; ở 390 px trang không cuộn ngang (dải tuyệt đối ở góc không được đẩy bề rộng).
 const MAIN = process.env.E2E_MAIN_URL || publicUrl(loadTopology(), 'main');
 
@@ -52,7 +52,7 @@ for (const theme of ['dark', 'light']) {
         await expect(cards.getByText('Mã nguồn mở', { exact: true })).toHaveCount(0);
         await expect(cards.first().locator('.tsu-ribbon__band')).toHaveText(/^(OPEN|PRIVATE)$/);
         await expect(
-          cards.first().getByText(/^Author: TsuDEV( \+ \d+ Contributors?)?/)
+          cards.first().getByText(/^Author: TsuMIND( \+ \d+ Contributors?)?/)
         ).toBeVisible();
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth - document.documentElement.clientWidth

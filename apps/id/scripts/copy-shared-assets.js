@@ -20,7 +20,7 @@ for (const f of ['favicon.ico', 'favicon-16x16.png', 'favicon-32x32.png', 'apple
 }
 fs.mkdirSync(path.join(DST, 'brand'), { recursive: true });
 for (const f of fs.readdirSync(path.join(SRC, 'brand'))) {
-  if (!f.startsWith('logo-tsudev-')) continue;
+  if (!f.startsWith('tsumind-')) continue;
   fs.copyFileSync(path.join(SRC, 'brand', f), path.join(DST, 'brand', f));
   n++;
 }

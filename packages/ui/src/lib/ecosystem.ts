@@ -83,7 +83,7 @@ export type EcoApp = {
    */
   repo?: string;
   /**
-   * Số người đóng góp KHÁC chủ dự án (đã lọc bot + tài khoản TsuDEV) - KHÔNG gõ tay: suy từ bản chụp
+   * Số người đóng góp KHÁC chủ dự án (đã lọc bot + tài khoản TsuMIND) - KHÔNG gõ tay: suy từ bản chụp
    * `contributors.json` theo `repo`. Không có `repo` ⇒ 0.
    */
   contributors?: number;
@@ -178,12 +178,12 @@ function withGithub(app: EcoAppInput): EcoApp {
 }
 
 /**
- * Dòng tác giả trên thẻ app (phiếu ECO1-a, chủ dự án chốt chữ 25/11/2026): "Author: TsuDEV" hoặc
- * "Author: TsuDEV + 3 Contributors" ("1 Contributor" số ít).
+ * Dòng tác giả trên thẻ app (phiếu ECO1-a, chủ dự án chốt chữ 25/11/2026): "Author: TsuMIND" hoặc
+ * "Author: TsuMIND + 3 Contributors" ("1 Contributor" số ít).
  */
 export function ecoAuthorLine(app: Pick<EcoApp, 'contributors'>): string {
   const n = app.contributors ?? 0;
-  return n > 0 ? `Author: TsuDEV + ${n} Contributor${n === 1 ? '' : 's'}` : 'Author: TsuDEV';
+  return n > 0 ? `Author: TsuMIND + ${n} Contributor${n === 1 ? '' : 's'}` : 'Author: TsuMIND';
 }
 
 export const ECOSYSTEM_APPS: EcoApp[] = (

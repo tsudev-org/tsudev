@@ -453,7 +453,7 @@
   display: none;
 }
 
-/* Hoạ tiết chữ ký `quang-sang` của TsuDEV (tsudev-standards v5.0.0, DESIGN_SYSTEM.md mục 1.2.4;
+/* Hoạ tiết chữ ký `quang-sang` của TsuMIND (tsudev-standards v5.0.0, DESIGN_SYSTEM.md mục 1.2.4;
    `.standards/tokens/products/tsudev.json` motif): quầng sáng ở ĐỈNH hero, TĨNH, vẽ bằng `--glow` và
    `--accent` của chính sản phẩm. Độ phủ ≤ 15%: `--glow` mang alpha 0.10/0.14, `--accent` pha tối đa 12%
    - chữ đè lên giữ nguyên tương phản. `test/quangSang.test.ts` canh cả hai điều đó (và cấm animation).
@@ -1462,4 +1462,11 @@ html:not([data-auth-author]) .tsu-auth-author {
       0 0 / 22px 22px;
   mask-image: linear-gradient(to bottom, transparent 0%, #000 85%);
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 85%);
+}
+
+/* Logo ngang TsuMIND hai bản (Logo.tsx): mặc định Tối (`:root` trần) hiện chữ sáng,
+   `data-theme="light"` hiện bản chữ Midnight Navy. */
+[data-theme='light'] .tsu-logo-dark,
+:root:not([data-theme='light']) .tsu-logo-light {
+  display: none;
 }

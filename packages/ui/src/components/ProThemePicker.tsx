@@ -8,7 +8,7 @@ import type { ProThemeId } from '../lib/proTheme';
  *
  * - `pro` = máy chủ quyền lợi nói tài khoản đang có Pro: chọn được mọi chủ đề.
  * - Chưa có Pro: vẫn THẤY mẫu màu thật của cả hai chế độ (xem trước), chỉ "Mặc định" chọn được,
- *   kèm MỘT liên kết "Tìm hiểu TsuDEV Pro" - không khoá mờ cả màn, không chữ "nâng cấp" trên từng
+ *   kèm MỘT liên kết "Tìm hiểu TsuMIND Pro" - không khoá mờ cả màn, không chữ "nâng cấp" trên từng
  *   ô (PRODUCT_POLICY 3.7.1-3.7.2).
  *
  * Ô màu vẽ `primary` của chủ đề ở CẢ HAI chế độ (nửa trái Sáng, nửa phải Tối) - người dùng đổi
@@ -79,9 +79,9 @@ export const ProThemePicker = ({
       </fieldset>
       {!pro && (
         <p className="mt-3 text-sm text-fg-secondary">
-          Các chủ đề màu ngoài Mặc định thuộc gói TsuDEV Pro không bắt buộc.{' '}
+          Các chủ đề màu ngoài Mặc định thuộc gói TsuMIND Pro không bắt buộc.{' '}
           <a href={learnMoreHref} className="text-link hover:underline">
-            Tìm hiểu TsuDEV Pro
+            Tìm hiểu TsuMIND Pro
           </a>
         </p>
       )}

@@ -19,7 +19,7 @@ import {
 import type { PayStatus, PlanKind } from '../lib/pay';
 
 /**
- * Trang mua TsuDEV Pro trên web - đích của `https://tsudev.com/pro?app=<client_id>`
+ * Trang mua TsuMIND Pro trên web - đích của `https://tsudev.com/pro?app=<client_id>`
  * (PRODUCT_POLICY 7.4) cho bản web/desktop/APK ngoài cửa hàng. Thanh toán bằng chuyển khoản
  * VietQR có mã `TSU <8 ký tự>`, OWNER đối soát ở /admin/thanh-toan (PRO-B bước B3).
  *
@@ -41,7 +41,7 @@ const PLAN: PlanKind = 'pro_year';
 const FEATURES = [
   'Huy hiệu Pro cạnh tên tài khoản (ẩn được)',
   'Giao diện Pro: thêm chủ đề màu cho website (Sáng, Tối, Hệ thống vẫn miễn phí)',
-  'Một gói cho MỌI ứng dụng TsuDEV, gắn với tài khoản',
+  'Một gói cho MỌI ứng dụng TsuMIND, gắn với tài khoản',
 ];
 
 export default function ProPage() {
@@ -65,18 +65,18 @@ export default function ProPage() {
   return (
     <Layout active="/pro" bare>
       <Seo
-        title="TsuDEV Pro"
+        title="TsuMIND Pro"
         path="/pro"
-        description="TsuDEV Pro là gói dịch vụ không bắt buộc để ủng hộ tác giả: huy hiệu Pro và giao diện Pro. 490.000 ₫ cho 1 năm, không tự gia hạn. Ứng dụng TsuDEV miễn phí; dự án gắn nhãn OPEN công khai mã nguồn trên GitHub."
+        description="TsuMIND Pro là gói dịch vụ không bắt buộc để ủng hộ tác giả: huy hiệu Pro và giao diện Pro. 490.000 ₫ cho 1 năm, không tự gia hạn. Ứng dụng TsuMIND miễn phí; dự án gắn nhãn OPEN công khai mã nguồn trên GitHub."
       />
       <PageHeader
-        eyebrow="Hệ sinh thái TsuDEV"
+        eyebrow="Hệ sinh thái TsuMIND"
         title={
           <>
-            TsuDEV <span className="tsu-text-gradient">Pro</span>
+            TsuMIND <span className="tsu-text-gradient">Pro</span>
           </>
         }
-        description="Gói không bắt buộc để ủng hộ tác giả. Bản miễn phí có đủ tính năng cốt lõi và không gửi gì lên mạng; Pro thêm huy hiệu và giao diện Pro - cho mọi ứng dụng TsuDEV, bằng một tài khoản."
+        description="Gói không bắt buộc để ủng hộ tác giả. Bản miễn phí có đủ tính năng cốt lõi và không gửi gì lên mạng; Pro thêm huy hiệu và giao diện Pro - cho mọi ứng dụng TsuMIND, bằng một tài khoản."
         crumbs={[{ label: 'Trang chủ', href: '/' }, { label: 'Pro' }]}
       />
 
@@ -111,7 +111,7 @@ export default function ProPage() {
 
         <div className="mt-8 max-w-md rounded-lg border border-primary bg-surface p-5">
           <span className="flex items-baseline justify-between gap-3">
-            <span className="text-base font-semibold text-fg">TsuDEV Pro - 1 năm</span>
+            <span className="text-base font-semibold text-fg">TsuMIND Pro - 1 năm</span>
             <span className="font-mono text-xl text-fg">{vnd(PLAN_PRICE[PLAN])}</span>
           </span>
           <span className="mt-1.5 block text-sm text-fg-secondary">

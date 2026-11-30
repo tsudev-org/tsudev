@@ -80,3 +80,10 @@ img.ProseMirror-separator {
 .ProseMirror-focused .ProseMirror-gapcursor {
   display: block;
 }
+
+/* Logo ngang TsuMIND hai bản (Logo.tsx): mặc định Tối (`:root` trần) hiện chữ sáng,
+   `data-theme="light"` hiện bản chữ Midnight Navy. */
+[data-theme='light'] .tsu-logo-dark,
+:root:not([data-theme='light']) .tsu-logo-light {
+  display: none;
+}
