@@ -1,17 +1,18 @@
 {
   "repos": {
+    "tsudev-tsudev/app-la-ban": 0,
     "tsumind-org/lotus-share": 240,
     "tsumind-org/qulythuchi": 0,
     "tsumind-org/sound-db": 0,
     "tsumind-org/tsucontact": 0,
     "tsumind-org/tsucwico": 0,
     "tsumind-org/tsudisk": 0,
-    "tsumind-org/tsufiles": 57,
+    "tsumind-org/tsufiles": 58,
     "tsumind-org/tsuswico": 0,
-    "tsumind-org/tsutramon": 0,
-    "tsudev-tsudev/app-la-ban": 0
+    "tsumind-org/tsutramon": 53
   },
   "visibility": {
+    "tsudev-tsudev/app-la-ban": "public",
     "tsumind-org/lotus-share": "public",
     "tsumind-org/qulythuchi": "public",
     "tsumind-org/sound-db": "public",
@@ -20,7 +21,6 @@
     "tsumind-org/tsudisk": "public",
     "tsumind-org/tsufiles": "public",
     "tsumind-org/tsuswico": "public",
-    "tsumind-org/tsutramon": "public",
-    "tsudev-tsudev/app-la-ban": "public"
+    "tsumind-org/tsutramon": "public"
   }
 }

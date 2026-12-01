@@ -18,6 +18,9 @@
  * Danh sách repo đọc từ trường `repo: '<owner>/<name>'` trong `packages/ui/src/lib/ecosystem.ts` - KHÔNG khai
  * lại ở đây (test `ecosystem.test.ts` canh mọi `repo` đều có số trong JSON và ngược lại).
  *
+ * App fork khai thêm `upstream: '<owner>/<tên>'` ngay sau `repo:` (phiếu BQ1C): số đếm = người KHÁC NHAU của cả
+ * hai repo (BQ1 mục 4 "đếm cả repo gốc"), cùng bộ lọc. Repo gốc phải public, không thì dừng (không đoán).
+ *
  * Lọc (chỉ đếm NGƯỜI ĐÓNG GÓP KHÁC chủ dự án - chủ dự án đã nằm trong chữ "TsuMIND"):
  *   - bot: `type === 'Bot'` hoặc login đuôi `[bot]`;
  *   - tài khoản của chủ dự án (TsuMIND): OWNER_LOGINS;
@@ -33,7 +36,8 @@ const ECOSYSTEM = path.join(ROOT, 'packages', 'ui', 'src', 'lib', 'ecosystem.ts'
 const OUT = path.join(ROOT, 'packages', 'ui', 'src', 'lib', 'contributors.json');
 
 /** Tài khoản GitHub của chủ dự án - hiện chung một chữ "TsuMIND", không tính là contributor. */
-const OWNER_LOGINS = ['nguyentrangtinhsu', 'tsudev-tsudev', 'b4djl1h'];
+// `tsumind-tsudev`: tài khoản làm việc sau D-19 (phiếu BQ1C).
+const OWNER_LOGINS = ['nguyentrangtinhsu', 'tsudev-tsudev', 'tsumind-tsudev', 'b4djl1h'];
 /** Tài khoản tự động không phải người (GitHub không gắn `type: Bot` cho chúng). */
 const AUTOMATION_LOGINS = [
   'claude',
@@ -42,6 +46,8 @@ const AUTOMATION_LOGINS = [
   'web-flow',
   'actions-user',
   'weblate',
+  // Kiểu `User` nhưng là dịch vụ nén ảnh tự động (repo gốc TrafficMonitor, phiếu BQ1C).
+  'imgbotapp',
 ];
 const SKIP = new Set([...OWNER_LOGINS, ...AUTOMATION_LOGINS].map((l) => l.toLowerCase()));
 
@@ -58,6 +64,8 @@ const OLD_NAMES = new Set([
   'tsudev-trafficmonitor',
   'tsudev-standards',
 ]);
+// Repo gốc của app fork: bất kỳ chủ sở hữu nào, chỉ ký tự hợp lệ của GitHub.
+const UPSTREAM_RE = /^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/;
 const MAX_PAGES = 20; // 2000 contributors - trần an toàn, vượt là dừng chứ không lặp mãi
 
 function fail(msg) {
@@ -76,6 +84,20 @@ function readRepos() {
     if (owner === 'tsudev-tsudev' && OLD_NAMES.has(name)) fail(`repo mang tên cũ đã chuyển: ${r}`);
   }
   return [...new Set(repos)].sort();
+}
+
+/** `repo` → `upstream` cho app fork (`upstream:` ngay dòng sau `repo:` trong ecosystem.ts). */
+function readUpstreams() {
+  const src = fs.readFileSync(ECOSYSTEM, 'utf8');
+  const map = {};
+  for (const m of src.matchAll(/^\s*repo:\s*'([^']+)',\s*\n\s*upstream:\s*'([^']+)'/gm)) {
+    if (!UPSTREAM_RE.test(m[2])) fail(`upstream không hợp lệ: ${m[2]}`);
+    map[m[1]] = m[2];
+  }
+  // `upstream:` lạc chỗ (không ngay sau `repo:`) sẽ bị bỏ qua im lặng - chặn ở đây.
+  const all = [...src.matchAll(/^\s*upstream:\s*'([^']+)'/gm)].length;
+  if (all !== Object.keys(map).length) fail('mọi `upstream:` phải nằm NGAY dòng sau `repo:`');
+  return map;
 }
 
 /** Có phải người đóng góp được tính không. */
@@ -134,12 +156,21 @@ async function fetchContributors(repo) {
 async function main() {
   const check = process.argv.includes('--check');
   const repos = readRepos();
+  const upstreams = readUpstreams();
   const result = {};
   const visibility = {};
   for (const repo of repos) {
     visibility[repo] = await fetchVisibility(repo);
     // Repo không public: không đếm, không in login (không lộ gì từ repo private).
-    const logins = visibility[repo] === 'public' ? await fetchContributors(repo) : [];
+    let logins = visibility[repo] === 'public' ? await fetchContributors(repo) : [];
+    const up = upstreams[repo];
+    if (up && visibility[repo] === 'public') {
+      if ((await fetchVisibility(up)) !== 'public') fail(`${repo}: repo gốc ${up} không public`);
+      const seen = new Set(logins.map((l) => l.toLowerCase()));
+      const extra = (await fetchContributors(up)).filter((l) => !seen.has(l.toLowerCase()));
+      console.log(`  + repo gốc ${up}: ${extra.length} người khác`);
+      logins = [...logins, ...extra].sort((a, b) => a.localeCompare(b));
+    }
     result[repo] = logins.length;
     console.log(
       `${repo} [${visibility[repo]}]: ${logins.length}${logins.length ? ` - ${logins.join(', ')}` : ''}`
