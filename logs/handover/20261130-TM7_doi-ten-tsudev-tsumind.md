@@ -142,7 +142,9 @@ Phân loại repo: **website gốc + `id.`/`console.` (TM6 chồng lấn)**.
 - **B0-B3, B5, B6, B12 (01/12/2026, PR #433 xếp chồng trên #432)**: `check-naming` full 4245 → 2098. Hiển thị TsuMIND
   (83 tệp), logo ngang hai bản + biểu tượng, favicon/PWA/OG từ master v10.7.0; `allowlist-legacy.txt`; `docs/PLAN.md`
   Phase TM7 + TM7b. Ngoại lệ: chữ nguyên văn PRODUCT_POLICY/APP_INTEGRITY ("TsuDEV Pro") chờ trung tâm; pháp lý chỉ THÊM.
-- **Còn**: B4/B8 → phiếu song song `20261201-TM7P`; B7 bật khi full = 0; B9/B10/TM5 theo PLAN TM7b. 👤 Approve #431, #432, #433.
+- **B4 + B8 (01/12/2026, phiên song song, PR #434 gộp `0da9f65`)**: `@tsumind/*` (8 gói), biến dev `TSUMIND_*` đọc cả tên cũ,
+  `com.tsumind.<x>` ⇔ `com.tsudev.<x>` ở kênh Play. Chi tiết: phiếu `20261201-TM7P` mục 2.
+- **Còn**: B4/B8 XONG (#434); B7 bật khi full = 0; B9/B10/TM5 theo PLAN TM7b. 👤 Approve #431, #432, #433.
 
 ---
 
