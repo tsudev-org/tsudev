@@ -83,6 +83,11 @@ export type EcoApp = {
    */
   repo?: string;
   /**
+   * Repo GỐC `<owner>/<tên>` của app fork (phiếu BQ1C, BQ1 mục 4: "đếm cả repo gốc") - số contributors cộng người
+   * KHÁC NHAU của cả `repo` và `upstream`. PHẢI đặt ngay dòng sau `repo:` (script đọc theo cặp).
+   */
+  upstream?: string;
+  /**
    * Số người đóng góp KHÁC chủ dự án (đã lọc bot + tài khoản TsuMIND) - KHÔNG gõ tay: suy từ bản chụp
    * `contributors.json` theo `repo`. Không có `repo` ⇒ 0.
    */
@@ -204,6 +209,7 @@ export const ECOSYSTEM_APPS: EcoApp[] = (
       oldWebsites: ['https://trafficmonitor.tsudev.com'],
       releases: 'https://github.com/tsumind-org/tsutramon/releases/latest',
       repo: 'tsumind-org/tsutramon',
+      upstream: 'zhongyang219/TrafficMonitor',
       logo: '/eco/trafficmonitor.webp',
       tint: ['#4f46e5', '#312e81'],
       icon: 'M4.5 17a7.5 7.5 0 1 1 15 0M12 17l3.6-5.2M7.6 13.4h.01M12 9.6v.01M16.4 13.4h.01',
