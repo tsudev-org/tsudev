@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/router';
 import { useSession } from 'next-auth/react';
-import { Button, Layout, Icon, TsuBadge } from '@tsudev/ui';
+import { Button, Layout, Icon, TsuBadge } from '@tsumind/ui';
 import Seo from '../components/Seo';
 import PageHeader from '../components/PageHeader';
 import { KENH } from '../lib/ungHo';

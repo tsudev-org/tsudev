@@ -15,7 +15,7 @@
 # security updates.
 #
 # jose major bị bỏ qua có chủ đích (#135 đóng 05/11/2026): v6 chỉ còn ESM, mà
-# @tsudev/identity-token biên dịch ra CommonJS ⇒ webpack của Next và Jest đều
+# @tsumind/identity-token biên dịch ra CommonJS ⇒ webpack của Next và Jest đều
 # từ chối `require('jose')`. Quan trọng hơn: next-auth@4 tự phụ thuộc jose@^4,
 # nên nâng identity-token chỉ THÊM một bản jose thứ hai chứ không gỡ được v4
 # khỏi cây. Gỡ `ignore` này cùng lúc chuyển next-auth 4 → Auth.js 5.

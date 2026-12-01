@@ -26,12 +26,12 @@ infrastructure/
   canh-site-cron/    Worker có lịch: giữ ấm Render, đo nội dung, canh hạn mức Neon
   r2/                cấu hình CORS của bucket
 packages/
-  @tsudev/db         Prisma schema + migration + seed (nguồn dữ liệu duy nhất)
-  @tsudev/auth       kiểm danh tính + phân quyền dùng chung
-  @tsudev/identity-token  hợp đồng khẳng định danh tính BFF→service
-  @tsudev/trust-crypto    Ed25519 bằng Rust→WASM (ký bản phát hành)
-  @tsudev/search · @tsudev/ratelimit · @tsudev/types
-  @tsudev/ui         design system + tokens.css + Storybook
+  @tsumind/db         Prisma schema + migration + seed (nguồn dữ liệu duy nhất)
+  @tsumind/auth       kiểm danh tính + phân quyền dùng chung
+  @tsumind/identity-token  hợp đồng khẳng định danh tính BFF→service
+  @tsumind/trust-crypto    Ed25519 bằng Rust→WASM (ký bản phát hành)
+  @tsumind/search · @tsumind/ratelimit · @tsumind/types
+  @tsumind/ui         design system + tokens.css + Storybook
   brand/             ảnh gốc logo/avatar/favicon + script sinh asset
   observability/     initSentry.js · notify.js (Telegram/email)
 ```
@@ -51,7 +51,7 @@ Worker (Next): trang ISR (getStaticProps + R2 incremental cache)
    │  chuyển tiếp kèm header nội bộ + khẳng định danh tính
    ▼
 backend-bundle (Render) → bảng tiền tố → content / storage / identity
-   │  jose kiểm khẳng định danh tính do BFF ký (@tsudev/identity-token)
+   │  jose kiểm khẳng định danh tính do BFF ký (@tsumind/identity-token)
    ▼
 Prisma → PostgreSQL (Neon)   ·   S3/R2 (storage + bản phát hành)
 ```

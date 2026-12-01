@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Card, Container } from '@tsudev/ui';
+import { Card, Container } from '@tsumind/ui';
 
 import { ConsoleLayout } from '../components/ConsoleLayout';
 import Seo from '../components/Seo';

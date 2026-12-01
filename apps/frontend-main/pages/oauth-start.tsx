@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { signIn } from 'next-auth/react';
-import { CONSOLE_URL, ID_URL, MAIN_URL } from '@tsudev/ui';
+import { CONSOLE_URL, ID_URL, MAIN_URL } from '@tsumind/ui';
 
 import { safeReturn } from '../lib/safeNext';
 

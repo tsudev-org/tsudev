@@ -1,6 +1,6 @@
 import React from 'react';
-import { Layout, Logo, Icon } from '@tsudev/ui';
-import type { IconName } from '@tsudev/ui';
+import { Layout, Logo, Icon } from '@tsumind/ui';
+import type { IconName } from '@tsumind/ui';
 
 import Seo from './Seo';
 

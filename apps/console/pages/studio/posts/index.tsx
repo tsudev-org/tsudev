@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { useSession } from '../../../lib/session';
-import { MAIN_URL, Badge, Button, EmptyState, Icon, Modal, RecordFooter } from '@tsudev/ui';
+import { MAIN_URL, Badge, Button, EmptyState, Icon, Modal, RecordFooter } from '@tsumind/ui';
 import { WorkspaceLayout } from '../../../components/WorkspaceLayout';
 import { formatDateTimeVN } from '../../../../frontend-main/lib/format';
 import { useLoader } from '../../../../frontend-main/lib/useLoader';

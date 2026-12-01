@@ -422,7 +422,7 @@ model Post {
 
   /// --- Chỉ mục tìm kiếm (SEARCH_AND_FILTER.md) ---
   /// Bản đã CHUẨN HOÁ (NFC → thường → bỏ dấu, đ→d) để so khớp không dấu. TÍNH SẴN
-  /// tại thời điểm ghi qua @tsudev/search, KHÔNG tìm trực tiếp trên title/contentMd.
+  /// tại thời điểm ghi qua @tsumind/search, KHÔNG tìm trực tiếp trên title/contentMd.
   /// Backfill bằng `npm run search:reindex`. Có index GIN pg_trgm (thêm ở migration).
   searchTitleNorm String?
   searchBodyNorm  String?
@@ -519,7 +519,7 @@ model Doc {
   /// --- Chỉ mục tìm kiếm (SEARCH_AND_FILTER.md) ---
   /// Giống hệt cặp cột của Post và vì đúng lý do đó: bản đã CHUẨN HOÁ (NFC →
   /// thường → bỏ dấu, đ→d) để so khớp không dấu, TÍNH SẴN lúc GHI qua
-  /// @tsudev/search. Doc không có cột tóm tắt nên `searchBodyNorm` chỉ gộp thân
+  /// @tsumind/search. Doc không có cột tóm tắt nên `searchBodyNorm` chỉ gộp thân
   /// bài đã rút văn bản thuần. Backfill bằng `npm run search:reindex` (script đó
   /// lập chỉ mục CẢ Post lẫn Doc). Có index GIN pg_trgm (thêm ở migration).
   searchTitleNorm String?
@@ -718,7 +718,7 @@ model Project {
 /// án cá nhân không mua được chứng chỉ ký mã, nên thứ duy nhất ta cho người tải
 /// được là một checksum công khai và một chữ ký kiểm được.
 ///
-/// Và repo này có sẵn hạ tầng cho việc đó: `@tsudev/trust-crypto` ký Ed25519 và
+/// Và repo này có sẵn hạ tầng cho việc đó: `@tsumind/trust-crypto` ký Ed25519 và
 /// JWKS công khai ở `/.well-known/tsudev-release-jwks.json`. Dùng nó để ký chính
 /// tệp phát hành của mình là hệ con dấu tín nhiệm tự áp lên bản thân.
 model ProjectRelease {

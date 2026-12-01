@@ -6,7 +6,7 @@ import {
   normalizePageSize,
   pageMeta,
   parsePaging,
-} from '@tsudev/types'
+} from '@tsumind/types'
 
 /**
  * Phân trang chuẩn - DATA_TABLE.md mục 8.

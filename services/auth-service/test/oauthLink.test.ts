@@ -15,7 +15,7 @@ delete process.env.INTERNAL_API_TOKEN
 export {}
 
 const request = require('supertest')
-const { prisma } = require('@tsudev/db')
+const { prisma } = require('@tsumind/db')
 const { app } = require('../src/index')
 
 const stamp = Date.now()

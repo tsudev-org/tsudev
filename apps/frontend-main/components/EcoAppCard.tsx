@@ -1,6 +1,6 @@
 import React from 'react';
-import { Icon, Badge, ECO_CATEGORY_LABEL, PRODUCT_PRIMARY, ecoAuthorLine } from '@tsudev/ui';
-import type { EcoApp } from '@tsudev/ui';
+import { Icon, Badge, ECO_CATEGORY_LABEL, PRODUCT_PRIMARY, ecoAuthorLine } from '@tsumind/ui';
+import type { EcoApp } from '@tsumind/ui';
 import EcoIcon from './EcoIcon';
 import InstallCommands from './InstallCommands';
 import ExternalArrow from './ExternalArrow';

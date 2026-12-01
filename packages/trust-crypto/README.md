@@ -1,4 +1,4 @@
-# @tsudev/trust-crypto
+# @tsumind/trust-crypto
 
 Ed25519 cho con dấu tín nhiệm, viết bằng Rust và biên dịch sang WebAssembly.
 

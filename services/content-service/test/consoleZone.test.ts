@@ -8,9 +8,9 @@ delete process.env.INTERNAL_API_TOKEN
 delete process.env.CF_ACCESS_MODE
 
 const request = require('supertest')
-const { prisma } = require('@tsudev/db')
-const { signIdentity } = require('@tsudev/identity-token')
-const { __resetConsoleGate } = require('@tsudev/auth')
+const { prisma } = require('@tsumind/db')
+const { signIdentity } = require('@tsumind/identity-token')
+const { __resetConsoleGate } = require('@tsumind/auth')
 const { app } = require('../src/index')
 
 const MAIN = process.env.INTERNAL_IDENTITY_SECRET as string

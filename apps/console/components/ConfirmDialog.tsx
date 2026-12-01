@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button, Modal } from '@tsudev/ui';
+import { Button, Modal } from '@tsumind/ui';
 
 /**
  * Hộp xác nhận (TDD mục MD - ConfirmDialog) thay `window.confirm`: hộp của trình

@@ -3,9 +3,12 @@
 # Idempotent: init cluster nếu chưa có, start nếu chưa chạy, tạo DB tsudev.
 set -e
 
-PGDATA="${TSUDEV_PGDATA:-$HOME/.tsudev/pgdata}"
-PGPORT="${TSUDEV_PGPORT:-5433}"
-PGSOCK="${TSUDEV_PGSOCK:-/tmp}"
+. "$(dirname "${BASH_SOURCE[0]}")/lib/bien-tsumind.sh"
+tsumind_bien_cu PGDATA PGPORT PGSOCK
+
+PGDATA="${TSUMIND_PGDATA:-$HOME/.tsudev/pgdata}"
+PGPORT="${TSUMIND_PGPORT:-5433}"
+PGSOCK="${TSUMIND_PGSOCK:-/tmp}"
 PGUSER="tsudev"
 PGPASS="tsudev"
 PGDB="tsudev"

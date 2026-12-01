@@ -1,6 +1,6 @@
 import React from 'react';
 import { LegalDoc } from '../components/LegalDoc';
-import { ID_URL } from '@tsudev/ui';
+import { ID_URL } from '@tsumind/ui';
 import { OPERATOR, PRIVACY_DOC_DATES, LEGAL_BASIS } from '../lib/legal';
 
 const SECTIONS = [

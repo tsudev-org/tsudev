@@ -137,7 +137,7 @@ Hai service dùng **chung một image** (`docker/backend-service.Dockerfile`);
 Render chọn service bằng cách override `dockerCommand`. Vì vậy:
 
 - **Build context phải là gốc repo.** Các service phụ thuộc package nội bộ
-  `@tsudev/db`, `@tsudev/types` - không có trên npm registry, `npm install` cô
+  `@tsumind/db`, `@tsumind/types` - không có trên npm registry, `npm install` cô
   lập trong `services/<tên>` sẽ 404.
 - Image cài cả devDependencies vì cần prisma CLI để `prisma generate`.
 - `--ignore-scripts` để bỏ qua `prepare` (husky) - image production không có
@@ -336,7 +336,7 @@ Backend trên `tsudev-backend.onrender.com` gọi thẳng được từ Internet
 Worker của hệ gửi: `X-Tsu-Edge: <ts>.<base64url HMAC-SHA256(EDGE_SIGNING_KEY, "<ts>.<METHOD>.<pathname>")>`, `ts`
 lệch ≤ 300 giây (path + method trong chữ ký ⇒ không phát lại sang đường khác).
 
-- **Bên kiểm**: `edgeGuard()` của `@tsudev/auth` (`packages/auth/src/edge.ts`), gắn ĐẦU TIÊN trong app của cả ba
+- **Bên kiểm**: `edgeGuard()` của `@tsumind/auth` (`packages/auth/src/edge.ts`), gắn ĐẦU TIÊN trong app của cả ba
   service (chế độ gộp gọi đúng một app con cho mỗi request ⇒ mỗi lượt xét một lần). Miễn `/health`.
 - **Bên ký**: `internalHeaders(method, url)` / `edgeHeaders(method, url)` ở `apps/frontend-main/lib/services.ts`
   (node:crypto) - mọi BFF, `lib/api.ts`, proxy OIDC/quyền lợi/JWKS/bản kê; `fetchCoKy` ở

@@ -1,4 +1,4 @@
-import { MAIN_URL } from '@tsudev/ui';
+import { MAIN_URL } from '@tsumind/ui';
 import type { GetServerSidePropsContext } from 'next';
 
 // Sinh động thay vì để tĩnh trong public/ chỉ vì một lý do: dòng Sitemap phải

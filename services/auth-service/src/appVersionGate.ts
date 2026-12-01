@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from 'express'
-import { prisma } from '@tsudev/db'
+import { prisma } from '@tsumind/db'
 import { jwkThumbprint } from './entitlements'
 import { findAccessToken } from './oidc'
 import { recordSecurityAudit, type SecurityAuditType } from './securityAudit'
@@ -37,7 +37,7 @@ export function parseXTsuApp(v: unknown): AppHeader | null {
   return m ? { product: m[1] as string, version: m[2] as string, channel: m[3] as string } : null
 }
 
-/** So `a.b.c[-pre]` như `compareVersions` của @tsudev/ui; bản thử < bản chính thức cùng số. */
+/** So `a.b.c[-pre]` như `compareVersions` của @tsumind/ui; bản thử < bản chính thức cùng số. */
 export function compareAppVersion(a: string, b: string): number {
   const split = (v: string) => {
     const i = v.indexOf('-')

@@ -1,4 +1,4 @@
-// @tsudev/search - chuẩn hoá và lập chỉ mục tìm kiếm tiếng Việt DÙNG CHUNG.
+// @tsumind/search - chuẩn hoá và lập chỉ mục tìm kiếm tiếng Việt DÙNG CHUNG.
 //
 // Theo .standards/docs/SEARCH_AND_FILTER.md §3. Một nguồn duy nhất cho việc bỏ
 // dấu và chuẩn hoá - backend tính cột `search*Norm` lúc GHI, frontend đếm từ và

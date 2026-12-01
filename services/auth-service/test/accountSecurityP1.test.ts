@@ -15,9 +15,9 @@ process.env.RATE_LIMIT_SENSITIVE_MAX = '1000'
 delete process.env.INTERNAL_API_TOKEN
 
 const request = require('supertest')
-const { prisma } = require('@tsudev/db')
-const { signIdentity } = require('@tsudev/identity-token')
-const { STEP_UP_REQUIRED } = require('@tsudev/auth')
+const { prisma } = require('@tsumind/db')
+const { signIdentity } = require('@tsumind/identity-token')
+const { STEP_UP_REQUIRED } = require('@tsumind/auth')
 const { app } = require('../src/index')
 const { encryptSecret, generateSecret, totpCode } = require('../src/totp')
 const { hashPassword } = require('../src/password')

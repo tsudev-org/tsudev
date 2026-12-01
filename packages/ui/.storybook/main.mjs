@@ -29,7 +29,7 @@ export default {
     options: {},
   },
 
-  // `@tsudev/types` xuất bản dạng CommonJS (`exports.hasAtLeastRole = ...`) và
+  // `@tsumind/types` xuất bản dạng CommonJS (`exports.hasAtLeastRole = ...`) và
   // là phụ thuộc LIÊN KẾT workspace, nên Vite phục vụ thẳng file qua /@fs -
   // nơi `import { hasAtLeastRole }` là lỗi cú pháp ESM. Hậu quả trông không
   // giống nguyên nhân chút nào: server lên, `index.json` có đủ story, mà MỌI
@@ -41,7 +41,7 @@ export default {
     return mergeConfig(config, {
       resolve: {
         alias: {
-          '@tsudev/types': path.resolve(dirname, '../../types/src/index.ts'),
+          '@tsumind/types': path.resolve(dirname, '../../types/src/index.ts'),
         },
       },
     });

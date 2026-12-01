@@ -1,6 +1,6 @@
 import { createHash, randomBytes, timingSafeEqual } from 'crypto'
 
-import { prisma } from '@tsudev/db'
+import { prisma } from '@tsumind/db'
 import type { AuthTokenPurpose } from '@prisma/client'
 
 /**

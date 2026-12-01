@@ -12,8 +12,8 @@ process.env.NEXT_PUBLIC_MAIN_URL ||= 'https://tsudev.test'
 delete process.env.INTERNAL_API_TOKEN
 
 const request = require('supertest')
-const { prisma } = require('@tsudev/db')
-const { signIdentity, verifyIdentity } = require('@tsudev/identity-token')
+const { prisma } = require('@tsumind/db')
+const { signIdentity, verifyIdentity } = require('@tsumind/identity-token')
 const { app } = require('../src/index')
 
 const MAIN = process.env.INTERNAL_IDENTITY_SECRET as string

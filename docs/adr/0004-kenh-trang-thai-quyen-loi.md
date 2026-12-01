@@ -51,6 +51,6 @@ UPDATE "OAuthClient" SET "statusDelegateFor" = array_append("statusDelegateFor",
 
 - Máy chủ đồng bộ gặp `unknown_subject` hoặc lỗi ⇒ **hoãn** xoá (7.4) - kênh này sai theo hướng an toàn.
 - `jti` (assertion + DPoP) chống phát lại trong MỘT tiến trình (`backend-bundle` là một tiến trình) - nhiều tiến trình
-  thì cần kho chung, như `@tsudev/ratelimit`.
+  thì cần kho chung, như `@tsumind/ratelimit`.
 - Test: `services/auth-service/test/entitlementStatus.test.ts` (mục 2.2 phiếu PRO2 + DPoP, vector RFC 7638 chung với
   `tsudev_ui` `dpop_test.dart`), `apps/frontend-main/test/proTerms.test.ts` (nguyên văn 7.5).

@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Button, Input, Modal } from '@tsudev/ui';
+import { Button, Input, Modal } from '@tsumind/ui';
 
 import { isStepUpRequired, requestStepUp } from '../lib/mfa';
 

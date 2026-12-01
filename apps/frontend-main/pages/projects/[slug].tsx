@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useRecoverBuildPlaceholder } from '../../lib/useRecoverBuildPlaceholder';
 import Seo from '../../components/Seo';
 import PageHeader from '../../components/PageHeader';
-import { Layout, Card, Badge, Button, EmptyState, Icon } from '@tsudev/ui';
+import { Layout, Card, Badge, Button, EmptyState, Icon } from '@tsumind/ui';
 import DownloadModal from '../../components/DownloadModal';
 import { api } from '../../lib/api';
 import { renderMarkdown } from '../../lib/md';

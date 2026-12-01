@@ -1,5 +1,5 @@
 import { signIn } from 'next-auth/react';
-import { ID_URL, MAIN_URL } from '@tsudev/ui';
+import { ID_URL, MAIN_URL } from '@tsumind/ui';
 
 /**
  * Cầu OAuth (CP4a). Nút Google/GitHub chỉ nằm ở cổng `id.`, nhưng callback đã đăng ký ở Google/GitHub vẫn là

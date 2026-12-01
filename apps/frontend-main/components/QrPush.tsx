@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Button, MAIN_URL } from '@tsudev/ui';
+import { Button, MAIN_URL } from '@tsumind/ui';
 
 import { Notice } from './AuthShell';
 import { QrApproveCard, QrCodeShow } from './QrApprove';

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/router';
-import { Button, Input } from '@tsudev/ui';
+import { Button, Input } from '@tsumind/ui';
 
 import { AuthShell, Notice } from '../../frontend-main/components/AuthShell';
 

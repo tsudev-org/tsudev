@@ -14,7 +14,7 @@ import { appVersionGate } from './appVersionGate'
 import express from 'express'
 import type { ErrorRequestHandler, Request, RequestHandler, Response } from 'express'
 
-import { prisma } from '@tsudev/db'
+import { prisma } from '@tsumind/db'
 import type { Prisma } from '@prisma/client'
 import {
   createAuthMiddleware,
@@ -28,11 +28,11 @@ import {
   requireConsole,
   requireStepUp,
   stepUpSecret,
-} from '@tsudev/auth'
-import { hasAtLeastRole, parsePaging, pageMeta, ROLES } from '@tsudev/types'
+} from '@tsumind/auth'
+import { hasAtLeastRole, parsePaging, pageMeta, ROLES } from '@tsumind/types'
 import { findEmailOwnerId } from './emailCanon'
-import type { Role } from '@tsudev/types'
-import { createRateLimit, identityKey, largePageRateLimit } from '@tsudev/ratelimit'
+import type { Role } from '@tsumind/types'
+import { createRateLimit, identityKey, largePageRateLimit } from '@tsumind/ratelimit'
 import { postgresRateLimitStore } from './rateLimitStore'
 import { idUrl } from './siteUrls'
 import {
@@ -107,7 +107,7 @@ import {
 } from './throttle'
 
 export const app = express()
-// CP1: khoá origin `X-Tsu-Edge` - ĐẦU TIÊN, trước cổng phiên bản và OIDC (xem @tsudev/auth edge.ts).
+// CP1: khoá origin `X-Tsu-Edge` - ĐẦU TIÊN, trước cổng phiên bản và OIDC (xem @tsumind/auth edge.ts).
 app.use(edgeGuard())
 // P4 OIDC: gắn TRƯỚC bộ parse body - provider (Koa) tự đọc thân request ở token
 // endpoint; express.json đọc trước là provider nhận luồng rỗng. Ngoài `/api` nên
@@ -164,7 +164,7 @@ app.use('/api', (req, res, next) => {
 // Khoá: request CÓ danh tính ⇒ theo tài khoản (`sub` của khẳng định, identityKey);
 // không có ⇒ theo IP mà BFF đặt vào X-Forwarded-For (lấy từ CF-Connecting-IP,
 // tin được vì đã qua cổng token). Bộ đếm trong bộ nhớ - một tiến trình, xem
-// @tsudev/ratelimit.
+// @tsumind/ratelimit.
 // ---------------------------------------------------------------------------
 const identityKeyOrIp = (req: Request): string =>
   typeof req.headers.authorization === 'string'
@@ -1810,7 +1810,7 @@ app.post(
       hasPassword: Boolean(user.passwordHash),
       emailVerified: Boolean(user.emailVerifiedAt),
       // createdAt để giao diện đếm ngược ân hạn xác minh (emailUsable ở
-      // @tsudev/types). Không nhạy cảm - chính chủ đọc hồ sơ của mình.
+      // @tsumind/types). Không nhạy cảm - chính chủ đọc hồ sơ của mình.
       createdAt: user.createdAt.toISOString(),
     })
   })
@@ -2749,7 +2749,7 @@ const SUSPEND_REASON_MAX = 500
  * nhật ký kiểm toán phải trả lời được "vì sao".
  *
  * KHÔNG thu hồi phiên: tài khoản bị tạm khoá vẫn đăng nhập, xem nội dung và xuất dữ liệu được
- * (mục 10); cổng ở `@tsudev/auth` chặn mọi đường ghi bằng 403 `account_suspended`. App nhận
+ * (mục 10); cổng ở `@tsumind/auth` chặn mọi đường ghi bằng 403 `account_suspended`. App nhận
  * `status: suspended` từ userinfo/JWS quyền lợi.
  *
  * Nhật ký: TrustAuditLog (bất biến, chuỗi băm, không bị dọn ⇒ giữ quá 12 tháng) ghi ai, từ

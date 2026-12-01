@@ -18,8 +18,8 @@ Bạn phụ trách `docker/`, `docker-compose.yml`, `render.yaml`,
 
 Image backend:
 
-- **Build context phải là gốc repo.** Service phụ thuộc `@tsudev/db`,
-  `@tsudev/types` - không có trên npm registry, cài cô lập sẽ 404.
+- **Build context phải là gốc repo.** Service phụ thuộc `@tsumind/db`,
+  `@tsumind/types` - không có trên npm registry, cài cô lập sẽ 404.
 - Bốn service dùng **chung một image**, Render chọn bằng override
   `dockerCommand`. Render không hỗ trợ build-arg riêng theo service.
 - `--ignore-scripts` khi `npm install` vì `prepare` (husky) không cần và không

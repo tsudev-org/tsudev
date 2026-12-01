@@ -1,5 +1,5 @@
 import React from 'react';
-import { Icon } from '@tsudev/ui';
+import { Icon } from '@tsumind/ui';
 
 /**
  * Dấu "mở tab mới" cho nút liên kết ra ngoài: mũi tên chéo trong một ô tròn nhỏ,

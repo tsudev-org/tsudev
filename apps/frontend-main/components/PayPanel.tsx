@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ID_URL, Icon, MAIN_URL } from '@tsudev/ui';
+import { ID_URL, Icon, MAIN_URL } from '@tsumind/ui';
 import { QrSvg } from './QrSvg';
 import { KENH_THANH_TOAN, noiDungTsu, vietQrDong } from '../lib/ungHo';
 import { formatDateTimeVN } from '../lib/format';

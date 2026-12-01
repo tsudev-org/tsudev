@@ -4,7 +4,7 @@ import { IDENTITY, internalHeaders } from '../../lib/services';
 import { identityHeaders } from '../../lib/identity';
 import { readSessionToken } from '../../lib/sessionCookie';
 import { oidcCookies } from '../../lib/oidcCookie';
-import { ID_URL, MAIN_URL } from '@tsudev/ui';
+import { ID_URL, MAIN_URL } from '@tsumind/ui';
 
 /**
  * P4: "Cho phép" / "Từ chối" trên trang đồng ý. Trình duyệt gọi

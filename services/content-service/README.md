@@ -34,4 +34,4 @@ phải đăng ký trước dòng đó.
   được.
 - `/debug/boom` là công cụ nghiệm thu đường cảnh báo (§6.3 của TSD): gọi nó →
   500 → cảnh báo Telegram/email phải tới trong 30 giây. Đừng xoá.
-- CommonJS, không dấu chấm phẩy. DB qua `@tsudev/db`.
+- CommonJS, không dấu chấm phẩy. DB qua `@tsumind/db`.

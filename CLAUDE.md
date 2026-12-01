@@ -57,12 +57,12 @@ gộp thành MỘT tiến trình `services/backend-bundle` (cổng 4000, `npm ru
 dev:merged`). Render free chỉ cho 750 giờ instance/tháng cho cả tài khoản; nhiều
 tiến trình chạy liên tục thì không giữ ấm được cái nào. Dev vẫn bốn cổng cho dễ lặp.
 
-`packages/`: `@tsudev/db` (Prisma) · `@tsudev/auth` (kiểm danh tính + phân quyền
-dùng chung) · `@tsudev/identity-token` (hợp đồng khẳng định danh tính BFF→service,
-dùng chung giữa Workers và Node) · `@tsudev/trust-crypto` (Ed25519 bằng Rust→WASM,
-nay ký BẢN PHÁT HÀNH - tên package giữ từ thời Con dấu) · `@tsudev/ui` (design system) ·
-`@tsudev/types` · `brand/` (ảnh nguồn) · `observability/`
-(thư mục thuần, không phải workspace). `@tsudev/utils` **đã bị gỡ 20/08/2026** -
+`packages/`: `@tsumind/db` (Prisma) · `@tsumind/auth` (kiểm danh tính + phân quyền
+dùng chung) · `@tsumind/identity-token` (hợp đồng khẳng định danh tính BFF→service,
+dùng chung giữa Workers và Node) · `@tsumind/trust-crypto` (Ed25519 bằng Rust→WASM,
+nay ký BẢN PHÁT HÀNH - tên package giữ từ thời Con dấu) · `@tsumind/ui` (design system) ·
+`@tsumind/types` · `brand/` (ảnh nguồn) · `observability/`
+(thư mục thuần, không phải workspace). `@tsumind/utils` **đã bị gỡ 20/08/2026** -
 nó chứa đúng một hàm và không nơi nào dùng; đừng dựng lại chỉ để có chỗ đặt.
 
 ## Chạy local
@@ -129,7 +129,7 @@ nguồn là hiện trạng; TSD là đích đến.
 - **Backend dựng bằng `tsconfig.services.json`**, không phải `tsconfig.json`
   gốc: image Docker không COPY `apps/`, nên không có `@types/react` để dựng
   `packages/ui`.
-- **DB**: chỉ qua `@tsudev/db`. Một database, một schema, bốn service dùng chung.
+- **DB**: chỉ qua `@tsumind/db`. Một database, một schema, bốn service dùng chung.
 - **Trình duyệt KHÔNG gọi thẳng cổng service.** Mọi lời gọi qua route proxy
   `apps/*/pages/api/<domain>/[...path].js` (kể cả storage: `/api/storage/*`).
   Thêm endpoint ⇒ phải mở rộng proxy, nếu không CORS chặn.
@@ -137,7 +137,7 @@ nguồn là hiện trạng; TSD là đích đến.
   `process.env.X_SERVICE_URL || 'http://…'` trong file mới - `topology:check`
   sẽ bắt.
 - **Điều hướng trong site dùng href tương đối** - tsudev chỉ còn MỘT origin.
-  `MAIN_URL` của `@tsudev/ui` chỉ cho URL tuyệt đối thật sự cần (canonical, OG,
+  `MAIN_URL` của `@tsumind/ui` chỉ cho URL tuyệt đối thật sự cần (canonical, OG,
   mã nhúng huy hiệu).
 - **Token giao diện: sửa `tokens/extensions.tsudev-web.json`, KHÔNG sửa
   `packages/ui/src/tokens.css`.** File CSS đó là ARTIFACT sinh ra bởi
@@ -191,7 +191,7 @@ nguồn là hiện trạng; TSD là đích đến.
   Tạo migration mới.
 - **Đổi `schema.prisma` ⇒ bắt buộc `npm run db:generate`.** Quên là job "Build
   frontends" của CI đỏ dù không ai đụng frontend - nguyên nhân hay bị chẩn nhầm.
-- **`requireRole()` (từ `@tsudev/auth`) đọc `User.role` trong DB và FAIL CLOSED.**
+- **`requireRole()` (từ `@tsumind/auth`) đọc `User.role` trong DB và FAIL CLOSED.**
   Không còn biến môi trường nào tắt được nó. `role` là union `Role` nên gõ sai là
   lỗi biên dịch, không phải một cổng lặng lẽ cho qua.
 - **Bản phát hành: chữ ký và sha256 của tệp R2 chỉ do MÁY CHỦ tạo.** Client gửi
@@ -218,7 +218,7 @@ nguồn là hiện trạng; TSD là đích đến.
   mở toang; bật lên thì chúng 403 vĩnh viễn (một trong bốn là `GET /api/posts`,
   đường đọc blog công khai). `.env.production.example` từng khuyến nghị đúng giá
   trị nguy hiểm đó.
-  Phân quyền nay chỉ có MỘT nguồn: cột `User.role` trong DB, qua `@tsudev/auth`.
+  Phân quyền nay chỉ có MỘT nguồn: cột `User.role` trong DB, qua `@tsumind/auth`.
   Claim `role` trong khẳng định danh tính CHỈ ĐỂ THAM KHẢO và không nâng được
   quyền - có test canh. Đừng dựng lại hệ thứ hai chạy song song.
 - **`INTERNAL_API_TOKEN` gác `/api` của content/storage/identity** khi được đặt

@@ -9,7 +9,7 @@
     "pretest": "tsc -b ../.."
   },
   "dependencies": {
-    "@tsudev/db": "*",
+    "@tsumind/db": "*",
     "auth-service": "*",
     "content-service": "*",
     "express": "^5.2.1",

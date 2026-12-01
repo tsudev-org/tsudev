@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { Button } from '@tsudev/ui';
+import { Button } from '@tsumind/ui';
 
 /**
  * Thiết bị XÁC NHẬN (CROSS_DEVICE_LOGIN mục 6.3): xem thiết bị mới ⇒ Từ chối (mặc định) / Cho phép ⇒ hiện mã khớp.

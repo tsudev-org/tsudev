@@ -1,4 +1,4 @@
-# @tsudev/brand - tài nguyên thương hiệu
+# @tsumind/brand - tài nguyên thương hiệu
 
 Nơi lưu **nguồn duy nhất** của logo, avatar mặc định và favicon. Mọi file phục vụ
 web trong `apps/*/public/` đều được **sinh tự động** từ thư mục này - đừng sửa

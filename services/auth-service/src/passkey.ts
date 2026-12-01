@@ -6,7 +6,7 @@ import {
 } from '@simplewebauthn/server'
 import type { AuthenticationResponseJSON, RegistrationResponseJSON } from '@simplewebauthn/server'
 
-import { prisma } from '@tsudev/db'
+import { prisma } from '@tsumind/db'
 import { idUrl, mainUrl } from './siteUrls'
 
 /**

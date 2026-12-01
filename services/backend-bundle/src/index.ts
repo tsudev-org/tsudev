@@ -23,7 +23,7 @@ import type { RequestHandler } from 'express'
 import * as content from 'content-service'
 import * as storage from 'storage-service'
 import * as identity from 'auth-service'
-import { prisma } from '@tsudev/db'
+import { prisma } from '@tsumind/db'
 
 import { assertSchemaUpToDate } from './migrationGate'
 

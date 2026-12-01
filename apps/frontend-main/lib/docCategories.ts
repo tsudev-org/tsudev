@@ -1,4 +1,4 @@
-import type { IconName } from '@tsudev/ui';
+import type { IconName } from '@tsumind/ui';
 
 /**
  * Nhãn tiếng Việt + icon cho chuyên mục tài liệu. Cột `Doc.category` là chuỗi tự

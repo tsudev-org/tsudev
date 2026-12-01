@@ -1,7 +1,7 @@
 import React, { useCallback, useState } from 'react';
 import { useSession } from 'next-auth/react';
-import { Badge, Button, ID_URL, Layout, MAIN_URL, TsuBadge, writeBadgeCache } from '@tsudev/ui';
-import type { BadgeTone } from '@tsudev/ui';
+import { Badge, Button, ID_URL, Layout, MAIN_URL, TsuBadge, writeBadgeCache } from '@tsumind/ui';
+import type { BadgeTone } from '@tsumind/ui';
 import Seo from '../../components/Seo';
 import { Notice } from '../../components/AuthShell';
 import ProRenewalBanner from '../../components/ProRenewalBanner';

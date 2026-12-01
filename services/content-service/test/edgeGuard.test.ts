@@ -1,4 +1,4 @@
-// CP1 - khoá origin `X-Tsu-Edge` (@tsudev/auth edge.ts, ADR-0005 mục 5).
+// CP1 - khoá origin `X-Tsu-Edge` (@tsumind/auth edge.ts, ADR-0005 mục 5).
 //
 // Hàm thuần + middleware thật trong app content. Biến môi trường đọc LÚC REQUEST nên đặt/xoá theo từng bài được.
 // Vectơ thử dưới đây PHẢI trùng `apps/frontend-main/test/edgeSign.test.ts` - ba bên ký/kiểm (Node backend,
@@ -12,7 +12,7 @@ const {
   pathPrefix,
   uaKind,
   __resetEdgeStats,
-} = require('@tsudev/auth')
+} = require('@tsumind/auth')
 const { app } = require('../src/index')
 
 const KEY = 'tsu-edge-vector-key'

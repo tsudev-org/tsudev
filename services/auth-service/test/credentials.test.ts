@@ -10,7 +10,7 @@ process.env.NODE_ENV = 'test'
 delete process.env.INTERNAL_API_TOKEN
 
 const request = require('supertest')
-const { prisma } = require('@tsudev/db')
+const { prisma } = require('@tsumind/db')
 const { app } = require('../src/index')
 const { hashPassword } = require('../src/password')
 const { ACCOUNT_MAX_FAILURES } = require('../src/throttle')

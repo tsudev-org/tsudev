@@ -1,7 +1,7 @@
 import { createHash, createHmac, createPrivateKey, generateKeyPairSync } from 'crypto'
 import type { JsonWebKey, KeyObject } from 'crypto'
 import type { Request, Response, RequestHandler } from 'express'
-import { prisma } from '@tsudev/db'
+import { prisma } from '@tsumind/db'
 import type { Prisma } from '@prisma/client'
 import { accountStatus } from './accountStatus'
 import { idUrl } from './siteUrls'

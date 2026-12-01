@@ -5,7 +5,7 @@ repo trong hệ sinh thái, thuộc nhóm bất khả xâm phạm). File này ch
 câu hỏi khác: _repo này hiện thực bộ quy ước đó bằng những file nào_. Đừng chép
 lại nội dung của nhau.
 
-Component dùng chung nằm ở `packages/ui` (`@tsudev/ui`). Viết component riêng
+Component dùng chung nằm ở `packages/ui` (`@tsumind/ui`). Viết component riêng
 trong `apps/*` chỉ được phép khi nó thật sự chỉ dùng ở một app.
 
 ## Đường đi của một giá trị màu
@@ -251,7 +251,7 @@ hơn mã:
 | ---------------------------------------------------------------------- | ---------------------------------------------------------- |
 | thiếu gói CLI `storybook`, `framework` khai theo kiểu bản 6            | `storybook: not found`                                     |
 | glob `@(js,jsx,ts,tsx)` - extglob phân nhánh bằng `\|`, không phải `,` | một dòng WARN, giao diện rỗng như "chưa ai viết story"     |
-| `@tsudev/types` là CommonJS, Vite phục vụ thẳng qua `/@fs`             | server lên, `index.json` đủ 12 story, MỌI khung story rỗng |
+| `@tsumind/types` là CommonJS, Vite phục vụ thẳng qua `/@fs`            | server lên, `index.json` đủ 12 story, MỌI khung story rỗng |
 | `next-auth/react` đọc `process` + đòi `SessionProvider`                | vẫn rỗng, lỗi chỉ nằm trong console                        |
 
 Cả bốn đều KHÔNG làm `storybook build` thất bại. Nên phép nghiệm thu ở đây phải
@@ -266,7 +266,7 @@ Bản hiện tại: **Storybook 10 + Vite 8** (từ 06/11/2026). Cấu hình là
 Nghiệm thu lần nâng: `storybook build` rồi mở từng khung bằng Chromium -
 **36/36 lượt** ở cả bản 8 lẫn 10, 0 lỗi console, 0 phản hồi ≥400.
 
-⚠️ Component nào của `@tsudev/ui` kéo theo `next-auth` (`SiteHeader`,
+⚠️ Component nào của `@tsumind/ui` kéo theo `next-auth` (`SiteHeader`,
 `SiteFooter`, `useTrustNav`) thì chỉ dựng được nhờ hai mảnh vá trong
 `.storybook/`: shim `window.process` ở `preview-head.html` và decorator
 `SessionProvider` ở `preview.js`. Thêm component mới phụ thuộc thứ Next-only thì

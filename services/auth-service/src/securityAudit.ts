@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { isIPv4, isIPv6 } from 'node:net'
-import { prisma } from '@tsudev/db'
+import { prisma } from '@tsumind/db'
 
 /**
  * INT1-b - nhật ký an ninh của lượt gọi API từ app (APP_INTEGRITY 4, PRODUCT_POLICY 7.7).

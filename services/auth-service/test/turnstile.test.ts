@@ -86,7 +86,7 @@ describe('route: đăng ký và quên mật khẩu đòi Turnstile khi đã cấ
     global.fetch = realFetch
     delete process.env.TURNSTILE_SECRET_KEY
     // eslint-disable-next-line @typescript-eslint/no-var-requires
-    await require('@tsudev/db').prisma.$disconnect()
+    await require('@tsumind/db').prisma.$disconnect()
   })
 
   test('register token sai ⇒ 400 turnstile_failed', async () => {

@@ -23,7 +23,9 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
-DATA_DIR="${TSUDEV_DATA_DIR:-$HOME/.tsudev}"
+. "$ROOT_DIR/scripts/lib/bien-tsumind.sh"
+tsumind_bien_cu DATA_DIR
+DATA_DIR="${TSUMIND_DATA_DIR:-$HOME/.tsudev}"
 
 # LC_ALL=C ở mọi phép sort: hai máy có locale khác nhau (đợt 29/10/2026 là
 # vi_VN trên Mint và C.UTF-8 trên WSL mới) thì thứ tự sort đổi theo, và tổng

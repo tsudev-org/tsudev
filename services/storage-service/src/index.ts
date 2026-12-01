@@ -97,19 +97,19 @@ const {
   PutBucketCorsCommand,
 } = require('@aws-sdk/client-s3')
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
-import { prisma } from '@tsudev/db'
+import { prisma } from '@tsumind/db'
 import {
   createAuthMiddleware,
   edgeGuard,
   internalTokenMatches,
   requireConsole,
   requireRole,
-} from '@tsudev/auth'
-import { pageMeta, parsePaging } from '@tsudev/types'
-import { createRateLimit, identityKey, largePageRateLimit, peerIp } from '@tsudev/ratelimit'
+} from '@tsumind/auth'
+import { pageMeta, parsePaging } from '@tsumind/types'
+import { createRateLimit, identityKey, largePageRateLimit, peerIp } from '@tsumind/ratelimit'
 
 const app = express()
-// CP1: khoá origin `X-Tsu-Edge` - ĐẦU TIÊN (xem @tsudev/auth edge.ts).
+// CP1: khoá origin `X-Tsu-Edge` - ĐẦU TIÊN (xem @tsumind/auth edge.ts).
 app.use(edgeGuard())
 const port = process.env.PORT || process.env.PORT_STORAGE_SERVICE || 4002
 // Mặc định 0.0.0.0 - đừng đổi: bind loopback bên trong container là tự cắt liên
@@ -271,7 +271,7 @@ const INTERNAL_TOKEN = process.env.INTERNAL_API_TOKEN || ''
 // Presign là đích lạm dụng đắt nhất của service này (ký URL ghi vào object
 // storage). Lưu lượng qua BFF mang token đúng được MIỄN TRỪ - BFF không chuyển
 // IP client xuống nên giới hạn không miễn trừ sẽ gộp cả site vào một xô (xem
-// @tsudev/ratelimit). Ngưỡng chặt hơn content, chỉnh được qua env.
+// @tsumind/ratelimit). Ngưỡng chặt hơn content, chỉnh được qua env.
 const directLimit = createRateLimit({
   name: 'storage-direct',
   // IP NGANG HÀNG (phần tử cuối XFF): phần tử đầu do người gửi tự đặt được.

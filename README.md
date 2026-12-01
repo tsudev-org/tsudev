@@ -109,7 +109,7 @@ Không có lệnh `test` ở gốc - test chạy theo từng service.
 
 | Phase | Nội dung                                                                          | Trạng thái                          |
 | ----- | --------------------------------------------------------------------------------- | ----------------------------------- |
-| 0     | Postgres + Prisma + migration/seed, `@tsudev/db`, `@tsudev/types`                 | ✅                                  |
+| 0     | Postgres + Prisma + migration/seed, `@tsumind/db`, `@tsumind/types`               | ✅                                  |
 | 1     | Backend dùng dữ liệu thật (users/blog/docs/files) + RBAC                          | ✅                                  |
 | 2     | Design system + trang chủ SSR                                                     | ✅                                  |
 | 3     | Hạ tầng & giám sát: alerting Telegram/email, CI, Docker                           | ✅ cần credential để kích hoạt thật |

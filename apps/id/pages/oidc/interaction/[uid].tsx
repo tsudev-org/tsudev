@@ -1,6 +1,6 @@
 import React from 'react';
 import type { GetServerSideProps } from 'next';
-import { Button, MAIN_URL } from '@tsudev/ui';
+import { Button, MAIN_URL } from '@tsumind/ui';
 
 import { AuthShell, Notice } from '../../../../frontend-main/components/AuthShell';
 import { IDENTITY, internalHeaders } from '../../../../frontend-main/lib/services';

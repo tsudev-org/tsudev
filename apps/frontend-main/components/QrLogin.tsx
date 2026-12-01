@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { signIn } from 'next-auth/react';
-import { Button, Input, MAIN_URL } from '@tsudev/ui';
+import { Button, Input, MAIN_URL } from '@tsumind/ui';
 
 import { Notice } from './AuthShell';
 import { QrSvg } from './QrSvg';

@@ -1,6 +1,6 @@
 import React, { useCallback, useState } from 'react';
 import { useSession } from 'next-auth/react';
-import { ID_URL, Layout, MAIN_URL, ProThemePicker, ThemeToggle, setProEntitled } from '@tsudev/ui';
+import { ID_URL, Layout, MAIN_URL, ProThemePicker, ThemeToggle, setProEntitled } from '@tsumind/ui';
 import Seo from '../../components/Seo';
 import { Notice } from '../../components/AuthShell';
 import { useLoader } from '../../lib/useLoader';

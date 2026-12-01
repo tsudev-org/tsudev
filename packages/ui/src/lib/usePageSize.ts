@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { DEFAULT_PAGE_SIZE, PAGE_SIZES, normalizePageSize, type PageSize } from '@tsudev/types';
+import { DEFAULT_PAGE_SIZE, PAGE_SIZES, normalizePageSize, type PageSize } from '@tsumind/types';
 
 /**
  * Ghi nhớ mốc số bản ghi cho MỘT bảng - DATA_TABLE.md mục 5.

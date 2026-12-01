@@ -1,8 +1,8 @@
 import crypto from 'crypto'
 import express from 'express'
 import type { Request, Response } from 'express'
-import { prisma } from '@tsudev/db'
-import { createRateLimit } from '@tsudev/ratelimit'
+import { prisma } from '@tsumind/db'
+import { createRateLimit } from '@tsumind/ratelimit'
 import { esc, sendMail } from './mailer'
 import { callerIp } from './throttle'
 

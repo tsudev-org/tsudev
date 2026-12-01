@@ -16,7 +16,7 @@ delete process.env.CF_ACCESS_TEAM_DOMAIN
 delete process.env.CF_ACCESS_AUD_CONSOLE
 
 const request = require('supertest')
-const { prisma } = require('@tsudev/db')
+const { prisma } = require('@tsumind/db')
 const jose = require('jose')
 const {
   signIdentity,
@@ -24,8 +24,8 @@ const {
   verifyAccessJwt,
   accessDecision,
   accessIssuer,
-} = require('@tsudev/identity-token')
-const { __resetConsoleGate } = require('@tsudev/auth')
+} = require('@tsumind/identity-token')
+const { __resetConsoleGate } = require('@tsumind/auth')
 const { app } = require('../src/index')
 
 const MAIN = process.env.INTERNAL_IDENTITY_SECRET as string

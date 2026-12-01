@@ -2,7 +2,7 @@
  * Các khu của trạm điều hành - một nguồn cho thanh điều hướng và trang Tổng quan. `min` chỉ để ẨN mục không dùng
  * được; cổng quyền thật ở backend (đọc `User.role` trong DB, fail closed).
  */
-import { hasAtLeastRole, type Role } from '@tsudev/types';
+import { hasAtLeastRole, type Role } from '@tsumind/types';
 
 export type Area = { href: string; label: string; desc: string; min: Role };
 

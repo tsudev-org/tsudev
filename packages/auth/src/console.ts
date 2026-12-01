@@ -7,8 +7,8 @@ import {
   readSecret,
   verifyAccessJwt,
   ZONE_SECRET_ENV,
-} from '@tsudev/identity-token';
-import type { AccessResult } from '@tsudev/identity-token';
+} from '@tsumind/identity-token';
+import type { AccessResult } from '@tsumind/identity-token';
 
 /**
  * CỔNG VÙNG ĐIỀU HÀNH (CP2, ADR-0005 mục 3-4, `.standards` CONTROL_PLANE.md mục 3 L2 + L5).

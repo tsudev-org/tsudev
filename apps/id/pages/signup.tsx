@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button, Input } from '@tsudev/ui';
+import { Button, Input } from '@tsumind/ui';
 
 import { Turnstile } from '../../frontend-main/components/Turnstile';
 import { AuthShell, Notice } from '../../frontend-main/components/AuthShell';

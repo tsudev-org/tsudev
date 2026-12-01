@@ -114,7 +114,7 @@ export function emailGraceRemainingMs(
 // ---------------------------------------------------------------------------
 // Phân trang chuẩn - DATA_TABLE.md mục 8 + SEARCH_AND_FILTER.md mục 7.
 //
-// Đặt ở @tsudev/types vì cả hai phía đều cần cùng một sự thật: máy chủ để CHẶN,
+// Đặt ở @tsumind/types vì cả hai phía đều cần cùng một sự thật: máy chủ để CHẶN,
 // giao diện để dựng bộ chọn. Hai bên tự giữ danh sách mốc riêng là cách bộ chọn
 // hiện mốc 200 trong khi máy chủ vẫn cắt ở 100, và không gì báo lỗi.
 // ---------------------------------------------------------------------------

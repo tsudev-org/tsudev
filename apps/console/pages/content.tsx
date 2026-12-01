@@ -1,9 +1,9 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import Seo from '../components/Seo';
 import { useSession, signIn } from '../lib/session';
-import { MAIN_URL, Card, Button, Badge, SectionHeading, RecordFooter, Modal } from '@tsudev/ui';
+import { MAIN_URL, Card, Button, Badge, SectionHeading, RecordFooter, Modal } from '@tsumind/ui';
 import { Layout } from '../components/Layout';
-import type { PageMeta } from '@tsudev/types';
+import type { PageMeta } from '@tsumind/types';
 import { useUrlPaging, useUrlPagingSync } from '../../frontend-main/lib/useUrlPaging';
 import { formatDateTimeVN } from '../../frontend-main/lib/format';
 import { isMfaRequired } from '../../frontend-main/lib/mfa';

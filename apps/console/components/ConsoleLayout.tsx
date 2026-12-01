@@ -1,13 +1,13 @@
 import React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { Container, Logo, ThemeToggle } from '@tsudev/ui';
+import { Container, Logo, ThemeToggle } from '@tsumind/ui';
 
 import { areasFor } from '../lib/areas';
 import { useViewer } from '../lib/session';
 
 /**
- * Khung trang của trạm điều hành (CP2). CỐ Ý không dùng `Layout`/`SiteHeader` của `@tsudev/ui`: hai thành phần đó
+ * Khung trang của trạm điều hành (CP2). CỐ Ý không dùng `Layout`/`SiteHeader` của `@tsumind/ui`: hai thành phần đó
  * gọi `useSession()` (NextAuth chạy ở tsudev.com, không ở đây) và mang menu công khai. Một nền liền mạch, đen tuyền
  * mặc định, bộ chọn chế độ ở chân trang cạnh `© tsudev` như toàn hệ (CLAUDE.md "Giao diện").
  */

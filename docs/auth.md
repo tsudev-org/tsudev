@@ -104,7 +104,7 @@ và Render. Lệch nhau ⇒ mọi đường ghi đã xác thực trả 401.
 `AUTHOR` < `MODERATOR` < `ADMIN` < `OWNER`. `VIP` còn trong enum (Postgres không
 `DROP VALUE`) nhưng không cấp được nữa - nó là vé vào Con dấu tín nhiệm, đã gỡ.
 
-`requireRole(role)` từ `@tsudev/auth` **fail closed**, không có biến môi trường
+`requireRole(role)` từ `@tsumind/auth` **fail closed**, không có biến môi trường
 nào tắt được. Lỗi DB cho 503, không phải "cho qua". Claim `role` trong khẳng
 định KHÔNG nâng được quyền - có test canh.
 
@@ -157,7 +157,7 @@ quanh chính cơ chế đó.
 
 ### Khu quản trị bắt buộc TOTP (G6)
 
-Mọi route quản trị gọi `requireSecondFactor()` (`@tsudev/auth`) SAU khi kiểm vai
+Mọi route quản trị gọi `requireSecondFactor()` (`@tsumind/auth`) SAU khi kiểm vai
 trò: tài khoản chưa có TOTP **đã xác nhận** (`TotpCredential.confirmedAt`) ⇒ 403
 `{ code: 'MFA_REQUIRED' }`, lỗi DB ⇒ 503 (fail closed). Frontend bắt mã này và chỉ
 người dùng sang `/settings/security`.
@@ -175,7 +175,7 @@ ADMIN/OWNER chưa có 2FA tự khoá mình ngoài.
 ### Giới hạn tần suất theo tài khoản
 
 Ngoài hai trục chống dò mật khẩu ở bảng trên, mỗi service có bộ đếm trong bộ nhớ
-(`@tsudev/ratelimit`, cửa sổ 60 giây). Khoá là `sub` của khẳng định danh tính khi
+(`@tsumind/ratelimit`, cửa sổ 60 giây). Khoá là `sub` của khẳng định danh tính khi
 request có danh tính, không thì IP do BFF đặt (lấy từ `CF-Connecting-IP`). Cần vì
 BFF được miễn giới hạn theo IP (mọi người dùng chung IP egress của Worker) - trước
 đây một tài khoản đã đăng nhập gọi được đường ghi không giới hạn.
