@@ -153,6 +153,24 @@ describe('middleware ép CSP (băm + nonce) ở production', () => {
     expect(res.status).toBe(308);
     expect(res.headers.get('content-security-policy')).toBeNull();
   });
+
+  test('www của tên miền khác 308 về apex CỦA NÓ, giữ path + query (TMD1)', () => {
+    const req = new NextRequest('https://www.tsumind.com/blog?x=1', {
+      headers: { host: 'www.tsumind.com', accept: 'text/html' },
+    });
+    const res = middleware(req);
+    expect(res.status).toBe(308);
+    expect(res.headers.get('location')).toBe('https://tsumind.com/blog?x=1');
+  });
+
+  test('tên miền song song (apex) phục vụ 200 kèm noindex', () => {
+    const req = new NextRequest('https://tsumind.com/', {
+      headers: { host: 'tsumind.com', accept: 'text/html' },
+    });
+    const res = middleware(req);
+    expect(res.status).toBe(200);
+    expect(res.headers.get('x-robots-tag')).toBe('noindex, nofollow');
+  });
 });
 
 describe('CSP không được ép ở dev (HMR cần eval/inline)', () => {
