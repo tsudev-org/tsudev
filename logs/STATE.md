@@ -14,7 +14,7 @@
 >    BẬT", nhắn `tsumind-ui-flutter`.
 > 2. XONG TK1 (#447): script ghim account, hết tham chiếu `cloudflare.env`; token `cloudflare-access.env` cũng hết hạn ⇒ 👤
 >    cấp token Access mới khi cần sửa Access (phiếu TK1 mục 6). Đã báo `projects-40`.
-> 3. 👤 MH1: cài `age` trong terminal riêng (`sudo apt install -y age` - agent không có sudo); rồi agent mã hoá + kiểm + shred.
+> 3. XONG MH1: 7 dump đã mã hoá age + shred (khoá `~/.config/tsumind/backup-age.env`); 👤 sao `AGE_IDENTITY` ra ngoại tuyến.
 >    👤 XK2 4.2: gộp dòng 44-47 của `.env` thành `KEY=VALUE` một dòng; XK2 4.1 xoay production đi cùng deploy TM5b.
 > 4. Postgres dev 5433 vẫn hỏng (ISS-20261201-0050-8ae8): test cần DB chỉ chạy được trên CI.
 >

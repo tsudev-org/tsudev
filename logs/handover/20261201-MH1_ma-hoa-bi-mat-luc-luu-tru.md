@@ -28,3 +28,12 @@
 ## 4. Kết quả (agent repo điền)
 
 -
+
+## Kết quả (phiên repo `tsumind`, 01/12/2026)
+
+- [x] `backup/` nằm trong `.gitignore` (dòng 284); thư mục 700.
+- [x] Mã hoá `age` (X25519) 7 bản dump: 2 trong `backup/` + 5 `~/tsudev-backups/truoc-*.dump` (gồm `truoc-tm5a-20261201-1835`).
+      Mỗi tệp: mã hoá → giải mã thử, so sha256 với bản gốc (khớp cả 7) → `shred -u` bản rõ. `.age` quyền 600.
+- [x] Khoá: `~/.config/tsumind/backup-age.env` (`AGE_IDENTITY`, `AGE_RECIPIENT`; KEY=VALUE, 600) - khác chỗ với `.age`.
+      Quy trình migrate Neon từ nay mã hoá dump ngay sau `pg_dump`.
+- [ ] 👤 Sao một bản `AGE_IDENTITY` ra nơi ngoại tuyến/trình quản lý mật khẩu - hiện chỉ có MỘT bản trên máy này.
