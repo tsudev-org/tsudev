@@ -5,15 +5,18 @@ Hướng dẫn cho chủ dự án. Agent KHÔNG tự tạo/xoay token Cloudflare
 
 ## 1. Các tệp token của repo này
 
-| Tệp (`~/.config/tsumind/`, quyền 600) | Khoá                                            | Dùng cho                                                                                 | Quyền tối thiểu                                                                                                                     |
-| ------------------------------------- | ----------------------------------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `cloudflare.env`                      | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | deploy Worker (`scripts/deploy-frontend.js`), R2 (`npm run r2:cors`), DNS/route          | Account › Workers Scripts: Edit · Account › Workers R2 Storage: Edit · Zone › Workers Routes: Edit · Zone › DNS: Edit (chỉ khi cần) |
-| `cloudflare-access.env`               | `CLOUDFLARE_ACCESS_TOKEN`                       | `scripts/cloudflare-access-console.sh` (Access cho `console.*`, team `purple-cake-8f2a`) | Account › Access: Organizations, Identity Providers, and Groups: Edit · Account › Access: Apps and Policies: Edit                   |
+| Tệp (`~/.config/tsumind/`, quyền 600) | Khoá                                            | Dùng cho                                                                                                                  | Quyền tối thiểu                                                                                                                                                                                                                                   |
+| ------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `cloudflare.env`                      | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | deploy 4 Worker + `wrangler secret put`, R2 (`tsudev-next-cache`, `npm run r2:cors`), D1 `tsudev-luot-xem`, custom domain | Account › Workers Scripts: Edit · Workers R2 Storage: Edit · D1: Edit · Account Settings: Read · Workers Tail: Read · Zone › Workers Routes: Edit · Zone: Read · (DNS: Edit chỉ khi wrangler báo thiếu) · User › User Details + Memberships: Read |
+| `cloudflare-access.env`               | `CLOUDFLARE_ACCESS_TOKEN`                       | `scripts/cloudflare-access-console.sh` (Access cho `console.*`, team `purple-cake-8f2a`)                                  | Account › Access: Organizations, Identity Providers, and Groups: Edit · Account › Access: Apps and Policies: Edit                                                                                                                                 |
 
 - Account ID của tsumind: `9541f44e84433a32b013ec31bae14848` (không phải bí mật; đã ghim trong `cloudflare-access-console.sh`
   và `wrangler.jsonc`). Token tạo ở account khác thì script báo lỗi thay vì ghi nhầm.
 - Mỗi tệp chỉ một mục đích. Đừng gộp token Access vào `cloudflare.env`: token deploy bị lộ thì không kéo theo quyền sửa
   cổng bảo vệ `console.*`.
+
+Hạn hiện tại (01/12/2026): `cloudflare.env` hết hạn **01/03/2027**, nhắc tạo lại 15/02/2027. Sổ hạn token của máy (chỉ siêu
+dữ liệu, không giá trị): `~/.config/tsumind/so-han-token.tsv` - tạo/Roll token nào thì sửa dòng tương ứng.
 
 ## 2. Tạo token mới (dashboard)
 
@@ -59,7 +62,14 @@ Token thuộc account (mục 2 bước 1) thì đổi URL `--kiem` thành
 
 `--luu` GHI ĐÈ cả tệp. Với `cloudflare.env` (hai khoá) dùng cách 4b, hoặc `--stdout` vào lệnh thay một dòng ở mục 4c.
 
-### 4b. Gõ ở terminal RIÊNG của chủ dự án (không phải ô chat của agent)
+### 4b. Gõ ở terminal RIÊNG của chủ dự án (không phải ô chat của agent) - đường chính khi 4a không nhận clipboard
+
+```bash
+tsu-ghi-token-cloudflare                                                         # cloudflare.env
+tsu-ghi-token-cloudflare CLOUDFLARE_ACCESS_TOKEN ~/.config/tsumind/cloudflare-access.env
+```
+
+Lệnh ẩn ký tự khi dán, kiểm token sống với Cloudflare TRƯỚC khi ghi, chỉ thay đúng dòng đó, quyền 600. Làm tay tương đương:
 
 Tạo tệp mới:
 
