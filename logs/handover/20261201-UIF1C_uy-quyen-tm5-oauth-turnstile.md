@@ -50,3 +50,7 @@ phần mã TM5 để phiên mới lập kế hoạch bằng Plan Mode).
   → OAuth 2.0 Client của tsudev → THÊM, giữ mọi giá trị `tsudev.com`):
   - Authorized JavaScript origins: `https://tsumind.com`, `https://id.tsumind.com`
   - Authorized redirect URIs: `https://tsumind.com/api/auth/callback/google`, `https://id.tsumind.com/api/auth/callback/google`
+
+- **Google: XONG (01/12/2026)** - chủ dự án thêm trong Console (ảnh chụp: origins `tsudev.com`, `tsumind.com`, `id.tsumind.com`;
+  redirect `https://{tsudev.com,tsumind.com,id.tsumind.com}/api/auth/callback/google`). Đo: Google nhận cả ba redirect, URI đối
+  chứng chưa đăng ký bị `redirect_uri_mismatch`. Còn GitHub (chốt trong kế hoạch TM5) và phần mã TM5.
