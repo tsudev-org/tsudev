@@ -15,8 +15,8 @@ delete process.env.INTERNAL_API_TOKEN
 delete process.env.VERSIONS_SIGNING_KEY
 
 const request = require('supertest')
-const { prisma } = require('@tsudev/db')
-const { signIdentity } = require('@tsudev/identity-token')
+const { prisma } = require('@tsumind/db')
+const { signIdentity } = require('@tsumind/identity-token')
 const { app } = require('../src/index')
 const v = require('../src/versionsManifest')
 
@@ -103,7 +103,7 @@ describe('verifyDownload (chốt chặn theo kênh)', () => {
     expect(r.ok).toBe(false)
   })
   test('kênh cửa hàng: 200 là đủ', async () => {
-    const play = 'https://play.google.com/store/apps/details?id=com.tsudev.x'
+    const play = 'https://play.google.com/store/apps/details?id=com.tsumind.x'
     expect(
       (await v.verifyDownload(play, '26.11.2601', 'play', fakeFetch({ [play]: res(200) }))).ok
     ).toBe(true)
@@ -208,7 +208,7 @@ describe('POST /api/admin/versions/:product/:channel + GET bản kê', () => {
     )
   })
 
-  test('LG3: tài khoản bị tạm khoá gọi đường ghi ⇒ 403 account_suspended (cổng chung @tsudev/auth)', async () => {
+  test('LG3: tài khoản bị tạm khoá gọi đường ghi ⇒ 403 account_suspended (cổng chung @tsumind/auth)', async () => {
     await prisma.user.create({
       data: {
         username: MEMBER,

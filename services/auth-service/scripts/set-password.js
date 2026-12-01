@@ -38,7 +38,7 @@ if (!process.env.DATABASE_URL) {
   require('dotenv').config({ path: require('path').join(__dirname, '../../../.env') })
 }
 
-const { prisma } = require('@tsudev/db')
+const { prisma } = require('@tsumind/db')
 const { hashPassword, checkPasswordPolicy } = require('../dist/password')
 
 /**

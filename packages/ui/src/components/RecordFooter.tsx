@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { PAGE_SIZES, type PageMeta, type PageSize } from '@tsudev/types';
+import { PAGE_SIZES, type PageMeta, type PageSize } from '@tsumind/types';
 import { pageAfterResize } from '../lib/usePageSize';
 
 /**

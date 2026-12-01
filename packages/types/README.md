@@ -1,4 +1,4 @@
-# @tsudev/types
+# @tsumind/types
 
 Kiểu và hằng dùng chung giữa các service và app.
 

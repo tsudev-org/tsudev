@@ -6,8 +6,8 @@
 // gần trùng nhau. Một bản duy nhất thì không có bản nào lệch đi trong im lặng.
 import type { JWT } from 'next-auth/jwt';
 
-import { MIN_SECRET_LEN, ZONE_SECRET_ENV, readSecret, signIdentity } from '@tsudev/identity-token';
-import type { Zone } from '@tsudev/identity-token';
+import { MIN_SECRET_LEN, ZONE_SECRET_ENV, readSecret, signIdentity } from '@tsumind/identity-token';
+import type { Zone } from '@tsumind/identity-token';
 
 /** Vùng ký của Worker đang chạy: `id` ở cổng (NEXTAUTH_ZONE=id), còn lại `main`. Console có lib/server.ts riêng. */
 export function identityZone(): Zone {
@@ -40,7 +40,7 @@ export function roleFromToken(token: JWT): string {
  * Thay cho `x-dev-user`, thứ chỉ là một dòng chữ và chỉ được service đọc khi
  * `AUTH_DEV_BYPASS=true` - biến không đặt ở production. Hệ quả là mọi đường ghi
  * đã xác thực trả 401 ở production, còn bật cờ lên thì một header cấp được
- * quyền ADMIN. Xem @tsudev/identity-token.
+ * quyền ADMIN. Xem @tsumind/identity-token.
  *
  * Ký lại cho TỪNG request, hạn dùng 120 giây. Không cache: chi phí HMAC không
  * đáng kể so với chặng mạng ngay sau nó, còn một token được tái dùng là một

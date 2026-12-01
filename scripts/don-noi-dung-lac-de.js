@@ -27,7 +27,7 @@
  *   ... --apply --noi-dung                         # + đăng nội dung THẬT thay thế
  *
  * `--noi-dung` upsert (theo slug) các tài liệu/bài viết ở scripts/noi-dung-he-sinh-thai.js,
- * tác giả là tài khoản `tsudev`, cột tìm kiếm chuẩn hoá tính bằng @tsudev/search -
+ * tác giả là tài khoản `tsudev`, cột tìm kiếm chuẩn hoá tính bằng @tsumind/search -
  * đúng hàm content-service dùng, nên bài mới tìm được ngay. Không có nó thì site
  * rỗng và cron canh-site-cron báo động mỗi ngày.
  *

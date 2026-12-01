@@ -1,4 +1,4 @@
-import { prisma } from '@tsudev/db'
+import { prisma } from '@tsumind/db'
 
 /**
  * ACC1 (26/11/2026): email TRÙNG theo cách hộp thư hiểu, không chỉ theo chuỗi.

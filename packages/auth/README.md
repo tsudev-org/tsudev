@@ -1,4 +1,4 @@
-# @tsudev/auth
+# @tsumind/auth
 
 Xác thực và phân quyền dùng chung cho ba service.
 

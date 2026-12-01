@@ -14,7 +14,7 @@ try {
 }
 import express from 'express'
 import type { ErrorRequestHandler, NextFunction, Request, RequestHandler, Response } from 'express'
-import { prisma } from '@tsudev/db'
+import { prisma } from '@tsumind/db'
 import {
   requireConsole,
   createAuthMiddleware,
@@ -24,10 +24,10 @@ import {
   lookupUser,
   requireSecondFactor,
   requireStepUp,
-} from '@tsudev/auth'
-import { createRateLimit, identityKey, largePageRateLimit, peerIp } from '@tsudev/ratelimit'
+} from '@tsumind/auth'
+import { createRateLimit, identityKey, largePageRateLimit, peerIp } from '@tsumind/ratelimit'
 import type { Doc, Post, Prisma, Project, ProjectRelease, User } from '@prisma/client'
-import { hasAtLeastRole, emailUsable, pageMeta, parsePaging, MAX_PAGE_SIZE } from '@tsudev/types'
+import { hasAtLeastRole, emailUsable, pageMeta, parsePaging, MAX_PAGE_SIZE } from '@tsumind/types'
 import * as releaseSigning from './releaseSigning'
 import * as versions from './versionsManifest'
 import * as anNinh from './releaseSecurity'
@@ -39,7 +39,7 @@ import {
   tenTepTrongKho,
 } from './objectStore'
 import { createHash, randomBytes, timingSafeEqual } from 'crypto'
-import { buildDocSearch, buildPostSearch, buildSnippet, viNormalizeText } from '@tsudev/search'
+import { buildDocSearch, buildPostSearch, buildSnippet, viNormalizeText } from '@tsumind/search'
 import {
   editedStatus,
   effectiveStatus,
@@ -72,7 +72,7 @@ try {
   /* observability không bắt buộc */
 }
 const app = express()
-// CP1: khoá origin `X-Tsu-Edge` - ĐẦU TIÊN, trước mọi thứ (xem @tsudev/auth edge.ts).
+// CP1: khoá origin `X-Tsu-Edge` - ĐẦU TIÊN, trước mọi thứ (xem @tsumind/auth edge.ts).
 app.use(edgeGuard())
 app.use(express.json({ limit: '1mb' }))
 
@@ -167,7 +167,7 @@ const INTERNAL_TOKEN = process.env.INTERNAL_API_TOKEN || ''
 // Giới hạn tần suất cho lưu lượng TRỰC TIẾP (không mang internal token tin cậy).
 // Lưu lượng qua BFF của Next mang token đúng được MIỄN TRỪ: BFF không chuyển IP
 // client xuống, nên giới hạn theo IP mà không miễn trừ sẽ gộp cả site vào một xô
-// (xem @tsudev/ratelimit). Đặt TRƯỚC cổng token để chặn dội request không hợp lệ
+// (xem @tsumind/ratelimit). Đặt TRƯỚC cổng token để chặn dội request không hợp lệ
 // rẻ tiền. Ngưỡng chỉnh được qua env cho vận hành và test.
 const directLimit = createRateLimit({
   name: 'content-direct',
@@ -707,7 +707,7 @@ const COPYRIGHT_STATUSES = new Set(['NONE', 'PENDING', 'REGISTERED'])
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
 async function requireAdmin(req: Request, res: Response): Promise<User | null> {
-  // lookupUser() của @tsudev/auth: tra cứu chứ KHÔNG tạo (đường ghi phải khớp
+  // lookupUser() của @tsumind/auth: tra cứu chứ KHÔNG tạo (đường ghi phải khớp
   // một User có thật), và nó cũng đối chiếu sessionVersion để một phiên đã bị
   // thu hồi không đi qua được. Trước đây đây là bản `actingUser` cục bộ - bản
   // thứ ba của cùng một hàm, và là bản duy nhất bỏ sót phép so sánh đó.
@@ -721,7 +721,7 @@ async function requireAdmin(req: Request, res: Response): Promise<User | null> {
     return null
   }
   // Ép 2FA (G6): ADMIN chưa có TOTP đã xác nhận ⇒ 403
-  // MFA_REQUIRED (passkey KHÔNG tính - xem hasConfirmedTotp); lỗi DB ⇒ 503. Kiểm ở @tsudev/auth, dùng chung với requireOwner.
+  // MFA_REQUIRED (passkey KHÔNG tính - xem hasConfirmedTotp); lỗi DB ⇒ 503. Kiểm ở @tsumind/auth, dùng chung với requireOwner.
   if (!(await requireSecondFactor(user, res))) return null
   return user
 }
@@ -2138,7 +2138,7 @@ async function requireAuthor(req: Request, res: Response): Promise<User | null> 
  * requireAuthor + email ĐỦ DÙNG. Dùng cho đường GHI Post (tạo/sửa/xoá): chưa xác
  * minh mà đã quá ân hạn thì chặn. Đường ĐỌC (list/get) vẫn dùng requireAuthor -
  * xem được bản nháp của mình dù chưa xác minh là vô hại. Ngưỡng ân hạn sống một
- * chỗ ở @tsudev/types, khớp với cổng nâng vai trò ở auth-service.
+ * chỗ ở @tsumind/types, khớp với cổng nâng vai trò ở auth-service.
  */
 async function requireVerifiedAuthor(req: Request, res: Response): Promise<User | null> {
   const me = await requireAuthor(req, res)

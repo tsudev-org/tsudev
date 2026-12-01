@@ -1,5 +1,5 @@
 import { createHash, createHmac, hkdfSync, randomBytes, randomInt, timingSafeEqual } from 'crypto'
-import { prisma } from '@tsudev/db'
+import { prisma } from '@tsumind/db'
 import type { Prisma } from '@prisma/client'
 
 /**

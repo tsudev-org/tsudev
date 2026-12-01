@@ -24,11 +24,11 @@ process.env.NEXT_PUBLIC_MAIN_URL ||= 'https://tsudev.test'
 delete process.env.INTERNAL_API_TOKEN
 
 const request = require('supertest')
-const { prisma } = require('@tsudev/db')
-const { signIdentity } = require('@tsudev/identity-token')
+const { prisma } = require('@tsumind/db')
+const { signIdentity } = require('@tsumind/identity-token')
 const { app } = require('../src/index')
 const { totpCode } = require('../src/totp')
-const { issueStepUp } = require('@tsudev/auth')
+const { issueStepUp } = require('@tsumind/auth')
 
 const OWNER = 'test-ua-owner'
 const ADMIN = 'test-ua-admin'

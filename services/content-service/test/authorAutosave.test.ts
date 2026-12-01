@@ -11,7 +11,7 @@
 process.env.INTERNAL_IDENTITY_SECRET = 'khoa-test-du-dai-cho-hmac-256-bit!!'
 delete process.env.INTERNAL_API_TOKEN
 
-import { prisma } from '@tsudev/db'
+import { prisma } from '@tsumind/db'
 import {
   ROLE_LADDER,
   authHeader,

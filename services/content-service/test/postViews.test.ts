@@ -7,7 +7,7 @@ process.env.POST_VIEWS_TOKEN = 'token-luot-xem-test'
 delete process.env.INTERNAL_API_TOKEN
 
 const request = require('supertest')
-const { prisma } = require('@tsudev/db')
+const { prisma } = require('@tsumind/db')
 const { app } = require('../src/index')
 
 const stamp = Date.now()

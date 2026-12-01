@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Icon, installCommands } from '@tsudev/ui';
-import type { Installable } from '@tsudev/ui';
+import { Icon, installCommands } from '@tsumind/ui';
+import type { Installable } from '@tsumind/ui';
 
 /**
  * Phần HIỆN của một lệnh: bước cài cuối cùng (sau `;` / `&&`), có "… " khi phía trước còn

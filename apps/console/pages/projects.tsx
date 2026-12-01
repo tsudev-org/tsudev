@@ -3,7 +3,7 @@ import Seo from '../components/Seo';
 import ReleaseManager from '../components/ReleaseManager';
 import { MfaRequiredNotice } from '../../frontend-main/components/MfaRequiredNotice';
 import { useSession, signIn } from '../lib/session';
-import { Card, Button, Input, Badge, Icon, SectionHeading, RecordFooter } from '@tsudev/ui';
+import { Card, Button, Input, Badge, Icon, SectionHeading, RecordFooter } from '@tsumind/ui';
 import { Layout } from '../components/Layout';
 import {
   KIND_LABEL,
@@ -15,7 +15,7 @@ import {
   copyrightMeta,
 } from '../../frontend-main/lib/projectLabels';
 import type { Project } from '../../frontend-main/lib/types';
-import type { PageMeta } from '@tsudev/types';
+import type { PageMeta } from '@tsumind/types';
 
 import { useUrlPaging, useUrlPagingSync } from '../../frontend-main/lib/useUrlPaging';
 import { isMfaRequired } from '../../frontend-main/lib/mfa';

@@ -28,13 +28,13 @@
  * chuẩn), dựng lại sau 1 ngày ⇒ bản đang phát luôn còn ≥ 6 ngày.
  */
 import { Buffer } from 'buffer'
-import { prisma } from '@tsudev/db'
+import { prisma } from '@tsumind/db'
 import {
   publicKeyFromPrivatePem,
   publicKeyFromPublicPem,
   signWithPrivatePem,
   verifyWithPublicKey,
-} from '@tsudev/trust-crypto'
+} from '@tsumind/trust-crypto'
 
 export const DEFAULT_KID = 'tsu-versions-2026'
 export const MANIFEST_TTL_S = 7 * 24 * 60 * 60
@@ -75,7 +75,7 @@ export function allowedHost(host: string): string | null {
   return ALLOWED_HOSTS.find((a) => a === h) ?? null
 }
 
-/** So hai phiên bản `a.b.c` toàn số. Âm/0/dương như `compareVersions` của @tsudev/ui. */
+/** So hai phiên bản `a.b.c` toàn số. Âm/0/dương như `compareVersions` của @tsumind/ui. */
 export function compareCore(a: string, b: string): number {
   const x = a.split('.').map(Number)
   const y = b.split('.').map(Number)

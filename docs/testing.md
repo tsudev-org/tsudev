@@ -132,7 +132,7 @@ không ai gọi, export không ai dùng, phụ thuộc thừa hoặc chưa khai 
 - **Móc chỉ cho test** (`_resetJti`, `_setPlayFetch`, `verifyKeyIds`...) được test gọi
   qua `require('../src/x')` nên knip không thấy: gắn thẻ `@testonly` trong JSDoc
   (`"tags": ["-testonly"]`). Đừng dùng thẻ đó cho export của mã chạy thật.
-- **`ignoreDependencies`**: `@prisma/client` (đến qua `@tsudev/db`, một phiên bản duy
+- **`ignoreDependencies`**: `@prisma/client` (đến qua `@tsumind/db`, một phiên bản duy
   nhất), `next-auth` ở gốc (dedup có chủ đích - một bản cho cả app và Storybook),
   `dotenv`/`nodemon`/`sharp`/`@aws-sdk/client-s3` (script gốc và `packages/brand`
   mượn bản đã hoisted của workspace), `@storybook/react` (peer của `react-vite`).

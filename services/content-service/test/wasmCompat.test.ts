@@ -12,7 +12,7 @@ const {
   publicKeyFromPrivatePem,
   signWithPrivatePem,
   verifyWithPublicKey,
-} = require('@tsudev/trust-crypto')
+} = require('@tsumind/trust-crypto')
 
 function genPem() {
   const { privateKey } = crypto.generateKeyPairSync('ed25519')

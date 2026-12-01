@@ -134,7 +134,7 @@ curl -s -o /dev/null -w '%{http_code}\n' -X OPTIONS \
 ## Khoá ký và xoay khoá
 
 Vòng khoá: `services/content-service/src/releaseSigning.ts`, Ed25519 qua
-`@tsudev/trust-crypto` (Rust→WASM). Khoá công khai:
+`@tsumind/trust-crypto` (Rust→WASM). Khoá công khai:
 `https://tsudev.com/.well-known/tsudev-release-jwks.json`.
 
 | biến                           | nội dung                                           |

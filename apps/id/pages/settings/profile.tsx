@@ -1,7 +1,7 @@
 import React, { useCallback, useState } from 'react';
 import { useSession } from 'next-auth/react';
-import { Button, Input, Layout } from '@tsudev/ui';
-import { emailGraceRemainingMs } from '@tsudev/types';
+import { Button, Input, Layout } from '@tsumind/ui';
+import { emailGraceRemainingMs } from '@tsumind/types';
 
 import Seo from '../../../frontend-main/components/Seo';
 import { Notice } from '../../../frontend-main/components/AuthShell';

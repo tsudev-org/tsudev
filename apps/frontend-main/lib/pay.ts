@@ -4,7 +4,7 @@
  * auth-service gán (`PLANS` trong services/auth-service/src/paymentRoutes.ts) và trang luôn vẽ
  * VietQR theo `amountVnd` máy chủ trả về, không theo bảng này.
  */
-import type { TsuBadgeValue } from '@tsudev/ui';
+import type { TsuBadgeValue } from '@tsumind/ui';
 
 export type PlanKind =
   'pro_month' | 'pro_year' | 'donate_20k' | 'donate_50k' | 'donate_100k' | 'donate_200k';

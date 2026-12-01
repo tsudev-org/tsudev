@@ -20,8 +20,8 @@ delete process.env.INTERNAL_API_TOKEN;
 delete process.env.OIDC_SIGNING_JWK;
 
 const require = createRequire(import.meta.url);
-const { prisma } = require('@tsudev/db');
-const { signIdentity } = require('@tsudev/identity-token');
+const { prisma } = require('@tsumind/db');
+const { signIdentity } = require('@tsumind/identity-token');
 
 let base = '';
 let server;

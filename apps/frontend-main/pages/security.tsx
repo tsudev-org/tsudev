@@ -1,5 +1,5 @@
 import React from 'react';
-import { Layout, ECOSYSTEM_APPS } from '@tsudev/ui';
+import { Layout, ECOSYSTEM_APPS } from '@tsumind/ui';
 import Seo from '../components/Seo';
 import PageHeader from '../components/PageHeader';
 import { formatDateVN } from '../lib/format';

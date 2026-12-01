@@ -12,12 +12,12 @@
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1168.0",
     "@aws-sdk/s3-request-presigner": "^3.1168.0",
-    "@tsudev/auth": "*",
-    "@tsudev/db": "*",
-    "@tsudev/ratelimit": "*",
-    "@tsudev/search": "*",
-    "@tsudev/trust-crypto": "*",
-    "@tsudev/types": "*",
+    "@tsumind/auth": "*",
+    "@tsumind/db": "*",
+    "@tsumind/ratelimit": "*",
+    "@tsumind/search": "*",
+    "@tsumind/trust-crypto": "*",
+    "@tsumind/types": "*",
     "dotenv": "^18.0.10",
     "express": "^5.2.1",
     "source-map-support": "^0.5.21"

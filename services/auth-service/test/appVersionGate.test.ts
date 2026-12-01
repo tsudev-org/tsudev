@@ -19,7 +19,7 @@ export {}
 const fs = require('node:fs')
 const path = require('node:path')
 const request = require('supertest')
-const { prisma } = require('@tsudev/db')
+const { prisma } = require('@tsumind/db')
 const oidc = require('../src/oidc')
 const { app } = require('../src/index')
 const { clearAppVersionCache, compareAppVersion, parseXTsuApp } = require('../src/appVersionGate')

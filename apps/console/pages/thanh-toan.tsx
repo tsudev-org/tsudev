@@ -1,8 +1,8 @@
 import React, { useCallback, useState } from 'react';
 import { useSession, signIn } from '../lib/session';
-import { Badge, Button, Card, Input } from '@tsudev/ui';
+import { Badge, Button, Card, Input } from '@tsumind/ui';
 import { Layout } from '../components/Layout';
-import type { BadgeTone } from '@tsudev/ui';
+import type { BadgeTone } from '@tsumind/ui';
 import Seo from '../components/Seo';
 import { MfaRequiredNotice } from '../../frontend-main/components/MfaRequiredNotice';
 import { isMfaRequired } from '../../frontend-main/lib/mfa';

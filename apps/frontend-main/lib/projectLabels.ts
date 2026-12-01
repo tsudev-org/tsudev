@@ -15,9 +15,9 @@ export const STATUS_LABEL: Record<string, string> = {
   ARCHIVED: 'Ngừng phát triển',
 };
 
-// `tone` khớp bộ tone của Badge trong @tsudev/ui. REGISTERED dùng `success` vì
+// `tone` khớp bộ tone của Badge trong @tsumind/ui. REGISTERED dùng `success` vì
 // đó là khẳng định đã có giấy chứng nhận - đừng dùng cho PENDING.
-import type { BadgeTone } from '@tsudev/ui';
+import type { BadgeTone } from '@tsumind/ui';
 
 // `tone` là union của Badge, không phải string: một tông sai chính tả sẽ lặng
 // lẽ rơi về mặc định trên giao diện thay vì báo lỗi.

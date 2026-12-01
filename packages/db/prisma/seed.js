@@ -157,7 +157,7 @@ async function main() {
     },
     {
       slug: 'tsudev-ui',
-      name: '@tsudev/ui',
+      name: '@tsumind/ui',
       summary:
         'Hệ thống thiết kế ba chế độ Sáng · Ấm · Tối: token màu, component dùng chung, Storybook.',
       descriptionMd:

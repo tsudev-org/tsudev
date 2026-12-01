@@ -1,4 +1,4 @@
-# @tsudev/db
+# @tsumind/db
 
 Nguồn dữ liệu duy nhất của cả hệ thống: schema Prisma, migration, seed. Bốn
 service dùng **chung** một database và một schema - đây là microservice về mặt

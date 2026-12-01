@@ -12,7 +12,7 @@ const { app } = require('../src/index')
  * Mọi route dưới /api phải đứng SAU một tầng giới hạn tần suất áp được cho nó.
  *
  * Vì sao test này tồn tại: CodeQL (js/missing-rate-limiting) chỉ nhận ra các thư
- * viện quen như express-rate-limit, không nhận ra `@tsudev/ratelimit`, nên nó báo
+ * viện quen như express-rate-limit, không nhận ra `@tsumind/ratelimit`, nên nó báo
  * MỌI route ở đây là "thiếu giới hạn" - 28 cảnh báo dương tính giả đã được dismiss
  * ngày 06/11/2026 kèm lý do trỏ về test này. Dismiss mà không có gì canh thì một
  * route thật sự lọt ra ngoài limiter sẽ chìm giữa đống cảnh báo giả.

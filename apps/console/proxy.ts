@@ -7,7 +7,7 @@ import {
   accessMode,
   readAccessConfig,
   verifyAccessJwt,
-} from '@tsudev/identity-token';
+} from '@tsumind/identity-token';
 
 /**
  * Cổng của Worker `console.` (CP2, CONTROL_PLANE.md mục 3 L2 + "thêm cho vùng điều hành").

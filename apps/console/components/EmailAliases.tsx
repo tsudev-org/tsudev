@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Badge, Button, Card } from '@tsudev/ui';
+import { Badge, Button, Card } from '@tsumind/ui';
 
 import { isMfaRequired } from '../../frontend-main/lib/mfa';
 import { useLoader } from '../../frontend-main/lib/useLoader';

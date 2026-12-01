@@ -1,7 +1,7 @@
 import React from 'react';
 import { useRecoverBuildPlaceholder } from '../../lib/useRecoverBuildPlaceholder';
 import Seo from '../../components/Seo';
-import { Layout, Card, EmptyState, Icon, Button } from '@tsudev/ui';
+import { Layout, Card, EmptyState, Icon, Button } from '@tsumind/ui';
 import PageHeader from '../../components/PageHeader';
 import { docCategory } from '../../lib/docCategories';
 import { formatDateVN } from '../../lib/format';

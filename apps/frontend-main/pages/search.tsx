@@ -2,9 +2,9 @@ import React, { useCallback, useEffect, useRef, useState, useSyncExternalStore }
 import { useRouter } from 'next/router';
 import Seo from '../components/Seo';
 import PageHeader from '../components/PageHeader';
-import { Layout, Card, Badge, Avatar, RecordFooter, usePageSize, EmptyState } from '@tsudev/ui';
-import { DEFAULT_PAGE_SIZE, normalizePage } from '@tsudev/types';
-import { findMatchRanges } from '@tsudev/search';
+import { Layout, Card, Badge, Avatar, RecordFooter, usePageSize, EmptyState } from '@tsumind/ui';
+import { DEFAULT_PAGE_SIZE, normalizePage } from '@tsumind/types';
+import { findMatchRanges } from '@tsumind/search';
 import { api } from '../lib/api';
 import type { PostSearchResult, SearchHit } from '../lib/types';
 import type { GetServerSidePropsContext } from 'next';

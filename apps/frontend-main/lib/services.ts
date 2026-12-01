@@ -30,7 +30,7 @@ export const internalHeaders = (method: string, url: string): Record<string, str
  * Chữ ký biên `X-Tsu-Edge: <ts>.<base64url HMAC-SHA256(EDGE_SIGNING_KEY, "<ts>.<METHOD>.<pathname>")>`.
  * Dùng RIÊNG cho proxy công khai không mang INTERNAL_API_TOKEN (OIDC, quyền lợi, JWKS): người gọi không phải BFF
  * nhưng request vẫn do Worker này gửi. Không có khoá (dev, CI) ⇒ không thêm header, backend cũng không đòi.
- * PHẢI khớp `edgeSigningInput` của `@tsudev/auth` (edge.ts) - test/edgeSign.test.ts giữ vectơ chung.
+ * PHẢI khớp `edgeSigningInput` của `@tsumind/auth` (edge.ts) - test/edgeSign.test.ts giữ vectơ chung.
  * `node:crypto` chạy được trên Workers nhờ `nodejs_compat` (wrangler.jsonc).
  */
 export const edgeHeaders = (

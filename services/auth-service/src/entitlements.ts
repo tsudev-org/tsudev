@@ -6,7 +6,7 @@ import {
   verify as cryptoVerify,
 } from 'crypto'
 import type { JsonWebKey, KeyObject } from 'crypto'
-import { prisma } from '@tsudev/db'
+import { prisma } from '@tsumind/db'
 import type { AccountStatus, StatusReason, StatusResult } from './accountStatus'
 
 /**
@@ -292,7 +292,7 @@ export async function recordEvent(e: {
 // ---------------------------------------------------------------------------
 const seenJti = new Map<string, number>()
 
-/** Chống phát lại `jti` trong tiến trình (một tiến trình - như @tsudev/ratelimit). */
+/** Chống phát lại `jti` trong tiến trình (một tiến trình - như @tsumind/ratelimit). */
 function claimJti(clientId: string, jti: string, expS: number, nowS: number): boolean {
   for (const [k, exp] of seenJti) if (exp < nowS) seenJti.delete(k)
   const k = `${clientId}\u0000${jti}`

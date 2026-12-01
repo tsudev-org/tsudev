@@ -9,15 +9,17 @@
 set -e
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+. "$ROOT_DIR/scripts/lib/bien-tsumind.sh"
+tsumind_bien_cu MINIO_BIN MINIO_DATA MINIO_PORT MINIO_CONSOLE_PORT MINIO_VERSION MINIO_AUTOBUILD
 
-MINIO_BIN="${TSUDEV_MINIO_BIN:-$HOME/.tsudev/bin/minio}"
-MINIO_DATA="${TSUDEV_MINIO_DATA:-$HOME/.tsudev/minio-data}"
-MINIO_PORT="${TSUDEV_MINIO_PORT:-$(node -e "const{loadTopology,port}=require('$ROOT_DIR/scripts/topology/load');process.stdout.write(String(port(loadTopology(),'cdn')))")}"
-MINIO_CONSOLE_PORT="${TSUDEV_MINIO_CONSOLE_PORT:-9001}"
+MINIO_BIN="${TSUMIND_MINIO_BIN:-$HOME/.tsudev/bin/minio}"
+MINIO_DATA="${TSUMIND_MINIO_DATA:-$HOME/.tsudev/minio-data}"
+MINIO_PORT="${TSUMIND_MINIO_PORT:-$(node -e "const{loadTopology,port}=require('$ROOT_DIR/scripts/topology/load');process.stdout.write(String(port(loadTopology(),'cdn')))")}"
+MINIO_CONSOLE_PORT="${TSUMIND_MINIO_CONSOLE_PORT:-9001}"
 MINIO_LOG="$HOME/.tsudev/minio.log"
 # Bản dùng ở mọi máy của dự án. Ghim một chỗ để ba đường lấy binary ở dưới cho
 # ra cùng một thứ - MinIO không còn kênh "latest" nào để tin cậy nữa.
-MINIO_VERSION="${TSUDEV_MINIO_VERSION:-RELEASE.2025-09-07T16-13-09Z}"
+MINIO_VERSION="${TSUMIND_MINIO_VERSION:-RELEASE.2025-09-07T16-13-09Z}"
 
 # Tài khoản lấy từ .env gốc để không tách làm hai nguồn sự thật.
 if [ -f "$ROOT_DIR/.env" ]; then
@@ -33,13 +35,13 @@ BIN_DIR="$(dirname "$MINIO_BIN")"
 # Tự dựng chỉ khi được cho phép TƯỜNG MINH. Không bật theo mặc định: `go install`
 # tải vài trăm MB module và mất nhiều phút, không phải việc một script dev được
 # quyền làm sau lưng người gọi.
-if [ ! -x "$MINIO_BIN" ] && [ "${TSUDEV_MINIO_AUTOBUILD:-0}" = "1" ]; then
+if [ ! -x "$MINIO_BIN" ] && [ "${TSUMIND_MINIO_AUTOBUILD:-0}" = "1" ]; then
   if command -v go >/dev/null 2>&1; then
     echo "[minio] không có binary - dựng từ nguồn: github.com/minio/minio@$MINIO_VERSION" >&2
     mkdir -p "$BIN_DIR"
     GOBIN="$BIN_DIR" go install "github.com/minio/minio@$MINIO_VERSION"
   else
-    echo "[minio] TSUDEV_MINIO_AUTOBUILD=1 nhưng không có 'go' trong PATH - bỏ qua bước dựng." >&2
+    echo "[minio] TSUMIND_MINIO_AUTOBUILD=1 nhưng không có 'go' trong PATH - bỏ qua bước dựng." >&2
   fi
 fi
 
@@ -60,7 +62,7 @@ if [ ! -x "$MINIO_BIN" ]; then
 [minio]        chmod +x "$MINIO_BIN"
 
 [minio]   2. Dựng từ nguồn - cần Go >= 1.24, tải nhiều, chậm:
-[minio]        TSUDEV_MINIO_AUTOBUILD=1 npm run minio:up
+[minio]        TSUMIND_MINIO_AUTOBUILD=1 npm run minio:up
 
 [minio]   3. Rút từ image Docker - cần Docker:
 [minio]        docker run --rm --entrypoint cat quay.io/minio/minio:$MINIO_VERSION /usr/bin/minio > "$MINIO_BIN"

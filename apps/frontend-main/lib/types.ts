@@ -8,7 +8,7 @@
 // Trước đây mọi thứ đi qua `getJSON()` đều là `any`, nên một lần đổi tên trường
 // ở service chỉ lộ ra dưới dạng "undefined" hiện trên trang thật.
 
-import type { PageMeta } from '@tsudev/types';
+import type { PageMeta } from '@tsumind/types';
 
 export type Author = {
   id: string;
@@ -63,7 +63,7 @@ export type SearchHit =
 /** Kết quả từ endpoint tìm kiếm `/api/posts/search` (SEARCH_AND_FILTER §7). */
 export type PostSearchResult = {
   data: SearchHit[];
-  // `total_pages` đến từ `pageMeta` của @tsudev/types - RecordFooter dựng dãy ô
+  // `total_pages` đến từ `pageMeta` của @tsumind/types - RecordFooter dựng dãy ô
   // trang từ nó, nên thiếu trường này là bộ phân trang câm.
   meta: PageMeta & { query_normalized: string };
   facets: { tag: Facet[]; category: Facet[]; type: Facet[] };

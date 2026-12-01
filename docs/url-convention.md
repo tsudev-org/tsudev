@@ -58,7 +58,7 @@ triệu chứng là _thành công giả_ - đăng nhập trả 200 mà phiên kh
 - **Danh từ số nhiều cho khu vực, slug cho từng mục**: `/projects/<slug>`,
   `/blog/<slug>`, `/docs/<slug>`.
 - **Điều hướng trong site dùng href TƯƠNG ĐỐI.** TsuDEV chỉ còn một origin;
-  `MAIN_URL` của `@tsudev/ui` chỉ dành cho URL tuyệt đối thật sự cần: thẻ
+  `MAIN_URL` của `@tsumind/ui` chỉ dành cho URL tuyệt đối thật sự cần: thẻ
   canonical, ảnh OG, `sitemap.xml`, `robots.txt`.
 - **`/api/*` là bề mặt máy gọi máy**, không phải trang. `robots.txt` chặn nó;
   khu vực riêng tư (`/settings`; trang điều hành đã sang `console.tsudev.com` từ CP3) thì dùng thẻ `noindex` chứ

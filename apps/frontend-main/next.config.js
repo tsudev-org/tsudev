@@ -193,7 +193,7 @@ const nextConfig = {
   // hai bản next-auth là hai SessionContext, `useSession()` trả undefined lúc prerender.
   // Kiểm khi đụng lại: `find . -path '*/node_modules/react/package.json'` phải ra
   // ĐÚNG một dòng ngoài `.open-next/`.
-  transpilePackages: ['@tsudev/ui', 'next-auth'],
+  transpilePackages: ['@tsumind/ui', 'next-auth'],
 };
 
 module.exports = nextConfig;

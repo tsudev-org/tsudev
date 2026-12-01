@@ -1,6 +1,6 @@
 import React from 'react';
 import Head from 'next/head';
-import { MAIN_URL } from '@tsudev/ui';
+import { MAIN_URL } from '@tsumind/ui';
 import { SITE_NAME, tieuDeDayDu } from '../lib/seoTitle';
 
 // Thẻ meta dùng chung cho mọi trang công khai. Gom về một chỗ vì ba lý do:

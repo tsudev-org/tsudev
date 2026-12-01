@@ -20,7 +20,7 @@ export {}
 const fs = require('fs')
 const path = require('path')
 const request = require('supertest')
-const { prisma } = require('@tsudev/db')
+const { prisma } = require('@tsumind/db')
 const pr = require('../src/proReminders')
 const { app } = require('../src/index')
 

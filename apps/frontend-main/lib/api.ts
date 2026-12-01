@@ -1,6 +1,6 @@
 // Server-side data helpers for frontend-main.
 // In dev these hit the local microservices; override via env in other envs.
-import { DEFAULT_PAGE_SIZE } from '@tsudev/types';
+import { DEFAULT_PAGE_SIZE } from '@tsumind/types';
 
 import { CONTENT, internalHeaders } from './services';
 import type {

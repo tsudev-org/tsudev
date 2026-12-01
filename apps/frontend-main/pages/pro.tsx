@@ -1,7 +1,7 @@
 import React, { useCallback, useState } from 'react';
 import { useRouter } from 'next/router';
 import { useSession } from 'next-auth/react';
-import { Button, Icon, Layout, TsuBadge } from '@tsudev/ui';
+import { Button, Icon, Layout, TsuBadge } from '@tsumind/ui';
 import Seo from '../components/Seo';
 import PageHeader from '../components/PageHeader';
 import { PaymentInstructions, loginHref, usePurchase } from '../components/PayPanel';

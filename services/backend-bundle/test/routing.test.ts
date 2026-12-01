@@ -23,7 +23,7 @@ process.env.INTERNAL_API_TOKEN = 'test-token'
 const request = require('supertest')
 const { app, SERVICES } = require('../src/index')
 
-const { signIdentity } = require('@tsudev/identity-token')
+const { signIdentity } = require('@tsumind/identity-token')
 
 /** Header Authorization như BFF sẽ gửi - thay cho header `x-dev-user` đã gỡ. */
 const asUser = async (sub: string) => ({

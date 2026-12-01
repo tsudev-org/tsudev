@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Modal, Button, Badge, Icon } from '@tsudev/ui';
-import type { IconName } from '@tsudev/ui';
+import { Modal, Button, Badge, Icon } from '@tsumind/ui';
+import type { IconName } from '@tsumind/ui';
 
 import type { Project, ProjectRelease, ReleasePlatform } from '../lib/types';
 
@@ -20,7 +20,7 @@ import type { Project, ProjectRelease, ReleasePlatform } from '../lib/types';
  * và nó chỉ có giá trị nếu người ta THẤY nó ngay lúc đang do dự bấm nút, chứ
  * không phải nếu nó nằm trong một trang tài liệu nào đó.
  *
- * Hạ tầng: `@tsudev/trust-crypto` ký Ed25519 (thừa kế từ Con dấu tín nhiệm đã
+ * Hạ tầng: `@tsumind/trust-crypto` ký Ed25519 (thừa kế từ Con dấu tín nhiệm đã
  * gỡ), khoá công khai ở `/.well-known/tsudev-release-jwks.json`.
  */
 

@@ -16,7 +16,7 @@ import {
   EmptyState,
   Icon,
   ECOSYSTEM_APPS,
-} from '@tsudev/ui';
+} from '@tsumind/ui';
 import { api } from '../lib/api';
 import { KIND_LABEL, STATUS_LABEL, copyrightMeta } from '../lib/projectLabels';
 import type { Post, Project, ProjectWithReleases } from '../lib/types';

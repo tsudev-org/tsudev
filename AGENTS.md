@@ -224,7 +224,7 @@ Rồi mở `claude` trong từng thư mục. Đánh đổi:
   Prisma) - `node_modules/` không dùng chung được.
 - Dùng chung **một** database local (:5433). Hai worktree cùng chạy migration
   khác nhau sẽ đá nhau - chỉ một worktree được sở hữu DB tại một thời điểm, hoặc
-  tách bằng `TSUDEV_PGDATA` + `TSUDEV_PGPORT` riêng.
+  tách bằng `TSUMIND_PGDATA` + `TSUMIND_PGPORT` riêng.
 - Vẫn phải chỉ một worktree chạy `dev:local`, trừ khi đổi cổng.
 - Cuối cùng phải merge nhiều nhánh.
 

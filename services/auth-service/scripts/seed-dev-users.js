@@ -53,7 +53,7 @@ const LOCAL_DB_HOSTS = new Set(['localhost', '127.0.0.1', '::1', '[::1]'])
   }
 }
 
-const { prisma } = require('@tsudev/db')
+const { prisma } = require('@tsumind/db')
 const { hashPassword } = require('../dist/password')
 const { encryptSecret } = require('../dist/totp')
 

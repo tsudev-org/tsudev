@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useRouter } from 'next/router';
-import { viNormalizeText } from '@tsudev/search';
+import { viNormalizeText } from '@tsumind/search';
 import {
   Layout,
   Icon,
@@ -10,8 +10,8 @@ import {
   ECO_PLATFORM_LABEL,
   ECO_CATEGORY_LABEL,
   PKG_REPO,
-} from '@tsudev/ui';
-import type { EcoPlatform, EcoCategory, IconName } from '@tsudev/ui';
+} from '@tsumind/ui';
+import type { EcoPlatform, EcoCategory, IconName } from '@tsumind/ui';
 import Seo from '../components/Seo';
 import PageHeader from '../components/PageHeader';
 import EcoAppCard from '../components/EcoAppCard';
@@ -27,7 +27,7 @@ import InstallTray from '../components/InstallTray';
  *   - mỗi thẻ có nút mở website riêng của sản phẩm / trang tải ở TAB MỚI.
  *
  * Trang TĨNH (không getStaticProps/ISR): dữ liệu là danh mục `ECOSYSTEM_APPS`
- * trong @tsudev/ui, không gọi backend, nên không có nhánh "máy chủ chết".
+ * trong @tsumind/ui, không gọi backend, nên không có nhánh "máy chủ chết".
  * Mục "Cài bằng lệnh" (#cai-bang-lenh) gom cách thêm nguồn của mọi kênh gói.
  *
  * Tham số `?q=` (ô tìm ở trang chủ gửi tới) được đọc từ router SAU hydrat; ô

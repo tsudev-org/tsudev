@@ -44,5 +44,5 @@ Thêm endpoint service mới mà quên mở rộng proxy ⇒ trình duyệt ch�
 - Đường deploy Cloudflare Workers qua `@opennextjs/cloudflare`
   (`wrangler.jsonc`, `open-next.config.ts`) - app duy nhất có. Xem
   [../../docs/deployment.md](../../docs/deployment.md).
-- `transpilePackages: ['@tsudev/ui', 'next-auth']`.
+- `transpilePackages: ['@tsumind/ui', 'next-auth']`.
 - `.env.local` được **sinh tự động**, đừng sửa tay.

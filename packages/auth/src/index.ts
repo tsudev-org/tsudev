@@ -1,10 +1,10 @@
 import { createHash, createHmac, timingSafeEqual } from 'crypto';
 import type { NextFunction, Request, RequestHandler, Response } from 'express';
-import { prisma } from '@tsudev/db';
+import { prisma } from '@tsumind/db';
 import type { User } from '@prisma/client';
-import { hasAtLeastRole } from '@tsudev/types';
-import type { Role } from '@tsudev/types';
-import { readSecret, verifyIdentity, SECRET_ENV, MIN_SECRET_LEN } from '@tsudev/identity-token';
+import { hasAtLeastRole } from '@tsumind/types';
+import type { Role } from '@tsumind/types';
+import { readSecret, verifyIdentity, SECRET_ENV, MIN_SECRET_LEN } from '@tsumind/identity-token';
 import { isEdgeSigned } from './edge';
 
 export type { Role };
@@ -39,7 +39,7 @@ declare global {
 /**
  * Middleware xác thực.
  *
- * Kiểm KHẲNG ĐỊNH DANH TÍNH do BFF ký (xem @tsudev/identity-token) - tsudev
+ * Kiểm KHẲNG ĐỊNH DANH TÍNH do BFF ký (xem @tsumind/identity-token) - tsudev
  * không dùng nhà cung cấp danh tính ngoài nào. Người dùng không bao giờ giữ token này; BFF ký lại cho từng
  * request từ phiên next-auth, với hạn dùng 120 giây.
  *
@@ -191,7 +191,7 @@ function sessionIsCurrent(req: Request, user: User): boolean {
  * `REQUIRE_ROLE_ENFORCEMENT` mặc định TẮT, nghĩa là mọi route "được bảo vệ" đều
  * mở ở mọi môi trường - trong khi mã nguồn đọc vào thì trông như đã có bảo vệ.
  *
- * `role` là union `Role` (từ @tsudev/types) chứ không phải string tự do: gõ sai
+ * `role` là union `Role` (từ @tsumind/types) chứ không phải string tự do: gõ sai
  * là lỗi biên dịch, không phải một cổng lặng lẽ cho qua.
  */
 export function requireRole(role: Role): RequestHandler {

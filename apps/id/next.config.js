@@ -14,7 +14,7 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   experimental: { externalDir: true },
-  transpilePackages: ['@tsudev/ui', 'next-auth'],
+  transpilePackages: ['@tsumind/ui', 'next-auth'],
   outputFileTracingIncludes: {
     '**': ['../../node_modules/jose/dist/browser/**', '../../node_modules/@panva/hkdf/dist/web/**'],
   },

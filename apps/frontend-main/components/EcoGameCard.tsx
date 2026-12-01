@@ -1,6 +1,6 @@
 import React from 'react';
-import { Icon, Badge } from '@tsudev/ui';
-import type { EcoGame } from '@tsudev/ui';
+import { Icon, Badge } from '@tsumind/ui';
+import type { EcoGame } from '@tsumind/ui';
 import EcoIcon from './EcoIcon';
 import InstallCommands from './InstallCommands';
 import ExternalArrow from './ExternalArrow';

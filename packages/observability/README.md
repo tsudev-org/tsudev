@@ -1,7 +1,7 @@
 # observability
 
 Theo dõi lỗi và cảnh báo. **Thư mục thuần, không phải npm workspace** - không có
-`package.json`, import theo đường dẫn tương đối chứ không phải `@tsudev/...`.
+`package.json`, import theo đường dẫn tương đối chứ không phải `@tsumind/...`.
 
 | File            | Việc                                                   |
 | --------------- | ------------------------------------------------------ |

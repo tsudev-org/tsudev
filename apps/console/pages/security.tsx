@@ -1,9 +1,9 @@
 import React, { useCallback, useState } from 'react';
 import Seo from '../components/Seo';
 import { useSession, signIn } from '../lib/session';
-import { Card, Button, SectionHeading, RecordFooter } from '@tsudev/ui';
+import { Card, Button, SectionHeading, RecordFooter } from '@tsumind/ui';
 import { Layout } from '../components/Layout';
-import type { PageMeta } from '@tsudev/types';
+import type { PageMeta } from '@tsumind/types';
 
 import { useUrlPaging, useUrlPagingSync } from '../../frontend-main/lib/useUrlPaging';
 

@@ -9,8 +9,8 @@ process.env.INTERNAL_API_TOKEN = 'test-token'
 process.env.INTERNAL_IDENTITY_SECRET = 'khoa-test-du-dai-cho-hmac-256-bit!!'
 const request = require('supertest')
 const { app } = require('../src/index')
-const { prisma } = require('@tsudev/db')
-import { buildDocSearch, buildSnippet } from '@tsudev/search'
+const { prisma } = require('@tsumind/db')
+import { buildDocSearch, buildSnippet } from '@tsumind/search'
 
 const withToken = (path: string) => request(app).get(path).set('x-internal-token', 'test-token')
 
@@ -32,7 +32,7 @@ const mkDoc = (slug: string, title: string, contentMd: string, extra = {}) => ({
 
 beforeAll(async () => {
   await prisma.doc.create({
-    // Tiêu đề CÓ DẤU, truy vấn sẽ gõ KHÔNG DẤU - đó là cả điểm của @tsudev/search.
+    // Tiêu đề CÓ DẤU, truy vấn sẽ gõ KHÔNG DẤU - đó là cả điểm của @tsumind/search.
     data: mkDoc(DOC_A, `Kiến trúc ${MARK} tổng thể`, '## Mở đầu\n\nNội dung tài liệu A.'),
   })
   await prisma.doc.create({

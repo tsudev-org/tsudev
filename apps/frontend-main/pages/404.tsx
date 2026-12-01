@@ -1,5 +1,5 @@
 import React from 'react';
-import { Layout, EmptyState } from '@tsudev/ui';
+import { Layout, EmptyState } from '@tsumind/ui';
 import Seo from '../components/Seo';
 
 /**

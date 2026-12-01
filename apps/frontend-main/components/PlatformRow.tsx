@@ -1,6 +1,6 @@
 import React from 'react';
-import { Icon, ECO_PLATFORM_LABEL } from '@tsudev/ui';
-import type { EcoPlatform, IconName } from '@tsudev/ui';
+import { Icon, ECO_PLATFORM_LABEL } from '@tsumind/ui';
+import type { EcoPlatform, IconName } from '@tsumind/ui';
 
 /**
  * Hàng biểu tượng nền tảng ở ĐÁY thẻ sản phẩm. Mô tả của thẻ giãn (`flex-1`) nên trong

@@ -1,6 +1,6 @@
 import React from 'react';
-import { Badge, Button } from '@tsudev/ui';
-import type { BadgeTone } from '@tsudev/ui';
+import { Badge, Button } from '@tsumind/ui';
+import type { BadgeTone } from '@tsumind/ui';
 
 import { postureItems, type Posture, type PostureState } from '../lib/securityPosture';
 
