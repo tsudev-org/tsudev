@@ -11,9 +11,9 @@
 >    `legacyDomains`). Đi CÙNG TM5 (`id.tsumind.com`, cookie domain, issuer): 👤 thêm callback OAuth GitHub/Google cho
 >    `tsumind.com`, hostname Turnstile `id.tsumind.com`. `routes` của wrangler PHẢI khai đủ host cũ + mới (deploy gỡ domain
 >    không khai - phiên điều phối đã thử). Miễn trừ 301 (TM10): `files.tsudev.com/phien-ban.json` giữ 200 (phiếu TM56).
->    01/12 (UIF1C): Turnstile ĐÃ thêm `tsumind.com` (phủ `id.tsumind.com`). 👤 Google OAuth client
->    (https://console.cloud.google.com/apis/credentials) THÊM origins `https://tsumind.com`, `https://id.tsumind.com` +
->    redirect `https://tsumind.com/api/auth/callback/google`, `https://id.tsumind.com/api/auth/callback/google`. GitHub: tạm
+>    01/12 (UIF1C): Turnstile ĐÃ thêm `tsumind.com` (phủ `id.tsumind.com`). Google OAuth client ĐÃ thêm (chủ dự án 01/12,
+>    đo bằng `accounts.google.com/o/oauth2/v2/auth`: 3 redirect `tsudev.com`/`tsumind.com`/`id.tsumind.com` OK, đối chứng chưa
+>    đăng ký = `redirect_uri_mismatch`) origins + redirect `https://{tsumind.com,id.tsumind.com}/api/auth/callback/google`. GitHub: tạm
 >    giữ cầu qua `tsudev.com`; phương án cuối (đổi callback lúc cắt B9 hoặc App thứ hai) chốt trong kế hoạch TM5 - phiếu UIF1C.
 >    TM5 xong ⇒ ghi "issuer theo host: BẬT" vào UIF1 mục 4.2 + nhắn `tsudev-ui-flutter-4c` (phiếu UIF1B).
 > 2. XONG: `www.tsumind.com` 308 (#437), `console.tsumind.com` sau Access = 302 (#438). Còn `id.tsumind.com` (TM5, mục 1).
