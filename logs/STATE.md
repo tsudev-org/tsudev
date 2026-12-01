@@ -12,10 +12,10 @@
 >    HMAC 60s + GET, `/.well-known/webauthn` (ROR), lối phụ passkey cũ + badge `legacyRp`. 👤 ngay sau deploy: đổi callback
 >    GitHub OAuth App sang `https://tsumind.com/api/auth/callback/github`. Xong ⇒ đo UIF1B mục 1, ghi "issuer theo host:
 >    BẬT", nhắn `tsumind-ui-flutter`.
-> 2. TK1: commit `13c9275` ở nhánh `fix/tk1-access-console-account` (worktree scratchpad) - CHƯA push; chạy thử chỉ đọc bị
->    bộ phân loại chặn ⇒ 👤 chạy `bash scripts/cloudflare-access-console.sh` (không `--ap-dung`) rồi push + PR, báo
->    `projects-40` "tsudev hết tham chiếu cloudflare.env".
-> 3. MH1: `backup/*.dump` đã 600 (gitignore xác nhận); mã hoá `age` chờ 👤 cài `age`.
+> 2. XONG TK1 (#447): script ghim account, hết tham chiếu `cloudflare.env`; token `cloudflare-access.env` cũng hết hạn ⇒ 👤
+>    cấp token Access mới khi cần sửa Access (phiếu TK1 mục 6). Đã báo `projects-40`.
+> 3. 👤 MH1: cài `age` trong terminal riêng (`sudo apt install -y age` - agent không có sudo); rồi agent mã hoá + kiểm + shred.
+>    👤 XK2 4.2: gộp dòng 44-47 của `.env` thành `KEY=VALUE` một dòng; XK2 4.1 xoay production đi cùng deploy TM5b.
 > 4. Postgres dev 5433 vẫn hỏng (ISS-20261201-0050-8ae8): test cần DB chỉ chạy được trên CI.
 >
 > Prompt phiên sau: `tiếp TM5b` - đọc khối này, ADR-0006, `docs/PLAN.md` Phase TM5b; Plan đã duyệt, thực thi luôn.
