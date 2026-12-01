@@ -63,3 +63,5 @@ deploy scope `tsumind.*` và nghiệm thu mục 4 ⇒ NHẮN phiên `tsudev-ui-f
 **Nghiệm thu mục 3 (01/12/2026)**: PR #439 (`1fb942d`) merge, Render tự deploy; `scopes_supported` ở `https://tsudev.com/oidc`
 và `https://tsumind.com/oidc` = `openid offline_access profile email tsumind.entitlements tsumind.xd tsudev.entitlements
 tsudev.xd`; issuer vẫn `https://tsudev.com/oidc`. Đã nhắn phiên `tsudev-ui-flutter-4c`. Còn MỞ: mục 2 (issuer theo host, cùng TM5).
+Thư viện đã nhận (PR #34 → `01bf313`): khuyến nghị `tsumind.entitlements`/`tsumind.xd`, giữ `domain = tsudev.com`. **Khi làm TM5
+và ghi "issuer theo host: BẬT" ở đây ⇒ BẮT BUỘC nhắn phiên `tsudev-ui-flutter-4c`** để đổi `TsuMindEndpoints.domain`.
