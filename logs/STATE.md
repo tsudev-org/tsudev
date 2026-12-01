@@ -13,9 +13,10 @@
 >    GitHub OAuth App sang `https://tsumind.com/api/auth/callback/github`. Xong ⇒ đo UIF1B mục 1, ghi "issuer theo host:
 >    BẬT", nhắn `tsumind-ui-flutter`.
 > 2. XONG TK1 (#447): script ghim account, hết tham chiếu `cloudflare.env`; token `cloudflare-access.env` cũng hết hạn ⇒ 👤
->    cấp token Access mới khi cần sửa Access (phiếu TK1 mục 6). Đã báo `projects-40`.
+>    cấp token Access mới khi cần sửa Access theo `docs/cloudflare-tokens.md` (tạo/sửa/Roll + lệnh ghi tệp). Đã báo `projects-40`.
 > 3. XONG MH1: 7 dump đã mã hoá age + shred (khoá `~/.config/tsumind/backup-age.env`); 👤 sao `AGE_IDENTITY` ra ngoại tuyến.
->    👤 XK2 4.2: gộp dòng 44-47 của `.env` thành `KEY=VALUE` một dòng; XK2 4.1 xoay production đi cùng deploy TM5b.
+>    XONG XK2 phần dev (4.2): `.env` + 2 `.env.local` đạt `KEY=VALUE`, 4 bí mật dev đã sinh lại không in. XK2 4.1 (production)
+>    đi cùng deploy TM5b; phiếu đóng khi xong.
 > 4. Postgres dev 5433 vẫn hỏng (ISS-20261201-0050-8ae8): test cần DB chỉ chạy được trên CI.
 >
 > Prompt phiên sau: `tiếp TM5b` - đọc khối này, ADR-0006, `docs/PLAN.md` Phase TM5b; Plan đã duyệt, thực thi luôn.
