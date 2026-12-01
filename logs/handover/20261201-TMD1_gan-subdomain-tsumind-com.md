@@ -70,4 +70,24 @@ Lưu ý riêng:
 
 ## 5. Kết quả xử lý (agent repo `tsudev` điền)
 
--
+- 01/12/2026, phiên `tsudev-6d` - phiên điều phối `projects-40` đồng ý KHÔNG dựng trang giữ chỗ ở apex.
+- `apps/frontend-main/wrangler.jsonc` `routes` khai ĐỦ `tsudev.com`, `www.tsudev.com`, `tsumind.com`, `www.tsumind.com`
+  (wrangler deploy đồng bộ đè custom domain: domain không khai bị gỡ - phiên điều phối đã thử). PR #436; deploy Worker `tsudev`
+  bằng `scripts/deploy-frontend.js` (cấu hình `~/.config/wrangler-tsudev`, có bước kiểm tài khoản).
+
+| Host              | `curl -sI`         | Ghi chú                                                                   |
+| ----------------- | ------------------ | ------------------------------------------------------------------------- |
+| `tsumind.com`     | 200                | `X-Robots-Tag: noindex, nofollow` (host lạ với `NEXTAUTH_URL`), HSTS, CSP |
+| `www.tsumind.com` | 200                | như trên (chưa gộp về apex - B9)                                          |
+| `tsudev.com`      | 200                | không đổi                                                                 |
+| `www.tsudev.com`  | 308 → `tsudev.com` | không đổi                                                                 |
+
+Chứng chỉ: CN `tsumind.com`, SAN `*.tsumind.com`, `tsumind.com`.
+
+- `id.tsumind.com`: CHƯA - làm cùng TM5 (Turnstile hostname 👤, rpID/Related Origin Requests passkey, OAuth redirect, cookie).
+- `console.tsumind.com`: CHƯA - chờ phiên điều phối báo đã thêm vào ứng dụng Access.
+- B9: chưa bật - đổi `NEXTAUTH_URL`/canonical làm cookie phiên + callback OAuth đổi theo, nên đi cùng TM5 (`docs/PLAN.md` TM7b).
+- Danh sách miễn trừ 301 (repo này): đường app đã cài gọi vào `tsudev.com` - TOÀN BỘ `/api/*` (`v1`, `pro`, `rp`, `versions`, `releases`,
+  `oidc` - app đã cài gọi API, Pro JWS, chứng thực app; POST không theo 301 an toàn), `/.well-known/*`, `/install.sh`, `/install.ps1` (+ `.sha256`), `/oidc` issuer cũ; `files.tsudev.com/phien-ban.json` (tsufiles).
+  Ghi chi tiết ở phiếu TM56 mục TM10.
+- Trạng thái: MỞ một phần (id + console + B9 còn lại).

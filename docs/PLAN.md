@@ -12,7 +12,7 @@ Kế hoạch theo Phase (`.standards/docs/AGENT_PROTOCOL.md` mục 4.2). Hàng �
 - [x] B5 logo/favicon/manifest/OG TsuMIND (master từ tsumind-standards `v10.7.0`)
 - [x] B6 `/home/devtsuitstmy`: 0 dòng
 - [x] B11 URL GitHub `tsumind-org` (#430, #432); CODEOWNERS ở #431 (chờ chủ dự án duyệt)
-- [ ] B4 + B8: gói `@tsumind/*`, `TSUMIND_*`, `com.tsumind.*` - phiếu song song `20261201-TM7P`
+- [x] B4 + B8: gói `@tsumind/*`, `TSUMIND_*`, `com.tsumind.*` (#434, phiếu `20261201-TM7P`)
 - [ ] B7 cổng `NAMING_STRICT=1` trong CI - CHỈ bật khi `check-naming` full = 0 (sau B4, B9)
 
 Nghiệm thu: phiếu TM7 mục 6.
@@ -21,7 +21,7 @@ Nghiệm thu: phiếu TM7 mục 6.
 
 | Mục                     | Việc                                                                                                                                     | Mở khoá khi                                                                                          |
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| B9 / TM6                | Gom `tsudev.com` về `config/topology.json` (`prod.domain` + `legacyDomains`), đổi sang `tsumind.com`; CSP/CORS/OAuth giữ tên cũ tới TM11 | `curl -sI https://tsumind.com` = 200 (zone TM4, 👤 token Cloudflare) - phiếu `20261130-TM56`         |
+| B9 / TM6                | Gom `tsudev.com` về `config/topology.json` (`prod.domain` + `legacyDomains`), đổi sang `tsumind.com`; CSP/CORS/OAuth giữ tên cũ tới TM11 | ĐÃ MỞ 01/12: `tsumind.com` 200 (TMD1 #436). Đi cùng TM5; 👤 callback OAuth + Turnstile - phiếu TM56  |
 | Chữ nguyên văn          | `TsuDEV Pro`, thông báo bản không chính thức (pay.ts, proRenewal.ts, proReminders.ts, appGate.ts)                                        | bộ quy ước đổi PRODUCT_POLICY 3.7/7.5/7.6 + APP_INTEGRITY 2.2-2.3 sang TsuMIND, rồi `sync-standards` |
 | `data-product="tsudev"` | Đổi sang bảng `tsumind.json` nếu chủ dự án chọn màu TsuMIND cho website                                                                  | quyết định thiết kế (giữ màu nhấn riêng theo B5)                                                     |
 | `MAIL_FROM` production  | Tên hiển thị người gửi `TsuMIND <no-reply@...>`                                                                                          | 👤 sửa biến Render; email `@tsumind.com` khi TM10 xong                                               |
