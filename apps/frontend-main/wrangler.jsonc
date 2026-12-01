@@ -15,6 +15,10 @@
   "routes": [
     { "pattern": "tsudev.com", "custom_domain": true },
     { "pattern": "www.tsudev.com", "custom_domain": true },
+    // TMD1 (01/12/2026): tên mới gắn SONG SONG, chưa chính tắc. NEXTAUTH_URL vẫn là tsudev.com nên proxy.ts coi
+    // tsumind.com là host lạ: phục vụ 200 kèm X-Robots-Tag noindex. B9 (phiếu TM7/TM56) mới đổi canonical.
+    { "pattern": "tsumind.com", "custom_domain": true },
+    { "pattern": "www.tsumind.com", "custom_domain": true },
   ],
   // Bucket R2 của incremental cache (open-next.config.ts). Tên binding CỐ ĐỊNH -
   // OpenNext đọc đúng NEXT_INC_CACHE_R2_BUCKET. Thiếu binding thì mọi trang ISR
