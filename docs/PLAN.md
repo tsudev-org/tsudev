@@ -42,7 +42,7 @@ Nghiệm thu: CI xanh, hai điều đo ở trên đạt.
 - [ ] `/.well-known/webauthn` (ROR); login lối phụ passkey cũ; badge `legacyRp` ở Bảo mật
 - [ ] XK2 4.1: xoay `NEXTAUTH_SECRET` (Worker main/id/console) + `INTERNAL_IDENTITY_SECRET` (Worker + 👤 Render) trong CÙNG lần deploy
 - [ ] Deploy (Render → main/id/console); 👤 đổi callback GitHub sang `https://tsumind.com/api/auth/callback/github`
-- [ ] Đo ba điều UIF1B mục 1 (+ luồng issuer cũ) ⇒ "issuer theo host: BẬT" vào UIF1 4.2, nhắn `tsumind-ui-flutter`
+- [ ] Đo ba điều UIF1B mục 1 (+ luồng issuer cũ) ⇒ "issuer theo host: BẬT" vào UIF1 4.2, nhắn `tsumind-ui-flutter` + `tsutramon` (đã hỏi 02/12: refresh token issuer cũ, URL JWKS/entitlements mới, hạn scope `tsudev.*`)
 
 ## Phase TM7b - Phần chờ (làm ngay khi điều kiện đạt, không chờ phiếu mới)
 
