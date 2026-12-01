@@ -1,21 +1,28 @@
 # STATE.md - Trạng thái project (agent đọc đầu phiên, cập nhật cuối phiên)
 
-> 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau tsudev-6d, TM7 đổi tên TsuMIND, 01/12/2026)** - làm theo thứ tự:
+> 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau tsudev-6d, TM7 + TMD1, 01/12/2026)** - làm theo thứ tự:
 >
-> 1. 👤 chủ dự án Approve (cổng "Bảo vệ bản quyền") rồi gộp theo thứ tự: #431 (CODEOWNERS - dòng GÃY thật), #432 (B11
->    phần còn + bộ quy ước v10.7.0), #433 (TsuMIND hiển thị + logo; base tự về `main` sau #432). Sau #433: deploy
->    `tsudev` (scripts/deploy-frontend.js) + console + id để logo/favicon mới lên production, đo `/`, `og-image.png`.
-> 2. Phiếu song song [`20261201-TM7P`](handover/20261201-TM7P_song-song-b4-b8-dinh-danh-code.md): B4 `@tsumind/*`, B8.
-> 3. `docs/PLAN.md` Phase TM7b (B9 tên miền chờ `tsumind.com` 200; chữ nguyên văn chờ trung tâm; D-19 app-la-ban).
-> 4. Postgres dev 5433 báo "control file corrupt" (ISS-20261201-0050-8ae8) - dựng lại bằng `npm run dev:full` nếu chấp nhận
->    mất dữ liệu dev. Phiếu XK1/XK2 còn MỞ; CP4b vẫn chờ (khối 🔔 dưới).
+> Đã xong 01/12: #433 gộp `cbc52f6` (gom #431 CODEOWNERS + #432 B11/v10.7.0 + TsuMIND hiển thị/logo), #434 B4+B8 (phiên
+> song song); deploy `tsudev` + console + id; production đo: logo `tsumind-lockup-*`, favicon, `og-image.png` 200, tiêu đề
+> "TsuMIND - ...", providers chỉ GitHub/Google. TMD1: `tsumind.com` + `www.tsumind.com` gắn vào Worker `tsudev` (#436), 200 +
+> noindex (NEXTAUTH_URL vẫn tsudev.com). Render backend live `cbc52f6`.
+>
+> 1. Phase TM7b - B9 (`docs/PLAN.md`): đổi canonical sang `tsumind.com` qua `config/topology.json` (`prod.domain` +
+>    `legacyDomains`). Đi CÙNG TM5 (`id.tsumind.com`, cookie domain, issuer): 👤 thêm callback OAuth GitHub/Google cho
+>    `tsumind.com`, hostname Turnstile `id.tsumind.com`. `routes` của wrangler PHẢI khai đủ host cũ + mới (deploy gỡ domain
+>    không khai - phiên điều phối đã thử). Miễn trừ 301 (TM10): `files.tsudev.com/phien-ban.json` giữ 200 (phiếu TM56).
+> 2. `console.tsumind.com`: CHỈ gắn sau khi phiên điều phối (`projects-40`) báo đã thêm hostname vào Access (phiếu TMD1).
+> 3. TM7XR: đồng bộ bộ quy ước `v10.10.0` khi có tag (check-naming hết fail-open, kiểm mẫu BRE của `allowlist-legacy.txt`).
+> 4. Postgres dev 5433 "control file corrupt" (ISS-20261201-0050-8ae8) - `npm run dev:full` nếu chấp nhận mất dữ liệu dev.
+>    Phiếu XK1/XK2 còn MỞ; CP4b vẫn chờ (khối 🔔 dưới). PR của agent tự merge theo phiếu AM1 khi mọi check xanh.
 >
 > Prompt phiên sau:
 >
 > ```text
-> Đọc AGENTS.md, CHỈ khối 🔔 đầu tiên của logs/STATE.md, docs/PLAN.md và phiếu TM7/TM7P/TM56. akb start + akb search
-> "TM7 tsumind". Nhắc XK1/XK2. Kiểm #431/#432/#433 đã Approve chưa: check bắt buộc xanh thì gộp theo thứ tự, deploy
-> frontend/console/id, đo production. Rồi làm Phase TM7b mục nào đã mở khoá. Cuối phiên: STATE, phiếu TM7 mục 7, akb close.
+> Đọc AGENTS.md, CHỈ khối 🔔 đầu tiên của logs/STATE.md, docs/PLAN.md (Phase TM7b) và phiếu TM56/TMD1/AM1. akb start +
+> akb search "tsumind.com B9". Nhắc XK1/XK2. Lên Plan Mode (Opus) lập phương án B9+TM5 (canonical tsumind.com, cookie,
+> OAuth, passkey) - liệt kê việc 👤 trước; thực thi phần mã, PR, tự merge khi xanh (AM1), deploy, đo. Cuối phiên: STATE,
+> phiếu TM56/TMD1 mục kết quả, akb close + sync.
 > ```
 
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau tsudev-CP4 nhịp CP4a, 27/11/2026)** - làm theo thứ tự:

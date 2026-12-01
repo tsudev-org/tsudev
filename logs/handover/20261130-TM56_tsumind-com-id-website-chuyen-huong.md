@@ -40,6 +40,10 @@
 
 - [ ] Khi TM6 nghiệm thu xong: `tsudev.com/*` → 301 `tsumind.com/*` giữ path + query, TRỪ các đường app cũ đã cài còn gọi (updater,
       API, `/oidc` issuer cũ, `/.well-known/*`, `pkg.`): phục vụ ở cả hai tên tới TM11. Danh sách miễn trừ đặt trong topology.
+      Miễn trừ từ repo con (01/12/2026): tsufiles - `files.tsudev.com/phien-ban.json` BẮT BUỘC giữ 200 (updater 2.4.1
+      không theo chuyển hướng); các trang khác của `files.` 301 được (tsufiles PR #156). Quy tắc 301 cấp zone phải loại đường này.
+      Miễn trừ của repo này (TMD1 01/12): toàn bộ `/api/*`, `/.well-known/*`, `/install.sh`, `/install.ps1` (+ `.sha256`),
+      `/oidc` issuer cũ, `id.tsudev.com` tới TM5/TM11.
 - [ ] Search Console/Bing: thêm `tsumind.com`, khai đổi địa chỉ (việc [OWNER] nếu cần đăng nhập).
 
 ## 2. Phụ thuộc
