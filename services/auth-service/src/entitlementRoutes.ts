@@ -4,6 +4,7 @@ import { prisma } from '@tsumind/db'
 import { createRateLimit } from '@tsumind/ratelimit'
 import { entitlementSigningKey, findAccessToken, oidcIssuer } from './oidc'
 import { callerIp } from './throttle'
+import { ENTITLEMENT_SCOPES, hasScope } from './scopes'
 import { accountStatus, STATUS_SELECT } from './accountStatus'
 import {
   buildClaims,
@@ -52,8 +53,6 @@ export const playAssertionAudience = (): string => `${rpAssertionAudience()}/pla
 /** `htu` mà bằng chứng DPoP của `GET /api/me/entitlements` phải ghi (URL công khai, không theo request). */
 export const meEntitlementsHtu = (): string =>
   `${(process.env.SITE_URL || 'https://tsudev.com').replace(/\/$/, '')}/api/me/entitlements`
-
-const ENTITLEMENT_SCOPE = 'tsudev.entitlements'
 
 entitlementRouter.use(
   createRateLimit({
@@ -114,15 +113,18 @@ async function issue(
   res.json({ jws: signJws(claims, signer) })
 }
 
-/** App có access token tsudev (scope `tsudev.entitlements`). `aud` = client của token. */
+/** App có access token OIDC (scope `tsumind.entitlements` hoặc tên cũ `tsudev.entitlements`). `aud` = client của token. */
 entitlementRouter.get('/me', (req, res, next) => {
   ;(async () => {
     const token = bearer(req)
     if (!token) return void res.status(401).json({ error: 'invalid_token' })
     const t = await findAccessToken(token)
     if (!t) return void res.status(401).json({ error: 'invalid_token' })
-    if (!t.scopes.includes(ENTITLEMENT_SCOPE)) {
-      return void res.status(403).json({ error: 'insufficient_scope', scope: ENTITLEMENT_SCOPE })
+    if (!hasScope(t.scopes, ENTITLEMENT_SCOPES)) {
+      // `scope` giữ tên cũ: hợp đồng lỗi mà app đã cài đọc (UIF1); đổi ở TM11.
+      return void res
+        .status(403)
+        .json({ error: 'insufficient_scope', scope: ENTITLEMENT_SCOPES[1] })
     }
     const now = new Date()
     // DPoP (RFC 9449, PRO2): access token không gắn khoá; chỉ JWS mang `cnf.jkt`.

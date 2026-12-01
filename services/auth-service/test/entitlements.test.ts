@@ -218,6 +218,17 @@ describe('GET /ent/me', () => {
     expect(r.body.error).toBe('insufficient_scope')
   })
 
+  it('UIF1: scope tên mới tsumind.entitlements được nhận như tên cũ', async () => {
+    jest.spyOn(oidc, 'findAccessToken').mockResolvedValue({
+      accountId: userId,
+      clientId: CLIENT,
+      scopes: ['openid', 'tsumind.entitlements'],
+    })
+    const r = await request(app).get('/ent/me').set('Authorization', 'Bearer t')
+    expect(r.status).not.toBe(403)
+    expect(r.status).not.toBe(401)
+  })
+
   it('JWS hợp lệ: aud = client, exp = iat + 7 ngày, đếm thiết bị, chỉ lưu HMAC', async () => {
     jest.spyOn(oidc, 'findAccessToken').mockResolvedValue({
       accountId: userId,

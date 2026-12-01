@@ -5,6 +5,7 @@ import { prisma } from '@tsumind/db'
 import type { Prisma } from '@prisma/client'
 import { accountStatus } from './accountStatus'
 import { idUrl } from './siteUrls'
+import { CUSTOM_SCOPES, expandClientScopes } from './scopes'
 
 /**
  * P4 - tsudev.com làm nhà cung cấp OpenID Connect cho các site `*.tsudev.com`
@@ -175,7 +176,7 @@ async function clientMetadata(id: string): Promise<Record<string, unknown> | und
     token_endpoint_auth_method: 'none',
     grant_types: ['authorization_code', 'refresh_token'],
     response_types: ['code'],
-    scope: ['openid', 'offline_access', ...c.scopes].join(' '),
+    scope: ['openid', 'offline_access', ...expandClientScopes(c.scopes)].join(' '),
   }
 }
 
@@ -287,10 +288,11 @@ export async function initOidc(): Promise<void> {
     // Gợi ý lối đăng nhập từ RP (phiếu 20261119-QT4): chỉ đọc qua `interactionHint`, giá trị
     // ngoài danh sách bị bỏ qua - không bao giờ đi thẳng vào URL chuyển hướng.
     extraParams: ['idp_hint'],
-    // `tsudev.entitlements` (PRO-B): access token đọc được `/api/me/entitlements`.
-    // `tsudev.xd` (QR2b): app đã đăng nhập làm thiết bị xác nhận đăng nhập QR (`/ent/xd/*`).
-    // Client chỉ xin được khi bảng OAuthClient.scopes có nó.
-    scopes: ['openid', 'offline_access', 'profile', 'email', 'tsudev.entitlements', 'tsudev.xd'],
+    // `tsumind.entitlements` (PRO-B): access token đọc được `/api/me/entitlements`.
+    // `tsumind.xd` (QR2b): app đã đăng nhập làm thiết bị xác nhận đăng nhập QR (`/ent/xd/*`).
+    // Tên cũ `tsudev.*` công bố song song tới TM11 (scopes.ts, phiếu UIF1).
+    // Client chỉ xin được khi bảng OAuthClient.scopes có nó (hoặc tên song sinh của nó).
+    scopes: ['openid', 'offline_access', 'profile', 'email', ...CUSTOM_SCOPES],
     claims: {
       openid: ['sub', 'status', 'status_reason'],
       profile: ['preferred_username', 'name', 'picture'],
