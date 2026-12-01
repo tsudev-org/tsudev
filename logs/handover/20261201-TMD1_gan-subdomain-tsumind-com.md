@@ -91,3 +91,10 @@ Chứng chỉ: CN `tsumind.com`, SAN `*.tsumind.com`, `tsumind.com`.
   `oidc` - app đã cài gọi API, Pro JWS, chứng thực app; POST không theo 301 an toàn), `/.well-known/*`, `/install.sh`, `/install.ps1` (+ `.sha256`), `/oidc` issuer cũ; `files.tsudev.com/phien-ban.json` (tsufiles).
   Ghi chi tiết ở phiếu TM56 mục TM10.
 - Trạng thái: MỞ một phần (id + console + B9 còn lại).
+
+## Ghi chú phiên điều phối (01/12/2026, TMD1)
+
+- `tsumind.com`, `www.tsumind.com` (308 → apex) đã gắn bởi phiên tsudev-6d (PR tsumind#436, #437) - ĐẠT.
+- Access: ĐÃ thêm `console.tsumind.com` vào ứng dụng Access "TsuDEV console" (cùng policy/IdP/cookie, đối chiếu trước-sau không đổi gì khác). `console.tsumind.com` gắn được.
+- `mta-sts.tsumind.com`: phiên điều phối đã dựng Worker riêng `tsumind-mta-sts` (repo tsumind-infra `workers/mta-sts`), testing.
+- **Đã thử thực tế (Worker tạm, wrangler 4.160):** config CÓ `routes` ⇒ `wrangler deploy` ĐỒNG BỘ ĐÈ custom domain: host nào không khai trong `routes` bị GỠ. Khai ĐỦ host cũ + host mới trong cùng một lần deploy; đừng gắn qua API/dashboard rồi deploy từ config thiếu (AKB `tsumind-infra#LES-20261201-0910-9f92`).
