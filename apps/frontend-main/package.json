@@ -14,9 +14,9 @@
     "test": "NODE_ENV=test jest --runInBand"
   },
   "dependencies": {
-    "@tsudev/identity-token": "*",
-    "@tsudev/search": "*",
-    "@tsudev/types": "*",
+    "@tsumind/identity-token": "*",
+    "@tsumind/search": "*",
+    "@tsumind/types": "*",
     "dotenv": "^18.0.10",
     "marked": "17.0.6",
     "next": "16.4.6",

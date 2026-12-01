@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useSession, signOut } from 'next-auth/react';
 import { Logo } from './Logo';
 import { Avatar } from './Avatar';
-import { hasAtLeastRole } from '@tsudev/types';
+import { hasAtLeastRole } from '@tsumind/types';
 import { saveAuthHint } from '../lib/authHint';
 import { TsuBadge } from './TsuBadge';
 import type { TsuBadgeValue } from './TsuBadge';

@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { useRecoverBuildPlaceholder } from '../../lib/useRecoverBuildPlaceholder';
 import Seo from '../../components/Seo';
 import PageHeader from '../../components/PageHeader';
-import { Layout, Card, Badge, EmptyState } from '@tsudev/ui';
+import { Layout, Card, Badge, EmptyState } from '@tsumind/ui';
 import { api } from '../../lib/api';
 import { KIND_LABEL, STATUS_LABEL, copyrightMeta } from '../../lib/projectLabels';
 import type { Project } from '../../lib/types';

@@ -3,7 +3,7 @@ import { useRouter } from 'next/router';
 import { signIn, useSession } from 'next-auth/react';
 import type { GetServerSideProps } from 'next';
 import { startAuthentication } from '@simplewebauthn/browser';
-import { Button, Input, Icon } from '@tsudev/ui';
+import { Button, Input, Icon } from '@tsumind/ui';
 
 import { AuthShell, Notice } from '../../frontend-main/components/AuthShell';
 import { QrLogin } from '../../frontend-main/components/QrLogin';
@@ -11,7 +11,7 @@ import { Turnstile } from '../../frontend-main/components/Turnstile';
 import { safeReturn } from '../../frontend-main/lib/safeNext';
 import { BRIDGE_NAMES, OAUTH_VIA_MAIN, startOAuth } from '../../frontend-main/lib/oauthBridge';
 import { authOptions } from '../../frontend-main/pages/api/auth/[...nextauth]';
-import { CONSOLE_URL, ID_URL, MAIN_URL } from '@tsudev/ui';
+import { CONSOLE_URL, ID_URL, MAIN_URL } from '@tsumind/ui';
 
 /**
  * Đăng nhập.
@@ -375,7 +375,7 @@ export default function LoginPage({ oauth }: LoginProps) {
           onClick={() => guard(() => void onPasskey())}
           disabled={busy}
         >
-          {/* Icon passkey nằm TRONG hệ thống (`@tsudev/ui`); logo GitHub/Google ở trên CỐ Ý inline vì là nhãn hiệu
+          {/* Icon passkey nằm TRONG hệ thống (`@tsumind/ui`); logo GitHub/Google ở trên CỐ Ý inline vì là nhãn hiệu
               bên thứ ba và logo Google nhiều màu. */}
           <Icon name="passkey" size={16} />
           Tiếp tục với khoá truy cập (passkey)

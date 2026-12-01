@@ -1,6 +1,6 @@
 # Dockerfile dùng chung cho các backend service (content/storage/auth/bundle).
 # Build context PHẢI là gốc repo (không phải services/<tên>) vì các service
-# phụ thuộc package nội bộ npm-workspace @tsudev/db, @tsudev/types - không có
+# phụ thuộc package nội bộ npm-workspace @tsumind/db, @tsumind/types - không có
 # trên npm registry công khai, npm install cô lập trong services/<tên> sẽ
 # 404. Image dùng CHUNG cho cả 4 service - Render blueprint chọn service
 # bằng cách override dockerCommand mỗi service, không dùng build arg (Render
@@ -43,7 +43,7 @@ COPY services ./services
 RUN npm ci --no-audit --no-fund --ignore-scripts
 RUN npm exec --workspace packages/db -- prisma generate
 
-# Biên dịch các workspace TypeScript ra dist/. PHẢI có bước này: @tsudev/types
+# Biên dịch các workspace TypeScript ra dist/. PHẢI có bước này: @tsumind/types
 # và ba service đều trỏ "main" vào dist/index.js, nên thiếu nó là tiến trình
 # chết ngay lúc require() với MODULE_NOT_FOUND.
 #

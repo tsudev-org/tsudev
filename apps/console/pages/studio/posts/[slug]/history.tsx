@@ -1,7 +1,7 @@
 import React, { useCallback, useState } from 'react';
 import { useRouter } from 'next/router';
 import { useSession } from '../../../../lib/session';
-import { Button } from '@tsudev/ui';
+import { Button } from '@tsumind/ui';
 
 import { WorkspaceLayout } from '../../../../components/WorkspaceLayout';
 import { Notice } from '../../../../../frontend-main/components/AuthShell';

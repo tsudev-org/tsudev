@@ -1,6 +1,6 @@
 import { SignJWT, jwtVerify } from 'jose';
 
-import type { Role } from '@tsudev/types';
+import type { Role } from '@tsumind/types';
 
 /**
  * Khẳng định danh tính do BFF ký, gửi xuống service backend.
@@ -25,7 +25,7 @@ import type { Role } from '@tsudev/types';
  * Bên ký (apps/frontend-main, chạy trên Cloudflare Workers) và bên kiểm
  * (packages/auth, chạy trong service Node) phải khớp nhau từng claim. Chép
  * đoạn này thành hai bản là tái lập đúng lỗi mà ba bản authMiddleware gần
- * trùng nhau đã gây ra. Package này CỐ Ý không phụ thuộc Prisma - @tsudev/auth
+ * trùng nhau đã gây ra. Package này CỐ Ý không phụ thuộc Prisma - @tsumind/auth
  * có, và frontend trên Workers không nạp được nó.
  */
 

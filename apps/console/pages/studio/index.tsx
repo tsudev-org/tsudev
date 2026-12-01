@@ -1,6 +1,6 @@
 import React, { useCallback, useState } from 'react';
 import { useSession } from '../../lib/session';
-import { Button, Card, Icon, Badge, EmptyState } from '@tsudev/ui';
+import { Button, Card, Icon, Badge, EmptyState } from '@tsumind/ui';
 import { WorkspaceLayout } from '../../components/WorkspaceLayout';
 import { formatDateTimeVN } from '../../../frontend-main/lib/format';
 import { useLoader } from '../../../frontend-main/lib/useLoader';

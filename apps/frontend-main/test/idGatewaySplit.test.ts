@@ -3,8 +3,8 @@
 import { existsSync, readFileSync } from 'fs';
 import { join } from 'path';
 
-// `@tsudev/ui` gốc kéo JSX của SiteHeader; ở đây chỉ cần ba URL của hệ.
-jest.mock('@tsudev/ui', () => jest.requireActual('../../../packages/ui/src/lib/siteUrls'));
+// `@tsumind/ui` gốc kéo JSX của SiteHeader; ở đây chỉ cần ba URL của hệ.
+jest.mock('@tsumind/ui', () => jest.requireActual('../../../packages/ui/src/lib/siteUrls'));
 
 /* eslint-disable @typescript-eslint/no-require-imports */
 const config = require('../next.config.js');

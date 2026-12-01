@@ -1,10 +1,10 @@
 {
-  "name": "@tsudev/ui",
+  "name": "@tsumind/ui",
   "version": "0.1.0",
   "private": true,
   "main": "src/index.tsx",
   "dependencies": {
-    "@tsudev/types": "*"
+    "@tsumind/types": "*"
   },
   "module": "src/index.tsx",
   "scripts": {

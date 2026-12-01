@@ -4,7 +4,7 @@
 export {}
 process.env.INTERNAL_API_TOKEN = 'token-tinh-cho-test-0123456789'
 const request = require('supertest')
-const { signEdge } = require('@tsudev/auth')
+const { signEdge } = require('@tsumind/auth')
 const { app } = require('../src/index')
 
 const KEY = 'khoa-bien-console-cho-test'

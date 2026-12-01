@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { ECOSYSTEM_APPS, ECO_GAMES, Icon } from '@tsudev/ui';
-import type { IconName } from '@tsudev/ui';
+import { ECOSYSTEM_APPS, ECO_GAMES, Icon } from '@tsumind/ui';
+import type { IconName } from '@tsumind/ui';
 import type { Post } from '../lib/types';
 
 /**

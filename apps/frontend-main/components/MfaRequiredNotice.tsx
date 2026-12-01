@@ -1,5 +1,5 @@
 import React from 'react';
-import { Card } from '@tsudev/ui';
+import { Card } from '@tsumind/ui';
 
 import { MFA_SETUP_PATH } from '../lib/mfa';
 

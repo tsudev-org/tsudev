@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
 import { signIn, useSession } from 'next-auth/react';
-import { Button, Input, MAIN_URL } from '@tsudev/ui';
+import { Button, Input, MAIN_URL } from '@tsumind/ui';
 
 import { AuthShell, Notice } from '../../../frontend-main/components/AuthShell';
 import { QrApproveCard, QrCodeShow } from '../../../frontend-main/components/QrApprove';

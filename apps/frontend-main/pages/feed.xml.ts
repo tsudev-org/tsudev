@@ -1,4 +1,4 @@
-import { MAIN_URL } from '@tsudev/ui';
+import { MAIN_URL } from '@tsumind/ui';
 import { api, orThrow } from '../lib/api';
 import type { GetServerSidePropsContext } from 'next';
 

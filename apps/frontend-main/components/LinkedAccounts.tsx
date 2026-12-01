@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { startOAuth } from '../lib/oauthBridge';
-import { Badge, Button } from '@tsudev/ui';
+import { Badge, Button } from '@tsumind/ui';
 
 import { formatDateVN } from '../lib/format';
 import { useLoader } from '../lib/useLoader';

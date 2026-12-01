@@ -1,6 +1,6 @@
 import React from 'react';
-import { Icon, ECOSYSTEM_APPS, ECO_GAMES, ECO_CATEGORY_LABEL } from '@tsudev/ui';
-import type { EcoCategory, IconName } from '@tsudev/ui';
+import { Icon, ECOSYSTEM_APPS, ECO_GAMES, ECO_CATEGORY_LABEL } from '@tsumind/ui';
+import type { EcoCategory, IconName } from '@tsumind/ui';
 import EcoIcon from './EcoIcon';
 
 /**

@@ -32,7 +32,7 @@ services:
   # khởi động được). Trước 05/11/2026 mỗi service có Dockerfile + package-lock.json
   # riêng từ commit đầu tiên: Dockerfile chạy `node src/index.js` (mã nay là .ts
   # biên dịch ra dist/) và `npm install` cô lập trong thư mục service (404 vì
-  # @tsudev/* không có trên registry), còn hai lock cũ đó sinh 18 cảnh báo
+  # @tsumind/* không có trên registry), còn hai lock cũ đó sinh 18 cảnh báo
   # Dependabot runtime cho một cây phụ thuộc không ai cài. Đã xoá cả hai.
   content-service:
     build:

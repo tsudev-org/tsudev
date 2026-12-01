@@ -9,7 +9,7 @@ process.env.RATE_LIMIT_IDENTITY_MAX = '1000'
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const request = require('supertest')
 // eslint-disable-next-line @typescript-eslint/no-var-requires
-const { prisma } = require('@tsudev/db')
+const { prisma } = require('@tsumind/db')
 
 const TOKEN = process.env.INTERNAL_API_TOKEN as string
 
@@ -69,7 +69,7 @@ test('khởi động lại (nạp lại module) KHÔNG trả lại lượt', asy
 })
 
 test('kho hỏng ⇒ cho qua (fail-open), không làm sập đường nhạy cảm', async () => {
-  const { createRateLimit } = await import('@tsudev/ratelimit')
+  const { createRateLimit } = await import('@tsumind/ratelimit')
   const mw = createRateLimit({
     name: 'thu-kho-hong',
     windowMs: 60_000,

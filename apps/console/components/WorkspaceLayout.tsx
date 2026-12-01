@@ -1,9 +1,9 @@
 import React, { useCallback, useRef, useSyncExternalStore } from 'react';
 import { useSession, signIn } from '../lib/session';
-import { MAIN_URL, Button, Icon, EmptyState } from '@tsudev/ui';
+import { MAIN_URL, Button, Icon, EmptyState } from '@tsumind/ui';
 import { Layout } from './Layout';
-import type { IconName } from '@tsudev/ui';
-import { hasAtLeastRole } from '@tsudev/types';
+import type { IconName } from '@tsumind/ui';
+import { hasAtLeastRole } from '@tsumind/types';
 import Seo from './Seo';
 
 /**

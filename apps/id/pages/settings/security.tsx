@@ -1,8 +1,8 @@
 import React, { useCallback, useState } from 'react';
 import { useSession, signOut } from 'next-auth/react';
 import { startRegistration } from '@simplewebauthn/browser';
-import { Badge, Button, Input, Layout, RecordFooter } from '@tsudev/ui';
-import type { PageMeta } from '@tsudev/types';
+import { Badge, Button, Input, Layout, RecordFooter } from '@tsumind/ui';
+import type { PageMeta } from '@tsumind/types';
 
 import { useUrlPaging, useUrlPagingSync } from '../../../frontend-main/lib/useUrlPaging';
 

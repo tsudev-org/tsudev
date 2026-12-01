@@ -19,7 +19,7 @@ import { usernameFromToken } from '../../../lib/identity';
 import { LINK_INTENT_COOKIE, verifyLinkIntent } from '../../../lib/linkIntent';
 import { XD_TICKET_COOKIE, readCookie } from '../../../lib/crossDevice';
 import type { JWT } from 'next-auth/jwt';
-import { CONSOLE_URL, ID_URL, MAIN_URL } from '@tsudev/ui';
+import { CONSOLE_URL, ID_URL, MAIN_URL } from '@tsumind/ui';
 
 /**
  * Xác thực do codebase tự quản lý.

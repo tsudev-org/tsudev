@@ -14,7 +14,7 @@
  *     (migration 20261106120000_an_ninh_phat_hanh, G8).
  */
 import type { Prisma, ProjectRelease } from '@prisma/client'
-import { prisma } from '@tsudev/db'
+import { prisma } from '@tsumind/db'
 import { store } from './objectStore'
 import * as releaseSigning from './releaseSigning'
 

@@ -13,10 +13,12 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+. "$ROOT/scripts/lib/bien-tsumind.sh"
+tsumind_bien_cu BACKUP_DIR
 RECIPIENTS="$ROOT/infrastructure/sao-luu/age-recipients.txt"
 PG_DUMP="${PG_DUMP:-/usr/lib/postgresql/18/bin/pg_dump}"
 PG_RESTORE="${PG_RESTORE:-/usr/lib/postgresql/18/bin/pg_restore}"
-OUT_DIR="${TSUDEV_BACKUP_DIR:-$HOME/tsudev-backups}"
+OUT_DIR="${TSUMIND_BACKUP_DIR:-$HOME/tsudev-backups}"
 
 need() { command -v "$1" >/dev/null 2>&1 || { echo "Thiếu $1 - $2" >&2; exit 2; }; }
 need age "cài: sudo apt install age (hoặc https://github.com/FiloSottile/age)"

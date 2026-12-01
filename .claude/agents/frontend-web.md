@@ -18,7 +18,7 @@ Bạn phụ trách `apps/frontend-main` (:3000) - app Next duy nhất của TsuD
   `pages/api/<domain>/[...path].js`. Cần endpoint mới ⇒ mở rộng proxy, đừng
   `fetch('http://localhost:4001/...')` từ component.
 - **Điều hướng trong site dùng href tương đối.** TsuDEV chỉ còn MỘT origin;
-  `MAIN_URL` của `@tsudev/ui` chỉ dành cho URL tuyệt đối thật sự cần (canonical,
+  `MAIN_URL` của `@tsumind/ui` chỉ dành cho URL tuyệt đối thật sự cần (canonical,
   OG, mã nhúng huy hiệu cho bên thứ ba).
 - **`apps/*/.env.local` được sinh tự động** bởi `scripts/write-env-local.js`.
   Sửa tay là vô ích, lần chạy dev sau ghi đè. Cần biến mới thì sửa `.env` gốc

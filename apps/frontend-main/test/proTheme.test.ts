@@ -6,7 +6,7 @@ import { PRO_OK_KEY, PRO_THEME_IDS, PRO_THEME_KEY } from '../../../packages/ui/s
  * Chủ đề giao diện Pro (Q2, PRO3 (c), .standards DESIGN_SYSTEM.md mục 1.3).
  *
  * Script chống nháy ở `_document.tsx` viết THẲNG khoá localStorage và danh sách id (nó được băm
- * cho CSP, không import được), nên phải khớp `@tsudev/ui` - lệch thì chủ đề mới không bao giờ áp
+ * cho CSP, không import được), nên phải khớp `@tsumind/ui` - lệch thì chủ đề mới không bao giờ áp
  * trước khi vẽ, hoặc id đã gỡ vẫn được đặt. Trang /pro phải liệt kê Q2 (danh sách quyền lợi CHỈ
  * gồm thứ đang chạy thật), và globals.css phải nạp pro-themes.css SAU products.css.
  */

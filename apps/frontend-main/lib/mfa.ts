@@ -3,7 +3,7 @@
  *
  * `requireAdmin` (content-service) và `requireOwner` (auth-service) trả 403
  * `{ error, code: 'MFA_REQUIRED' }` khi tài khoản ADMIN/OWNER chưa có TOTP đã
- * xác nhận. Hằng gốc sống ở `@tsudev/auth`, nhưng package đó kéo
+ * xác nhận. Hằng gốc sống ở `@tsumind/auth`, nhưng package đó kéo
  * Prisma nên KHÔNG nạp được trên Cloudflare Workers - vì thế khai lại ở đây
  * dưới dạng chuỗi. Đổi giá trị ở một bên mà quên bên kia thì giao diện quay về
  * thông báo "không có quyền" chung chung; `test/mfa.test.ts` đối chiếu hai nơi.
@@ -40,7 +40,7 @@ export class MfaRequiredError extends Error {
 /**
  * Mã lỗi "thao tác này cần xác thực lại" (step-up, G7). Backend trả 401
  * `{ error, code: 'STEP_UP_REQUIRED' }` khi thiếu/sai/hết hạn token step-up -
- * giao diện bắt mã này để mở hộp nhập TOTP. Hằng gốc ở `@tsudev/auth`;
+ * giao diện bắt mã này để mở hộp nhập TOTP. Hằng gốc ở `@tsumind/auth`;
  * `test/mfa.test.ts` đối chiếu hai nơi.
  */
 export const STEP_UP_REQUIRED = 'STEP_UP_REQUIRED';

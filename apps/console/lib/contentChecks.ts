@@ -1,5 +1,5 @@
 import { Lexer, type Token, type Tokens } from 'marked';
-import { viWordCount } from '@tsudev/search';
+import { viWordCount } from '@tsumind/search';
 import { extractHeadings } from '../../frontend-main/lib/md';
 import { readingMinutes } from './readingTime';
 

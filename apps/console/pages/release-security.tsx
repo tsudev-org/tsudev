@@ -1,10 +1,10 @@
 import React, { useCallback, useState } from 'react';
 import Seo from '../components/Seo';
 import { useSession, signIn } from '../lib/session';
-import { Card, Button, SectionHeading, Badge, Modal, Input, Stat } from '@tsudev/ui';
+import { Card, Button, SectionHeading, Badge, Modal, Input, Stat } from '@tsumind/ui';
 import { Layout } from '../components/Layout';
-import type { BadgeTone } from '@tsudev/ui';
-import type { PageMeta } from '@tsudev/types';
+import type { BadgeTone } from '@tsumind/ui';
+import type { PageMeta } from '@tsumind/types';
 
 import { useUrlPaging, useUrlPagingSync } from '../../frontend-main/lib/useUrlPaging';
 import { MfaRequiredNotice } from '../../frontend-main/components/MfaRequiredNotice';

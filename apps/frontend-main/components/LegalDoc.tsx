@@ -1,7 +1,7 @@
 import React from 'react';
 import Seo from './Seo';
 import PageHeader from './PageHeader';
-import { Layout, TableOfContents } from '@tsudev/ui';
+import { Layout, TableOfContents } from '@tsumind/ui';
 
 // Khung chung cho các trang văn bản dài (Điều khoản, Quyền riêng tư, Nội quy).
 // Mỗi mục có `id` để trích dẫn được bằng liên kết neo - văn bản pháp lý hay bị

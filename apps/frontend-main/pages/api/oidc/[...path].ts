@@ -1,6 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 
-import { MAIN_URL } from '@tsudev/ui';
+import { MAIN_URL } from '@tsumind/ui';
 
 import { IDENTITY, edgeHeaders } from '../../../lib/services';
 import { upstreamPath } from '../../../lib/identity';

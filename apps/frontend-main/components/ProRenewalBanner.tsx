@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { Button } from '@tsudev/ui';
+import { Button } from '@tsumind/ui';
 import { RENEWAL_TEXT, renewalNotice } from '../lib/proRenewal';
 import { payCall } from '../lib/pay';
 import type { PayStatus } from '../lib/pay';

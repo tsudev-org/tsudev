@@ -40,7 +40,7 @@ try {
  *  thư mục này có mặt lúc chạy; không có nó thì không kết luận được gì. */
 export function bundledMigrations(): string[] {
   const dir = path.join(
-    path.dirname(require.resolve('@tsudev/db/package.json')),
+    path.dirname(require.resolve('@tsumind/db/package.json')),
     'prisma',
     'migrations'
   )

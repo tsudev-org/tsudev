@@ -1,5 +1,5 @@
 import React from 'react';
-import { Modal } from '@tsudev/ui';
+import { Modal } from '@tsumind/ui';
 
 /**
  * Bảng phím tắt (ED-14) - mở bằng `?` (khi không gõ trong ô chữ), Ctrl+/ ở bất

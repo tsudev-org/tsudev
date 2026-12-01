@@ -78,7 +78,7 @@ Cổng bận: `fuser -k 8080/tcp 3000/tcp 4001/tcp 4002/tcp 4004/tcp`.
 ## PostgreSQL user-space
 
 `npm run db:up` chạy `scripts/start-db.sh`: khởi tạo cluster tại
-`~/.tsudev/pgdata` (đổi bằng `TSUDEV_PGDATA`), cổng 5433 (`TSUDEV_PGPORT`), tạo
+`~/.tsudev/pgdata` (đổi bằng `TSUMIND_PGDATA`), cổng 5433 (`TSUMIND_PGPORT`), tạo
 user/DB `tsudev`. Lệnh idempotent - chạy lại bao nhiêu lần cũng được.
 
 ```bash
@@ -93,11 +93,11 @@ Không cài Postgres hệ thống: script tự dò binary trong
 ## MinIO user-space
 
 `npm run minio:up` chạy `scripts/start-minio.sh`: bật MinIO tại
-`~/.tsudev/minio-data` (đổi bằng `TSUDEV_MINIO_DATA`), cổng lấy từ
+`~/.tsudev/minio-data` (đổi bằng `TSUMIND_MINIO_DATA`), cổng lấy từ
 `config/topology.json`, rồi tạo bucket `tsudev` nếu chưa có. Idempotent như
 `db:up`.
 
-Binary nằm ở `~/.tsudev/bin/minio` (đổi bằng `TSUDEV_MINIO_BIN`), **không** cài
+Binary nằm ở `~/.tsudev/bin/minio` (đổi bằng `TSUMIND_MINIO_BIN`), **không** cài
 qua npm và **không** commit vào repo. Máy mới thì tải về:
 
 ```bash
@@ -146,7 +146,7 @@ Trang điều hành (CP3) ở `http://console.tsudev.localhost:8080` - đăng nh
 phiên dùng chung miền. Console ký khẳng định bằng `INTERNAL_IDENTITY_SECRET_CONSOLE` (giá trị dev trong
 `.env.example`); thiếu biến này thì mọi lời gọi điều hành ở console lỗi.
 
-Gọi API trực tiếp (không qua trình duyệt) thì tự ký một khẳng định danh tính bằng `@tsudev/identity-token` - xem
+Gọi API trực tiếp (không qua trình duyệt) thì tự ký một khẳng định danh tính bằng `@tsumind/identity-token` - xem
 [auth.md](auth.md).
 
 ## Biến môi trường

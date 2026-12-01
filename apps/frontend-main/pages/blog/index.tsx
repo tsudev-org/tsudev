@@ -2,7 +2,7 @@ import React from 'react';
 import { formatDateVN } from '../../lib/format';
 import { useRecoverBuildPlaceholder } from '../../lib/useRecoverBuildPlaceholder';
 import Seo from '../../components/Seo';
-import { Layout, Card, Badge, Avatar, Button, Icon, EmptyState } from '@tsudev/ui';
+import { Layout, Card, Badge, Avatar, Button, Icon, EmptyState } from '@tsumind/ui';
 import PageHeader from '../../components/PageHeader';
 import { api } from '../../lib/api';
 import type { Post } from '../../lib/types';

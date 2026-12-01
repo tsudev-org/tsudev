@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
-import { usePageSize } from '@tsudev/ui';
+import { usePageSize } from '@tsumind/ui';
 import {
   DEFAULT_PAGE_SIZE,
   normalizePage,
   normalizePageSize,
   type PageMeta,
   type PageSize,
-} from '@tsudev/types';
+} from '@tsumind/types';
 
 /**
  * Trạng thái phân trang của MỘT vùng bản ghi, có neo vào URL - DATA_TABLE.md

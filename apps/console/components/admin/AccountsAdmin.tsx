@@ -1,10 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
-import { Card, Button, Badge, SectionHeading, RecordFooter, Modal, Input } from '@tsudev/ui';
-import type { BadgeTone } from '@tsudev/ui';
+import { Card, Button, Badge, SectionHeading, RecordFooter, Modal, Input } from '@tsumind/ui';
+import type { BadgeTone } from '@tsumind/ui';
 import { formatDateTimeVN } from '../../../frontend-main/lib/format';
-import { emailGraceRemainingMs } from '@tsudev/types';
-import type { PageMeta } from '@tsudev/types';
+import { emailGraceRemainingMs } from '@tsumind/types';
+import type { PageMeta } from '@tsumind/types';
 
 import { useUrlPaging, useUrlPagingSync } from '../../../frontend-main/lib/useUrlPaging';
 import { EmailAliases } from '../EmailAliases';

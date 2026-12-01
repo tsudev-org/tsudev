@@ -1,6 +1,6 @@
 import React from 'react';
 import type { NextPageContext } from 'next';
-import { Layout, EmptyState } from '@tsudev/ui';
+import { Layout, EmptyState } from '@tsumind/ui';
 import Seo from '../components/Seo';
 import { resolveErrorStatus } from '../lib/isr';
 

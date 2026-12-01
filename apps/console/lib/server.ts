@@ -13,7 +13,7 @@ import {
   ZONE_SECRET_ENV,
   readSecret,
   signIdentity,
-} from '@tsudev/identity-token';
+} from '@tsumind/identity-token';
 
 import { roleFromToken, usernameFromToken } from '../../frontend-main/lib/identity';
 

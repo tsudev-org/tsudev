@@ -16,7 +16,7 @@ export {}
 
 const request = require('supertest')
 const crypto = require('crypto')
-const { prisma } = require('@tsudev/db')
+const { prisma } = require('@tsumind/db')
 const oidc = require('../src/oidc')
 const ent = require('../src/entitlements')
 const { app } = require('../src/index')
