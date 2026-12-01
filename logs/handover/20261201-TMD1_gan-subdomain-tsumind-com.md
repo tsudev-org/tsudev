@@ -75,19 +75,27 @@ Lưu ý riêng:
   (wrangler deploy đồng bộ đè custom domain: domain không khai bị gỡ - phiên điều phối đã thử). PR #436; deploy Worker `tsudev`
   bằng `scripts/deploy-frontend.js` (cấu hình `~/.config/wrangler-tsudev`, có bước kiểm tài khoản).
 
-| Host              | `curl -sI`         | Ghi chú                                                                   |
-| ----------------- | ------------------ | ------------------------------------------------------------------------- |
-| `tsumind.com`     | 200                | `X-Robots-Tag: noindex, nofollow` (host lạ với `NEXTAUTH_URL`), HSTS, CSP |
-| `www.tsumind.com` | 200                | như trên (chưa gộp về apex - B9)                                          |
-| `tsudev.com`      | 200                | không đổi                                                                 |
-| `www.tsudev.com`  | 308 → `tsudev.com` | không đổi                                                                 |
+| Host                  | `curl -sI`                      | Ghi chú                                                                   |
+| --------------------- | ------------------------------- | ------------------------------------------------------------------------- |
+| `tsumind.com`         | 200                             | `X-Robots-Tag: noindex, nofollow` (host lạ với `NEXTAUTH_URL`), HSTS, CSP |
+| `www.tsumind.com`     | 308 → `tsumind.com`             | #437 (giữ path + query, như `www.tsudev.com`)                             |
+| `console.tsumind.com` | 302 → Access `purple-cake-8f2a` | sau Access; `/`, `/api/me`, `/admin` đều 302 (deploy 180decc2, #438)      |
+| `tsudev.com`          | 200                             | không đổi                                                                 |
+| `www.tsudev.com`      | 308 → `tsudev.com`              | không đổi                                                                 |
 
 Chứng chỉ: CN `tsumind.com`, SAN `*.tsumind.com`, `tsumind.com`.
 
 - `id.tsumind.com`: CHƯA - làm cùng TM5 (Turnstile hostname 👤, rpID/Related Origin Requests passkey, OAuth redirect, cookie).
-- `console.tsumind.com`: CHƯA - chờ phiên điều phối báo đã thêm vào ứng dụng Access.
+- `console.tsumind.com`: XONG 01/12 (`apps/console/wrangler.jsonc` khai đủ hai tên, #438).
 - B9: chưa bật - đổi `NEXTAUTH_URL`/canonical làm cookie phiên + callback OAuth đổi theo, nên đi cùng TM5 (`docs/PLAN.md` TM7b).
 - Danh sách miễn trừ 301 (repo này): đường app đã cài gọi vào `tsudev.com` - TOÀN BỘ `/api/*` (`v1`, `pro`, `rp`, `versions`, `releases`,
   `oidc` - app đã cài gọi API, Pro JWS, chứng thực app; POST không theo 301 an toàn), `/.well-known/*`, `/install.sh`, `/install.ps1` (+ `.sha256`), `/oidc` issuer cũ; `files.tsudev.com/phien-ban.json` (tsufiles).
   Ghi chi tiết ở phiếu TM56 mục TM10.
-- Trạng thái: MỞ một phần (id + console + B9 còn lại).
+- Trạng thái: MỞ một phần (`id.tsumind.com` + B9 còn lại, đi cùng TM5).
+
+## Ghi chú phiên điều phối (01/12/2026, TMD1)
+
+- `tsumind.com`, `www.tsumind.com` (308 → apex) đã gắn bởi phiên tsudev-6d (PR tsumind#436, #437) - ĐẠT.
+- Access: ĐÃ thêm `console.tsumind.com` vào ứng dụng Access "TsuDEV console" (cùng policy/IdP/cookie, đối chiếu trước-sau không đổi gì khác). `console.tsumind.com` gắn được.
+- `mta-sts.tsumind.com`: phiên điều phối đã dựng Worker riêng `tsumind-mta-sts` (repo tsumind-infra `workers/mta-sts`), testing.
+- **Đã thử thực tế (Worker tạm, wrangler 4.160):** config CÓ `routes` ⇒ `wrangler deploy` ĐỒNG BỘ ĐÈ custom domain: host nào không khai trong `routes` bị GỠ. Khai ĐỦ host cũ + host mới trong cùng một lần deploy; đừng gắn qua API/dashboard rồi deploy từ config thiếu (AKB `tsumind-infra#LES-20261201-0910-9f92`).

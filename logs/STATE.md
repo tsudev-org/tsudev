@@ -11,7 +11,7 @@
 >    `legacyDomains`). Đi CÙNG TM5 (`id.tsumind.com`, cookie domain, issuer): 👤 thêm callback OAuth GitHub/Google cho
 >    `tsumind.com`, hostname Turnstile `id.tsumind.com`. `routes` của wrangler PHẢI khai đủ host cũ + mới (deploy gỡ domain
 >    không khai - phiên điều phối đã thử). Miễn trừ 301 (TM10): `files.tsudev.com/phien-ban.json` giữ 200 (phiếu TM56).
-> 2. `console.tsumind.com`: CHỈ gắn sau khi phiên điều phối (`projects-40`) báo đã thêm hostname vào Access (phiếu TMD1).
+> 2. XONG: `www.tsumind.com` 308 (#437), `console.tsumind.com` sau Access = 302 (#438). Còn `id.tsumind.com` (TM5, mục 1).
 > 3. TM7XR: đồng bộ bộ quy ước `v10.10.0` khi có tag (check-naming hết fail-open, kiểm mẫu BRE của `allowlist-legacy.txt`).
 > 4. Postgres dev 5433 "control file corrupt" (ISS-20261201-0050-8ae8) - `npm run dev:full` nếu chấp nhận mất dữ liệu dev.
 >    Phiếu XK1/XK2 còn MỞ; CP4b vẫn chờ (khối 🔔 dưới). PR của agent tự merge theo phiếu AM1 khi mọi check xanh.
