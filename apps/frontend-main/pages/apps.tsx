@@ -20,7 +20,7 @@ import EcoGameCard from '../components/EcoGameCard';
 import InstallTray from '../components/InstallTray';
 
 /**
- * Danh sách ứng dụng của hệ sinh thái TsuDEV - học theo winstall.app:
+ * Danh sách ứng dụng của hệ sinh thái TsuMIND - học theo winstall.app:
  *   - tìm nhanh (bỏ dấu tiếng Việt, khớp tên + mô tả) và lọc theo nền tảng/nhóm;
  *   - chọn NHIỀU app/game (ô tròn hoặc bấm vùng trống của thẻ) rồi lấy MỘT lệnh cài
  *     gộp cho từng hệ điều hành (InstallTray) - winget không bao giờ chung dòng với apt/brew;
@@ -129,7 +129,7 @@ export default function AppsPage() {
       <Seo
         title="Danh sách ứng dụng"
         path="/apps"
-        description="Mọi ứng dụng và trò chơi của hệ sinh thái TsuDEV ở một chỗ: tìm, lọc theo nền tảng, mở website sản phẩm, tải bản mới nhất hoặc cài nhiều app một lượt bằng một lệnh cho Windows, macOS hay Linux."
+        description="Mọi ứng dụng và trò chơi của hệ sinh thái TsuMIND ở một chỗ: tìm, lọc theo nền tảng, mở website sản phẩm, tải bản mới nhất hoặc cài nhiều app một lượt bằng một lệnh cho Windows, macOS hay Linux."
       />
       <PageHeader
         title={
@@ -279,7 +279,7 @@ export default function AppsPage() {
           </h2>
           <p className="mt-1.5 max-w-2xl text-sm text-fg-secondary">
             Mọi gói dựng từ đúng tệp đã phát hành trên GitHub, kèm SHA-256; trình quản lý gói tự
-            kiểm trước khi cài. Thêm nguồn TsuDEV một lần, sau đó cài và cập nhật như mọi phần mềm
+            kiểm trước khi cài. Thêm nguồn TsuMIND một lần, sau đó cài và cập nhật như mọi phần mềm
             khác.
           </p>
           {/* Lệnh cài một dòng (PACKAGING.md mục 6): script chỉ chuyển sang trình quản lý gói,

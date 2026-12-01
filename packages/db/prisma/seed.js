@@ -35,7 +35,7 @@ async function main() {
       displayName: 'Nguyễn Trang Tình Sử',
       role: 'OWNER',
       emailVerifiedAt: new Date(),
-      bio: 'Founder của TsuDEV - Decoding the Future, One Commit at a Time.',
+      bio: 'Founder của TsuMIND - Decoding the Future, One Commit at a Time.',
     },
   })
   await prisma.user.upsert({
@@ -63,7 +63,7 @@ async function main() {
   const posts = [
     {
       slug: 'welcome-to-tsudev',
-      title: 'Chào mừng đến với TsuDEV',
+      title: 'Chào mừng đến với TsuMIND',
       excerpt: 'Nơi phát hành ứng dụng tự phát triển, kèm tài liệu cài đặt và blog kỹ thuật.',
       tags: ['thông báo', 'giới thiệu'],
       contentMd:
@@ -109,7 +109,7 @@ async function main() {
       category: 'reference',
       position: 2,
       contentMd:
-        '## Endpoint công khai\n\nĐường công khai duy nhất của TsuDEV cho bên thứ ba là khoá ký bản phát hành:\n\n- `GET /.well-known/tsudev-release-jwks.json` - khoá công khai Ed25519, dùng để tự xác minh chữ ký của tệp cài đặt mà không cần tin máy chủ TsuDEV\n\nCác đường dẫn nội dung (`/api/posts`, `/api/docs`, `/api/projects`) **không** mở ra ngoài: chúng chỉ phục vụ lớp render của chính site và nằm sau cổng chặn `INTERNAL_API_TOKEN`.',
+        '## Endpoint công khai\n\nĐường công khai duy nhất của TsuMIND cho bên thứ ba là khoá ký bản phát hành:\n\n- `GET /.well-known/tsudev-release-jwks.json` - khoá công khai Ed25519, dùng để tự xác minh chữ ký của tệp cài đặt mà không cần tin máy chủ TsuMIND\n\nCác đường dẫn nội dung (`/api/posts`, `/api/docs`, `/api/projects`) **không** mở ra ngoài: chúng chỉ phục vụ lớp render của chính site và nằm sau cổng chặn `INTERNAL_API_TOKEN`.',
     },
   ]
   for (const d of docs) {
@@ -122,7 +122,7 @@ async function main() {
   const projects = [
     {
       slug: 'tsudev-platform',
-      name: 'TsuDEV Platform',
+      name: 'TsuMIND Platform',
       summary:
         'Nền tảng web monorepo: phát hành ứng dụng, blog, tài liệu, đăng nhập và object storage.',
       descriptionMd:
@@ -139,11 +139,11 @@ async function main() {
     },
     {
       slug: 'tsudev-trust-crypto',
-      name: 'Ký bản phát hành TsuDEV',
+      name: 'Ký bản phát hành TsuMIND',
       summary:
         'Thư viện ký Ed25519 viết bằng Rust biên dịch sang WASM - ký checksum của mọi tệp cài đặt phát hành trên tsudev.com.',
       descriptionMd:
-        '## Ký bản phát hành\n\nDự án cá nhân không có chứng chỉ ký mã thương mại. Mỗi bản phát hành trên tsudev.com vì thế kèm SHA-256 và một chữ ký Ed25519 xác minh được độc lập qua JWKS công khai - không cần tin máy chủ TsuDEV.\n',
+        '## Ký bản phát hành\n\nDự án cá nhân không có chứng chỉ ký mã thương mại. Mỗi bản phát hành trên tsudev.com vì thế kèm SHA-256 và một chữ ký Ed25519 xác minh được độc lập qua JWKS công khai - không cần tin máy chủ TsuMIND.\n',
       kind: 'LIBRARY',
       status: 'BETA',
       version: '0.1.0',

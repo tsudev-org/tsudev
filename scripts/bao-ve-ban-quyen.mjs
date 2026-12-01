@@ -12,7 +12,7 @@
  * Chạy trong workflow `pull_request_target`: mã cổng lấy từ nhánh GỐC (main), KHÔNG checkout mã
  * của PR, chỉ ĐỌC dữ liệu PR qua API - PR không thể sửa chính cổng để tự cho qua.
  *
- *   GITHUB_TOKEN=... GITHUB_REPOSITORY=tsudev-org/tsudev PR_NUMBER=123 node scripts/bao-ve-ban-quyen.mjs
+ *   GITHUB_TOKEN=... GITHUB_REPOSITORY=tsumind-org/tsumind PR_NUMBER=123 node scripts/bao-ve-ban-quyen.mjs
  */
 import fs from 'node:fs';
 import path from 'node:path';

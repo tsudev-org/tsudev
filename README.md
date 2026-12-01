@@ -1,19 +1,19 @@
-<img src="apps/frontend-main/public/brand/logo-tsudev-256.png" alt="Logo TsuDEV" width="128" />
+<img src="apps/frontend-main/public/brand/tsumind-lockup-160h.png" alt="Logo TsuMIND" height="80" />
 
-# TsuDEV
+# TsuMIND
 
 [![CI](https://github.com/tsumind-org/tsumind/actions/workflows/ci.yml/badge.svg)](https://github.com/tsumind-org/tsumind/actions/workflows/ci.yml)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16731/badge)](https://www.bestpractices.dev/projects/16731)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/tsumind-org/tsumind/badge)](https://scorecard.dev/viewer/?uri=github.com/tsumind-org/tsumind)
 
-Website cá nhân của TsuDEV để **phát hành file cài đặt của các app tự phát
+Website cá nhân của TsuMIND để **phát hành file cài đặt của các app tự phát
 triển**: mỗi bản có SHA-256 do máy chủ tính và chữ ký Ed25519 người tải tự kiểm
 được. Kèm **dự án & bản quyền** (giấy phép, trạng thái đăng ký quyền tác giả),
 blog, kho tài liệu và **xác thực**.
 
-Một sản phẩm của [TsuDEV](https://tsudev.com).
+Một sản phẩm của [TsuMIND](https://tsudev.com).
 
-Miễn phí, mã nguồn mở (Apache-2.0); TsuDEV Pro là tuỳ chọn để ủng hộ tác giả
+Miễn phí, mã nguồn mở (Apache-2.0); TsuMIND Pro là tuỳ chọn để ủng hộ tác giả
 ([tsudev.com/pro](https://tsudev.com/pro)).
 
 **Hạng sản phẩm: A - Web có tài khoản** (`.standards/docs/AUTH_AND_ACCOUNT.md`
@@ -138,5 +138,5 @@ Commit theo [Conventional Commits](https://www.conventionalcommits.org/).
 ## Giấy phép và nhãn hiệu
 
 Mã nguồn: [Apache License 2.0](LICENSE) - bản sao và bản sửa đổi phải giữ nguyên [`NOTICE`](NOTICE) và mọi thông báo
-bản quyền. Tên **TsuDEV**, logo và tên sản phẩm là nhãn hiệu, không nằm trong giấy phép:
-[`TRADEMARKS.md`](TRADEMARKS.md). Copyright 2026 TsuDEV.
+bản quyền. Tên **TsuMIND** (tên cũ **TsuDEV**), logo và tên sản phẩm là nhãn hiệu, không nằm trong giấy phép:
+[`TRADEMARKS.md`](TRADEMARKS.md). Copyright 2026 TsuMIND (trước 30/11/2026: TsuDEV).

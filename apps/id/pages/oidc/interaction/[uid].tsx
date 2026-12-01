@@ -7,7 +7,7 @@ import { IDENTITY, internalHeaders } from '../../../../frontend-main/lib/service
 import { readSessionToken } from '../../../../frontend-main/lib/sessionCookie';
 
 /**
- * Trang đồng ý "Đăng nhập bằng tài khoản TsuDEV" (P4, D1) - ở cổng `id.` từ CP4 (ADR-0005 mục 2). Issuer vẫn là
+ * Trang đồng ý "Đăng nhập bằng tài khoản TsuMIND" (P4, D1) - ở cổng `id.` từ CP4 (ADR-0005 mục 2). Issuer vẫn là
  * `https://tsudev.com/oidc`; provider chuyển trình duyệt tới đây (`interactions.url`).
  *
  * - Tóm tắt (tên client, scope, gợi ý lối đăng nhập) đọc THEO UID - cookie `_interaction` ở host tsudev.com không
@@ -21,7 +21,7 @@ type Props =
   | { ok: false; uid: string };
 
 const SCOPE_TEXT: Record<string, string> = {
-  openid: 'Biết bạn là ai (mã tài khoản TsuDEV)',
+  openid: 'Biết bạn là ai (mã tài khoản TsuMIND)',
   profile: 'Tên hiển thị, tên đăng nhập, ảnh đại diện',
   email: 'Địa chỉ email và trạng thái xác minh',
   offline_access: 'Giữ đăng nhập khi bạn không mở trang (tối đa 30 ngày)',
@@ -91,7 +91,7 @@ export default function OidcConsent(props: Props) {
 
   const action = `${MAIN_URL}/oidc/interaction/${encodeURIComponent(props.uid)}/confirm`;
   return (
-    <AuthShell noindex title={`${props.clientName} muốn dùng tài khoản TsuDEV của bạn`}>
+    <AuthShell noindex title={`${props.clientName} muốn dùng tài khoản TsuMIND của bạn`}>
       {props.err && <Notice kind="error">{props.err}</Notice>}
       <p className="text-sm text-fg-secondary">Ứng dụng sẽ được biết:</p>
       <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-fg">

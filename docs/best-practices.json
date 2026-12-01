@@ -1,6 +1,6 @@
 {
   "fields": {
-    "name": "TsuDEV",
+    "name": "TsuMIND",
     "homepage_url": "https://tsudev.com"
   },
   "criteria": {
@@ -22,7 +22,7 @@
     ],
     "floss_license": [
       "Met",
-      "Apache License 2.0: https://github.com/tsudev-org/tsudev/blob/main/LICENSE"
+      "Apache License 2.0: https://github.com/tsumind-org/tsumind/blob/main/LICENSE"
     ],
     "floss_license_osi": [
       "Met",
@@ -30,7 +30,7 @@
     ],
     "license_location": [
       "Met",
-      "The license is in the standard location LICENSE at the repository root: https://github.com/tsudev-org/tsudev/blob/main/LICENSE"
+      "The license is in the standard location LICENSE at the repository root: https://github.com/tsumind-org/tsumind/blob/main/LICENSE"
     ],
     "documentation_basics": [
       "Met",

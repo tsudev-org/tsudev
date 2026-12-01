@@ -5,7 +5,7 @@
  *   - `visibility` (phiếu 20261125-ECO2, tsudev-standards PRODUCT_POLICY 3.7.7) - nguồn DUY NHẤT của nhãn
  *     OPEN (repo `public`) / PRIVATE. Repo không đọc được (404/403 - private mà token không có quyền) ghi
  *     `private`: không bao giờ đoán OPEN;
- *   - số CONTRIBUTORS (phiếu 20261125-ECO1, phase ECO1-a) - dòng "Author: TsuDEV + N Contributors". Repo
+ *   - số CONTRIBUTORS (phiếu 20261125-ECO1, phase ECO1-a) - dòng "Author: TsuMIND + N Contributors". Repo
  *     không public thì KHÔNG đếm (không lộ gì từ repo private) - ghi 0.
  *
  *   npm run eco:contributors              # tải + ghi bản chụp (in danh sách login để người duyệt PR đối chiếu)
@@ -18,9 +18,9 @@
  * Danh sách repo đọc từ trường `repo: '<owner>/<name>'` trong `packages/ui/src/lib/ecosystem.ts` - KHÔNG khai
  * lại ở đây (test `ecosystem.test.ts` canh mọi `repo` đều có số trong JSON và ngược lại).
  *
- * Lọc (chỉ đếm NGƯỜI ĐÓNG GÓP KHÁC chủ dự án - chủ dự án đã nằm trong chữ "TsuDEV"):
+ * Lọc (chỉ đếm NGƯỜI ĐÓNG GÓP KHÁC chủ dự án - chủ dự án đã nằm trong chữ "TsuMIND"):
  *   - bot: `type === 'Bot'` hoặc login đuôi `[bot]`;
- *   - tài khoản của chủ dự án (TsuDEV): OWNER_LOGINS;
+ *   - tài khoản của chủ dự án (TsuMIND): OWNER_LOGINS;
  *   - tài khoản tự động/AI không phải người: AUTOMATION_LOGINS.
  * Có `GITHUB_TOKEN` thì dùng (CI); không có vẫn chạy (60 lượt/giờ là đủ cho ~10 repo).
  */
@@ -32,7 +32,7 @@ const ROOT = path.join(__dirname, '..');
 const ECOSYSTEM = path.join(ROOT, 'packages', 'ui', 'src', 'lib', 'ecosystem.ts');
 const OUT = path.join(ROOT, 'packages', 'ui', 'src', 'lib', 'contributors.json');
 
-/** Tài khoản GitHub của chủ dự án - hiện chung một chữ "TsuDEV", không tính là contributor. */
+/** Tài khoản GitHub của chủ dự án - hiện chung một chữ "TsuMIND", không tính là contributor. */
 const OWNER_LOGINS = ['nguyentrangtinhsu', 'tsudev-tsudev', 'b4djl1h'];
 /** Tài khoản tự động không phải người (GitHub không gắn `type: Bot` cho chúng). */
 const AUTOMATION_LOGINS = [

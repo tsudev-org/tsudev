@@ -25,7 +25,7 @@ import EcoRibbon, { ribbonSrLabel } from './EcoRibbon';
  *
  * Nhãn OPEN / PRIVATE là DẢI CHÉO GÓC trên phải (`EcoRibbon`, phiếu ECO1-a + ECO2): theo `visibility` của
  * repo GitHub trong bản chụp `contributors.json` (không gọi GitHub lúc chạy). Dưới tên app là dòng "Author:
- * TsuDEV + N Contributors" (PRIVATE luôn 0). Thẻ PRIVATE không có nút GitHub/Releases trỏ repo nguồn -
+ * TsuMIND + N Contributors" (PRIVATE luôn 0). Thẻ PRIVATE không có nút GitHub/Releases trỏ repo nguồn -
  * `withGithub()` ở ecosystem.ts đã bỏ liên kết đó, test ecosystem.test.ts canh.
  */
 type Props = {

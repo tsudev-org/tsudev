@@ -1,7 +1,7 @@
 {
-  "name": "TsuDEV - Hệ sinh thái phần mềm",
-  "short_name": "TsuDEV",
-  "description": "Tìm, tải và cài ứng dụng của hệ sinh thái tsudev bằng một lệnh: winget, Scoop, Homebrew, APT, DNF.",
+  "name": "TsuMIND - Hệ sinh thái phần mềm",
+  "short_name": "TsuMIND",
+  "description": "Tìm, tải và cài ứng dụng của hệ sinh thái TsuMIND bằng một lệnh: winget, Scoop, Homebrew, APT, DNF.",
   "start_url": "/",
   "display": "standalone",
   "theme_color": "#0a0a0a",

@@ -62,7 +62,7 @@ else
   TEAM_DOMAIN="$TEAM.cloudflareaccess.com"
   echo "  chưa có ($(echo "$ORG" | err)) - sẽ tạo $TEAM_DOMAIN"
   if [ $APPLY = 1 ]; then
-    R=$(cf POST /organizations "{\"name\":\"TsuDEV\",\"auth_domain\":\"$TEAM_DOMAIN\",\"session_duration\":\"24h\"}")
+    R=$(cf POST /organizations "{\"name\":\"TsuMIND\",\"auth_domain\":\"$TEAM_DOMAIN\",\"session_duration\":\"24h\"}")
     echo "$R" | ok || { echo "  LỖI tạo tổ chức: $(echo "$R" | err)"; echo "  ⇒ chọn gói Free + team name trên dash.cloudflare.com → Zero Trust, rồi chạy lại." >&2; exit 1; }
   fi
 fi
@@ -84,7 +84,7 @@ BODY=$(python3 - "$DOMAIN" "$OTP" <<'EOF'
 import json, sys
 dom, otp = sys.argv[1], sys.argv[2]
 print(json.dumps({
-  "name": "TsuDEV console", "domain": dom, "type": "self_hosted", "session_duration": "24h",
+  "name": "TsuMIND console", "domain": dom, "type": "self_hosted", "session_duration": "24h",
   "allowed_idps": [otp] if otp else [], "auto_redirect_to_identity": bool(otp),
   "app_launcher_visible": False, "http_only_cookie_attribute": True,
   "same_site_cookie_attribute": "lax", "enable_binding_cookie": True,

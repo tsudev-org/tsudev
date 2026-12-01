@@ -143,14 +143,14 @@ export const SiteFooter = () => {
         {/* Di động: lưới 2 cột cho các cột liên kết (trước 13/11/2026 là MỘT cột, chân
             trang dài hơn cả nội dung trang đăng nhập); khối giới thiệu chiếm trọn hàng. */}
         <div className="col-span-2 sm:col-span-3 lg:col-span-1">
-          <Logo size={72} />
+          <Logo size={56} />
           {/*
             Câu mô tả hệ sinh thái do chủ dự án chốt 25/11/2026 - nay là BẢN MÔ TẢ CHUẨN, chép
             nguyên văn từ `.standards/docs/ECOSYSTEM_IDENTITY.md` mục 1 (v6.0.0). Đổi câu này thì đổi
             ở repo quy ước trung tâm trước, đừng sửa tại chỗ.
           */}
           <p className="mt-3 text-sm text-fg-muted max-w-xs leading-relaxed">
-            <strong className="font-semibold text-fg-secondary">TsuDEV</strong> là hệ sinh thái ứng
+            <strong className="font-semibold text-fg-secondary">TsuMIND</strong> là hệ sinh thái ứng
             dụng, tiện ích và công cụ số đa nền tảng.
           </p>
         </div>
@@ -167,7 +167,7 @@ export const SiteFooter = () => {
             trafficmonitor.tsudev.com. Trước 13/11/2026 khổ di động xếp cột ngược nên bộ chọn
             nằm TRÊN dòng bản quyền và giãn hết bề ngang. */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
-          <span className="text-sm text-fg-muted">© TsuDEV</span>
+          <span className="text-sm text-fg-muted">© TsuMIND</span>
           <ThemeToggle />
         </div>
         {/* Thông tin chủ sở hữu ở MỌI trang - hồ sơ thông báo website TMĐT với Bộ Công

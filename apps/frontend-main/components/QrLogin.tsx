@@ -121,8 +121,8 @@ export function QrLogin({ callbackUrl }: { callbackUrl: string }) {
             )}
           </div>
           <p className="text-sm text-fg-muted">
-            Trên điện thoại <strong>đã đăng nhập</strong> TsuDEV, mở camera hoặc app TsuDEV và quét
-            mã này.
+            Trên điện thoại <strong>đã đăng nhập</strong> TsuMIND, mở camera hoặc app TsuMIND và
+            quét mã này.
           </p>
         </>
       )}

@@ -311,9 +311,9 @@ describe('Author/Contributors trên thẻ app (ECO1-a)', () => {
   });
 
   it('dòng tác giả: không contributor / số ít / số nhiều', () => {
-    expect(ecoAuthorLine({ contributors: 0 })).toBe('Author: TsuDEV');
-    expect(ecoAuthorLine({})).toBe('Author: TsuDEV');
-    expect(ecoAuthorLine({ contributors: 1 })).toBe('Author: TsuDEV + 1 Contributor');
-    expect(ecoAuthorLine({ contributors: 3 })).toBe('Author: TsuDEV + 3 Contributors');
+    expect(ecoAuthorLine({ contributors: 0 })).toBe('Author: TsuMIND');
+    expect(ecoAuthorLine({})).toBe('Author: TsuMIND');
+    expect(ecoAuthorLine({ contributors: 1 })).toBe('Author: TsuMIND + 1 Contributor');
+    expect(ecoAuthorLine({ contributors: 3 })).toBe('Author: TsuMIND + 3 Contributors');
   });
 });

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Cài ứng dụng tsudev bằng một lệnh (Linux, macOS).
+# Cài ứng dụng TsuMIND bằng một lệnh (Linux, macOS).
 #
 #   curl -fsSL https://tsudev.com/install.sh | sh -s -- <tên-gói> [tên-gói ...]
 #   curl -fsSL https://tsudev.com/install.sh | sh -s -- --list
@@ -14,13 +14,13 @@
 #   3. gọi trình quản lý gói cài gói - apt/dnf/brew tự kiểm chữ ký và mã băm của gói.
 # Không có trình quản lý gói phù hợp thì dừng và chỉ đường tải tay, không tự tải tệp chạy.
 #
-# Mã nguồn: https://github.com/tsudev-org/tsudev/blob/main/apps/frontend-main/public/install.sh
+# Mã nguồn: https://github.com/tsumind-org/tsumind/blob/main/apps/frontend-main/public/install.sh
 set -eu
 
 PKG_BASE="https://pkg.tsudev.com"
 CATALOG_PKG="$PKG_BASE/catalog.json"
-CATALOG_BREW="https://raw.githubusercontent.com/tsudev-org/homebrew-tap/main/catalog.json"
-# Khoá ký kho APT/RPM. Đổi khoá ⇒ đổi cả hai băm này qua PR (khớp keys/ của tsudev-org/linux-packages).
+CATALOG_BREW="https://raw.githubusercontent.com/tsumind-org/homebrew-tap/main/catalog.json"
+# Khoá ký kho APT/RPM. Đổi khoá ⇒ đổi cả hai băm này qua PR (khớp keys/ của tsumind-org/linux-packages).
 FINGERPRINT="3883 10F4 7FA8 224D 76C0  A9C7 9745 B6AF 3EA3 3C74"
 PIN_GPG_SHA256="feacfdd558aa202e589f367649d461b15ec55603c0b79b90e1bbfe96faefdceb"
 PIN_ASC_SHA256="ad6040e27c1b5e81079dbf91296b4cb98cc8c0d0075523afab2c803e075600bf"
@@ -34,7 +34,7 @@ has() { command -v "$1" >/dev/null 2>&1; }
 
 usage() {
   cat <<'EOF'
-Cài ứng dụng tsudev bằng trình quản lý gói của máy.
+Cài ứng dụng TsuMIND bằng trình quản lý gói của máy.
 
   curl -fsSL https://tsudev.com/install.sh | sh -s -- <tên-gói> [tên-gói ...]
   curl -fsSL https://tsudev.com/install.sh | sh -s -- --list     # liệt kê gói có thể cài
@@ -151,16 +151,16 @@ main() {
     elif has dnf; then
       install_dnf "$@"
     else
-      die "máy không có apt hoặc dnf - tải bản cài từ trang phát hành GitHub của tsudev-org và kiểm SHA-256 (https://tsudev.com/apps)"
+      die "máy không có apt hoặc dnf - tải bản cài từ trang phát hành GitHub của tsumind-org và kiểm SHA-256 (https://tsudev.com/apps)"
     fi
     ;;
   Darwin)
     has brew || die "cần Homebrew (https://brew.sh) - hoặc tải bản cài từ https://tsudev.com/apps"
     for pkg in "$@"; do
       in_catalog "$pkg" "$CATALOG_BREW" ||
-        die "cask '$pkg' chưa có trong tap tsudev-org/tap - xem: curl -fsSL https://tsudev.com/install.sh | sh -s -- --list"
+        die "cask '$pkg' chưa có trong tap tsumind-org/tap - xem: curl -fsSL https://tsudev.com/install.sh | sh -s -- --list"
     done
-    for pkg in "$@"; do brew install --cask "tsudev-org/tap/$pkg"; done
+    for pkg in "$@"; do brew install --cask "tsumind-org/tap/$pkg"; done
     ;;
   *)
     die "hệ điều hành $(uname -s) chưa hỗ trợ - Windows: & ([scriptblock]::Create((irm https://tsudev.com/install.ps1))) <tên-gói>"

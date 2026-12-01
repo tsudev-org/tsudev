@@ -5,3 +5,10 @@
 @source '../pages/**/*.{ts,tsx}';
 @source '../../frontend-main/components/**/*.{ts,tsx}';
 @source '../../frontend-main/pages/**/*.{ts,tsx}';
+
+/* Logo ngang TsuMIND hai bản (Logo.tsx): mặc định Tối (`:root` trần) hiện chữ sáng,
+   `data-theme="light"` hiện bản chữ Midnight Navy. */
+[data-theme='light'] .tsu-logo-dark,
+:root:not([data-theme='light']) .tsu-logo-light {
+  display: none;
+}

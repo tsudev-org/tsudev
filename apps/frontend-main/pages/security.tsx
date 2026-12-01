@@ -31,7 +31,7 @@ export default function SecurityPage() {
       <Seo
         title="An toàn & bằng chứng tin cậy"
         path="/security"
-        description="Cách báo lỗ hổng cho TsuDEV và các bằng chứng an toàn tự kiểm chứng được: SSL Labs, Mozilla Observatory, OpenSSF, HSTS preload, chữ ký bản phát hành."
+        description="Cách báo lỗ hổng cho TsuMIND và các bằng chứng an toàn tự kiểm chứng được: SSL Labs, Mozilla Observatory, OpenSSF, HSTS preload, chữ ký bản phát hành."
       />
       <PageHeader
         title="An toàn & bằng chứng tin cậy"

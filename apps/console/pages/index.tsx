@@ -18,8 +18,8 @@ export default function ConsoleHome() {
       <Container className="py-8">
         <h1 className="mb-2 text-2xl font-semibold">Trạm điều hành</h1>
         <p className="mb-8 text-fg-secondary">
-          Mọi thao tác ghi lên dữ liệu dùng chung của hệ TsuDEV đi qua đây, sau Cloudflare Access và
-          tài khoản có 2FA.
+          Mọi thao tác ghi lên dữ liệu dùng chung của hệ TsuMIND đi qua đây, sau Cloudflare Access
+          và tài khoản có 2FA.
         </p>
         {!viewer && (
           <p className="text-fg-secondary">

@@ -30,7 +30,7 @@ tsudev-cwico (MIT - Filee gốc là MIT), tsudev-trafficmonitor (Anti-996 của 
    APPROVE đúng commit đầu PR. Đẩy thêm commit sau khi duyệt ⇒ phải duyệt lại.
 2. **Cổng không bị PR sửa được**: chạy `pull_request_target` - mã cổng lấy từ `main`; job không checkout/chạy mã PR, token
    chỉ đọc. Sửa cổng/cấu hình cũng là "chạm đường dẫn bảo vệ" ⇒ cổng CŨ đòi phê duyệt.
-3. **Tách danh tính**: người duyệt = `nguyentrangtinhsu` (team `tsudev-org/chu-so-huu`), tài khoản KHÔNG phiên agent nào
+3. **Tách danh tính**: người duyệt = `nguyentrangtinhsu` (team `tsumind-org/chu-so-huu`), tài khoản KHÔNG phiên agent nào
    đăng nhập. Các phiên agent dùng `tsudev-tsudev` - GitHub cấm tự duyệt PR của mình nên agent không thể tự cho qua.
 4. **Toàn bộ `.github/workflows/` là đường dẫn bảo vệ**: một PR thêm workflow mới có job đặt tên `Bảo vệ bản quyền`
    luôn xanh (giả check) cũng bị cổng thật đòi phê duyệt. Workflow cổng chỉ có `pull_request_target` - một job
@@ -60,7 +60,7 @@ thực, có nhật ký kiểm toán - đó là "văn bản ủy quyền" có th�
 - Repo `tsudev`: đủ 3 lớp + cơ chế (13/11/2026).
 - Repo khác trong hệ: phiếu `~/projects/logs/handover/20261113-03_yeu-cau-ban-quyen-nhan-hieu-toan-he.md` (NOTICE +
   liên kết TRADEMARKS + chép cổng này).
-- `.github/CODEOWNERS` → team `@tsudev-org/chu-so-huu` (PR #239, 13/11/2026): lớp thứ hai do GitHub tự thi hành,
+- `.github/CODEOWNERS` → team `@tsumind-org/chu-so-huu` (PR #239, 13/11/2026; tên org cũ `tsudev-org` tới 30/11/2026): lớp thứ hai do GitHub tự thi hành,
   khớp danh sách `duong_dan_bao_ve`. Nghiệm thu: PR thử #241 xoá dòng `Copyright` ở README (tệp KHÔNG thuộc danh sách)
   ⇒ cổng đỏ, PR `BLOCKED` - đã đóng.
 - Phê duyệt vẫn còn hiệu lực sau `gh pr update-branch` khi phần thay đổi của PR không đổi (GitHub giữ phê duyệt khi chỉ

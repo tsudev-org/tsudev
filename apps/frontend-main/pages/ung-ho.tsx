@@ -42,16 +42,16 @@ export default function UngHoPage() {
       <Seo
         title="Ủng hộ"
         path="/ung-ho"
-        description="Ủng hộ hệ sinh thái phần mềm TsuDEV bằng chuyển khoản VietQR - tự nguyện, 100% tới nhà phát triển, không mở khoá tính năng nào. Đây là nơi duy nhất công bố kênh ủng hộ."
+        description="Ủng hộ hệ sinh thái phần mềm TsuMIND bằng chuyển khoản VietQR - tự nguyện, 100% tới nhà phát triển, không mở khoá tính năng nào. Đây là nơi duy nhất công bố kênh ủng hộ."
       />
       <PageHeader
-        eyebrow="Hệ sinh thái TsuDEV"
+        eyebrow="Hệ sinh thái TsuMIND"
         title={
           <>
-            Ủng hộ <span className="tsu-text-gradient">TsuDEV</span>
+            Ủng hộ <span className="tsu-text-gradient">TsuMIND</span>
           </>
         }
-        description="Mọi ứng dụng và trò chơi của TsuDEV đều miễn phí. Nếu chúng có ích cho bạn, một khoản ủng hộ nhỏ giúp duy trì máy chủ, chứng thư ký mã và thời gian phát triển."
+        description="Mọi ứng dụng và trò chơi của TsuMIND đều miễn phí. Nếu chúng có ích cho bạn, một khoản ủng hộ nhỏ giúp duy trì máy chủ, chứng thư ký mã và thời gian phát triển."
         crumbs={[{ label: 'Trang chủ', href: '/' }, { label: 'Ủng hộ' }]}
       />
 
@@ -65,11 +65,11 @@ export default function UngHoPage() {
           </span>
           <p>
             <strong className="font-semibold text-fg">
-              Trang này là nơi duy nhất công bố kênh ủng hộ của TsuDEV
+              Trang này là nơi duy nhất công bố kênh ủng hộ của TsuMIND
             </strong>{' '}
             và chỉ có MỘT tài khoản nhận dưới đây. Ủng hộ là tự nguyện, 100% tới nhà phát triển,
             không mở khoá tính năng, không gỡ quảng cáo. Ai gửi bạn số tài khoản hay mã QR khác nhân
-            danh TsuDEV đều không phải TsuDEV.
+            danh TsuMIND đều không phải TsuMIND.
           </p>
         </div>
 
@@ -147,10 +147,10 @@ export default function UngHoPage() {
           </div>
           <p className="mt-1.5 text-sm text-fg-secondary">
             Tuỳ chọn: đăng nhập và ủng hộ qua mã dưới đây để nhận huy hiệu Ủng hộ cạnh tên tài khoản
-            - vĩnh viễn, hiện ở mọi ứng dụng TsuDEV, ẩn được bất cứ lúc nào. Không mở khoá tính năng
-            nào. Muốn thêm giao diện Pro thì xem{' '}
+            - vĩnh viễn, hiện ở mọi ứng dụng TsuMIND, ẩn được bất cứ lúc nào. Không mở khoá tính
+            năng nào. Muốn thêm giao diện Pro thì xem{' '}
             <a href="/pro" className="text-link hover:underline">
-              TsuDEV Pro
+              TsuMIND Pro
             </a>
             .
           </p>

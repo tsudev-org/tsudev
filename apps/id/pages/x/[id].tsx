@@ -56,12 +56,12 @@ export default function QrLanding() {
     window.history.replaceState(null, '', window.location.pathname + window.location.search);
     void (async () => {
       if (!secret.current || !id)
-        return setView({ kind: 'info', text: 'Mã QR này không phải của tsudev.' });
+        return setView({ kind: 'info', text: 'Mã QR này không phải của TsuMIND.' });
       if (flow === 'pull') {
         if (status !== 'authenticated') {
           return setView({
             kind: 'info',
-            text: 'Mở mã này bằng thiết bị ĐÃ đăng nhập TsuDEV (đăng nhập trên thiết bị này rồi quét lại).',
+            text: 'Mở mã này bằng thiết bị ĐÃ đăng nhập TsuMIND (đăng nhập trên thiết bị này rồi quét lại).',
           });
         }
         const r = await call('scan', { id, k: secret.current });
@@ -72,7 +72,7 @@ export default function QrLanding() {
       if (status === 'authenticated') {
         return setView({
           kind: 'info',
-          text: 'Thiết bị này đã đăng nhập TsuDEV - không cần quét mã.',
+          text: 'Thiết bị này đã đăng nhập TsuMIND - không cần quét mã.',
         });
       }
       const r = await call('claim', { id, k: secret.current });
