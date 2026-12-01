@@ -17,6 +17,32 @@ Kế hoạch theo Phase (`.standards/docs/AGENT_PROTOCOL.md` mục 4.2). Hàng �
 
 Nghiệm thu: phiếu TM7 mục 6.
 
+## Phase TM5 - Issuer theo host + `id.tsumind.com` + cắt canonical B9 (phiếu TM56/UIF1B, ADR-0006)
+
+Kế hoạch chủ dự án duyệt 01/12/2026. Mỗi Phase con một PR + một ngữ cảnh.
+
+### TM5a - backend hai issuer (hành vi đang chạy không đổi)
+
+- [x] `siteUrls.ts`: `OIDC_ALT_MAIN_URLS`, `allMainUrls`, `idUrlFor`
+- [x] `oidc.ts`: mỗi issuer một provider (chung adapter/khoá/cookie), chọn theo `X-Forwarded-Host` trong danh sách; summary trả `issuer`; finish theo `returnTo`
+- [x] Quyền lợi: `iss`/`htu` theo host, `aud` RP nhận mọi tên
+- [x] Passkey: rpID chính tắc cho khoá mới, kiểm nhận rpID cũ, `rp` gợi ý ở login-options, cột `rpId` (migration `20261201190000_passkey_rpid`), `legacyRp` ở list
+- [x] Test: `tm5HostIssuers.test.ts`, `oidc.node.test.mjs` (discovery/JWKS/iss theo host); ADR-0006; `render.yaml` `OIDC_ALT_MAIN_URLS`
+- [x] Neon migrate TRƯỚC khi gộp (dump `truoc-tm5a-20261201-1835`); CI xanh; gộp #445 `6943eb2`; Render live 19:00 01/12
+- [x] Đo 01/12: `tsudev.com/oidc` discovery không đổi; Render + `X-Forwarded-Host: tsumind.com` ⇒ issuer `https://tsumind.com/oidc`, JWKS trùng
+
+Nghiệm thu: CI xanh, hai điều đo ở trên đạt.
+
+### TM5b - cắt canonical `tsumind.com` + cổng `id.tsumind.com` (B9)
+
+- [ ] topology `prod.domain=tsumind.com` + `legacyDomains`/`legacyExempt`; biến wrangler/.env.production/render.yaml (đảo chính tắc)
+- [ ] proxy 301 host cũ (trừ `/api/`, `/oidc/`, `/.well-known/`, `install.*`); `id.tsudev.com`/`console.tsudev.com` 301
+- [ ] `/oidc` proxy + BFF quyền lợi chuyển host request (trong danh sách)
+- [ ] Đồng ý cho issuer cũ: khẳng định HMAC 60s + GET tới `tsudev.com/oidc/interaction/<uid>/confirm`
+- [ ] `/.well-known/webauthn` (ROR); login lối phụ passkey cũ; badge `legacyRp` ở Bảo mật
+- [ ] Deploy (Render → main/id/console); 👤 đổi callback GitHub sang `https://tsumind.com/api/auth/callback/github`
+- [ ] Đo ba điều UIF1B mục 1 (+ luồng issuer cũ) ⇒ "issuer theo host: BẬT" vào UIF1 4.2, nhắn `tsumind-ui-flutter`
+
 ## Phase TM7b - Phần chờ (làm ngay khi điều kiện đạt, không chờ phiếu mới)
 
 | Mục                     | Việc                                                                                                                                     | Mở khoá khi                                                                                          |

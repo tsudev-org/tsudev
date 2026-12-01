@@ -35,6 +35,9 @@ Thư viện chỉ đổi khi CẢ BA điều sau đều đo được trên produ
   2. Cloudflare Turnstile: thêm hostname `id.tsumind.com` (+ `tsumind.com`).
      Phần agent tự làm: gắn `id.tsumind.com` vào Worker `tsudev-id` (như TMD1 đã gắn `tsumind.com`), cookie phiên theo host,
      hai issuer trong auth-service, Related Origin Requests cho passkey, rồi đo ba điều ở mục 1.
+- Tiến độ 01/12/2026 (TM5a, #445): backend ĐÃ phục vụ issuer `https://tsumind.com/oidc` theo host (đo trực tiếp Render:
+  issuer + mọi endpoint ở `tsumind.com`, JWKS trùng `tsudev.com`); discovery `tsudev.com/oidc` không đổi. Điều 1 trên
+  `tsumind.com` công khai + điều 3 chờ TM5b (cắt canonical, cổng `id.tsumind.com`). CHƯA BẬT - thư viện giữ mặc định.
 - Kết quả đo mục 1 (điền khi bật): -
 
 ## 4. Sau khi nhận tín hiệu, thư viện sẽ làm

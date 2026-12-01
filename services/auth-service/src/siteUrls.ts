@@ -19,3 +19,40 @@ export function idUrl(): string {
   u.hostname = `id.${u.hostname}`
   return u.origin
 }
+
+/**
+ * TM5 (phiếu TM56, D-15) - issuer theo host. Ngoài `mainUrl()` (CHÍNH tắc), service phục vụ song song các tên miền
+ * trong `OIDC_ALT_MAIN_URLS` (CSV URL gốc, vd. `https://tsumind.com` trước khi cắt B9, `https://tsudev.com` sau đó)
+ * tới TM11: app đã cài giữ issuer cũ, app mới dùng issuer mới, cùng khoá ký và cùng kho trạng thái.
+ *
+ * Host chỉ được CHỌN trong danh sách này - header `X-Forwarded-Host` lạ rơi về host chính tắc, nên người gọi không
+ * in được tên miền tuỳ ý vào discovery hay `iss`.
+ */
+const origin = (u: string): string => {
+  try {
+    return new URL(u).origin
+  } catch {
+    return ''
+  }
+}
+
+export function altMainUrls(): string[] {
+  return (process.env.OIDC_ALT_MAIN_URLS || '')
+    .split(',')
+    .map((s) => origin(s.trim()))
+    .filter(Boolean)
+}
+
+/** Mọi URL gốc được phục vụ, chính tắc đứng đầu, không trùng. */
+export function allMainUrls(): string[] {
+  const main = mainUrl() ? origin(mainUrl()) : ''
+  return [...new Set([main, ...altMainUrls()].filter(Boolean))]
+}
+
+/** Cổng `id.` của một URL gốc: chính tắc theo `idUrl()` (có thể khai tường minh), tên phụ suy `id.<host>`. */
+export function idUrlFor(main: string): string {
+  if (origin(main) === origin(mainUrl())) return idUrl()
+  const u = new URL(main)
+  u.hostname = `id.${u.hostname}`
+  return u.origin
+}

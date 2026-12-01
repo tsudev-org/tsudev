@@ -70,7 +70,7 @@ import {
   MAX_CODE_ATTEMPTS,
 } from './tokens'
 import * as cfMail from './cloudflareEmail'
-import { loginOptions, loginVerify, registerOptions, registerVerify } from './passkey'
+import { loginOptions, loginVerify, registerOptions, registerVerify, rp } from './passkey'
 import * as xd from './crossDevice'
 import {
   decryptSecret,
@@ -1374,7 +1374,8 @@ app.post(
 /** Công khai: xin thử thách để đăng nhập bằng passkey. */
 app.post(
   '/api/identity/passkey/login-options',
-  asyncHandler(async (req, res) => res.json(await loginOptions()))
+  // `rp`: trang hỏi rõ rpID cũ cho passkey tạo trước TM5 (chỉ nhận tên trong danh sách, passkey.ts).
+  asyncHandler(async (req, res) => res.json(await loginOptions(req.body?.rp)))
 )
 
 /** Công khai: nộp chữ ký. Trả về danh tính giống hệt verify-credentials. */
@@ -1619,10 +1620,13 @@ app.post(
       where: { userId: user.id },
       // KHÔNG trả publicKey ra ngoài: nó không bí mật, nhưng cũng không có lý do
       // gì để nó rời khỏi máy chủ.
-      select: { id: true, label: true, createdAt: true, lastUsedAt: true },
+      select: { id: true, label: true, createdAt: true, lastUsedAt: true, rpId: true },
       orderBy: { createdAt: 'desc' },
     })
-    return res.json(keys)
+    // TM5 (ADR-0006): khoá buộc vào tên miền cũ vẫn dùng được (Related Origin Requests) nhưng nên tạo lại - trang
+    // Bảo mật hiện nhãn mời, KHÔNG tự bật hộp thoại. Thêm trường, không đổi hình mảng (client cũ vẫn đọc được).
+    const canonical = rp().id
+    return res.json(keys.map((k) => ({ ...k, legacyRp: !!k.rpId && k.rpId !== canonical })))
   })
 )
 

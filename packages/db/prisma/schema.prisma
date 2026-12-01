@@ -158,6 +158,9 @@ model WebAuthnCredential {
   transports   String[]  @default([])
   /// Nhãn người dùng đặt để tự phân biệt thiết bị khi thu hồi.
   label        String?
+  /// rpID (tên miền) khoá được buộc vào - TM5, ADR-0006. Khoá có trước TM5 được migration ghi `tsudev.com`; mỗi lần
+  /// đăng nhập ghi lại giá trị thật. Trang Bảo mật mời tạo lại khoá có rpID khác tên chính tắc.
+  rpId         String?
   createdAt    DateTime  @default(now())
   lastUsedAt   DateTime?
 
