@@ -28,8 +28,8 @@ Kế hoạch chủ dự án duyệt 01/12/2026. Mỗi Phase con một PR + một
 - [x] Quyền lợi: `iss`/`htu` theo host, `aud` RP nhận mọi tên
 - [x] Passkey: rpID chính tắc cho khoá mới, kiểm nhận rpID cũ, `rp` gợi ý ở login-options, cột `rpId` (migration `20261201190000_passkey_rpid`), `legacyRp` ở list
 - [x] Test: `tm5HostIssuers.test.ts`, `oidc.node.test.mjs` (discovery/JWKS/iss theo host); ADR-0006; `render.yaml` `OIDC_ALT_MAIN_URLS`
-- [ ] Neon migrate TRƯỚC khi gộp; CI xanh; gộp; Render live
-- [ ] Đo: `tsudev.com/oidc` discovery không đổi; Render + `X-Forwarded-Host: tsumind.com` ⇒ issuer `https://tsumind.com/oidc`, JWKS trùng
+- [x] Neon migrate TRƯỚC khi gộp (dump `truoc-tm5a-20261201-1835`); CI xanh; gộp #445 `6943eb2`; Render live 19:00 01/12
+- [x] Đo 01/12: `tsudev.com/oidc` discovery không đổi; Render + `X-Forwarded-Host: tsumind.com` ⇒ issuer `https://tsumind.com/oidc`, JWKS trùng
 
 Nghiệm thu: CI xanh, hai điều đo ở trên đạt.
 

@@ -1,5 +1,25 @@
 # STATE.md - Trạng thái project (agent đọc đầu phiên, cập nhật cuối phiên)
 
+> 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau TM5a, 01/12/2026)** - làm theo thứ tự:
+>
+> Đã xong 01/12: **TM5a** (#445 `6943eb2`, ADR-0006): auth-service phục vụ issuer theo host (`OIDC_ALT_MAIN_URLS` trong
+> `render.yaml`, Render tự đồng bộ). Đo: Render + `X-Forwarded-Host: tsumind.com` ⇒ issuer + mọi endpoint ở
+> `https://tsumind.com/oidc`; `tsudev.com/oidc` không đổi; host lạ ⇒ issuer chính tắc; JWKS hai host giống hệt. Migration
+> `20261201190000_passkey_rpid` đã áp Neon (dump `~/tsudev-backups/truoc-tm5a-20261201-1835.dump`).
+>
+> 1. **Phase TM5b** (`docs/PLAN.md` - kế hoạch đã duyệt ở ADR-0006 + plan TM5): cắt canonical `tsumind.com`, cổng
+>    `id.tsumind.com`, 301 host cũ (trừ `/api/`, `/oidc/`, `/.well-known/`, `install.*`), đồng ý issuer cũ bằng khẳng định
+>    HMAC 60s + GET, `/.well-known/webauthn` (ROR), lối phụ passkey cũ + badge `legacyRp`. 👤 ngay sau deploy: đổi callback
+>    GitHub OAuth App sang `https://tsumind.com/api/auth/callback/github`. Xong ⇒ đo UIF1B mục 1, ghi "issuer theo host:
+>    BẬT", nhắn `tsumind-ui-flutter`.
+> 2. TK1: commit `13c9275` ở nhánh `fix/tk1-access-console-account` (worktree scratchpad) - CHƯA push; chạy thử chỉ đọc bị
+>    bộ phân loại chặn ⇒ 👤 chạy `bash scripts/cloudflare-access-console.sh` (không `--ap-dung`) rồi push + PR, báo
+>    `projects-40` "tsudev hết tham chiếu cloudflare.env".
+> 3. MH1: `backup/*.dump` đã 600 (gitignore xác nhận); mã hoá `age` chờ 👤 cài `age`.
+> 4. Postgres dev 5433 vẫn hỏng (ISS-20261201-0050-8ae8): test cần DB chỉ chạy được trên CI.
+>
+> Prompt phiên sau: `tiếp TM5b` - đọc khối này, ADR-0006, `docs/PLAN.md` Phase TM5b; Plan đã duyệt, thực thi luôn.
+
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau tsudev-6d, TM7 + TMD1, 01/12/2026)** - làm theo thứ tự:
 >
 > Đã xong 01/12: #433 gộp `cbc52f6` (gom #431 CODEOWNERS + #432 B11/v10.7.0 + TsuMIND hiển thị/logo), #434 B4+B8 (phiên
