@@ -60,9 +60,6 @@ const siteBaseForHost = (host: unknown): string => {
 export const rpAssertionAudiences = (): string[] =>
   siteBases().map((b) => `${b}/api/rp/entitlements`)
 
-/** `aud` CHÍNH tắc của kênh RP (giữ cho chỗ cần một giá trị). */
-export const rpAssertionAudience = (): string => rpAssertionAudiences()[0] as string
-
 /** `aud` của client assertion cho kênh trạng thái - ĐÚNG URL kênh (7.4). */
 export const statusAssertionAudiences = (): string[] =>
   rpAssertionAudiences().map((a) => `${a}/status`)
