@@ -15,7 +15,7 @@
 > 2. XONG TK1 (#447): script ghim account, hết tham chiếu `cloudflare.env`; token `cloudflare-access.env` cũng hết hạn ⇒ 👤
 >    cấp token Access mới khi cần sửa Access theo `docs/cloudflare-tokens.md` (tạo/sửa/Roll + lệnh ghi tệp). Đã báo `projects-40`.
 >    Token deploy `cloudflare.env` tạo mới 01/12/2026, **hết hạn 01/03/2027** ⇒ 👤 tạo lại từ 15/02/2027 (sổ hạn
->    `~/.config/tsumind/so-han-token.tsv`, lịch `.ics` đã đưa chủ dự án). Token Access: chưa cần (console đã sau Access).
+>    `~/.local/share/tsumind/so-han.tsv` + `so-han.py`, lịch gộp `tsumind-lich-han-khoa-nen-tang.ics`). Token Access: chưa cần (console đã sau Access).
 > 3. XONG MH1: 7 dump đã mã hoá age + shred (khoá `~/.config/tsumind/backup-age.env`); 👤 sao `AGE_IDENTITY` ra ngoại tuyến.
 >    XONG XK2 phần dev (4.2): `.env` + 2 `.env.local` đạt `KEY=VALUE`, 4 bí mật dev đã sinh lại không in. XK2 4.1 (production)
 >    đi cùng deploy TM5b; phiếu đóng khi xong.

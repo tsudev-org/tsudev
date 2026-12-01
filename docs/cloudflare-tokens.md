@@ -16,7 +16,8 @@ Hướng dẫn cho chủ dự án. Agent KHÔNG tự tạo/xoay token Cloudflare
   cổng bảo vệ `console.*`.
 
 Hạn hiện tại (01/12/2026): `cloudflare.env` hết hạn **01/03/2027**, nhắc tạo lại 15/02/2027. Sổ hạn token của máy (chỉ siêu
-dữ liệu, không giá trị): `~/.config/tsumind/so-han-token.tsv` - tạo/Roll token nào thì sửa dòng tương ứng.
+dữ liệu, không giá trị): `~/.local/share/tsumind/so-han.tsv` (hook nhắc mọi phiên khi còn <= 14 ngày); tạo/Roll token nào thì ghi lại bằng
+`python3 ~/.claude/hooks/so-han.py them <tep> <bien> <nen_tang> <du_an> <quyen> <ngay_tao> <ngay_het_han>` - sửa dòng tương ứng.
 
 ## 2. Tạo token mới (dashboard)
 
