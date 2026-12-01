@@ -19,6 +19,7 @@ token trả tiền mà không dùng đến.
 | Trạm điều hành `console.`: lớp khoá, dựng, đo, sự cố        | [console-access.md](console-access.md)                                             |
 | Hạn mức gói miễn phí, van chi phí                           | [free-tier.md](free-tier.md)                                                       |
 | Nhận báo động khi site hỏng (Telegram)                      | [alerting.md](alerting.md)                                                         |
+| Token API Cloudflare: tạo, sửa, lưu tệp, kiểm               | [cloudflare-tokens.md](cloudflare-tokens.md)                                       |
 | Phát hành app: tải lên R2, niêm phong, ký Ed25519           | [release-signing.md](release-signing.md)                                           |
 | Kế hoạch an toàn thông tin + Trung tâm an ninh phát hành    | [security-plan.md](security-plan.md)                                               |
 | Hồ sơ OpenSSF Best Practices (tự chứng nhận, có bằng chứng) | [best-practices.md](best-practices.md) · [`.json`](best-practices.json)            |

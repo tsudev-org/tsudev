@@ -47,12 +47,22 @@ Không đối chiếu được production với dev mà không đọc bí mật 
 | `TOTP_ENCRYPTION_KEY`      | KHÔNG xoay mù (đổi = hỏng mọi thiết bị 2FA). Rủi ro còn lại: chỉ có nghĩa nếu kẻ có khoá dev CÙNG có bản sao DB production. Xoay đúng cách cần migration mã hoá lại (khoá cũ + mới) - việc riêng nếu chủ dự án xác nhận có dùng lại | Sinh lại + reset TOTP dev |
 | `RELEASE_SIGNING_KEY`      | KHÔNG tự xoay (khoá ký phát hành - quy tắc 12.3). JWKS phát hành công bố `kid` production; chủ dự án đối chiếu `kid` dev ≠ production là đủ chứng minh không dùng lại                                                               | Sinh lại                  |
 
-### 4.2 Chặn ở dev
+### 4.2 Phần dev - XONG (01/12/2026, chủ dự án ủy quyền ngoại lệ gộp dòng 44-47)
 
-- `.env` dòng 44-47 KHÔNG theo `KEY=VALUE` (hook HARD STOP 12.1, `MIXED_RAW`; nhiều khả năng là giá trị nhiều dòng như
-  khoá PEM/JWK). `apps/*/.env.local` sinh từ `.env` nên cùng lỗi. 👤 mở `.env` trong trình soạn thảo, gộp giá trị nhiều
-  dòng đó thành MỘT dòng `TEN=gia_tri` (PEM: thay xuống dòng bằng `\n`), rồi chạy `npm run dev:local` một lần để sinh lại
-  `.env.local`. Sau đó agent sinh lại 4 giá trị dev (không in) và đóng phần dev.
+- Nguyên nhân `MIXED_RAW`: dòng 44-47 là `GITHUB_CLIENT_ID=`, `GITHUB_CLIENT_SECRET=`, `GOOGLE_CLIENT_ID=`,
+  `GOOGLE_CLIENT_SECRET=` RỖNG; hook coi khoá tên dài >= 16 ký tự mà rỗng là dòng thô. Không có giá trị nhiều dòng nào.
+  Sửa: chuyển 4 dòng thành chú thích (`# GITHUB_CLIENT_ID=`) ở `.env` VÀ `.env.example` (để bản sao mới không mắc lại);
+  rỗng hay vắng đều tắt provider (`[...nextauth].ts` kiểm truthy).
+- Sao lưu `.env` cũ trước khi sửa: `~/tsudev-backups/env-dev-truoc-xk2-20261201.age` (age, quyền 600).
+- Sinh lại KHÔNG in (Node `crypto`, ghi thẳng vào `.env`): `NEXTAUTH_SECRET` (base64 32 byte), `INTERNAL_IDENTITY_SECRET`
+  và `TOTP_ENCRYPTION_KEY` (base64url 48 byte, 64 ký tự), `RELEASE_SIGNING_KEY` + `RELEASE_SIGNING_KEY_ID` (Ed25519 mới,
+  kid `tsu-2026-12-dev...`); phần CÔNG KHAI của khoá dev cũ chuyển vào `RELEASE_SIGNING_KEYS_RETIRED` để bản phát hành dev
+  đã ký vẫn xác minh được. `node scripts/write-env-local.js` sinh lại hai `apps/*/.env.local`.
+- Kiểm: `noleak-inspect` cả 3 tệp = `KEY=VALUE`, quyền 600, thoát 0; ký thử + xác minh bằng khoá mới đạt; khoá nghỉ đọc được.
+- Không đổi: `DATABASE_URL` (localhost, mật khẩu dev công khai trong `.env.example` - không phải bí mật);
+  `INTERNAL_IDENTITY_SECRET_CONSOLE`/`_ID` (không nằm trong phạm vi lộ của phiếu).
+- Hệ quả dev: phiên đăng nhập dev cũ mất hiệu lực; thiết bị 2FA dev (nếu có) phải đăng ký lại.
+- Còn lại: phần production theo bảng 4.1 - làm cùng deploy TM5b (`docs/PLAN.md` Phase TM5b). Phiếu ĐÓNG khi xong phần đó.
 
 ## Quy trình agent của repo này (chủ dự án ủy quyền 26/11/2026)
 
