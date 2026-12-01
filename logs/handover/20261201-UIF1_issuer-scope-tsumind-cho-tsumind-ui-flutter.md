@@ -54,3 +54,8 @@ Phiếu này không yêu cầu đổi DNS/tên repo/khoá ký. Mọi thay đổi
    và `tsumind.xd` trong `scopes_supported` (bộ đệm discovery của BFF tối đa 300 s).
 
 Trạng thái: MỞ tới khi mục 2 (issuer theo host) làm xong cùng TM5.
+
+**Phản hồi phiên `tsudev-ui-flutter-4c` (01/12/2026)**: đã ghi vào PLAN thư viện (PR #29 → `16d8d4e`); giữ `domain = tsudev.com`;
+mã lối vào `tsudev` giữ nguyên, gỡ cùng `TsuSignInScreen` ở bản MAJOR TM11. **Việc còn lại phía repo này: sau khi backend
+deploy scope `tsumind.*` và nghiệm thu mục 4 ⇒ NHẮN phiên `tsudev-ui-flutter-4c`** (hoặc ghi phiếu vào
+`tsudev-ui-flutter/logs/handover/`) để thư viện thêm scope mới.
