@@ -128,6 +128,14 @@ function canonicalHost(req: NextRequest): NextResponse {
     );
   }
 
+  // `www.` của tên miền KHÁC (TMD1: www.tsumind.com song song tới B9) ⇒ 308 về apex CỦA CHÍNH tên miền đó,
+  // giống www.tsudev.com, để không có hai bản sao. Không nhảy sang canonical: tên mới chưa chính tắc nhưng
+  // cũng không được đẩy người dùng về tên cũ. Bản xem trước `*.workers.dev` không bao giờ bắt đầu bằng `www.`.
+  if (host.startsWith('www.')) {
+    const apex = new URL(req.nextUrl.pathname + req.nextUrl.search, `https://${host.slice(4)}`);
+    return NextResponse.redirect(apex, 308);
+  }
+
   // Host lạ (bản xem trước): phục vụ bình thường, nhưng không cho lập chỉ mục.
   const res = withCsp(NextResponse.next());
   res.headers.set('X-Robots-Tag', 'noindex, nofollow');
