@@ -11,7 +11,7 @@
 >    `id.tsumind.com`, 301 host cũ (trừ `/api/`, `/oidc/`, `/.well-known/`, `install.*`), đồng ý issuer cũ bằng khẳng định
 >    HMAC 60s + GET, `/.well-known/webauthn` (ROR), lối phụ passkey cũ + badge `legacyRp`. 👤 ngay sau deploy: đổi callback
 >    GitHub OAuth App sang `https://tsumind.com/api/auth/callback/github`. Xong ⇒ đo UIF1B mục 1, ghi "issuer theo host:
->    BẬT", nhắn `tsumind-ui-flutter`.
+>    BẬT", nhắn `tsumind-ui-flutter` + `tsutramon` (chờ mốc; đo luồng refresh token của issuer cũ sau cắt).
 > 2. XONG TK1 (#447): script ghim account, hết tham chiếu `cloudflare.env`; token `cloudflare-access.env` cũng hết hạn ⇒ 👤
 >    cấp token Access mới khi cần sửa Access theo `docs/cloudflare-tokens.md` (tạo/sửa/Roll + lệnh ghi tệp). Đã báo `projects-40`.
 >    Token deploy `cloudflare.env` tạo mới 01/12/2026, **hết hạn 01/03/2027** ⇒ 👤 tạo lại từ 15/02/2027 (sổ hạn
