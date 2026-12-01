@@ -307,12 +307,12 @@ export const _resetJti = (): void => seenJti.clear()
 
 /**
  * Kiểm client assertion RFC 7523 của máy chủ RP. Trả `client_id` hoặc `null`.
- * `iss` = `sub` = client_id; `aud` khớp TUYỆT ĐỐI `expectedAud`; `exp` trong tương lai và
+ * `iss` = `sub` = client_id; `aud` khớp TUYỆT ĐỐI một giá trị của `expectedAud` (TM5: mỗi tên miền một URL); `exp` trong tương lai và
  * không quá 300 giây; `jti` bắt buộc, dùng một lần; khoá công khai lấy từ OAuthClient.
  */
 export async function verifyClientAssertion(
   token: string,
-  expectedAud: string,
+  expectedAud: string | readonly string[],
   now: Date
 ): Promise<string | null> {
   const parts = typeof token === 'string' ? token.split('.') : []
@@ -340,7 +340,8 @@ export async function verifyClientAssertion(
   const p = v.payload
   const nowS = Math.floor(now.getTime() / 1000)
   const aud = Array.isArray(p.aud) ? p.aud : [p.aud]
-  if (!aud.includes(expectedAud)) return null
+  const wanted: readonly string[] = typeof expectedAud === 'string' ? [expectedAud] : expectedAud
+  if (!aud.some((a: unknown) => typeof a === 'string' && wanted.includes(a))) return null
   if (typeof p.exp !== 'number' || p.exp <= nowS || p.exp > nowS + ASSERTION_MAX_TTL_S) return null
   if (typeof p.iat === 'number' && p.iat > nowS + 60) return null
   if (typeof p.jti !== 'string' || !p.jti || p.jti.length > 128) return null

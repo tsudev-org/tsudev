@@ -87,6 +87,10 @@ services:
       # không log nào bắt được.
       - key: NEXT_PUBLIC_MAIN_URL
         value: https://tsudev.com
+      # TM5 (ADR-0006): tên miền phục vụ SONG SONG (CSV) - mỗi tên một issuer `/oidc`, cùng khoá ký và kho trạng
+      # thái; host chọn theo X-Forwarded-Host trong danh sách này. Cắt B9 thì đảo: MAIN = tsumind.com, ALT = tsudev.com.
+      - key: OIDC_ALT_MAIN_URLS
+        value: https://tsumind.com
       # Khoá ký BẢN PHÁT HÀNH (content-service/src/releaseSigning.ts). Thiếu ở
       # production ⇒ nhánh content từ chối khởi động, và vì đã gộp nên CẢ tiến
       # trình không lên. Cố ý: thà chết ồn ào còn hơn ký bằng khoá dev.

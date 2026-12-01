@@ -43,6 +43,8 @@ before(async () => {
   await new Promise((r) => probe.close(r));
   base = `http://127.0.0.1:${port}`;
   process.env.OIDC_ISSUER = `${base}/oidc`;
+  // TM5: issuer thứ hai theo host (X-Forwarded-Host) - cùng khoá, cùng kho.
+  process.env.OIDC_ALT_MAIN_URLS = 'https://tsumind.test';
 
   ({ app } = require('../dist/index.js'));
   await require('../dist/oidc.js').initOidc();
@@ -137,6 +139,8 @@ async function authorize(scope = 'openid profile email offline_access') {
   const sd = await sum.json();
   assert.equal(sd.uid, uid);
   assert.ok(sd.scopes.includes('openid'));
+  // TM5: cổng biết issuer của luồng (để chọn đường đồng ý cùng site / khác site).
+  assert.equal(sd.issuer, `${base}/oidc`);
   assert.equal(sum.headers.get('cache-control'), 'no-store');
   assert.equal((await get('/api/identity/oidc-summary/khong-ton-tai-uid-nao')).status, 404);
 
@@ -408,4 +412,45 @@ test('isLoopbackNative: chỉ loopback IP, không cổng, không localhost', () 
   assert.equal(isLoopbackNative(['http://127.0.0.1/callback', 'https://a.tsudev.com/cb']), false);
   assert.equal(isLoopbackNative(['http://127.0.0.1/callback?x=1']), false);
   assert.equal(isLoopbackNative(['http://u@127.0.0.1/callback']), false);
+});
+
+test('TM5 issuer theo host: discovery + JWKS + iss của JWS quyền lợi theo X-Forwarded-Host trong danh sách', async () => {
+  const alt = { 'x-forwarded-host': 'tsumind.test', 'x-forwarded-proto': 'https' };
+  const d = await (
+    await fetch(`${base}/oidc/.well-known/openid-configuration`, { headers: alt })
+  ).json();
+  assert.equal(d.issuer, 'https://tsumind.test/oidc');
+  for (const k of ['authorization_endpoint', 'token_endpoint', 'jwks_uri', 'userinfo_endpoint']) {
+    assert.ok(String(d[k]).startsWith('https://tsumind.test/oidc/'), `${k} = ${d[k]}`);
+  }
+  // Host lạ ⇒ issuer chính tắc, không phản chiếu tên miền người gọi tự đặt.
+  const odd = await (
+    await fetch(`${base}/oidc/.well-known/openid-configuration`, {
+      headers: { 'x-forwarded-host': 'ke-gian.example' },
+    })
+  ).json();
+  assert.equal(odd.issuer, `${base}/oidc`);
+  // Hai issuer, MỘT bộ khoá.
+  const a = await (await fetch(`${base}/oidc/jwks`, { headers: alt })).json();
+  const b = await (await get('/oidc/jwks')).json();
+  assert.deepEqual(a, b);
+
+  // Access token phát ở issuer chính tắc vẫn đọc được quyền lợi qua tên kia; `iss` theo tên app gọi.
+  const { code, verifier } = await authorize('openid tsudev.entitlements');
+  const t = await (
+    await tokenReq({
+      grant_type: 'authorization_code',
+      code,
+      redirect_uri: REDIRECT,
+      code_verifier: verifier,
+    })
+  ).json();
+  const r = await fetch(`${base}/ent/me`, {
+    headers: { authorization: `Bearer ${t.access_token}`, 'x-forwarded-host': 'tsumind.test' },
+  });
+  assert.equal(r.status, 200, await r.clone().text());
+  const payload = JSON.parse(
+    Buffer.from((await r.json()).jws.split('.')[1], 'base64url').toString()
+  );
+  assert.equal(payload.iss, 'https://tsumind.test/oidc');
 });

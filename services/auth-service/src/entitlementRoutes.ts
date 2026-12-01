@@ -2,7 +2,8 @@ import express from 'express'
 import type { Request, Response } from 'express'
 import { prisma } from '@tsumind/db'
 import { createRateLimit } from '@tsumind/ratelimit'
-import { entitlementSigningKey, findAccessToken, oidcIssuer } from './oidc'
+import { entitlementSigningKey, findAccessToken, oidcIssuerForHost } from './oidc'
+import { altMainUrls } from './siteUrls'
 import { callerIp } from './throttle'
 import { ENTITLEMENT_SCOPES, hasScope } from './scopes'
 import { accountStatus, STATUS_SELECT } from './accountStatus'
@@ -40,19 +41,41 @@ import { addMonths, packageAllowed, PlayError, verifyPlayPurchase } from './play
  */
 export const entitlementRouter = express.Router()
 
-/** `aud` mà client assertion của RP phải ghi - cố định theo cấu hình, không theo request. */
-export const rpAssertionAudience = (): string =>
-  `${(process.env.SITE_URL || 'https://tsudev.com').replace(/\/$/, '')}/api/rp/entitlements`
+/** URL gốc công khai CHÍNH tắc của các kênh quyền lợi. */
+const siteBase = (): string => (process.env.SITE_URL || 'https://tsudev.com').replace(/\/$/, '')
+
+/**
+ * TM5 - mọi URL gốc được phục vụ (chính tắc + `OIDC_ALT_MAIN_URLS`). Đều là tên miền của hệ, nên một assertion ghi
+ * `aud` theo tên nào cũng hợp lệ - RP đã cài giữ tên cũ tới TM11, RP mới dùng tên mới.
+ */
+const siteBases = (): string[] => [...new Set([siteBase(), ...altMainUrls()])]
+
+/** URL gốc ứng với host BFF chuyển (`X-Forwarded-Host`); host lạ/thiếu ⇒ chính tắc. */
+const siteBaseForHost = (host: unknown): string => {
+  const h = typeof host === 'string' ? (host.split(',')[0] ?? '').trim().toLowerCase() : ''
+  return siteBases().find((b) => h && new URL(b).host === h) || siteBase()
+}
+
+/** Các `aud` mà client assertion của RP được ghi - theo cấu hình, không theo request. */
+export const rpAssertionAudiences = (): string[] =>
+  siteBases().map((b) => `${b}/api/rp/entitlements`)
+
+/** `aud` CHÍNH tắc của kênh RP (giữ cho chỗ cần một giá trị). */
+export const rpAssertionAudience = (): string => rpAssertionAudiences()[0] as string
 
 /** `aud` của client assertion cho kênh trạng thái - ĐÚNG URL kênh (7.4). */
-export const statusAssertionAudience = (): string => `${rpAssertionAudience()}/status`
+export const statusAssertionAudiences = (): string[] =>
+  rpAssertionAudiences().map((a) => `${a}/status`)
 
 /** `aud` của client assertion cho kênh biên nhận Play (B2) - ĐÚNG URL kênh. */
-export const playAssertionAudience = (): string => `${rpAssertionAudience()}/play`
+export const playAssertionAudiences = (): string[] => rpAssertionAudiences().map((a) => `${a}/play`)
 
-/** `htu` mà bằng chứng DPoP của `GET /api/me/entitlements` phải ghi (URL công khai, không theo request). */
-export const meEntitlementsHtu = (): string =>
-  `${(process.env.SITE_URL || 'https://tsudev.com').replace(/\/$/, '')}/api/me/entitlements`
+/**
+ * `htu` mà bằng chứng DPoP của `GET /api/me/entitlements` phải ghi: URL công khai của ĐÚNG tên miền app gọi (BFF ghim
+ * host theo route của Worker, chỉ nhận tên trong danh sách) - không phải URL thô của request tới Render.
+ */
+export const meEntitlementsHtu = (host?: unknown): string =>
+  `${siteBaseForHost(host)}/api/me/entitlements`
 
 entitlementRouter.use(
   createRateLimit({
@@ -100,7 +123,8 @@ async function issue(
     prisma.user.findUnique({ where: { id: sub }, select: STATUS_SELECT }),
   ])
   const claims = buildClaims({
-    iss: oidcIssuer(),
+    // TM5: `iss` theo tên miền app gọi - cùng issuer với discovery app đó đọc.
+    iss: oidcIssuerForHost(req.get('x-forwarded-host')),
     sub,
     aud: clientId,
     now,
@@ -130,7 +154,7 @@ entitlementRouter.get('/me', (req, res, next) => {
     // DPoP (RFC 9449, PRO2): access token không gắn khoá; chỉ JWS mang `cnf.jkt`.
     const bind = dpopBinding(req.headers.dpop, {
       htm: 'GET',
-      htu: meEntitlementsHtu(),
+      htu: meEntitlementsHtu(req.get('x-forwarded-host')),
       accessToken: token,
       now,
     })
@@ -146,7 +170,7 @@ entitlementRouter.get('/me', (req, res, next) => {
 entitlementRouter.get('/rp/:sub', (req, res, next) => {
   ;(async () => {
     const now = new Date()
-    const clientId = await verifyClientAssertion(bearer(req), rpAssertionAudience(), now)
+    const clientId = await verifyClientAssertion(bearer(req), rpAssertionAudiences(), now)
     if (!clientId) return void res.status(401).json({ error: 'invalid_client' })
     const sub = String(req.params.sub || '')
     if (!(await subjectGrantedTo(sub, clientId, now))) {
@@ -203,7 +227,7 @@ const CLIENT_ID_RE = /^[A-Za-z0-9._-]{1,64}$/
 entitlementRouter.post('/status', (req, res, next) => {
   ;(async () => {
     const now = new Date()
-    const caller = await verifyClientAssertion(bearer(req), statusAssertionAudience(), now)
+    const caller = await verifyClientAssertion(bearer(req), statusAssertionAudiences(), now)
     if (!caller) return void res.status(401).json({ error: 'invalid_client' })
     if (!statusAllowed(caller, now.getTime())) {
       res.setHeader('Retry-After', '60')
@@ -266,7 +290,7 @@ const PURCHASE_TOKEN_RE = /^[A-Za-z0-9._:-]{10,2048}$/
 entitlementRouter.post('/play', (req, res, next) => {
   ;(async () => {
     const now = new Date()
-    const caller = await verifyClientAssertion(bearer(req), playAssertionAudience(), now)
+    const caller = await verifyClientAssertion(bearer(req), playAssertionAudiences(), now)
     if (!caller) return void res.status(401).json({ error: 'invalid_client' })
     const playMax = Number(process.env.RATE_LIMIT_ENTITLEMENT_PLAY_MAX) || 30
     if (!clientAllowed(playHits, playMax, caller, now.getTime())) {
