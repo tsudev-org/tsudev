@@ -3,7 +3,7 @@ import type { Request, Response } from 'express'
 import { prisma } from '@tsumind/db'
 import { createRateLimit } from '@tsumind/ratelimit'
 import { entitlementSigningKey, findAccessToken, oidcIssuerForHost } from './oidc'
-import { altMainUrls } from './siteUrls'
+import { altMainUrls, siteUrl } from './siteUrls'
 import { callerIp } from './throttle'
 import { ENTITLEMENT_SCOPES, hasScope } from './scopes'
 import { accountStatus, STATUS_SELECT } from './accountStatus'
@@ -42,7 +42,7 @@ import { addMonths, packageAllowed, PlayError, verifyPlayPurchase } from './play
 export const entitlementRouter = express.Router()
 
 /** URL gốc công khai CHÍNH tắc của các kênh quyền lợi. */
-const siteBase = (): string => (process.env.SITE_URL || 'https://tsudev.com').replace(/\/$/, '')
+const siteBase = (): string => siteUrl()
 
 /**
  * TM5 - mọi URL gốc được phục vụ (chính tắc + `OIDC_ALT_MAIN_URLS`). Đều là tên miền của hệ, nên một assertion ghi

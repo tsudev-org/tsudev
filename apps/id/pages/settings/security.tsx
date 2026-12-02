@@ -26,7 +26,15 @@ import { QrPush } from '../../../frontend-main/components/QrPush';
  * được - tức là chúng là mã chết trông như lớp phòng thủ.
  */
 
-type Passkey = { id: string; label: string | null; createdAt: string; lastUsedAt: string | null };
+type Passkey = {
+  id: string;
+  label: string | null;
+  createdAt: string;
+  lastUsedAt: string | null;
+  /** TM5b (ADR-0006): khoá buộc vào tên miền CŨ - vẫn dùng được, nhưng nên tạo lại trên tên mới. */
+  legacyRp?: boolean;
+  rpId?: string | null;
+};
 
 const post = async (path: string, body?: unknown) => {
   const res = await fetch(`/api/account/${path}`, {
@@ -345,7 +353,20 @@ export default function SecurityPage() {
                 {keys.map((k) => (
                   <li key={k.id} className="flex items-center justify-between gap-3 py-2.5">
                     <div className="min-w-0">
-                      <p className="truncate text-sm text-fg">{k.label || 'Không đặt tên'}</p>
+                      <p className="truncate text-sm text-fg">
+                        {k.label || 'Không đặt tên'}
+                        {k.legacyRp && (
+                          <span className="ml-2 rounded border border-line px-1.5 py-0.5 text-xs text-fg-muted">
+                            tạo trên {k.rpId || 'tên miền cũ'}
+                          </span>
+                        )}
+                      </p>
+                      {k.legacyRp && (
+                        <p className="text-xs text-fg-muted">
+                          Passkey này buộc vào tên miền cũ: vẫn đăng nhập được (trừ Firefox). Bấm
+                          &quot;Thêm passkey&quot; để tạo khoá mới rồi xoá khoá này.
+                        </p>
+                      )}
                       <p className="text-xs text-fg-muted">
                         Thêm ngày {formatDateVN(k.createdAt)}
                         {k.lastUsedAt

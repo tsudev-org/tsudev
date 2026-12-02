@@ -35,3 +35,15 @@ MỚI được sau khi cắt. Passkey đã đăng ký buộc vào rpID `tsudev.c
 - TM11 gỡ tên cũ khỏi `OIDC_ALT_MAIN_URLS`, khi đó token issuer cũ hết được chấp nhận - phải báo trước cho app.
 - Thay thế đã loại: Worker "legacy" thứ hai (phải nhân bản secret), cookie phiên theo host trong next-auth v4
   (`NEXTAUTH_URL` thắng `AUTH_TRUST_HOST`, OAuth ở cổng cũ vẫn gãy), đổi rpID của khoá cũ (không thể - rpID nằm trong khoá).
+
+## Thực thi TM5b (03/12/2026)
+
+- Chính tắc `tsumind.com` (`config/topology.json` `prod.domain`, `legacyDomains`, `legacyExempt`); Render
+  `NEXT_PUBLIC_MAIN_URL`/`SITE_URL` = `https://tsumind.com`, `OIDC_ALT_MAIN_URLS` = `https://tsudev.com`.
+- `SITE_URL` trước đây tự rơi về `https://tsudev.com` ở ba nơi (issuer, quyền lợi, thư Pro) - nay một hàm `siteUrl()`
+  (`SITE_URL` → `NEXT_PUBLIC_MAIN_URL`) và render.yaml khai tường minh.
+- Đồng ý cho issuer cũ: `apps/id/pages/api/oidc-consent-legacy.ts` (ký) → `apps/frontend-main/pages/api/oidc-consent.ts`
+  nhánh GET `?a=` chỉ trên host cũ (kiểm). Khoá HMAC = `NEXTAUTH_SECRET` (chung main + id), tiền tố
+  `oidc-legacy-consent-v1`, hạn 60 giây, `aud` = đường confirm đúng uid. CSP `form-action` của cổng thêm tên cũ vì
+  chỉ thị này áp cả lên chuyển hướng sau khi gửi form.
+- ROR: `/.well-known/webauthn` là route API (bắt buộc `application/json`), không phải tệp tĩnh.

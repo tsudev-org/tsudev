@@ -343,12 +343,15 @@ production.
 
 ## Biến môi trường
 
-| Biến                       | Bắt buộc ở production | Ghi chú                                     |
-| -------------------------- | --------------------- | ------------------------------------------- |
-| `NEXTAUTH_SECRET`          | ✔                     |                                             |
-| `INTERNAL_IDENTITY_SECRET` | ✔ (≥32 ký tự)         | phải GIỐNG NHAU ở frontend và backend       |
-| `TOTP_ENCRYPTION_KEY`      | ✔ (≥32 ký tự)         | đổi = mọi thiết bị 2FA hỏng                 |
-| `RESEND_API_KEY`           | ✔                     | thiếu ⇒ không gửi được thư đặt lại mật khẩu |
-| `NEXT_PUBLIC_MAIN_URL`     | ✔                     | liên kết trong thư và RP ID của passkey     |
-| `GITHUB_*` / `GOOGLE_*`    | -                     | thiếu ⇒ provider không xuất hiện            |
-| `INTERNAL_API_TOKEN`       | -                     | cổng chặn `/api` của content/storage/auth   |
+| Biến                          | Bắt buộc ở production | Ghi chú                                                                                    |
+| ----------------------------- | --------------------- | ------------------------------------------------------------------------------------------ |
+| `NEXTAUTH_SECRET`             | ✔                     |                                                                                            |
+| `INTERNAL_IDENTITY_SECRET`    | ✔ (≥32 ký tự)         | phải GIỐNG NHAU ở frontend và backend                                                      |
+| `TOTP_ENCRYPTION_KEY`         | ✔ (≥32 ký tự)         | đổi = mọi thiết bị 2FA hỏng                                                                |
+| `RESEND_API_KEY`              | ✔                     | thiếu ⇒ không gửi được thư đặt lại mật khẩu                                                |
+| `NEXT_PUBLIC_MAIN_URL`        | ✔                     | liên kết trong thư và RP ID của passkey (`tsumind.com` từ TM5b)                            |
+| `SITE_URL`                    | - (render.yaml đặt)   | issuer OIDC + kênh quyền lợi; thiếu ⇒ `NEXT_PUBLIC_MAIN_URL`                               |
+| `OIDC_ALT_MAIN_URLS`          | -                     | issuer phụ theo host (TM5b: `https://tsudev.com`, gỡ ở TM11)                               |
+| `MAIL_FROM` / `MAIL_REPLY_TO` | -                     | `TsuMIND <no-reply@tsumind.com>` / `contact@tsumind.com` (Resend chỉ xác minh tsumind.com) |
+| `GITHUB_*` / `GOOGLE_*`       | -                     | thiếu ⇒ provider không xuất hiện                                                           |
+| `INTERNAL_API_TOKEN`          | -                     | cổng chặn `/api` của content/storage/auth                                                  |

@@ -2,6 +2,7 @@ import type { NextApiRequest, NextApiResponse } from 'next';
 
 import { clientIp } from './clientIp';
 import { IDENTITY, edgeHeaders } from './services';
+import { issuerHost } from './issuerHost';
 
 /**
  * PRO-B (ADR-0002): proxy CÔNG KHAI tới máy chủ quyền lợi của auth-service (`/ent/*`).
@@ -44,6 +45,8 @@ export async function proxyEntitlement(
     const v = req.headers[h];
     if (typeof v === 'string' && v.length <= 4096) headers[h] = v;
   }
+  // TM5b: `iss` của JWS quyền lợi và `htu` DPoP theo tên miền app gọi (lib/issuerHost.ts).
+  headers['x-forwarded-host'] = issuerHost(req.headers.host);
   const ip = clientIp(req.headers, req.socket?.remoteAddress);
   if (ip) headers['x-forwarded-for'] = ip;
   res.setHeader('Cache-Control', 'no-store');

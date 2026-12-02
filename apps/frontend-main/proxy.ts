@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 
 import type { NextRequest } from 'next/server';
+import { LEGACY_MAIN_URLS } from '../../packages/ui/src/lib/siteUrls';
 
 /**
  * Đưa mọi truy cập dev về ĐÚNG MỘT host chuẩn.
@@ -89,6 +90,24 @@ function withCsp(res: NextResponse): NextResponse {
 }
 
 /**
+ * TM5b (ADR-0006, B9): đường tên CŨ (`prod.legacyDomains`) còn PHỤC VỤ tại chỗ - app đã cài ghim issuer
+ * `tsudev.com/oidc`, JWKS, `/api/me/entitlements` (`htu` DPoP theo host), bản kê `/.well-known/*`, lệnh cài một dòng.
+ * Khớp `prod.legacyExempt` của config/topology.json (`test/legacyHost.test.ts` canh). So bằng tiền tố.
+ */
+export const LEGACY_EXEMPT = ['/api/', '/oidc/', '/.well-known/', '/install.sh', '/install.ps1'];
+
+export const isLegacyExempt = (pathname: string): boolean =>
+  LEGACY_EXEMPT.some((p) => pathname.startsWith(p));
+
+/** Host thuộc tên cũ (apex hoặc `www.`). */
+export function isLegacyHost(host: string, legacy: string[] = LEGACY_MAIN_URLS): boolean {
+  return legacy.some((u) => {
+    const h = new URL(u).hostname;
+    return host === h || host === `www.${h}`;
+  });
+}
+
+/**
  * Production: MỘT địa chỉ duy nhất là chính tắc, mọi bí danh chuyển hướng về đó.
  *
  * Vì sao cần, khi thẻ `<link rel="canonical">` đã trỏ về apex: thẻ canonical là
@@ -119,7 +138,19 @@ function canonicalHost(req: NextRequest): NextResponse {
   const host = (rawHost.split(':')[0] ?? '').toLowerCase();
   if (!host || host === bare) return withCsp(NextResponse.next());
 
-  // Bí danh TRONG cùng tên miền (www.tsudev.com) ⇒ gộp về host chính tắc.
+  // Tên CŨ (TM5b): đường miễn trừ phục vụ như thường (không lập chỉ mục), còn lại chuyển VĨNH VIỄN sang tên chính
+  // tắc giữ path + query. 301 cho GET/HEAD (công cụ tìm kiếm chuyển chỉ mục), 308 cho method khác (giữ body).
+  if (isLegacyHost(host)) {
+    if (isLegacyExempt(req.nextUrl.pathname)) {
+      const res = withCsp(NextResponse.next());
+      res.headers.set('X-Robots-Tag', 'noindex, nofollow');
+      return res;
+    }
+    const target = new URL(req.nextUrl.pathname + req.nextUrl.search, canonical);
+    return NextResponse.redirect(target, req.method === 'GET' || req.method === 'HEAD' ? 301 : 308);
+  }
+
+  // Bí danh TRONG cùng tên miền (www.tsumind.com) ⇒ gộp về host chính tắc.
   // Redirect KHÔNG cần CSP (không dựng HTML/script nào).
   if (host.endsWith(`.${bare}`)) {
     return NextResponse.redirect(
@@ -128,9 +159,8 @@ function canonicalHost(req: NextRequest): NextResponse {
     );
   }
 
-  // `www.` của tên miền KHÁC (TMD1: www.tsumind.com song song tới B9) ⇒ 308 về apex CỦA CHÍNH tên miền đó,
-  // giống www.tsudev.com, để không có hai bản sao. Không nhảy sang canonical: tên mới chưa chính tắc nhưng
-  // cũng không được đẩy người dùng về tên cũ. Bản xem trước `*.workers.dev` không bao giờ bắt đầu bằng `www.`.
+  // `www.` của tên miền KHÁC (không thuộc hệ) ⇒ 308 về apex CỦA CHÍNH tên miền đó, để không có hai bản sao.
+  // Bản xem trước `*.workers.dev` không bao giờ bắt đầu bằng `www.`.
   if (host.startsWith('www.')) {
     const apex = new URL(req.nextUrl.pathname + req.nextUrl.search, `https://${host.slice(4)}`);
     return NextResponse.redirect(apex, 308);

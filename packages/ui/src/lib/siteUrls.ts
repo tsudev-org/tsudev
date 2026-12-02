@@ -26,3 +26,13 @@ export const CONSOLE_URL = stripSlash(
 export const ID_URL = stripSlash(
   process.env.NEXT_PUBLIC_ID_URL || 'http://id.tsudev.localhost:8080'
 );
+
+/**
+ * TM5b (ADR-0006): URL gốc của tên miền CŨ (CSV `NEXT_PUBLIC_LEGACY_MAIN_URLS`, từ `prod.legacyDomains` của
+ * config/topology.json). Chỉ còn lớp mỏng cho app đã cài (`/api/`, `/oidc/`, `/.well-known/`, `/install.*`); mọi
+ * đường khác 301 về `MAIN_URL`. Dev để trống. Gỡ ở TM11.
+ */
+export const LEGACY_MAIN_URLS: string[] = String(process.env.NEXT_PUBLIC_LEGACY_MAIN_URLS || '')
+  .split(',')
+  .map((s) => stripSlash(s.trim()))
+  .filter(Boolean);

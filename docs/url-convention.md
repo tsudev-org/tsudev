@@ -29,8 +29,16 @@ lần cập nhật Node. Số cổng ở dev là cái giá đã cân nhắc, kh�
 
 ## 2. Bí danh gộp về một chỗ, không phục vụ song song
 
-`www.tsudev.com` **chuyển hướng 308** về `tsudev.com`
+**Tên chính tắc là `tsumind.com`** từ TM5b (03/12/2026, ADR-0006, B9; nguồn: `prod.domain` của
+`config/topology.json`). `www.tsumind.com` **chuyển hướng 308** về `tsumind.com`
 (`apps/frontend-main/proxy.ts`, hàm `canonicalHost`).
+
+**Tên cũ `tsudev.com` (+ `www.`) chỉ còn lớp mỏng** (`prod.legacyDomains`/`legacyExempt`, gỡ ở TM11): đường miễn
+trừ `/api/`, `/oidc/`, `/.well-known/`, `/install.sh`, `/install.ps1` PHỤC VỤ tại chỗ (app đã cài ghim issuer
+`tsudev.com/oidc`, JWKS, `/api/me/entitlements`, bản kê phiên bản, lệnh cài một dòng; kèm `noindex`), mọi đường khác
+**301** (GET/HEAD) hoặc 308 sang `tsumind.com` giữ path + query. `id.tsudev.com` và `console.tsudev.com` 301 sang tên
+mới. Issuer OIDC theo host: `tsumind.com/oidc` chính tắc, `tsudev.com/oidc` cho app cũ (`lib/issuerHost.ts`).
+Test canh: `apps/frontend-main/test/legacyHost.test.ts`.
 
 Thẻ `<link rel="canonical">` là chưa đủ: nó là gợi ý cho công cụ tìm kiếm, không
 phải quy tắc cho trình duyệt. Khi hai host cùng trả 200 thì người dùng ở lại

@@ -4,7 +4,7 @@ import type { Request, Response, RequestHandler } from 'express'
 import { prisma } from '@tsumind/db'
 import type { Prisma } from '@prisma/client'
 import { accountStatus } from './accountStatus'
-import { altMainUrls, idUrl } from './siteUrls'
+import { altMainUrls, idUrl, siteUrl } from './siteUrls'
 import { CUSTOM_SCOPES, expandClientScopes } from './scopes'
 
 /**
@@ -78,10 +78,7 @@ const providers = new Map<string, OidcProvider>()
 let disabledReason = 'chưa khởi tạo'
 
 export const oidcIssuer = (): string =>
-  (
-    process.env.OIDC_ISSUER ||
-    `${(process.env.SITE_URL || 'https://tsudev.com').replace(/\/$/, '')}/oidc`
-  ).replace(/\/$/, '')
+  (process.env.OIDC_ISSUER || `${siteUrl()}/oidc`).replace(/\/$/, '')
 
 /** Mọi issuer được phục vụ: chính tắc đứng đầu, rồi `OIDC_ALT_MAIN_URLS` + `/oidc`. */
 export const oidcIssuers = (): string[] => [

@@ -8,7 +8,11 @@
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   // CHỈ tên miền của cổng. Tắt *.workers.dev và URL xem trước: một origin thứ hai của trang đăng nhập là thứ kẻ
   // lừa đảo cần, và passkey cũng không chạy ở đó (origin ngoài danh sách của auth-service).
-  "routes": [{ "pattern": "id.tsudev.com", "custom_domain": true }],
+  // TM5b (ADR-0006): id.tsumind.com chính tắc; id.tsudev.com giữ để 301 (proxy.ts) - link trong thư cũ, dấu trang.
+  "routes": [
+    { "pattern": "id.tsumind.com", "custom_domain": true },
+    { "pattern": "id.tsudev.com", "custom_domain": true },
+  ],
   "workers_dev": false,
   "preview_urls": false,
   "observability": { "enabled": true },
@@ -23,8 +27,8 @@
     "CONTENT_SERVICE_URL": "https://tsudev-backend.onrender.com",
     "STORAGE_SERVICE_URL": "https://tsudev-backend.onrender.com",
     "AUTH_SERVICE_URL": "https://tsudev-backend.onrender.com",
-    "NEXTAUTH_URL": "https://id.tsudev.com",
-    "NEXTAUTH_COOKIE_DOMAIN": ".tsudev.com",
+    "NEXTAUTH_URL": "https://id.tsumind.com",
+    "NEXTAUTH_COOKIE_DOMAIN": ".tsumind.com",
     "NEXTAUTH_ZONE": "id",
   },
 }

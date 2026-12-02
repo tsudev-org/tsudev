@@ -8,8 +8,11 @@
     "proxyPort": 8080
   },
   "prod": {
-    "domain": "tsudev.com",
-    "scheme": "https"
+    "$doc": "TM5b (ADR-0006, B9): tsumind.com CHÍNH tắc. legacyDomains chỉ còn lớp mỏng: legacyExempt phục vụ tại chỗ (app đã cài gọi issuer/API/bản cài cũ), còn lại 301 sang tên chính tắc giữ path + query. Gỡ ở TM11.",
+    "domain": "tsumind.com",
+    "scheme": "https",
+    "legacyDomains": ["tsudev.com"],
+    "legacyExempt": ["/api/", "/oidc/", "/.well-known/", "/install.sh", "/install.ps1"]
   },
   "nodes": [
     {
