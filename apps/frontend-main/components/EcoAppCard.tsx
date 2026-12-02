@@ -42,6 +42,23 @@ type Props = {
 const NEW_TAB = { target: '_blank', rel: 'noopener noreferrer' } as const;
 
 /**
+ * Ghi chú trên khối lệnh cài: kiến trúc gói APT/DNF, và với nền tảng tạm dừng (ADR-0009) nói rõ gói hiện có là
+ * bản cuối - lệnh vẫn hiện vì gói còn trong kho (phiếu 20261202-WEB1 mục 3), nhưng người cài phải biết nó không
+ * nhận bản mới.
+ */
+export function installNote(app: EcoApp): string | undefined {
+  const paused = (p: EcoApp['platforms'][number]) => app.pausedPlatforms.includes(p);
+  const notes: string[] = [];
+  if (app.pkgArch)
+    notes.push(
+      `Gói APT/DNF: ${app.pkgArch}${paused('linux') ? ' - tạm dừng phát triển, không nhận bản mới' : ''}`
+    );
+  if (app.brew && paused('apple'))
+    notes.push('Homebrew (macOS): tạm dừng phát triển, không nhận bản mới');
+  return notes.length ? notes.join(' · ') : undefined;
+}
+
+/**
  * Dải màu chính của TỪNG sản phẩm ở mép trên thẻ (tsudev-standards v5.0.0, phiếu STD50 mục MAY):
  * người dùng nhận ra sản phẩm trước khi bấm. Màu lấy lúc build từ `.standards/tokens/products/*.json`
  * (`productAccents.generated.ts`); hai giá trị Sáng/Tối đi qua biến CSS, `.tsu-sp-accent` ở
@@ -110,13 +127,7 @@ export default function EcoAppCard({
         <p className="text-sm text-fg-secondary">{app.tagline}</p>
       </div>
 
-      {!hideInstall && (
-        <InstallCommands
-          name={app.name}
-          item={app}
-          note={app.pkgArch && `Gói APT/DNF: ${app.pkgArch}`}
-        />
-      )}
+      {!hideInstall && <InstallCommands name={app.name} item={app} note={installNote(app)} />}
 
       <div className="mt-4 flex flex-wrap gap-2">
         {app.website && (
@@ -160,7 +171,7 @@ export default function EcoAppCard({
           ))}
       </div>
 
-      <PlatformRow platforms={app.platforms} />
+      <PlatformRow platforms={app.platforms} paused={app.pausedPlatforms} />
     </article>
   );
 }

@@ -47,6 +47,11 @@ export type EcoApp = {
   tagline: string;
   category: EcoCategory;
   platforms: EcoPlatform[];
+  /**
+   * Nền tảng trong `platforms` đang TẠM DỪNG PHÁT TRIỂN (ADR-0009 bộ quy ước v12.0.0): bản đã phát hành vẫn
+   * tải được, không nhận bản mới. KHÔNG gõ tay - suy từ `ADR0009_PAUSED` trừ `ADR0009_CONTINUING`.
+   */
+  pausedPlatforms: EcoPlatform[];
   /** Trang sản phẩm riêng - mở tab mới. */
   website?: string;
   /**
@@ -159,15 +164,43 @@ function withCatalog<
   };
 }
 
-/** Dữ liệu khai tay của một app - nhãn và số contributors KHÔNG nằm ở đây (suy từ GitHub). */
-type EcoAppInput = Omit<EcoApp, 'openSource' | 'contributors'>;
+/**
+ * Thứ tự nền tảng tuyệt đối Website → Windows → Android (ADR-0009, bộ quy ước v12.0.0, chủ dự án chốt 02/12/2026):
+ * Linux, macOS, iOS DỪNG cho mọi sản phẩm tới khi chủ dự án ấn định ngày. Website ghi "Tạm dừng phát triển"
+ * thay vì "Sắp có"; bản đã phát hành giữ nguyên (không gỡ gói khỏi kho).
+ */
+export const ADR0009_PAUSED: readonly EcoPlatform[] = ['apple', 'linux'];
+
+/**
+ * Ngoại lệ ADR-0009 mục 4 - nền tảng chủ dự án đã ấn định cho phát triển tiếp. Thêm dòng ở đây CHỈ khi bảng mục 4
+ * của ADR-0009 (`.standards/docs/adr/0009-*.md`) có dòng tương ứng; test `ecosystem.test.ts` đối chiếu.
+ */
+export const ADR0009_CONTINUING: Readonly<Record<string, readonly EcoPlatform[]>> = {
+  lotus: ['linux'], // Lotus Share làm Linux song song (ngoại lệ trong yêu cầu gốc).
+};
+
+/** Nhãn hiển thị của nền tảng tạm dừng (ADR-0009 mục 2.4 điểm 2). */
+export const ECO_PAUSED_LABEL = 'Tạm dừng phát triển';
+
+function withPlatformPolicy(app: EcoAppInput): EcoAppInput & Pick<EcoApp, 'pausedPlatforms'> {
+  const continuing = ADR0009_CONTINUING[app.id] ?? [];
+  return {
+    ...app,
+    pausedPlatforms: app.platforms.filter(
+      (p) => ADR0009_PAUSED.includes(p) && !continuing.includes(p)
+    ),
+  };
+}
+
+/** Dữ liệu khai tay của một app - nhãn, số contributors, nền tảng tạm dừng KHÔNG nằm ở đây (suy ra). */
+type EcoAppInput = Omit<EcoApp, 'openSource' | 'contributors' | 'pausedPlatforms'>;
 
 /**
  * Ghép từ bản chụp GitHub `contributors.json` (`npm run eco:contributors`) theo `repo`: nhãn OPEN khi và chỉ
  * khi repo `public` (PRODUCT_POLICY 3.7.7); repo không public thì 0 contributors và bỏ liên kết Releases
  * trỏ vào chính repo đó (repo private không được có nút/liên kết nguồn).
  */
-function withGithub(app: EcoAppInput): EcoApp {
+function withGithub(app: EcoAppInput & Pick<EcoApp, 'pausedPlatforms'>): EcoApp {
   const visibility: Record<string, string> = CONTRIBUTORS.visibility;
   const counts: Record<string, number> = CONTRIBUTORS.repos;
   const open = Boolean(app.repo && visibility[app.repo] === 'public');
@@ -204,9 +237,10 @@ export const ECOSYSTEM_APPS: EcoApp[] = (
         'Theo dõi tốc độ mạng, CPU, RAM trên thanh tác vụ Windows - bản Việt hoá, gia cố bảo mật của TrafficMonitor.',
       category: 'system',
       platforms: ['windows'],
-      website: 'https://tramon.tsudev.com',
+      // Tên miền tsumind.com từ TM10 (đo 03/12/2026: tramon.tsudev.com 301 sang đây).
+      website: 'https://tramon.tsumind.com',
       // Gói Scoop vẫn khai homepage cũ (chuyển hướng sang tramon) - giữ để ghép catalog.
-      oldWebsites: ['https://trafficmonitor.tsudev.com'],
+      oldWebsites: ['https://tramon.tsudev.com', 'https://trafficmonitor.tsudev.com'],
       releases: 'https://github.com/tsumind-org/tsutramon/releases/latest',
       repo: 'tsumind-org/tsutramon',
       upstream: 'zhongyang219/TrafficMonitor',
@@ -223,7 +257,8 @@ export const ECOSYSTEM_APPS: EcoApp[] = (
         'Rà quét sâu và gỡ phần mềm thừa trên Windows - chặn cứng thành phần hệ thống, tạo điểm khôi phục trước mỗi lần chạy.',
       category: 'system',
       platforms: ['windows'],
-      website: 'https://cwico.tsudev.com',
+      website: 'https://cwico.tsumind.com', // đo 03/12/2026: cwico.tsudev.com 301 sang đây
+      oldWebsites: ['https://cwico.tsudev.com'],
       releases: 'https://github.com/tsumind-org/tsucwico/releases/latest',
       winget: 'tsudev.cwico',
       repo: 'tsumind-org/tsucwico',
@@ -242,7 +277,8 @@ export const ECOSYSTEM_APPS: EcoApp[] = (
         'Kiểm tra bản quyền Windows, Office và thu thập cấu hình phần cứng bằng một tệp .exe - dữ liệu không rời khỏi máy.',
       category: 'system',
       platforms: ['windows'],
-      website: 'https://swico.tsudev.com',
+      website: 'https://swico.tsumind.com', // đo 03/12/2026: swico.tsudev.com 301 sang đây
+      oldWebsites: ['https://swico.tsudev.com'],
       releases: 'https://github.com/tsumind-org/tsuswico/releases/latest',
       winget: 'tsudev.SWICO',
       repo: 'tsumind-org/tsuswico',
@@ -276,8 +312,11 @@ export const ECOSYSTEM_APPS: EcoApp[] = (
       tagline:
         'Chuyển đổi tệp ngoại tuyến bằng kéo thả - hơn 260 định dạng, không tải tệp lên mạng.',
       category: 'files',
+      // Linux + macOS tạm dừng phát triển ở bản 2.4.1 (ADR-0009; phiếu 20261202-WEB1, tsufiles ADR-0008) - giữ trong
+      // `platforms` vì bản cuối vẫn tải được; nhãn "tạm dừng" suy từ ADR0009_PAUSED.
       platforms: ['windows', 'apple', 'linux'],
-      website: 'https://files.tsudev.com',
+      website: 'https://files.tsumind.com', // phiếu 20261202-WEB1; tên cũ vẫn 200 và là homepage gói ở kho
+      oldWebsites: ['https://files.tsudev.com'],
       repo: 'tsumind-org/tsufiles',
       logo: '/eco/files.webp',
       tint: ['#7c3aed', '#4c1d95'],
@@ -328,7 +367,8 @@ export const ECOSYSTEM_APPS: EcoApp[] = (
         'Quản lý thu chi cá nhân mã hóa đầu-cuối: ghi nhanh, ngân sách, báo cáo - dùng ngay trên web.',
       category: 'utility',
       platforms: ['android', 'windows', 'linux'],
-      website: 'https://qulythuchi.tsudev.com',
+      website: 'https://qulythuchi.tsumind.com', // đo 03/12/2026: qulythuchi.tsudev.com 301 sang đây
+      oldWebsites: ['https://qulythuchi.tsudev.com'],
       repo: 'tsumind-org/qulythuchi',
       logo: '/eco/qulythuchi.webp',
       tint: ['#0369a1', '#0c4a6e'],
@@ -370,6 +410,7 @@ export const ECOSYSTEM_APPS: EcoApp[] = (
   ] as EcoAppInput[]
 )
   .map(withCatalog)
+  .map(withPlatformPolicy)
   .map(withGithub);
 
 /**

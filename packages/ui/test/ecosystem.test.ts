@@ -7,6 +7,8 @@ import {
   guessInstallTarget,
   INSTALL_TARGETS,
   ecoAuthorLine,
+  ADR0009_PAUSED,
+  ADR0009_CONTINUING,
 } from '../src/lib/ecosystem';
 import CONTRIBUTORS_JSON from '../src/lib/contributors.json';
 
@@ -130,7 +132,9 @@ describe('biểu tượng phân biệt được từng sản phẩm (13/11/2026)
     const tm = ECOSYSTEM_APPS.find((a) => a.id === 'trafficmonitor');
     // Tsu Tramon từ 24/11/2026 (phiếu 20261124-TM1); repo/website cũ chỉ còn sống nhờ chuyển hướng.
     expect(tm?.name).toBe('Tsu Tramon');
-    expect(tm?.website).toBe('https://tramon.tsudev.com');
+    // Tên miền tsumind.com từ TM10 (đo 03/12/2026: tên cũ 301); tên cũ giữ ở oldWebsites để ghép gói ở kho.
+    expect(tm?.website).toBe('https://tramon.tsumind.com');
+    expect(tm?.oldWebsites).toContain('https://trafficmonitor.tsudev.com');
     expect(tm?.releases).toMatch(/^https:\/\/github\.com\/tsumind-org\/tsutramon\//);
     expect(JSON.stringify(ECOSYSTEM_APPS)).not.toMatch(/TrafficMonitor-VN/i);
   });
@@ -315,5 +319,59 @@ describe('Author/Contributors trên thẻ app (ECO1-a)', () => {
     expect(ecoAuthorLine({})).toBe('Author: TsuMIND');
     expect(ecoAuthorLine({ contributors: 1 })).toBe('Author: TsuMIND + 1 Contributor');
     expect(ecoAuthorLine({ contributors: 3 })).toBe('Author: TsuMIND + 3 Contributors');
+  });
+});
+
+describe('ADR-0009: Linux, macOS, iOS tạm dừng phát triển (phiếu 20261202-PH3, 20261202-WEB1)', () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { readFileSync, readdirSync } = require('node:fs');
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { join } = require('node:path');
+
+  it('nền tảng tạm dừng = platforms ∩ {macOS/iOS, Linux} trừ ngoại lệ, không gõ tay', () => {
+    for (const app of ECOSYSTEM_APPS) {
+      const keep = ADR0009_CONTINUING[app.id] ?? [];
+      const want = app.platforms.filter((p) => ADR0009_PAUSED.includes(p) && !keep.includes(p));
+      expect({ id: app.id, paused: app.pausedPlatforms }).toEqual({ id: app.id, paused: want });
+    }
+  });
+
+  it('Windows và Android không bao giờ bị đánh dấu tạm dừng', () => {
+    for (const app of ECOSYSTEM_APPS) {
+      expect(app.pausedPlatforms).not.toContain('windows');
+      expect(app.pausedPlatforms).not.toContain('android');
+    }
+  });
+
+  it('TsuFiles: chỉ Windows còn phát triển, website files.tsumind.com (WEB1)', () => {
+    const files = ECOSYSTEM_APPS.find((a) => a.id === 'files')!;
+    expect(files.website).toBe('https://files.tsumind.com');
+    expect(files.pausedPlatforms.sort()).toEqual(['apple', 'linux']);
+    expect(files.platforms.filter((p) => !files.pausedPlatforms.includes(p))).toEqual(['windows']);
+    // Gói APT vẫn ghép được qua homepage cũ của kho - lệnh cài không biến mất khỏi thẻ.
+    expect(files.pkg).toBeTruthy();
+  });
+
+  it('Lotus Share làm Linux song song (ngoại lệ ADR-0009 mục 4), macOS/iOS vẫn dừng', () => {
+    const lotus = ECOSYSTEM_APPS.find((a) => a.id === 'lotus')!;
+    expect(lotus.pausedPlatforms).toEqual(['apple']);
+  });
+
+  it('mỗi ngoại lệ có dòng tương ứng trong bảng mục 4 của ADR-0009 (bản sao .standards)', () => {
+    const dir = join(__dirname, '../../../.standards/docs/adr');
+    const adr = readFileSync(
+      join(
+        dir,
+        readdirSync(dir).find((f: string) => f.startsWith('0009-'))
+      ),
+      'utf8'
+    );
+    const LABEL: Record<string, string> = { linux: 'Linux', apple: 'macOS' };
+    for (const [id, platforms] of Object.entries(ADR0009_CONTINUING)) {
+      const app = ECOSYSTEM_APPS.find((a) => a.id === id)!;
+      for (const p of platforms) {
+        expect(adr).toMatch(new RegExp(`\\| ${app.name} \\| ${LABEL[p]} \\| \\d{2}/\\d{2}/\\d{4}`));
+      }
+    }
   });
 });

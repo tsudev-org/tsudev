@@ -1,5 +1,16 @@
 # STATE.md - Trạng thái project (agent đọc đầu phiên, cập nhật cuối phiên)
 
+> 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau PH3 + WEB1, 03/12/2026)** - khối sau TM5a bên dưới vẫn đúng, làm tiếp từ đó.
+>
+> Đã xong 03/12 (phiên `tsudev-18`): sync bộ quy ước `v12.1.0`; `AGENTS.md` B.1c - repo này nhận phiếu `WEB` toàn hệ
+> (mở phiên: `grep -l "Trạng thái\*\*: MỞ" logs/handover/*-WEB*.md`); `/apps` theo ADR-0009 (`pausedPlatforms` suy từ
+> `ADR0009_PAUSED`, ngoại lệ Lotus Linux); website tramon/cwico/swico/qulythuchi/files sang `*.tsumind.com`; nguyên văn
+> `TsuMIND Pro` + modal không chính thức. Phiếu PH3, WEB1 ĐÓNG. Gửi `XD1` cho app-la-ban (`/og-image.png` 404).
+>
+> Chờ phiếu `WEB`: Lotus Share, Sound Db, TsuDisk, Tsu Contact khi chuyển `*.tsumind.com`; TsuScan, TsuGuard khi website lên.
+> Phiếu MỞ chưa xử lý trong repo (chưa commit): NB1R, NN1, UT1, TK1-ADR3, TMP1, GI1T, TM10M - đọc ở phiên sau.
+> Phase kế: **TM5b** (khối dưới). Prompt: `tiếp TM5b`.
+
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau TM5a, 01/12/2026)** - làm theo thứ tự:
 >
 > Đã xong 01/12: **TM5a** (#445 `6943eb2`, ADR-0006): auth-service phục vụ issuer theo host (`OIDC_ALT_MAIN_URLS` trong

@@ -1,4 +1,4 @@
-// PRO2 2.4 - thư nhắc gia hạn TsuDEV Pro (PRODUCT_POLICY 7.2 + 7.6).
+// PRO2 2.4 - thư nhắc gia hạn TsuMIND Pro (PRODUCT_POLICY 7.2 + 7.6).
 //
 // Những cách hỏng mà site vẫn "chạy":
 //  1. Cron chạy hai lần trong ngày (hoặc hai lượt chồng nhau) ⇒ người dùng nhận hai thư cùng mốc.
@@ -128,7 +128,7 @@ describe('runReminders', () => {
     const u = await mk('chu', pu)
     await pr.runReminders(NOW)
     const m = mine(sent)[0] as Sent
-    expect(m.subject).toBe('Gia hạn TsuDEV Pro')
+    expect(m.subject).toBe('Gia hạn TsuMIND Pro')
     expect(m.html).toContain('hết hạn sau 4 ngày (ngày 18/01/2027)')
     expect(m.html).toContain('https://tsudev.test/pro"')
     const link = pr.unsubscribeUrl(u.id)
