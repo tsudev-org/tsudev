@@ -120,6 +120,16 @@ describe('trang đồng ý OIDC', () => {
     expect(src).toContain('name="uid"');
     expect(isGatePath('/api/oidc-consent-legacy')).toBe(true);
   });
+  // TM5C (03/12/2026): `no-referrer` từng làm MỌI lần bấm Cho phép trả 403 `origin` từ CP4 - form POST mang
+  // `Origin: null` theo referrer policy, và Jest/E2E không chạy chính sách đó của trình duyệt. Canh bằng quét nguồn.
+  test('meta referrer = strict-origin để form POST mang Origin thật (oidc-consent.ts, oidc-consent-legacy.ts kiểm Origin)', () => {
+    const doc = read('pages/_document.tsx');
+    expect(doc).toContain('<meta name="referrer" content="strict-origin" />');
+    expect(doc).not.toMatch(/content="(no-referrer|same-origin)"/);
+    expect(read('next.config.js')).toContain(
+      "{ key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' }"
+    );
+  });
   test('đọc tóm tắt theo uid qua auth-service, chưa đăng nhập ⇒ /login', () => {
     expect(read('lib/oidcSummary.ts')).toContain('/api/identity/oidc-summary/');
     expect(src).toContain('destination: `/login?${q}`');

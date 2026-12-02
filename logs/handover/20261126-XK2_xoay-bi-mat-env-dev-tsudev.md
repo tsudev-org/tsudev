@@ -77,6 +77,17 @@ Không đối chiếu được production với dev mà không đọc bí mật 
   trong `https://tsumind.com/.well-known/tsudev-release-jwks.json` và xác nhận production không dùng lại `TOTP_ENCRYPTION_KEY`
   dev ⇒ đóng phiếu.
 
+### 4.4 Đối chiếu khoá ký phát hành - XONG (03/12/2026, phiên TM5C)
+
+- JWKS phát hành production (`https://tsumind.com/.well-known/tsudev-release-jwks.json`): 1 khoá, kid `tsu-2026-08-efdb94`.
+- So với `.env` dev (nạp bằng `dotenv`, chỉ in TRUNG/KHAC): kid dev hiện tại (thế hệ `tsu-2026-12-...`) = kid prod: **KHAC**;
+  kid prod nằm trong `RELEASE_SIGNING_KEYS_RETIRED` dev (khoá dev CŨ đã lộ): **KHAC**; khoá công khai `x` của prod nằm trong
+  đó: **KHAC** ⇒ production chưa từng dùng khoá dev, không cần xoay khoá ký phát hành.
+- Lưu ý: `. ./.env` dừng ở dòng `MAIL_FROM=tsudev <no-reply@tsudev.localhost>` (thiếu nháy - `<` là chuyển hướng trong bash) nên
+  biến phía sau không nạp được bằng `set -a; . ./.env`. Đối chiếu đầu tiên bằng cách đó cho `RETIRED` rỗng - đừng tin số đo
+  kiểu đó; dùng `dotenv` hoặc sửa dòng thành `MAIL_FROM="tsudev <no-reply@tsudev.localhost>"` (👤/ủy quyền, tệp bí mật).
+- `TOTP_ENCRYPTION_KEY`: chờ chủ dự án trả lời một câu (phiếu TM5C mục 3).
+
 ## Quy trình agent của repo này (chủ dự án ủy quyền 26/11/2026)
 
 1. **Đầu mỗi phiên** (hook SessionStart hiện dòng `PHIEU XOAY KHOA DANG MO`): nhắc chủ dự án đúng một câu nêu mã phiếu +

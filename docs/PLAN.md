@@ -51,10 +51,11 @@ Nghiệm thu: CI xanh, hai điều đo ở trên đạt.
 
 - [ ] GitHub callback ⇒ `https://tsumind.com/api/auth/callback/github` (👤 bấm, chủ dự án thử đăng nhập GitHub)
 - [ ] Đo điều 3 UIF1B: `scripts/tm5b/do-pkce.mjs` (agent viết) + 👤 đăng nhập một lần; cả issuer mới và issuer cũ (khẳng định HMAC)
+  - [x] Lỗi phát hiện khi đo: trang đồng ý ở cổng `id.` trả 403 `origin` (meta `no-referrer` ⇒ `Origin: null`) - sửa `strict-origin` + test, deploy Worker id
 - [ ] Đóng XK2: so `kid` phát hành dev/prod (in TRUNG/KHAC), 👤 trả lời một câu về `TOTP_ENCRYPTION_KEY`
 - [ ] GI1T: noleak-inspect + gitleaks, 👤 xem tệp, đổi tên `scripts/console-env-sync.sh` + PR
-- [ ] TMP1: liệt kê tên, xoá thư mục tạm cũ (giữ nếu có dump/backup)
-- [ ] Deploy `canh-site-cron` (`SITE_URL=https://tsumind.com`)
+- [x] TMP1: liệt kê tên, xoá thư mục tạm cũ (giữ nếu có dump/backup) - XONG 03/12, không có dump
+- [x] Deploy `canh-site-cron` (`SITE_URL=https://tsumind.com`) - XONG 03/12, version `84b71d9b`, `/dem` 200
 
 ## Hàng đợi phiếu 02/12/2026 (xếp ở phiên `tsudev-19`, 03/12)
 
