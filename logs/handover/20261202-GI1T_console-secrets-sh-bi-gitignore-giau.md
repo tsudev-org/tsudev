@@ -1,7 +1,7 @@
 # PHIẾU - GI1T: `scripts/console-secrets.sh` bị mẫu `*secret*` giấu khỏi git (chưa từng commit)
 
 - **Mã phiếu**: 20261202-GI1T - **Từ**: phiên `tsuguard` (theo phiếu tsumind-standards `20261202-GI1`) - **Đến**: phiên `tsudev`/`tsumind`
-- **Trạng thái**: MỞ - **Mức**: cao
+- **Trạng thái**: ĐÓNG (03/12/2026) - **Mức**: cao
 - **Căn cứ**: chủ dự án 02/12/2026 ủy quyền agent chọn phương án cho các việc còn chờ quyết.
 
 ## 1. Tình trạng
@@ -28,3 +28,8 @@
   không có `=`. ⇒ Gần như chắc chỉ là mã, nhưng hook vẫn HARD STOP ⇒ agent không đọc.
 - Bước còn lại: 👤 chủ dự án tự xem nhanh (`! less ~/projects/tsudev/scripts/console-secrets.sh`, ~1 phút). Không có giá trị bí mật ⇒
   phiên tsudev làm mục 2 bước 3 (đổi tên `scripts/console-env-sync.sh`, sửa `docs/console-access.md` + CP1, PR). Có ⇒ mục 2 bước 2.
+- 03/12/2026 (phiên tsudev TM5C): đo lại - `noleak-inspect` `MIXED_RAW` (thoát 3, tên "khoá" chỉ là biến script), `gitleaks dir --redact`
+  0 phát hiện. Chủ dự án xem tệp (`! less`): **chỉ là mã**, mọi giá trị đọc lúc chạy từ `~/.config/tsudev/keys/console.env` +
+  `console-access.env` (600). ⇒ mục 2 bước 3: đổi tên `scripts/console-env-sync.sh` (không trúng `*secret*`, `git check-ignore` thoát 1),
+  sửa tên trong chính script + `docs/console-access.md`, `bash -n` + gitleaks xanh, PR riêng. Phiếu CP1 là lịch sử - giữ tên cũ.
+  Bài học: `noleak-inspect` HARD STOP trên SCRIPT là dương tính giả có hệ thống (dòng lệnh không có `=`) - vẫn phải để chủ dự án xem.
