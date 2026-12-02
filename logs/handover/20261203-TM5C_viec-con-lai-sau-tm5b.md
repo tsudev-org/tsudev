@@ -82,4 +82,18 @@ Phần xoay đã xong 03/12 (XK2 mục 4.3). Còn hai bí mật KHÔNG được 
 
 ## 7. Kết quả (phiên nhận điền)
 
--
+- **Mục 6 - XONG** (03/12): `npm run cron:deploy` từ `main` `3050ad9`, Worker `tsudev-newsroom-cron` version `84b71d9b`,
+  `SITE_URL=https://tsumind.com`. Đo: `/dem` 200, `base=https://tsumind.com`, `dat: true`; `tsumind.com/.well-known/tsudev/versions.json`
+  - `.sig` 200 (đích của `kiemPhienBan`).
+- **Mục 5 - XONG**: TMP1 ĐÓNG (8 thư mục phiên cũ ~146 MB, không dump/age/sql ⇒ đã xoá).
+- **Mục 3 - phần khoá ký XONG**: kid prod `tsu-2026-08-efdb94` KHAC kid dev hiện tại, KHAC mọi khoá trong `RELEASE_SIGNING_KEYS_RETIRED`
+  dev (khoá dev cũ đã lộ) - XK2 mục 4.4. `TOTP_ENCRYPTION_KEY`: production có 1 TOTP đã bật (OWNER, từ 21/08), 10 mã dự phòng chưa
+  dùng, 1 passkey ⇒ khoá đang đặt và chạy; chờ chủ dự án xác nhận có chép từ dev không.
+- **Mục 1**: chủ dự án báo đã đổi callback GitHub (03/12); nghiệm thu đăng nhập GitHub ở `id.tsumind.com` - chờ.
+- **Mục 2 - LỖI THẬT, đang sửa**: client dùng `tsutramon` (đã đăng ký, loopback). Lần chạy đầu: bấm Cho phép ⇒
+  `tsumind.com/oidc/interaction/<uid>/confirm` trả `{"error":"origin"}`. Nguyên nhân: `apps/id/pages/_document.tsx` có
+  `<meta name="referrer" content="no-referrer">` (từ CP4 #426) ⇒ form POST mang `Origin: null` ⇒ 403 ở `oidc-consent.ts:94` VÀ
+  `oidc-consent-legacy.ts:22`. Trang đồng ý ở cổng chưa từng hoàn tất từ 27/11. Sửa: meta `strict-origin` + test quét nguồn (nhánh
+  `fix/tm5c-id-referrer-origin`), deploy Worker id, rồi chủ dự án chạy lại. Kèm: script bỏ qua `/callback` không có `code`/`error`.
+- **Mục 4**: `noleak-inspect` báo `MIXED_RAW` (thoát 3, 20 dòng không `KEY=VALUE`, quyền 755); `gitleaks dir --redact`: không thấy gì.
+  HARD STOP 4a - đã dừng đọc, chờ chủ dự án xem tệp.
