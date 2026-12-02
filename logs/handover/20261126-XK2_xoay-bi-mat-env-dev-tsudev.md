@@ -64,6 +64,19 @@ Không đối chiếu được production với dev mà không đọc bí mật 
 - Hệ quả dev: phiên đăng nhập dev cũ mất hiệu lực; thiết bị 2FA dev (nếu có) phải đăng ký lại.
 - Còn lại: phần production theo bảng 4.1 - làm cùng deploy TM5b (`docs/PLAN.md` Phase TM5b). Phiếu ĐÓNG khi xong phần đó.
 
+### 4.3 Phần production - XONG phần xoay (03/12/2026, phiên `tsudev-19`, chủ dự án chọn "Xoay cả hai")
+
+- `INTERNAL_IDENTITY_SECRET`: sinh mới (64 ký tự) vào tệp 600 tạm; chủ dự án dán vào Render `tsudev-backend` qua clipboard
+  (`tsu-nhan-bi-mat --dua-vao-clipboard`), Render live 02:5x; agent đặt cùng giá trị cho Worker `tsudev`
+  (`tsu-nhan-bi-mat --dung-ngay --stdout | wrangler secret put`). Không in giá trị. Log Render sau đó: không 401/503.
+- `NEXTAUTH_SECRET`: sinh mới, đặt cho Worker `tsudev`, `tsudev-id`, `tsudev-console` (cùng giá trị, cùng đường clipboard),
+  trong cùng lần deploy TM5b (cookie đổi `.tsumind.com` đã buộc đăng nhập lại).
+- Tệp tạm đã `shred -u`, lịch sử Win+V đã dọn. Ảnh chụp màn hình Render của chủ dự án có lộ 8/64 ký tự (đầu/cuối) - rủi ro
+  không đáng kể, không xoay lại.
+- `TOTP_ENCRYPTION_KEY`, `RELEASE_SIGNING_KEY`: KHÔNG xoay (đúng bảng 4.1). **Còn 👤**: đối chiếu `kid` dev ≠ `kid` production
+  trong `https://tsumind.com/.well-known/tsudev-release-jwks.json` và xác nhận production không dùng lại `TOTP_ENCRYPTION_KEY`
+  dev ⇒ đóng phiếu.
+
 ## Quy trình agent của repo này (chủ dự án ủy quyền 26/11/2026)
 
 1. **Đầu mỗi phiên** (hook SessionStart hiện dòng `PHIEU XOAY KHOA DANG MO`): nhắc chủ dự án đúng một câu nêu mã phiếu +

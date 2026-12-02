@@ -41,9 +41,11 @@ Nghiệm thu: CI xanh, hai điều đo ở trên đạt.
 - [x] Đồng ý cho issuer cũ: khẳng định HMAC 60s + GET tới `tsudev.com/oidc/interaction/<uid>/confirm`
 - [x] `/.well-known/webauthn` (ROR); login lối phụ passkey cũ; badge `legacyRp` ở Bảo mật
 - [x] Kèm phiếu TM10M: `MAIL_FROM`/`MAIL_REPLY_TO` `@tsumind.com` trong render.yaml + mặc định mailer
-- [ ] XK2 4.1: xoay `NEXTAUTH_SECRET` (Worker main/id/console) + `INTERNAL_IDENTITY_SECRET` (Worker + 👤 Render) trong CÙNG lần deploy
-- [ ] Deploy (Render → main/id/console); 👤 đổi callback GitHub sang `https://tsumind.com/api/auth/callback/github`
-- [ ] Đo ba điều UIF1B mục 1 (+ luồng issuer cũ) ⇒ "issuer theo host: BẬT" vào UIF1 4.2, nhắn `tsumind-ui-flutter` + `tsutramon` (đã hỏi 02/12: refresh token issuer cũ, URL JWKS/entitlements mới, hạn scope `tsudev.*`)
+- [x] XK2 4.1: xoay `NEXTAUTH_SECRET` (Worker main/id/console) + `INTERNAL_IDENTITY_SECRET` (Worker + 👤 Render) trong CÙNG lần deploy (03/12)
+- [x] Deploy (Render → main/id/console) 03/12: #457 `1101113`, Worker `9991ab07`/`a9056bf7`/`a30d8b3f`
+- [ ] 👤 đổi callback GitHub sang `https://tsumind.com/api/auth/callback/github` (đã nhắn 03/12)
+- [x] Đo điều 1-2 UIF1B + 301/miễn trừ/ROR/providers (03/12) ⇒ "issuer theo host: BẬT" ghi UIF1B mục 3
+- [ ] 👤 Đo điều 3 (PKCE thật trên `tsumind.com` + luồng issuer cũ qua khẳng định HMAC) ⇒ "issuer theo host: BẬT" vào UIF1 4.2, nhắn `tsumind-ui-flutter` + `tsutramon` (đã hỏi 02/12: refresh token issuer cũ, URL JWKS/entitlements mới, hạn scope `tsudev.*`)
 
 ## Hàng đợi phiếu 02/12/2026 (xếp ở phiên `tsudev-19`, 03/12)
 
@@ -55,6 +57,7 @@ Nghiệm thu: CI xanh, hai điều đo ở trên đạt.
 | GI1T     | 👤 xem `scripts/console-secrets.sh` (`! less ...`); không có giá trị bí mật ⇒ đổi tên `scripts/console-env-sync.sh` + PR              | sau khi chủ dự án xem           |
 | NN1      | Phase **NN1**: `docs/ARCHITECTURE.md` "Nền tảng theo giai đoạn" (website gốc) + 2 dòng `AGENTS.md` B.1 + đối chiếu 6 quy tắc 5.2      | sau TM5b                        |
 | TK1-ADR3 | Phase **TK2**: xếp tầng token trong `AGENTS.md` B.1, đích tầng 0 (workflow deploy CI + Environment secret 👤)                         | sau NN1                         |
+| KN1      | Sau khi bộ quy ước `v12.3.0` được tag: sync, bỏ `scripts/cho-ci.sh` riêng, `npm run ci:cho` gọi `.standards/scripts/ci-cho.sh`        | sau tag v12.3.0                 |
 | NB1R     | Phase **NB1**: kiểm kê đường mạng của website, khai `network-egress.json` (Turnstile, video nhúng, OAuth là chức năng web - E5 + ADR) | sau TK2, trước bản phát hành kế |
 
 ## Phase TM7b - Phần chờ (làm ngay khi điều kiện đạt, không chờ phiếu mới)

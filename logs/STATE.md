@@ -1,5 +1,25 @@
 # STATE.md - Trạng thái project (agent đọc đầu phiên, cập nhật cuối phiên)
 
+> 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau TM5b, 03/12/2026)** - thay hai khối 🔔 bên dưới (đã xong).
+>
+> Đã xong 03/12 (phiên `tsudev-19`): **TM5b** (#457 `1101113`, ADR-0006 mục "Thực thi TM5b"): `tsumind.com` CHÍNH tắc;
+> `tsudev.com` chỉ phục vụ `/api/`, `/oidc/`, `/.well-known/`, `/install.*`, còn lại 301; `id.`/`console.` tên cũ 301; issuer
+> theo host (`lib/issuerHost.ts`); đồng ý cho issuer cũ bằng khẳng định HMAC 60s; ROR `/.well-known/webauthn`; lối phụ passkey cũ
+>
+> - nhãn `legacyRp`. Phát hiện + sửa: issuer chính tắc từng lấy `SITE_URL || tsudev.com` - nay `siteUrl()` + render.yaml `SITE_URL`.
+>   Phiếu TM10M, UT1 ĐÓNG; XK2 phần xoay XONG (còn 👤 đối chiếu kid/TOTP); 7 phiếu 02/12 + KN1 xếp ở `docs/PLAN.md` "Hàng đợi phiếu".
+>
+> Production 03/12: Render live `1101113` (blueprint sync + `INTERNAL_IDENTITY_SECRET` mới); Worker `tsudev` `9991ab07`,
+> `tsudev-id` `a9056bf7` (thêm `id.tsumind.com`), `tsudev-console` `a30d8b3f`; `NEXTAUTH_SECRET` mới cả ba. Đo: discovery hai
+> host đúng issuer, JWKS trùng; 301/miễn trừ đúng; webauthn JSON; providers github/google; canonical `https://tsumind.com`.
+>
+> 👤 Còn: (1) callback GitHub OAuth App ⇒ `https://tsumind.com/api/auth/callback/github` (tới khi đổi, đăng nhập GitHub hỏng);
+> (2) đo điều 3 UIF1B (PKCE thật + entitlements) - nhờ app mẫu `tsumind-ui-flutter`; (3) XK2: đối chiếu `kid` phát hành dev ≠ prod;
+> (4) GI1T: xem `scripts/console-secrets.sh`; (5) TMP1: xoá `~/.cache/tsumind-tmp-chuyen-20261202/...` (145 MB) nếu không cần.
+> Cron `canh-site-cron`: `SITE_URL` đổi trong mã nhưng CHƯA deploy (đo `tsudev.com` vẫn 200 nhờ miễn trừ `/.well-known/`).
+>
+> Phase kế: **NN1** (`docs/PLAN.md` "Hàng đợi phiếu"). Prompt: `tiếp NN1`.
+
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau PH3 + WEB1, 03/12/2026)** - khối sau TM5a bên dưới vẫn đúng, làm tiếp từ đó.
 >
 > Đã xong 03/12 (phiên `tsudev-18`): sync bộ quy ước `v12.1.0`; `AGENTS.md` B.1c - repo này nhận phiếu `WEB` toàn hệ
