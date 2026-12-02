@@ -7,6 +7,10 @@
 > `ADR0009_PAUSED`, ngoại lệ Lotus Linux); website tramon/cwico/swico/qulythuchi/files sang `*.tsumind.com`; nguyên văn
 > `TsuMIND Pro` + modal không chính thức. Phiếu PH3, WEB1 ĐÓNG. Gửi `XD1` cho app-la-ban (`/og-image.png` 404).
 >
+> Production 03/12: #455 gộp `5d8701a`; Render live `5d8701a`; Worker `tsudev` version `12ee556c` (tsudev.com + tsumind.com).
+> Đo: `/apps` 13 nhãn "tạm dừng phát triển" (Linux ×3, macOS/iOS ×3), 5 app trỏ `*.tsumind.com`; `/pro` "TsuMIND Pro";
+> providers chỉ github/google. Mới: `npm run test:cham` (pre-push) + `npm run ci:cho -- <PR>` (chờ CI theo SHA) - `docs/testing.md`.
+>
 > Chờ phiếu `WEB`: Lotus Share, Sound Db, TsuDisk, Tsu Contact khi chuyển `*.tsumind.com`; TsuScan, Tsu Guard khi website lên (Tsu Guard đã có logo riêng - phiếu `20261203-WEB1_tsuguard` ĐÓNG, chỉ ghi nhận).
 > Phiếu MỞ chưa xử lý trong repo (chưa commit): NB1R, NN1, UT1, TK1-ADR3, TMP1, GI1T, TM10M - đọc ở phiên sau.
 > Phase kế: **TM5b** (khối dưới). Prompt: `tiếp TM5b`.

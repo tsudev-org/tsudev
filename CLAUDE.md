@@ -357,6 +357,12 @@ nguồn là hiện trạng; TSD là đích đến.
   `rounded-*`/`shadow-*` mất giá trị (biến `@theme` cùng tên token tự tham chiếu),
   không lỗi nào báo. Cấu hình token ↔ class nay ở khối `@theme`, không còn
   `tailwind.config.js`.
+- **Trước khi đẩy: `npm run test:cham`** (cũng chạy trong `.husky/pre-push`) - test của workspace bị chạm + workspace phụ
+  thuộc + test đọc `.standards/`. Chọn test theo tên từng bỏ sót `trustData.test.ts` (#455). **Chờ CI: `npm run ci:cho -- <PR>`
+  trong tiến trình nền**, KHÔNG `gh pr checks --watch`: khi GitHub suy giảm webhook nó báo `no checks reported` và thoát dù
+  workflow đang chạy (03/12/2026). Chi tiết `docs/testing.md`.
+- **Phiếu `WEB` của toàn hệ nhận ở đây** (`AGENTS.md` B.1c): đối chiếu website sản phẩm thật rồi sửa
+  `packages/ui/src/lib/ecosystem.ts`; trạng thái nền tảng ADR-0009 SUY RA (`ADR0009_PAUSED`), không gõ tay.
 - `.prettierignore` cố ý bỏ qua `documents-tsudev.md` và `CLAUDE.md` - prettier
   đánh số lại danh sách và escape ký tự trong hai file này. Đừng gỡ ra.
 
