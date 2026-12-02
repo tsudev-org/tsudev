@@ -8,6 +8,7 @@
  * Workers, nơi không mở được socket TCP tuỳ ý. Đó là lý do chọn một nhà cung cấp
  * có API HTTP chứ không phải sở thích.
  */
+import { idUrl } from './siteUrls'
 
 const API = 'https://api.resend.com/emails'
 
@@ -88,11 +89,11 @@ export function htmlToText(html: string): string {
   )
 }
 
-const from = () => process.env.MAIL_FROM || 'TsuMIND <no-reply@tsudev.com>'
+const from = () => process.env.MAIL_FROM || 'TsuMIND <no-reply@tsumind.com>'
 
 // Thư gửi từ `no-reply@` nên người nhận bấm "Trả lời" phải tới một hộp thư có người
 // đọc (tsudev-standards EMAIL.md v1.0.0, phiếu EM2).
-const replyTo = () => process.env.MAIL_REPLY_TO || 'contact@tsudev.com'
+const replyTo = () => process.env.MAIL_REPLY_TO || 'contact@tsumind.com'
 
 /**
  * Gửi mail. KHÔNG ném lỗi.
@@ -278,5 +279,5 @@ export function securityAlertHtml(
 <p>${esc(title)} trên tài khoản TsuMIND của bạn.</p>
 ${context ? `<p style="color:#555">${esc(context)}</p>` : ''}
 ${notMeUrl ? `<p><a href="${esc(notMeUrl)}" style="display:inline-block;padding:10px 16px;background:#0868C4;color:#fff;border-radius:6px;text-decoration:none">Không phải tôi - đăng xuất mọi thiết bị</a></p>` : ''}
-<p>Nếu KHÔNG phải bạn thực hiện, tài khoản của bạn có thể đã bị xâm nhập: hãy <a href="https://tsudev.com/forgot-password">đặt lại mật khẩu</a> ngay (thao tác này đăng xuất mọi thiết bị) và kiểm tra mục Bảo mật.</p>`
+<p>Nếu KHÔNG phải bạn thực hiện, tài khoản của bạn có thể đã bị xâm nhập: hãy <a href="${esc(idUrl() || 'https://id.tsumind.com')}/forgot-password">đặt lại mật khẩu</a> ngay (thao tác này đăng xuất mọi thiết bị) và kiểm tra mục Bảo mật.</p>`
 }

@@ -47,6 +47,6 @@ describe('CP3 - điều hành đã rời site công khai', () => {
     expect(cfg).toContain(
       "{ source: '/admin/:path*', destination: `${CONSOLE_URL}/:path*`, permanent: true }"
     );
-    expect(cfg).toContain("'https://console.tsudev.com'");
+    expect(cfg).toContain("'https://console.tsumind.com'");
   });
 });

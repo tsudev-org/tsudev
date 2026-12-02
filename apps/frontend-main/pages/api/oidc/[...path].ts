@@ -1,9 +1,8 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 
-import { MAIN_URL } from '@tsumind/ui';
-
 import { IDENTITY, edgeHeaders } from '../../../lib/services';
 import { upstreamPath } from '../../../lib/identity';
+import { issuerHost } from '../../../lib/issuerHost';
 import {
   CACHEABLE_PATHS,
   getCached,
@@ -23,8 +22,6 @@ import {
  * trang đồng ý của Next (`pages/oidc/interaction`).
  */
 export const config = { api: { bodyParser: false } };
-
-const ISSUER_HOST = new URL(MAIN_URL).host;
 
 // `x-tsu-app`: INT1-b - cổng phiên bản của userinfo (`/oidc/me`) ở auth-service.
 const PASS_REQ = [
@@ -67,11 +64,12 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   // `oidc-provider` (proxy = true) dựng MỌI URL tuyệt đối trong discovery + chuyển hướng từ X-Forwarded-Host/Proto.
   // Thiếu host ⇒ nó dùng host của Render: discovery công bố `tsudev-backend.onrender.com/oidc/auth`, trình duyệt
   // rời tsudev.com, và đường tương đối `/oidc/interaction/<uid>` (trang đồng ý của Next) mở trên Render - nơi
-  // không có trang đó (đo 17/11/2026, phiếu 20261117-SD1). Host lấy từ CẤU HÌNH, không từ request: người gọi
-  // không giả được tên miền in vào discovery.
+  // không có trang đó (đo 17/11/2026, phiếu 20261117-SD1). Host CHỌN trong danh sách cấu hình (`issuerHost`):
+  // người gọi không giả được tên miền ngoài danh sách vào discovery.
+  const issuer = issuerHost(req.headers.host);
   const headers: Record<string, string> = {
     'x-forwarded-proto': 'https',
-    'x-forwarded-host': ISSUER_HOST,
+    'x-forwarded-host': issuer,
   };
   for (const h of PASS_REQ) {
     const v = req.headers[h];
@@ -85,7 +83,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
   // Discovery + JWKS: phục vụ từ bộ đệm isolate khi còn mới (lib/oidcPublicCache.ts).
   const cacheable = req.method === 'GET' && !qs && CACHEABLE_PATHS.has(path);
-  const hit = cacheable ? getCached(path) : null;
+  // Bộ đệm khoá THEO issuer: discovery của hai tên khác nhau (JWKS trùng nhưng vẫn tách cho đơn giản).
+  const cacheKey = `${issuer}/${path}`;
+  const hit = cacheable ? getCached(cacheKey) : null;
   const sendCached = (doc: { contentType: string; body: Uint8Array }) => {
     res.setHeader('content-type', doc.contentType);
     res.setHeader('cache-control', 'public, max-age=300');
@@ -122,7 +122,8 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     const cookies = up.headers.getSetCookie();
     if (cookies.length) res.setHeader('set-cookie', cookies);
     const buf = new Uint8Array(await up.arrayBuffer());
-    if (cacheable && up.status === 200) putCached(path, up.headers.get('content-type') || '', buf);
+    if (cacheable && up.status === 200)
+      putCached(path, up.headers.get('content-type') || '', buf, undefined, cacheKey);
     res.status(up.status).send(Buffer.from(buf));
   } catch {
     if (hit) return sendCached(hit.doc);

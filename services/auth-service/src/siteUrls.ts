@@ -10,6 +10,15 @@ export function mainUrl(): string {
   return (process.env.NEXT_PUBLIC_MAIN_URL || '').replace(/\/+$/, '')
 }
 
+/**
+ * URL gốc CHÍNH tắc của issuer OIDC, kênh quyền lợi và link trong thư nhắc Pro. `SITE_URL` nếu đặt, không thì
+ * `NEXT_PUBLIC_MAIN_URL` (render.yaml quản lý). TM5b: trước đây ba nơi tự rơi về `https://tsudev.com` - đảo chính tắc
+ * mà Render thiếu `SITE_URL` thì issuer mới biến mất khỏi danh sách, im lặng.
+ */
+export function siteUrl(): string {
+  return (process.env.SITE_URL || mainUrl() || 'https://tsumind.com').replace(/\/+$/, '')
+}
+
 export function idUrl(): string {
   const explicit = (process.env.ID_URL || process.env.NEXT_PUBLIC_ID_URL || '').replace(/\/+$/, '')
   if (explicit) return explicit

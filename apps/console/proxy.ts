@@ -8,6 +8,7 @@ import {
   readAccessConfig,
   verifyAccessJwt,
 } from '@tsumind/identity-token';
+import { CONSOLE_URL, LEGACY_MAIN_URLS } from '../../packages/ui/src/lib/siteUrls';
 
 /**
  * Cổng của Worker `console.` (CP2, CONTROL_PLANE.md mục 3 L2 + "thêm cho vùng điều hành").
@@ -21,6 +22,8 @@ import {
  * Không có miễn trừ nào - kể cả `/api/healthz`: máy giám sát đi bằng Service Token của Access, vẫn mang JWT.
  */
 const DEV = process.env.NODE_ENV !== 'production';
+/** TM5b (ADR-0006): `console.<tên cũ>` ⇒ 301 sang tên chính tắc (cookie phiên nay `.tsumind.com`). */
+export const LEGACY_CONSOLE_HOSTS = LEGACY_MAIN_URLS.map((u) => `console.${new URL(u).hostname}`);
 const seen = new Set<string>();
 
 function newNonce(): string {
@@ -88,6 +91,14 @@ export async function proxy(req: NextRequest) {
         }
       );
     }
+  }
+
+  // Sau L2 (không có miễn trừ nào trước Access): tên cũ chỉ còn chuyển hướng.
+  const host = (req.headers.get('x-forwarded-host') || req.headers.get('host') || '')
+    .split(':')[0]
+    ?.toLowerCase();
+  if (host && LEGACY_CONSOLE_HOSTS.includes(host)) {
+    return NextResponse.redirect(`${CONSOLE_URL}${req.nextUrl.pathname}${req.nextUrl.search}`, 301);
   }
 
   const nonce = newNonce();

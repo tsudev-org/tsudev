@@ -48,5 +48,7 @@ test('proxy: chỉ GET không query mới dùng bộ đệm; 429 ⇒ bản cũ h
   expect(src).toMatch(
     /isTransientUpstream\(up\.status\)[\s\S]*?if \(hit\) return sendCached[\s\S]*?Retry-After/
   );
-  expect(src).toContain('up.status === 200) putCached(');
+  expect(src).toMatch(/up\.status === 200\)\s*putCached\(/);
+  // TM5b: khoá bộ đệm theo issuer (hai tên, hai discovery).
+  expect(src).toContain('const cacheKey = `${issuer}/${path}`');
 });

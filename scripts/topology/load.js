@@ -89,6 +89,18 @@ function publicUrl(topo, id, env = 'dev') {
   return `http://${topo.dev.host}:${port(topo, id, env)}`;
 }
 
+/**
+ * TM5b (ADR-0006): URL gốc của các tên miền CŨ (`prod.legacyDomains`) - chỉ còn lớp mỏng `prod.legacyExempt`, còn lại
+ * 301 về tên chính tắc. `sub` tuỳ chọn: URL của node đó trên tên cũ (vd. `id` ⇒ `https://id.tsudev.com`).
+ */
+function legacyProdUrls(topo, id) {
+  const n = id ? node(topo, id) : null;
+  return (topo.prod.legacyDomains || []).map((d) => {
+    const host = !n || n.sub === '@' ? d : `${n.sub}.${d}`;
+    return `${topo.prod.scheme}://${host}`;
+  });
+}
+
 /** URL công khai ở production, dẫn từ subdomain. */
 function prodUrl(topo, id) {
   const n = node(topo, id);
@@ -145,6 +157,8 @@ function managedProdEnv(topo) {
     NEXT_PUBLIC_MAIN_URL: prodUrl(topo, 'main'),
     NEXT_PUBLIC_CONSOLE_URL: prodUrl(topo, 'console'),
     NEXT_PUBLIC_ID_URL: prodUrl(topo, 'id'),
+    // TM5b: tên miền cũ (CSV URL gốc) - proxy.ts phục vụ đường miễn trừ, 301 phần còn lại; CSP/consent nhận cả hai.
+    NEXT_PUBLIC_LEGACY_MAIN_URLS: legacyProdUrls(topo).join(','),
   };
 }
 
@@ -169,6 +183,7 @@ module.exports = {
   internalUrl,
   publicUrl,
   prodUrl,
+  legacyProdUrls,
   managedEnv,
   managedProdEnv,
   knownPorts,

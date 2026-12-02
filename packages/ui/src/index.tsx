@@ -22,7 +22,7 @@ import { Icon, PLATFORM_CHIP_CLASS, platformChipClass, platformInkClass } from '
 import { TableOfContents } from './components/TableOfContents';
 import { RecordFooter } from './components/RecordFooter';
 import { usePageSize, pageAfterResize } from './lib/usePageSize';
-import { CONSOLE_URL, ID_URL, MAIN_URL } from './lib/siteUrls';
+import { CONSOLE_URL, ID_URL, LEGACY_MAIN_URLS, MAIN_URL } from './lib/siteUrls';
 import {
   ECOSYSTEM_APPS,
   ECO_GAMES,
@@ -40,6 +40,7 @@ import {
 export {
   CONSOLE_URL,
   ID_URL,
+  LEGACY_MAIN_URLS,
   MAIN_URL,
   ECOSYSTEM_APPS,
   ECO_GAMES,

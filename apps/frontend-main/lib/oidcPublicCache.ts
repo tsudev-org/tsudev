@@ -39,9 +39,16 @@ export function getCached(
   return { doc, fresh: age <= FRESH_MS };
 }
 
-export function putCached(path: string, contentType: string, body: Uint8Array, now = Date.now()) {
+/** `key` mặc định là `path`; TM5b khoá theo `<host issuer>/<path>` (hai issuer, hai discovery). */
+export function putCached(
+  path: string,
+  contentType: string,
+  body: Uint8Array,
+  now = Date.now(),
+  key = path
+) {
   if (!CACHEABLE_PATHS.has(path) || !contentType.includes('json')) return;
-  store.set(path, { status: 200, contentType, body, at: now });
+  store.set(key, { status: 200, contentType, body, at: now });
 }
 
 /** Upstream trả lỗi tạm (bị chặn/thách thức/quá tải) - đáng phục vụ bản cũ hoặc báo thử lại. */

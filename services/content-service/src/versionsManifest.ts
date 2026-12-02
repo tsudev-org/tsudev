@@ -65,6 +65,7 @@ const ALLOWED_HOSTS = [
   'apps.microsoft.com',
   'apps.apple.com',
   'tsudev.com',
+  'tsumind.com',
 ]
 /**
  * Host hợp lệ ⇒ trả CHÍNH phần tử hằng trong danh sách (không phải chuỗi người gọi gửi), để

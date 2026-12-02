@@ -54,3 +54,9 @@ phần mã TM5 để phiên mới lập kế hoạch bằng Plan Mode).
 - **Google: XONG (01/12/2026)** - chủ dự án thêm trong Console (ảnh chụp: origins `tsudev.com`, `tsumind.com`, `id.tsumind.com`;
   redirect `https://{tsudev.com,tsumind.com,id.tsumind.com}/api/auth/callback/google`). Đo: Google nhận cả ba redirect, URI đối
   chứng chưa đăng ký bị `redirect_uri_mismatch`. Còn GitHub (chốt trong kế hoạch TM5) và phần mã TM5.
+
+## Bổ sung 01/12/2026 (phiên `tsumind-ui-flutter`)
+
+- Chủ dự án báo đã THÊM origins + redirect URI Google cho `tsumind.com` và `id.tsumind.com` (danh sách mục 3). Việc 👤 Google
+  trong STATE repo này: đánh dấu xong sau khi đo được (đăng nhập Google qua `tsumind.com` khi TM5 chạy).
+- Phiên `tsudev-ui-flutter-4c` đã đóng: tín hiệu "issuer theo host: BẬT" ghi vào `~/projects/tsudev-ui-flutter/logs/STATE.md`.

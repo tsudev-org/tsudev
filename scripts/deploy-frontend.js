@@ -27,7 +27,7 @@
 const { execFileSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
-const { loadTopology, prodUrl } = require('./topology/load');
+const { loadTopology, prodUrl, legacyProdUrls } = require('./topology/load');
 
 const ROOT = path.resolve(__dirname, '..');
 // `--app console` (CP2): cùng một đường phát hành an toàn (dời .env.local, kiểm tài khoản) cho Worker thứ hai.
@@ -87,6 +87,8 @@ try {
     NEXT_PUBLIC_CONSOLE_URL: prodUrl(loadTopology(), 'console'),
     // CP4: liên kết đăng nhập/tài khoản trỏ thẳng cổng `id.`; tsudev.com chuyển 308 các trang cũ.
     NEXT_PUBLIC_ID_URL: prodUrl(loadTopology(), 'id'),
+    // TM5b (ADR-0006): tên miền cũ - proxy.ts phục vụ lớp mỏng miễn trừ, 301 phần còn lại.
+    NEXT_PUBLIC_LEGACY_MAIN_URLS: legacyProdUrls(loadTopology()).join(','),
     // Bản dựng KHÔNG được nói chuyện với backend nào. Không đặt thì getStaticProps
     // rơi về địa chỉ mặc định (localhost) của lib/services.ts - và nếu máy dev
     // đang chạy dev stack, dữ liệu DEV đi vào bản dựng + cache ISR đẩy lên R2, hoặc

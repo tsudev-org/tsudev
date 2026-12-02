@@ -5,6 +5,7 @@ import { prisma } from '@tsumind/db'
 import { createRateLimit } from '@tsumind/ratelimit'
 import { esc, sendMail } from './mailer'
 import { callerIp } from './throttle'
+import { siteUrl } from './siteUrls'
 
 /**
  * PRO2 2.4 - thư nhắc gia hạn TsuMIND Pro (tsudev-standards PRODUCT_POLICY 7.2 + 7.6).
@@ -72,7 +73,7 @@ export const TEXT = {
   },
 } as const
 
-const siteUrl = (): string => (process.env.SITE_URL || 'https://tsudev.com').replace(/\/$/, '')
+// URL gốc chính tắc: `siteUrl()` của siteUrls.ts (TM5b).
 
 /** Khoá HMAC cho link huỷ nhận - tách miền khỏi INTERNAL_IDENTITY_SECRET (không thêm bí mật mới). */
 function unsubKey(): Buffer | null {

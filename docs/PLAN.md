@@ -35,14 +35,27 @@ Nghiệm thu: CI xanh, hai điều đo ở trên đạt.
 
 ### TM5b - cắt canonical `tsumind.com` + cổng `id.tsumind.com` (B9)
 
-- [ ] topology `prod.domain=tsumind.com` + `legacyDomains`/`legacyExempt`; biến wrangler/.env.production/render.yaml (đảo chính tắc)
-- [ ] proxy 301 host cũ (trừ `/api/`, `/oidc/`, `/.well-known/`, `install.*`); `id.tsudev.com`/`console.tsudev.com` 301
-- [ ] `/oidc` proxy + BFF quyền lợi chuyển host request (trong danh sách)
-- [ ] Đồng ý cho issuer cũ: khẳng định HMAC 60s + GET tới `tsudev.com/oidc/interaction/<uid>/confirm`
-- [ ] `/.well-known/webauthn` (ROR); login lối phụ passkey cũ; badge `legacyRp` ở Bảo mật
+- [x] topology `prod.domain=tsumind.com` + `legacyDomains`/`legacyExempt`; biến wrangler/.env.production/render.yaml (đảo chính tắc) + `SITE_URL`/`siteUrl()` (issuer từng tự rơi về tsudev.com)
+- [x] proxy 301 host cũ (trừ `/api/`, `/oidc/`, `/.well-known/`, `install.*`); `id.tsudev.com`/`console.tsudev.com` 301
+- [x] `/oidc` proxy + BFF quyền lợi chuyển host request (trong danh sách) - `lib/issuerHost.ts`
+- [x] Đồng ý cho issuer cũ: khẳng định HMAC 60s + GET tới `tsudev.com/oidc/interaction/<uid>/confirm`
+- [x] `/.well-known/webauthn` (ROR); login lối phụ passkey cũ; badge `legacyRp` ở Bảo mật
+- [x] Kèm phiếu TM10M: `MAIL_FROM`/`MAIL_REPLY_TO` `@tsumind.com` trong render.yaml + mặc định mailer
 - [ ] XK2 4.1: xoay `NEXTAUTH_SECRET` (Worker main/id/console) + `INTERNAL_IDENTITY_SECRET` (Worker + 👤 Render) trong CÙNG lần deploy
 - [ ] Deploy (Render → main/id/console); 👤 đổi callback GitHub sang `https://tsumind.com/api/auth/callback/github`
 - [ ] Đo ba điều UIF1B mục 1 (+ luồng issuer cũ) ⇒ "issuer theo host: BẬT" vào UIF1 4.2, nhắn `tsumind-ui-flutter` + `tsutramon` (đã hỏi 02/12: refresh token issuer cũ, URL JWKS/entitlements mới, hạn scope `tsudev.*`)
+
+## Hàng đợi phiếu 02/12/2026 (xếp ở phiên `tsudev-19`, 03/12)
+
+| Phiếu    | Việc còn lại                                                                                                                          | Khi nào                         |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| TM10M    | XONG cùng TM5b                                                                                                                        | -                               |
+| UT1      | XONG: không job macOS/iOS/Linux nào (đo 03/12); `/apps` theo ADR-0009 từ PH3                                                          | -                               |
+| TMP1     | Thông báo; thư mục tạm cũ 145 MB ở `~/.cache/tsumind-tmp-chuyen-20261202/` - 👤 quyết xoá                                             | bất kỳ                          |
+| GI1T     | 👤 xem `scripts/console-secrets.sh` (`! less ...`); không có giá trị bí mật ⇒ đổi tên `scripts/console-env-sync.sh` + PR              | sau khi chủ dự án xem           |
+| NN1      | Phase **NN1**: `docs/ARCHITECTURE.md` "Nền tảng theo giai đoạn" (website gốc) + 2 dòng `AGENTS.md` B.1 + đối chiếu 6 quy tắc 5.2      | sau TM5b                        |
+| TK1-ADR3 | Phase **TK2**: xếp tầng token trong `AGENTS.md` B.1, đích tầng 0 (workflow deploy CI + Environment secret 👤)                         | sau NN1                         |
+| NB1R     | Phase **NB1**: kiểm kê đường mạng của website, khai `network-egress.json` (Turnstile, video nhúng, OAuth là chức năng web - E5 + ADR) | sau TK2, trước bản phát hành kế |
 
 ## Phase TM7b - Phần chờ (làm ngay khi điều kiện đạt, không chờ phiếu mới)
 

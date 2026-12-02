@@ -3,7 +3,7 @@
 const CONSOLE_URL = (
   process.env.NEXT_PUBLIC_CONSOLE_URL ||
   (process.env.NODE_ENV === 'production'
-    ? 'https://console.tsudev.com'
+    ? 'https://console.tsumind.com'
     : 'http://console.tsudev.localhost:8080')
 ).replace(/\/+$/, '');
 
@@ -11,7 +11,7 @@ const CONSOLE_URL = (
 const ID_URL = (
   process.env.NEXT_PUBLIC_ID_URL ||
   (process.env.NODE_ENV === 'production'
-    ? 'https://id.tsudev.com'
+    ? 'https://id.tsumind.com'
     : 'http://id.tsudev.localhost:8080')
 ).replace(/\/+$/, '');
 
@@ -117,6 +117,8 @@ const nextConfig = {
       ],
       afterFiles: [
         { source: '/.well-known/tsudev-release-jwks.json', destination: '/api/releases/jwks' },
+        // TM5b (ADR-0006): Related Origin Requests cho passkey rpID cũ - phục vụ ở tên cũ (đường miễn trừ).
+        { source: '/.well-known/webauthn', destination: '/api/well-known/webauthn' },
         // INT1-a: bản kê phiên bản có chữ ký + khoá công khai (pipeline nâng qua /api/versions/raise/*).
         {
           source:
