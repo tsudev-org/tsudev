@@ -18,7 +18,11 @@
 > (4) GI1T: xem `scripts/console-secrets.sh`; (5) TMP1: xoá `~/.cache/tsumind-tmp-chuyen-20261202/...` (145 MB) nếu không cần.
 > Cron `canh-site-cron`: `SITE_URL` đổi trong mã nhưng CHƯA deploy (đo `tsudev.com` vẫn 200 nhờ miễn trừ `/.well-known/`).
 >
-> Phase kế: **NN1** (`docs/PLAN.md` "Hàng đợi phiếu"). Prompt: `tiếp NN1`.
+> **Việc còn lại có bước chi tiết cho agent: phiếu `logs/handover/20261203-TM5C_viec-con-lai-sau-tm5b.md`** (GitHub callback, đo
+> PKCE điều 3, đóng XK2, GI1T, TMP1, deploy cron) - làm TRƯỚC NN1. Script đo: `scripts/tm5b/do-production.sh`,
+> `scripts/tm5b/kiem-github-callback.sh` (lưu ý: không đăng nhập thì GitHub không lộ lỗi redirect_uri).
+>
+> Phase kế: **TM5C** rồi **NN1** (`docs/PLAN.md` "Hàng đợi phiếu"). Prompt: `tiếp TM5C`.
 
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau PH3 + WEB1, 03/12/2026)** - khối sau TM5a bên dưới vẫn đúng, làm tiếp từ đó.
 >
