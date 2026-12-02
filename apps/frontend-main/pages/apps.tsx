@@ -56,14 +56,15 @@ const CHANNELS: { name: string; os: string; icon: IconName; setup: string; note:
     os: 'macOS / Linux',
     icon: 'apple',
     setup: 'brew tap tsumind-org/tap',
-    note: 'Cập nhật cùng mọi gói khác: brew upgrade.',
+    // ADR-0009: macOS/Linux tạm dừng phát triển (trừ Lotus Share trên Linux) - gói cũ vẫn cài được.
+    note: 'Cập nhật cùng mọi gói khác: brew upgrade. macOS đang tạm dừng phát triển: gói hiện có là bản cuối.',
   },
   {
     name: 'APT / DNF',
     os: 'Ubuntu, Debian, Fedora',
     icon: 'linux',
     setup: `curl -fsSL ${PKG_REPO.keyring} | sudo tee /usr/share/keyrings/tsudev.gpg >/dev/null`,
-    note: 'Kho pkg.tsudev.com ký GPG; apt/dnf tự kiểm chữ ký. Lệnh đầy đủ trên thẻ từng app.',
+    note: 'Kho pkg.tsudev.com ký GPG; apt/dnf tự kiểm chữ ký. Linux tạm dừng phát triển (trừ Lotus Share) - thẻ từng app ghi rõ.',
   },
 ];
 

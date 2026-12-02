@@ -42,10 +42,16 @@ describe('data/trust.json - bằng chứng tự kiểm chứng được', () => 
   });
 
   it('trang An toàn của sản phẩm trỏ đúng sản phẩm có trong danh bạ, bằng https', () => {
-    const ids = new Set(ECOSYSTEM_APPS.map((a) => a.id));
+    // Trang An toàn nằm dưới CHÍNH website của sản phẩm trong danh bạ - đổi tên miền (tsudev.com → tsumind.com, TM10)
+    // thì danh bạ và trust.json phải đổi cùng nhau, không ghim tên miền cứng ở đây.
     for (const [id, url] of Object.entries(trust.products)) {
-      expect(ids.has(id)).toBe(true);
-      expect(url).toMatch(/^https:\/\/[a-z0-9-]+\.tsudev\.com\//);
+      const app = ECOSYSTEM_APPS.find((a) => a.id === id);
+      expect(app).toBeDefined();
+      expect(app!.website).toMatch(/^https:\/\//);
+      expect({ id, url }).toEqual({
+        id,
+        url: expect.stringMatching(new RegExp(`^${app!.website!.replace(/\./g, '\\.')}/`)),
+      });
     }
   });
 

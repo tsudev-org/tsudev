@@ -1,4 +1,4 @@
-# QUY TRÌNH GIT - nhánh, commit, PR, phát hành (v2.0.0)
+# QUY TRÌNH GIT - nhánh, commit, PR, phát hành (v2.1.0)
 
 ## 1. Nhánh
 
@@ -139,6 +139,8 @@ cấp quyền** - đây là bước dễ quên nhất khi mở rộng đội.
 5. Tạo GitHub Release kèm phần CHANGELOG tương ứng.
 6. Với app desktop: đính kèm file cài đặt đặt tên đúng khuôn của `VERSIONING.md`
    mục 2, kèm SHA-256 của từng file để người tải kiểm chứng.
+7. Sản phẩm chạy được (app, tool, game, web): **"Bản cũ mở lên có thấy yêu cầu cập nhật không?"** - test cổng phát hành
+   `APP_INTEGRITY.md` mục 8.1 phải đạt trước bước 4 (từ bộ quy ước v11.6.0).
 
 ## 6. Việc cấm
 
@@ -150,3 +152,18 @@ cấp quyền** - đây là bước dễ quên nhất khi mở rộng đội.
   theo `SECURITY_BASELINE.md` mục 9.2.
 - `MUST NOT` merge PR của chính mình khi repo có từ 2 người trở lên.
 - `MUST NOT` tắt cổng kiểm CI để merge cho kịp. Cổng kiểm đỏ nghĩa là chưa xong.
+
+## 7. Tên tài khoản, org và `CODEOWNERS` (từ `v10.8.0`, D-19)
+
+Tên tài khoản/org GitHub là một phần của URL công khai: updater đã cài, manifest Scoop/winget/Homebrew, `git remote`, link
+tài liệu. Đổi tên làm tên cũ **trống**; ai chiếm được tên cũ thì cắt mọi chuyển hướng hoặc dựng repo giả cùng tên.
+
+- `MUST NOT` đổi tên tài khoản/org khi còn URL công khai, updater đã cài hay manifest gói phụ thuộc tên đó. Chỉ đổi sau danh
+  mục kiểm kê: `scripts/b11/gh-url-audit.sh --owner <tên>` = 0 (trừ log lịch sử, tài liệu bản cũ neo thẻ) hoặc ADR chấp nhận rủi ro.
+- Đổi tên xong `MUST` giữ tên cũ **cùng lúc** bằng tài khoản/org trống mang tên cũ, rồi thêm tên cũ vào danh sách bất khả xâm
+  phạm (`AGENTS.md` mục 4). Tài khoản/org giữ tên `MUST NOT` chứa repo trùng tên repo cũ (tạo repo cùng tên cắt chuyển hướng).
+- `CODEOWNERS`, ruleset bypass actor, danh sách người duyệt `MUST` dùng **team của org** (`@tsumind-org/chu-so-huu`), `MUST NOT`
+  dùng tên người: đổi tên người làm quy tắc mất hiệu lực im lặng (`Unknown owner`) hoặc trỏ sang tài khoản khác chiếm tên.
+- Link updater, manifest, tài liệu tải về `MUST` dùng URL org (`github.com/tsumind-org/<repo>`), không dùng tài khoản cá nhân.
+- Kiểm: `check-standards.sh` mục 5c (tên người trong `CODEOWNERS` + `GET repos/{owner}/{repo}/codeowners/errors` khi có `gh`).
+  Quy trình đầy đủ và hiện trạng tài khoản: `TSUMIND_MIGRATION.md` mục 0.6.2.

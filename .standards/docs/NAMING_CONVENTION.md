@@ -3,7 +3,7 @@
 | Mục | Giá trị |
 |---|---|
 | Tên tài liệu | TsuMIND Naming Convention (TMNC) |
-| Phiên bản | 1.1.0 (bộ quy ước `v10.0.0`) |
+| Phiên bản | 1.1.1 (bộ quy ước `v11.1.1`: 14.2 tệp UTF-16). 1.1.0 - `v10.0.0` |
 | Trạng thái | Bắt buộc áp dụng (Normative) |
 | Phạm vi | Mọi dự án, repo, website, ứng dụng, thư viện, script, pipeline thuộc hệ sinh thái TsuMIND |
 | Đối tượng | Lập trình viên, kỹ sư DevOps, người viết tài liệu, **và mọi AI agent/coding agent** |
@@ -449,6 +449,15 @@ Mọi ngoại lệ **PHẢI** ghi chú ngay tại vị trí đó bằng comment 
 // TMNC-EXCEPTION: tên do Windows quy định, không đổi.
 ```
 
+Ngoại lệ theo **cả tệp/thư mục** (lịch sử bàn giao, changelog, chữ hợp đồng chờ bộ quy ước đổi) khai ở `allowlist-legacy.txt`
+gốc repo, mỗi dòng một mẫu đầu dòng khớp `<tệp>:<số dòng>:`:
+
+- Mẫu là **GNU grep BRE**: nhóm/lựa chọn viết `^\(lib\|test\)/`, lặp `\+`. Viết kiểu ERE `^(lib|test)/` là BRE hợp lệ nhưng
+  khớp chữ nguyên văn - miễn trừ không có tác dụng (cổng in cảnh báo).
+- Mẫu sai cú pháp BRE (vd. `\(` không đóng) làm `scripts/check-naming.sh` thoát **2** (fail-closed). Trước v10.10.0 cổng nuốt
+  lỗi này và báo `OK` giả (phiếu TM7X) - repo có cổng chép từ bản cũ PHẢI đồng bộ lại `scripts/check-naming.sh`.
+- Cổng quét cả tệp mới chưa commit (`git grep --untracked`, vẫn tôn trọng `.gitignore`).
+
 ---
 
 ## 14. Kiểm tra tự động
@@ -473,6 +482,9 @@ grep -RInE --exclude-dir={.git,node_modules,build,dist,bin,obj,.venv} \
 
 ### 14.2 Tích hợp CI
 - Thêm bước **naming-lint** vào workflow `pull_request`, chạy lệnh ở 14.1 và **làm fail build** khi có kết quả.
+- Lệnh 14.1 (và `git grep -I`) bỏ qua tệp UTF-16 (`.rc`, `.reg`, `.ini` Windows) vì coi là nhị phân. Cổng chuẩn
+  `scripts/check-naming.sh` (từ `v11.1.1`) chuyển mã tệp UTF-16 có BOM sang UTF-8 rồi quét cùng mẫu; chuyển mã lỗi ⇒ thoát 2.
+  Repo có `.rc` `MUST` dùng cổng này, không dùng lệnh grep tay (`TSUMIND_MIGRATION.md` 0.6.4).
 - Dùng `.editorconfig` và linter của ngôn ngữ (Roslyn analyzers, ESLint `naming-convention`, `ruff`/`pylint`, SwiftLint, ktlint, `dart analyze`) để ép quy ước chữ hoa/thường trong code.
 - Thêm `CODEOWNERS` cho file Brand Registry và tài liệu này.
 

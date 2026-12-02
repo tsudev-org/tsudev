@@ -71,9 +71,9 @@
     }
   ],
   "products": {
-    "trafficmonitor": "https://tramon.tsudev.com/security/",
+    "trafficmonitor": "https://tramon.tsumind.com/security/",
     "sounddb": "https://sound.tsudev.com/security/",
-    "qulythuchi": "https://qulythuchi.tsudev.com/security/"
+    "qulythuchi": "https://qulythuchi.tsumind.com/security/"
   },
-  "productsChecked": "2026-11-25"
+  "productsChecked": "2026-12-03"
 }

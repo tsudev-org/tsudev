@@ -11,8 +11,8 @@ export type PlanKind =
 
 export const PLAN_LABEL: Record<PlanKind, string> = {
   /** Gói tháng đã bỏ (PRO2) - nhãn còn để /admin/thanh-toan hiện ý định tạo trước đó. */
-  pro_month: 'TsuDEV Pro - 1 tháng (gói cũ)',
-  pro_year: 'TsuDEV Pro - 1 năm',
+  pro_month: 'TsuMIND Pro - 1 tháng (gói cũ)',
+  pro_year: 'TsuMIND Pro - 1 năm',
   donate_20k: 'Ủng hộ 20.000 ₫',
   donate_50k: 'Ủng hộ 50.000 ₫',
   donate_100k: 'Ủng hộ 100.000 ₫',
@@ -116,14 +116,14 @@ export async function payCall<T = Record<string, unknown>>(
  */
 /** Điều khoản đứng TRƯỚC nút mua - NGUYÊN VĂN PRODUCT_POLICY 7.5 (v2.0.0, bộ quy ước v7.0.0), `test/proTerms.test.ts` canh. */
 export const webTerms = (price: number) =>
-  `TsuDEV Pro ${vnd(price)} cho 1 năm, KHÔNG tự gia hạn. Gia hạn sớm được cộng thêm 1 năm vào thời hạn còn lại. Hết hạn mà chưa gia hạn, tài khoản trở về bản miễn phí: huy hiệu và giao diện Pro tắt; mọi tính năng và dữ liệu trên thiết bị vẫn giữ nguyên.`;
+  `TsuMIND Pro ${vnd(price)} cho 1 năm, KHÔNG tự gia hạn. Gia hạn sớm được cộng thêm 1 năm vào thời hạn còn lại. Hết hạn mà chưa gia hạn, tài khoản trở về bản miễn phí: huy hiệu và giao diện Pro tắt; mọi tính năng và dữ liệu trên thiết bị vẫn giữ nguyên.`;
 
 /**
  * PRODUCT_POLICY 3.7.3 (v6.1.0, phiếu PRO3): câu định vị và ô xác nhận đứng TRƯỚC nút mua,
  * NGUYÊN VĂN - test/proTerms.test.ts đối chiếu với `.standards/`.
  */
 export const PRO_POSITIONING =
-  'Ứng dụng TsuDEV miễn phí; dự án gắn nhãn OPEN công khai mã nguồn trên GitHub. TsuDEV Pro không bắt buộc: bạn chọn Pro để ủng hộ tác giả duy trì và phát triển dự án, đổi lại tài khoản nhận thêm các quyền lợi dưới đây.';
+  'Ứng dụng TsuMIND miễn phí; dự án gắn nhãn OPEN công khai mã nguồn trên GitHub. TsuMIND Pro không bắt buộc: bạn chọn Pro để ủng hộ tác giả duy trì và phát triển dự án, đổi lại tài khoản nhận thêm các quyền lợi dưới đây.';
 
 export const PRO_CONSENT =
-  'Tôi hiểu TsuDEV Pro là gói dịch vụ trả phí không bắt buộc, có thời hạn 1 năm và không tự gia hạn.';
+  'Tôi hiểu TsuMIND Pro là gói dịch vụ trả phí không bắt buộc, có thời hạn 1 năm và không tự gia hạn.';
