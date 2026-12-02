@@ -47,6 +47,15 @@ Nghiệm thu: CI xanh, hai điều đo ở trên đạt.
 - [x] Đo điều 1-2 UIF1B + 301/miễn trừ/ROR/providers (03/12) ⇒ "issuer theo host: BẬT" ghi UIF1B mục 3
 - [ ] 👤 Đo điều 3 (PKCE thật trên `tsumind.com` + luồng issuer cũ qua khẳng định HMAC) ⇒ "issuer theo host: BẬT" vào UIF1 4.2, nhắn `tsumind-ui-flutter` + `tsutramon` (đã hỏi 02/12: refresh token issuer cũ, URL JWKS/entitlements mới, hạn scope `tsudev.*`)
 
+### TM5C - việc còn lại sau TM5b (phiếu `20261203-TM5C`, làm trước NN1)
+
+- [ ] GitHub callback ⇒ `https://tsumind.com/api/auth/callback/github` (👤 bấm, chủ dự án thử đăng nhập GitHub)
+- [ ] Đo điều 3 UIF1B: `scripts/tm5b/do-pkce.mjs` (agent viết) + 👤 đăng nhập một lần; cả issuer mới và issuer cũ (khẳng định HMAC)
+- [ ] Đóng XK2: so `kid` phát hành dev/prod (in TRUNG/KHAC), 👤 trả lời một câu về `TOTP_ENCRYPTION_KEY`
+- [ ] GI1T: noleak-inspect + gitleaks, 👤 xem tệp, đổi tên `scripts/console-env-sync.sh` + PR
+- [ ] TMP1: liệt kê tên, xoá thư mục tạm cũ (giữ nếu có dump/backup)
+- [ ] Deploy `canh-site-cron` (`SITE_URL=https://tsumind.com`)
+
 ## Hàng đợi phiếu 02/12/2026 (xếp ở phiên `tsudev-19`, 03/12)
 
 | Phiếu    | Việc còn lại                                                                                                                          | Khi nào                         |

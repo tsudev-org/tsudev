@@ -1,0 +1,85 @@
+# PHIẾU BÀN GIAO - TM5C: việc còn lại sau TM5b (GitHub callback, đo PKCE, đóng XK2, GI1T, TMP1, cron)
+
+- **Mã phiếu**: 20261203-TM5C - **Từ**: phiên `tsudev-19` (TM5b) - **Đến**: phiên kế tiếp của repo này
+- **Ngày**: 03/12/2026 - **Trạng thái**: MỞ - **Ưu tiên**: làm TRƯỚC Phase NN1 (đều là việc ngắn, phần lớn chỉ đo/chốt)
+- **Liên quan**: `docs/PLAN.md` Phase TM5b, phiếu `20261201-UIF1B`, `20261126-XK2`, `20261202-GI1T`, `20261202-TMP1`, ADR-0006
+
+Mỗi mục dưới đây: agent làm phần của mình, chỉ hỏi chủ dự án đúng câu/bước được ghi 👤. Xong mục nào ghi kết quả vào mục 7
+và vào phiếu gốc tương ứng, đánh `[x]` ở `docs/PLAN.md`.
+
+## 1. Callback GitHub OAuth App (👤 bấm, agent kiểm)
+
+Hướng dẫn chủ dự án đã nhận trong chat 03/12. Agent:
+
+- [ ] Hỏi chủ dự án đã đổi chưa (một câu). Chưa ⇒ nhắc lại hướng dẫn ngắn: github.com → Settings → Developer settings →
+      OAuth Apps → app có Client ID `Ov23linf2cV3T6RT1zVk` → "Authorization callback URL" =
+      `https://tsumind.com/api/auth/callback/github` (+ "Homepage URL" `https://tsumind.com`) → Update application.
+      Không thấy app ở tài khoản cá nhân ⇒ xem Settings của org `tsumind-org` → Developer settings → OAuth Apps.
+- [ ] `bash scripts/tm5b/kiem-github-callback.sh` - xác nhận site gửi `redirect_uri=https://tsumind.com/api/auth/callback/github`.
+      ⚠️ Script KHÔNG phân biệt được đã đổi hay chưa: GitHub chỉ kiểm `redirect_uri` SAU khi người dùng đăng nhập GitHub
+      (khách chưa đăng nhập luôn được 302 tới `github.com/login`). Nghiệm thu thật = chủ dự án bấm "Tiếp tục với GitHub" ở
+      `https://id.tsumind.com/login` và vào được; trang lỗi "The redirect_uri is not associated with this application" ⇒ chưa đổi.
+- [ ] Ghi kết quả vào `20261201-UIF1C` + PLAN TM5b.
+
+## 2. Đo điều 3 của UIF1B - PKCE thật + quyền lợi (agent dựng, 👤 đăng nhập một lần)
+
+Điều kiện: thư viện `tsumind-ui-flutter` chỉ đổi mặc định khi điều này đạt. Agent:
+
+- [ ] Tìm một client OIDC công khai (public, PKCE, redirect loopback) đã đăng ký: `git grep -n "redirect_uris\|127.0.0.1" services/auth-service/src`
+      và bảng client trong DB qua `docs/auth.md` mục OIDC. KHÔNG tạo client mới trên production nếu chưa hỏi.
+- [ ] Viết `scripts/tm5b/do-pkce.mjs` (Node 20, không phụ thuộc mới): sinh `code_verifier`/`code_challenge` S256 + `state`, mở
+      listener `127.0.0.1:<cổng client>` một lần, in URL authorize `https://tsumind.com/oidc/auth?...` (scope có
+      `tsudev.entitlements` nếu client được phép), nhận `code`, đổi ở `https://tsumind.com/oidc/token`; nếu client yêu cầu DPoP thì
+      ký bằng khoá ES256 tạm sinh trong bộ nhớ. Chỉ in: `iss` của id_token/access token, `aud`, `exp`, mã trạng thái; KHÔNG in token.
+- [ ] `GET https://tsumind.com/api/me/entitlements` với access token (+ DPoP `htu=https://tsumind.com/api/me/entitlements`):
+      in `iss` của JWS trả về (phải `https://tsumind.com/oidc`) - không in payload khác.
+- [ ] 👤 Chủ dự án chạy script trong terminal của mình (`! node scripts/tm5b/do-pkce.mjs`), đăng nhập ở `id.tsumind.com`, bấm Cho phép.
+- [ ] Lặp lại với issuer cũ: `--issuer https://tsudev.com/oidc` ⇒ trang đồng ý ở `id.tsumind.com` phải đi đường khẳng định HMAC
+      (`/api/oidc-consent-legacy` → `tsudev.com/oidc/interaction/<uid>/confirm?a=`), token `iss` = `https://tsudev.com/oidc`,
+      entitlements gọi ở `tsudev.com` ra `iss` cũ. Đây là đường mới nhất của TM5b, chưa từng chạy thật - đo kỹ, lỗi ⇒ Plan Mode.
+- [ ] Đạt ⇒ ghi UIF1B mục 3 điều 3 "ĐẠT", đổi Trạng thái UIF1B → ĐÓNG; điền mục 4 phiếu `20261203-TM5B` đã đặt ở
+      `~/projects/tsudev-ui-flutter/logs/handover/` và `~/projects/tsutramon/logs/handover/` (chỉ thêm dòng kết quả) hoặc nhắn phiên
+      đang chạy của hai repo đó (ListAgents → SendMessage).
+
+## 3. Đóng XK2 - đối chiếu `kid` phát hành và `TOTP_ENCRYPTION_KEY` (agent đo, 👤 xác nhận một câu)
+
+Phần xoay đã xong 03/12 (XK2 mục 4.3). Còn hai bí mật KHÔNG được xoay mù:
+
+- [ ] `RELEASE_SIGNING_KEY`: lấy `kid` production CÔNG KHAI:
+      `curl -s https://tsumind.com/.well-known/tsudev-release-jwks.json | python3 -c 'import sys,json;print([k["kid"] for k in json.load(sys.stdin)["keys"]])'`.
+      So với dev KHÔNG in giá trị: `( set -a; . ./.env; set +a; P='<kid prod>'; [ "$RELEASE_SIGNING_KEY_ID" = "$P" ] && echo TRUNG || echo KHAC )`
+      (lặp cho từng `kid` prod; `kid` là định danh công khai nhưng biến nằm trong `.env` nên vẫn chỉ in TRUNG/KHAC).
+      Dev đã sinh lại 01/12 (XK2 4.2) nên dự kiến KHAC. TRUNG ⇒ HARD STOP, báo chủ dự án (khoá ký phát hành - agent không tự xoay).
+- [ ] `TOTP_ENCRYPTION_KEY`: agent KHÔNG đọc được giá trị Render. 👤 hỏi đúng một câu: "Production `TOTP_ENCRYPTION_KEY` trên Render có
+      phải từng chép từ `.env` dev không?" Không ⇒ ghi XK2 mục 4, Trạng thái → ĐÓNG. Có/không chắc ⇒ Phase riêng "mã hoá lại TOTP"
+      (migration giải bằng khoá cũ, mã hoá bằng khoá mới) - Plan Mode, chưa làm.
+- [ ] Đóng ⇒ hook đầu phiên hết nhắc `PHIEU XOAY KHOA DANG MO`.
+
+## 4. GI1T - `scripts/console-secrets.sh` bị `.gitignore` giấu (agent kiểm, 👤 xem tệp)
+
+- [ ] Chạy lại `python3 ~/.claude/hooks/noleak-inspect.py scripts/console-secrets.sh` và `gitleaks dir --redact scripts/console-secrets.sh`
+      (KHÔNG `cat`/`Read`/`grep` nội dung - HARD STOP 4a). Ghi số đo vào GI1T mục 3.
+- [ ] 👤 Nhờ chủ dự án gõ `! less scripts/console-secrets.sh` (~1 phút) và trả lời: "có giá trị bí mật trong tệp không?".
+- [ ] Không có ⇒ `git mv` không áp được (tệp chưa theo dõi) nên: `mv scripts/console-secrets.sh scripts/console-env-sync.sh`,
+      `git add scripts/console-env-sync.sh` (tên mới không trúng mẫu `*secret*`), sửa mọi chỗ nhắc tên cũ
+      (`git grep -n console-secrets` - `docs/console-access.md`, phiếu CP1), PR riêng, gitleaks xanh. Ghi GI1T mục 3, ĐÓNG.
+- [ ] Có ⇒ GI1T mục 2 bước 2: phiếu XK mới (`logs/handover/YYYYMMDD-XK<n>_xoay-<tên>.md`), tách giá trị ra
+      `~/.config/tsumind/<nen-tang>-...env` (600, `KEY=VALUE`), script chỉ `set -a; . <tệp>; set +a`. Không tự xoay.
+
+## 5. TMP1 - thư mục tạm cũ 145 MB (agent tự làm, phiếu đã ủy quyền xoá khi không cần)
+
+- [ ] Liệt kê TÊN (không mở nội dung): `find ~/.cache/tsumind-tmp-chuyen-20261202/-home-tsumind-projects-tsudev -maxdepth 3 | head -50`
+      và `du -sh` từng thư mục con. Đó là scratchpad/tasks của các phiên đã đóng (log lệnh, ảnh chụp, script tạm).
+- [ ] Không có gì repo cần (mọi kết quả phiên cũ đã nằm trong git/AKB) ⇒ `rm -rf ~/.cache/tsumind-tmp-chuyen-20261202/-home-tsumind-projects-tsudev`.
+      Thấy tệp có vẻ là bản sao lưu/dump (`*.dump`, `*.age`, `*.sql`) ⇒ KHÔNG xoá, hỏi chủ dự án.
+- [ ] Ghi TMP1 "Kết quả", Trạng thái → ĐÓNG.
+
+## 6. Cron `canh-site-cron` - deploy `SITE_URL=https://tsumind.com` (agent tự làm)
+
+- [ ] `infrastructure/canh-site-cron/wrangler.jsonc` đã đổi trong #457 nhưng CHƯA deploy. Đọc `infrastructure/canh-site-cron/README.md`
+      mục deploy, chạy với `XDG_CONFIG_HOME=$HOME/.config/wrangler-tsudev` + `set -a; . ~/.config/tsumind/cloudflare.env; set +a`.
+- [ ] Đo: log lượt cron kế tiếp (`wrangler tail` ngắn hoặc dashboard) không còn chạy theo 301 của `tsudev.com`; `kiemPhienBan` 200.
+
+## 7. Kết quả (phiên nhận điền)
+
+-
