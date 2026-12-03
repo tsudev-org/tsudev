@@ -5,7 +5,7 @@ import React, { useCallback, useEffect, useSyncExternalStore } from 'react';
  * chủ dự án chốt 10/11/2026 cho TOÀN hệ sinh thái tsudev). Chế độ Ấm đã bỏ.
  *
  * Dạng: nhóm ba nút biểu tượng liền nhau (radiogroup) đặt ở CHÂN TRANG cạnh
- * "© tsudev" - cùng chỗ supabase.com đặt nó. Ba nút luôn hiện nên không cần
+ * "© TsuMIND" - cùng chỗ supabase.com đặt nó. Ba nút luôn hiện nên không cần
  * menu thả xuống, và một lần bấm là đổi xong.
  *
  * MẶC ĐỊNH là Tối cho khách vãng lai - "Hệ thống" là lựa chọn NGƯỜI DÙNG TỰ
