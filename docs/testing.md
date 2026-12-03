@@ -94,6 +94,8 @@ workspace có tệp đổi so với `origin/main`, cộng workspace phụ thuộ
 `.standards/` khi bộ quy ước đổi. Workspace cần Postgres mà cổng 5433 không mở bị BỎ QUA kèm cảnh báo - đó chưa phải xanh,
 CI mới là nơi kết luận. Bài học gốc: đổi `ecosystem.ts` (packages/ui), chỉ chạy test theo tên ⇒ `trustData.test.ts` của
 frontend đọc danh bạ qua `@tsumind/ui` đỏ trên CI.
+Nó đọc CÂY LÀM VIỆC (`HEAD`), nên `.husky/pre-push` CHẶN khi đẩy một nhánh khác nhánh đang mở - 03/12/2026 đẩy `fix/lo1-id-dieu-huong`
+khi đang mở nhánh tài liệu thì nó báo "không workspace có test nào bị chạm" và không chạy test nào. `git switch` sang nhánh rồi đẩy.
 
 **Chờ CI bằng `npm run ci:cho -- <PR|SHA>` trong tiến trình nền**, không bằng `gh pr checks --watch`:
 
