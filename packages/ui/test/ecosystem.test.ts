@@ -189,7 +189,7 @@ describe('lệnh cài GỘP theo hệ điều hành (khay chọn nhiều ở /ap
     const p = installPlan([a, b, d], 'windows');
     expect(p.cmd).toBe(
       'winget install --id tsudev.A -e --accept-package-agreements --accept-source-agreements; ' +
-        'scoop bucket add tsudev https://github.com/tsumind-org/scoop-bucket; scoop install tsudev/b'
+        'scoop bucket add tsumind https://github.com/tsumind-org/scoop-bucket; scoop install tsumind/b'
     );
     expect(p.covered).toEqual([
       { name: 'A', channel: 'winget' },
@@ -201,7 +201,7 @@ describe('lệnh cài GỘP theo hệ điều hành (khay chọn nhiều ở /ap
 
   it('scoop install nhận nhiều gói trong MỘT lệnh', () => {
     expect(installPlan([b, { name: 'E', scoop: 'e' }], 'windows').cmd).toMatch(
-      /scoop install tsudev\/b tsudev\/e$/
+      /scoop install tsumind\/b tsumind\/e$/
     );
   });
 
@@ -350,6 +350,39 @@ describe('ADR-0009: Linux, macOS, iOS tạm dừng phát triển (phiếu 202612
     expect(files.platforms.filter((p) => !files.pausedPlatforms.includes(p))).toEqual(['windows']);
     // Gói APT vẫn ghép được qua homepage cũ của kho - lệnh cài không biến mất khỏi thẻ.
     expect(files.pkg).toBeTruthy();
+  });
+
+  it('otherPlatforms: "tạm dừng" chỉ cho nền tảng ADR-0009 dừng, không trùng platforms, "không áp dụng" có lý do', () => {
+    for (const app of ECOSYSTEM_APPS) {
+      const keep = ADR0009_CONTINUING[app.id] ?? [];
+      for (const o of app.otherPlatforms ?? []) {
+        expect(o.icons.length).toBeGreaterThan(0);
+        for (const p of o.icons)
+          expect({ id: app.id, p, dup: app.platforms.includes(p) }).toEqual({
+            id: app.id,
+            p,
+            dup: false,
+          });
+        if (o.status === 'paused') {
+          for (const p of o.icons) {
+            expect(ADR0009_PAUSED).toContain(p);
+            expect(keep).not.toContain(p);
+          }
+        } else {
+          expect(o.reason).toBeTruthy();
+        }
+      }
+    }
+  });
+
+  it('TsuDisk (WEB1, WEB2): website disk.tsumind.com, Windows + Linux/macOS tạm dừng + điện thoại không áp dụng', () => {
+    const disk = ECOSYSTEM_APPS.find((a) => a.id === 'disk')!;
+    expect(disk.website).toBe('https://disk.tsumind.com');
+    expect(disk.platforms).toEqual(['windows']);
+    expect(disk.otherPlatforms?.map((o) => [o.label, o.status])).toEqual([
+      ['Linux, macOS', 'paused'],
+      ['Android, iOS', 'na'],
+    ]);
   });
 
   it('Lotus Share làm Linux song song (ngoại lệ ADR-0009 mục 4), macOS/iOS vẫn dừng', () => {

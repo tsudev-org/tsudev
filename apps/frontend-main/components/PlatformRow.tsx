@@ -1,6 +1,6 @@
 import React from 'react';
-import { Icon, ECO_PLATFORM_LABEL, ECO_PAUSED_LABEL } from '@tsumind/ui';
-import type { EcoPlatform, IconName } from '@tsumind/ui';
+import { Icon, ECO_PLATFORM_LABEL, ECO_PAUSED_LABEL, ECO_NA_LABEL } from '@tsumind/ui';
+import type { EcoOtherPlatform, EcoPlatform, IconName } from '@tsumind/ui';
 
 /**
  * Hàng biểu tượng nền tảng ở ĐÁY thẻ sản phẩm. Mô tả của thẻ giãn (`flex-1`) nên trong
@@ -9,6 +9,9 @@ import type { EcoPlatform, IconName } from '@tsumind/ui';
  *
  * `paused` (ADR-0009): nền tảng tạm dừng phát triển - vẫn liệt kê vì bản cuối còn tải được, nhưng kèm chữ
  * "Tạm dừng phát triển" (không chỉ đổi màu - WCAG 1.4.1) và chữ mờ để không đọc nhầm thành "đang hỗ trợ".
+ *
+ * `other`: nền tảng CHƯA phát hành mà website sản phẩm vẫn nêu trạng thái (tạm dừng / không áp dụng) - cùng kiểu
+ * chữ mờ, nhãn tự viết (`EcoApp.otherPlatforms`).
  */
 type Platform = EcoPlatform | 'web';
 
@@ -25,9 +28,11 @@ const LABEL: Record<Platform, string> = { ...ECO_PLATFORM_LABEL, web: 'Trình du
 export default function PlatformRow({
   platforms,
   paused = [],
+  other = [],
 }: {
   platforms: readonly Platform[];
   paused?: readonly Platform[];
+  other?: readonly EcoOtherPlatform[];
 }) {
   return (
     <ul
@@ -51,6 +56,20 @@ export default function PlatformRow({
           </li>
         )
       )}
+      {other.map((o) => (
+        <li
+          key={o.label}
+          className="inline-flex items-center gap-1.5 text-xs text-fg-muted"
+          title={
+            o.status === 'na' ? o.reason : 'Chưa phát hành; nền tảng này đang tạm dừng phát triển'
+          }
+        >
+          {o.icons.map((p) => (
+            <Icon key={p} name={ICON[p]} size={14} />
+          ))}
+          {o.label}: {(o.status === 'na' ? ECO_NA_LABEL : ECO_PAUSED_LABEL).toLowerCase()}
+        </li>
+      ))}
     </ul>
   );
 }
