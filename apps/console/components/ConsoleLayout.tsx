@@ -9,7 +9,7 @@ import { useViewer } from '../lib/session';
 /**
  * Khung trang của trạm điều hành (CP2). CỐ Ý không dùng `Layout`/`SiteHeader` của `@tsumind/ui`: hai thành phần đó
  * gọi `useSession()` (NextAuth chạy ở tsudev.com, không ở đây) và mang menu công khai. Một nền liền mạch, đen tuyền
- * mặc định, bộ chọn chế độ ở chân trang cạnh `© TsuMIND` như toàn hệ (CLAUDE.md "Giao diện").
+ * mặc định, bộ chọn chế độ ở chân trang cạnh `© tsudev` như toàn hệ (CLAUDE.md "Giao diện").
  */
 export function ConsoleLayout({ children }: { children: React.ReactNode }) {
   const { pathname } = useRouter();
@@ -58,7 +58,7 @@ export function ConsoleLayout({ children }: { children: React.ReactNode }) {
       </main>
       <footer className="border-t border-line py-4 text-sm text-fg-muted">
         <Container className="flex items-center justify-between gap-4">
-          <span>© TsuMIND · Trạm điều hành</span>
+          <span>© tsudev · Trạm điều hành</span>
           <ThemeToggle />
         </Container>
       </footer>
