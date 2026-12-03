@@ -37,6 +37,8 @@ import {
   INSTALL_TARGETS,
   PKG_REPO,
   ecoAuthorLine,
+  ecoAuthorship,
+  ecoContributorsLabel,
 } from './lib/ecosystem';
 
 export {
@@ -59,6 +61,8 @@ export {
   INSTALL_TARGETS,
   PKG_REPO,
   ecoAuthorLine,
+  ecoAuthorship,
+  ecoContributorsLabel,
   SiteHeader,
   SiteFooter,
   Button,
@@ -121,6 +125,7 @@ export type { BadgeTone } from './components/Badge';
 export type { TsuBadgeValue } from './components/TsuBadge';
 export type {
   EcoApp,
+  EcoAuthorship,
   EcoGame,
   EcoPlatform,
   EcoOtherPlatform,

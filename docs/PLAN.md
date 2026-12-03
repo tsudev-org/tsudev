@@ -161,12 +161,19 @@ Nghiệm thu: phiếu LO1 mục 6 (đi thẳng tới `https://tsumind.com/...`, 
 
 `EcoAppCard.tsx`, `DownloadModal.tsx`, `HomeShowcase.tsx` - chuyên nghiệp, hiện đại, nhất quán lớp nền:
 
-- [ ] `ecoAuthorLine` (`packages/ui/src/lib/ecosystem.ts`) ⇒ dữ liệu có cấu trúc `{ author, contributors }`; nhãn "Author" ⇒ "Tác giả" (+ test)
-- [ ] Sau "Tác giả": ảnh wordmark "TSUMIND" (từ `public/brand/tsumind-lockup-*`), không gạch chân, đổi màu theo nền (Tối: chữ trắng; Sáng:
-      màu gốc), `alt="TsuMIND"`
-- [ ] Chỉ có tác giả TsuMIND (0 người đóng góp ngoài) ⇒ nhãn "Tự phát triển"
-- [ ] "N Contributors" ⇒ nhãn (pill) "N Người đóng góp" có icon, đạt WCAG AA cả hai chế độ
-- [ ] Rà bố cục, khoảng cách, phân cấp chữ, nút tải/nền tảng, trạng thái tạm dừng (ADR-0009); ảnh chụp trước-sau 360/768/1366/1920 sáng + tối
+- [x] `ecoAuthorship()` (`packages/ui/src/lib/ecosystem.ts`) trả `{ author, contributors, selfDeveloped }`; `ecoContributorsLabel()`;
+      `ecoAuthorLine()` còn làm chữ trơn tiếng Việt ("Tác giả: TsuMIND - Tự phát triển" / "+ N người đóng góp") (+ test)
+- [x] Wordmark TSUMIND: `build-assets.js` `wordmarkOf()` CẮT từ master (bỏ cú theo khe cột, bỏ đường mạch gạch chân theo khe hàng - không
+      vẽ lại) ⇒ `public/brand/tsumind-wordmark{,-light}-{16,32,48}h.*`; `Logo variant="wordmark"` hai bản theo `.tsu-logo-dark/-light`
+      (Tối: chữ sáng; Sáng: Midnight Navy gốc), CẢ HAI bản `alt="TsuMIND"` (bản ẩn `display:none`)
+- [x] 0 người đóng góp ngoài ⇒ nhãn `success` + icon `check` "Tự phát triển"
+- [x] "N người đóng góp" = `Badge tone="info"` + icon `users` (cặp `--info-ink/--info-tint` đã có trong `contrast.test.ts`, AA hai chế độ)
+- [x] Thẻ app (`EcoAppCard`): `AuthorLine` dưới tên + hàng nhãn `AuthorBadges` (tác giả + danh mục) CHIẾM CẢ BỀ RỘNG thẻ (trong cột tên
+      nhãn chồng 3 tầng ở mọi bề rộng); ảnh trước-sau 360/768/1366/1920 sáng + tối: `docs/thiet-ke/anh/ux3-m-the-ung-dung-truoc-sau.webp`;
+      axe 0 critical/serious `/apps` 1280 + 390 hai chế độ, 0 cuộn ngang (đo 03/12 trên `next dev`); E2E `eco-cards.spec.js` cập nhật
+- [ ] Rà `DownloadModal.tsx` (trang `/projects/[slug]`) + `HomeShowcase.tsx` (trang chủ ISR): bố cục, nút tải/nền tảng, trạng thái tạm
+      dừng ADR-0009, ảnh trước-sau - CẦN backend + Postgres dev (đang hỏng control file `~/.tsudev/pgdata`, chờ chủ dự án quyết init lại
+      hay khôi phục) hoặc đo trên production sau deploy. Hai thành phần này không có dòng tác giả nên 4 mục trên không chạm tới chúng
 
 Nghiệm thu: phiếu LO1 mục 6 + `contrast.test.ts` + axe 0 critical/serious hai chế độ.
 
