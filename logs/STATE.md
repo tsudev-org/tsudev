@@ -14,6 +14,13 @@ Hậu kiểm 03/12: #468 (làn A: bộ lọc log-injection `edge.ts`); #469 (là
 sha256 khớp); #470 (làn B: `deploy-frontend.js` chọn token tầng 0/1/OAuth, không in token, `--kiem` chỉ đọc). Ba PR gộp; Approve #469/#470
 do chủ dự án chạy lệnh `!`. Deploy `tsumind.com` `deploy-2026.12.03.2` (Worker `cf0dd490`, chủ dự án chạy): `/apps` có TsuDisk.
 
+> 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau HD7W, 03/12/2026)** - thêm trên khối "sau TM7 B7a"; khối "sau LO1" nằm ở nhánh `fix/lo1-id-dieu-huong`.
+>
+> Phiếu `20261203-HD7W` mục 1 XONG (nhánh `docs/hd7w-duong-dan-token`): `AGENTS.md` B.1 trỏ `~/.config/tsumind/render.env` +
+> `~/.config/tsumind/neon-tsumind.env`, ghi chú vận hành Neon. Mục 2 (key Neon không hạn của `canh-site-cron`) + tách role ⇒ Phase TK2c.
+> ⚠️ `git push` (nhánh LO1 và nhánh này) bị bộ phân loại quyền chặn 03/12 ⇒ 👤 chủ dự án đẩy (`! git push -u origin <nhánh>`) hoặc thêm
+> `allow` hẹp cho `git push` qua `/permissions`; sau đó mở PR + `npm run ci:cho -- <PR>`.
+
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau TM7 B7a, 03/12/2026)** - thêm trên khối "sau TK2".
 >
 > TM7 B7a (nhánh `chore/tm7-ten-san-pham-viet-lien`): tên sản phẩm viết liền (`TsuCwico`...) ở `ecosystem.ts` + test + chú thích ⇒
