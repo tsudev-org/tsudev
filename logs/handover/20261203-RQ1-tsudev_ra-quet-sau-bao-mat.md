@@ -67,9 +67,9 @@ Script: `.standards/scripts/gh-ra-quet.sh` sau khi sync `v13.0.0`; trước đó
   - gitleaks 8.30.1 (sha256 ghim) toàn lịch sử mọi ref: 0 → 0
   - tsuguard `scan --history --all`: 23 → 0 (23 dương tính giả đã kiểm: fixture test auth-service, Postgres dev/CI localhost,
     chuỗi giữ chỗ `MẬT-KHẨU`, khoá dev Rust công khai có chủ đích; `.tsuguard.toml` ghim luật + đường dẫn + vân tay) - không HARD STOP
-- **PR**: nhánh `chore/rq1-ra-quet-bao-mat` (gom #428 #378 #462 #435 #391 bằng `cherry-pick -x`; #454 thay bằng override vì
-  eslint/parser lệch plugin làm CI đỏ) - CHỜ chủ dự án xác nhận `git push` (quy tắc repo). Sau khi mở PR: đóng #428 #378 #462
-  #435 #391 #454 kèm liên kết.
+- **PR**: #467, nhánh `chore/rq1-ra-quet-bao-mat` (gom #428 #378 #462 #435 #391 bằng `cherry-pick -x`; #454 thay bằng override vì
+  eslint/parser lệch plugin làm CI đỏ) - đã đóng #428 #378 #462
+  #435 #391 #454 kèm liên kết. CI xanh trừ "Bảo vệ bản quyền" (chờ chủ dự án duyệt).
 - **Dismiss có lý do**: 2 cảnh báo (#168, #169 CodeQL `js/file-access-to-http`) - `docs/THREAT_MODEL.md` RC-1 (dismiss sau khi gộp)
 - **Điều kiện ADR-0011 2.4**: `nguyentrangtinhsu` quyền `admin` (≥ `write`) - đạt. Ruleset `main - bảo vệ nhánh chính` (27323681)
   hiện 0 người duyệt, 0 bypass. Áp 1 người duyệt ⇒ mọi PR đang mở (#427, #396 của `tsumind-tsudev`, #370 Dependabot, PR RQ1) cần
