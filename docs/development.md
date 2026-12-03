@@ -87,6 +87,13 @@ psql -h localhost -p 5433 -U tsudev  # nối vào
 npm run db:reset                     # xoá sạch + migrate + seed lại
 ```
 
+**Lệch phiên bản cụm/binary** (03/12/2026): máy gỡ PG16 khi cài PG18 (bản Neon dùng, cần cho `pg_dump`)
+thì cụm cũ báo `control file appears to be corrupt` - trông như hỏng dữ liệu mà KHÔNG phải. `start-db.sh` nay
+dừng với thông báo rõ. Cách xử lý (không mất gì): `mv ~/.tsudev/pgdata ~/.tsudev/pgdata-pg16-<ngày>` rồi
+`npm run db:up && npm run db:migrate && npm run db:seed && npm run build:services && npm run db:seed:dev`.
+Cụm mới khởi tạo với locale `C.UTF-8` cố định: locale của shell (vd. `vi_VN`) bị gỡ khỏi máy sau đó từng làm
+postgres từ chối khởi động (`configuration file ... contains errors`).
+
 Không cài Postgres hệ thống: script tự dò binary trong
 `/usr/lib/postgresql/*/bin`.
 
