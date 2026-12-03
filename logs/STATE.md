@@ -21,6 +21,8 @@ do chủ dự án chạy lệnh `!`. Deploy `tsumind.com` `deploy-2026.12.03.2` 
 > lý phiếu id = mã phiếu, Phase khác `P<n>`. Phiếu DP-0001 HOÀN THÀNH. Lưu ý cổng mới chưa làm: 5h thêm `workflow_dispatch:` vào
 > `ci.yml` + `bao-ve-ban-quyen-tu-kiem.yml`; 5i "Kế hoạch huy hiệu" trong PLAN (CERTIFICATION.md mục 3); 5d nâng cổng bản quyền theo
 > `.standards/templates/ban-quyen/README.md` + `doi_ten_duoc_phep` (tệp nhạy cảm - chủ dự án duyệt).
+> Bộ quy ước mới nhất đã là `v13.16.0` (TM12: chữ hiển thị TsuMIND, ECOSYSTEM_IDENTITY v4.3.0/BRAND_ASSETS v4.6.0) ⇒ lần sync kế lên
+> `13.16.0`. Phiên điều phối đã ghi DP-0001 vào `ID1_TRACKER.md` (bộ quy ước PR #237).
 > Phase kế: **HD9R** (favicon huy hiệu) → TM7 B7 → UX3-a.
 
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau HD9B XONG, 03/12/2026)** - thêm trên khối "sau UX3-m XONG + deploy".
