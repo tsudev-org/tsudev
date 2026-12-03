@@ -202,7 +202,7 @@ sánh miễn phí. Kiểm ở BFF sẽ tốn một truy vấn Workers → Neon c
 
 Tài khoản có từ trước khi mật khẩu được giữ trong DB thì không có `passwordHash`. Đường tự phục hồi là
 "quên mật khẩu", nhưng nó chỉ chạy khi tài khoản có email **thật** - mà
-`resolveUser()` tạo tài khoản với `<username>@tsudev.local`, tên miền không nhận
+`resolveUser()` tạo tài khoản với `<username>@tsumind.local`, tên miền không nhận
 được thư.
 
 Cho những tài khoản đó:

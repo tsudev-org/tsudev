@@ -9,7 +9,7 @@ export {}
 process.env.NODE_ENV = 'test'
 process.env.INTERNAL_IDENTITY_SECRET = 'khoa-test-du-dai-cho-hmac-256-bit!!'
 process.env.INTERNAL_IDENTITY_SECRET_CONSOLE = 'k'.repeat(40) // khoá giả của test
-process.env.NEXT_PUBLIC_MAIN_URL ||= 'https://tsudev.test'
+process.env.NEXT_PUBLIC_MAIN_URL ||= 'https://tsumind.test'
 delete process.env.INTERNAL_API_TOKEN
 delete process.env.CF_ACCESS_MODE
 delete process.env.CF_ACCESS_TEAM_DOMAIN
@@ -39,7 +39,7 @@ const bearer = async (secret: string, zone: 'main' | 'console', sub = MEMBER) =>
 beforeAll(async () => {
   await prisma.user.deleteMany({ where: { username: MEMBER } })
   await prisma.user.create({
-    data: { username: MEMBER, email: `${MEMBER}@tsudev.test`, role: 'MEMBER' },
+    data: { username: MEMBER, email: `${MEMBER}@tsumind.test`, role: 'MEMBER' },
   })
 })
 afterAll(async () => {
@@ -148,7 +148,7 @@ describe('JWT Cloudflare Access (JWKS giả)', () => {
   })
 
   const sign = (claims: Record<string, unknown>, k = keys.privateKey, kid = 'k1') =>
-    new jose.SignJWT({ email: 'chu@tsudev.test', ...claims })
+    new jose.SignJWT({ email: 'chu@tsumind.test', ...claims })
       .setProtectedHeader({ alg: 'RS256', kid })
       .setIssuer((claims.iss as string) ?? accessIssuer(TEAM))
       .setAudience((claims.aud as string) ?? AUD)
@@ -158,7 +158,7 @@ describe('JWT Cloudflare Access (JWKS giả)', () => {
 
   test('đúng chữ ký, aud, iss ⇒ ok + email', async () => {
     const v = await verifyAccessJwt(await sign({}), cfg, jwks)
-    expect(v).toEqual({ result: 'ok', email: 'chu@tsudev.test' })
+    expect(v).toEqual({ result: 'ok', email: 'chu@tsumind.test' })
   })
   test('miền nhóm có https:// và / cuối vẫn khớp iss', async () => {
     const v = await verifyAccessJwt(

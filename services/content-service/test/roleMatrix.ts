@@ -45,7 +45,7 @@ export async function makeRoleUsers(tag: string): Promise<Record<LadderRole, Mat
       },
       create: {
         username,
-        email: `${username}@tsudev.local`,
+        email: `${username}@tsumind.local`,
         displayName: username,
         role,
         emailVerifiedAt: new Date(),

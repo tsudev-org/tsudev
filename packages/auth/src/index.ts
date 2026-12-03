@@ -147,7 +147,7 @@ export async function resolveUser(req: Request): Promise<User | null> {
     update: {},
     create: {
       username,
-      email: `${username}@tsudev.local`,
+      email: `${username}@tsumind.local`,
       displayName: username,
       role: 'MEMBER',
     },

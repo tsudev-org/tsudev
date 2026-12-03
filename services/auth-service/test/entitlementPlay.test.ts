@@ -9,7 +9,7 @@
 //  5. Chưa cấu hình tài khoản dịch vụ mà trả 4xx ⇒ app coi biên nhận là sai, không thử lại.
 process.env.NODE_ENV = 'test'
 process.env.INTERNAL_IDENTITY_SECRET = 'khoa-test-du-dai-cho-hmac-256-bit!!'
-process.env.SITE_URL = 'https://tsudev.test'
+process.env.SITE_URL = 'https://tsumind.test'
 process.env.RATE_LIMIT_ENTITLEMENT_MAX = '1000'
 process.env.RATE_LIMIT_ENTITLEMENT_PLAY_MAX = '1000'
 delete process.env.INTERNAL_API_TOKEN
@@ -29,7 +29,7 @@ const P = 'test-pl-'
 const CLIENT = `${P}rp`
 const OTHER = `${P}khac`
 const PKG = 'com.tsumind.testplay'
-const AUD = 'https://tsudev.test/api/rp/entitlements/play'
+const AUD = 'https://tsumind.test/api/rp/entitlements/play'
 const TOKEN = 'tok-abcdefghijklmnop.1234'
 
 type Keys = { privateKey: unknown; publicKey: { export: (o: object) => object } }
@@ -114,7 +114,7 @@ const fakeFetch = async (
 const mkUser = async (name: string) =>
   (
     await prisma.user.create({
-      data: { username: `${P}${name}`, email: `${P}${name}@tsudev.local`, role: 'MEMBER' },
+      data: { username: `${P}${name}`, email: `${P}${name}@tsumind.local`, role: 'MEMBER' },
     })
   ).id
 

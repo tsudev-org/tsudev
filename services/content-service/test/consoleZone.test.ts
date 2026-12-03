@@ -36,7 +36,7 @@ const concrete = (p: string) => p.replace(/:([A-Za-z_]+)/g, 'cz-khong-ton-tai')
 beforeAll(async () => {
   await prisma.user.deleteMany({ where: { username: ADMIN } })
   await prisma.user.create({
-    data: { username: ADMIN, email: `${ADMIN}@tsudev.test`, role: 'ADMIN' },
+    data: { username: ADMIN, email: `${ADMIN}@tsumind.test`, role: 'ADMIN' },
   })
 })
 afterAll(async () => {

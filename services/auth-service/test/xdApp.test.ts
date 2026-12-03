@@ -43,10 +43,10 @@ const idPost = (path: string, body: object) =>
 beforeAll(async () => {
   await prisma.user.deleteMany({ where: { username: { in: [A, B] } } })
   aId = (
-    await prisma.user.create({ data: { username: A, email: `${A}@tsudev.local`, role: 'MEMBER' } })
+    await prisma.user.create({ data: { username: A, email: `${A}@tsumind.local`, role: 'MEMBER' } })
   ).id
   bId = (
-    await prisma.user.create({ data: { username: B, email: `${B}@tsudev.local`, role: 'MEMBER' } })
+    await prisma.user.create({ data: { username: B, email: `${B}@tsumind.local`, role: 'MEMBER' } })
   ).id
 })
 
