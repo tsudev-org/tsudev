@@ -47,7 +47,7 @@ jobs:
       - name: Hợp đồng mạng (cổng/tên miền)
         run: npm run topology:check
       # Cổng đặt tên TsuMIND (bộ quy ước NAMING_CONVENTION mục 4 + 14, Phase TM7 B7a): chặn biến thể
-      # sai tên mới (`Tsumind`, `Tsu MIND`, `Tsu Cwico`...). Chế độ MẶC ĐỊNH - chưa quét tên cũ `tsudev`
+      # sai tên mới (viết rời, sai hoa/thường - NAMING_CONVENTION mục 4). Chế độ MẶC ĐỊNH - chưa quét tên cũ `tsudev`
       # (NAMING_LEGACY=full còn dòng cầu nối giữ tới TM11). KHÔNG đặt vào .husky/pre-push: script quét cả
       # tệp chưa theo dõi nên tệp nháp ở máy sẽ chặn push.
       - name: Quy ước đặt tên TsuMIND
