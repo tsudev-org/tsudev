@@ -39,7 +39,9 @@ fi
 echo "cho-ci: $REPO @ ${sha:0:12} (trần ${HAN_CHO}s)"
 
 su_co_github() {
-  curl -fsS -m 10 https://www.githubstatus.com/api/v2/summary.json 2>/dev/null | python3 -c '
+  local r
+  r=$(curl -fsS -m 10 https://www.githubstatus.com/api/v2/summary.json 2>/dev/null) || return 0
+  printf '%s' "$r" | python3 -c '
 import json, sys
 d = json.load(sys.stdin)
 bad = [c["name"] + "=" + c["status"] for c in d["components"]

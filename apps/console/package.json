@@ -12,13 +12,13 @@
     "test": "NODE_ENV=test jest --runInBand"
   },
   "dependencies": {
-    "@tiptap/extension-image": "3.33.1",
-    "@tiptap/extension-list": "3.33.1",
-    "@tiptap/extension-table": "3.33.1",
-    "@tiptap/markdown": "3.33.1",
-    "@tiptap/pm": "3.33.1",
-    "@tiptap/react": "3.33.1",
-    "@tiptap/starter-kit": "3.33.1",
+    "@tiptap/extension-image": "3.35.1",
+    "@tiptap/extension-list": "3.35.1",
+    "@tiptap/extension-table": "3.35.1",
+    "@tiptap/markdown": "3.35.1",
+    "@tiptap/pm": "3.35.1",
+    "@tiptap/react": "3.35.1",
+    "@tiptap/starter-kit": "3.35.1",
     "@tsumind/identity-token": "*",
     "@tsumind/search": "*",
     "@tsumind/types": "*",
@@ -31,11 +31,11 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@opennextjs/cloudflare": "^1.20.17",
+    "@opennextjs/cloudflare": "^1.20.19",
     "@tailwindcss/postcss": "^4.3.5",
-    "postcss": "^8.5.32",
+    "postcss": "^8.5.34",
     "tailwindcss": "^4.3.5",
-    "wrangler": "^4.161.0"
+    "wrangler": "^4.169.1"
   },
   "jest": {
     "preset": "ts-jest",

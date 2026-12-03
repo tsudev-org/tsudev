@@ -1,5 +1,12 @@
 # STATE.md - Trạng thái project (agent đọc đầu phiên, cập nhật cuối phiên)
 
+> 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau RQ1, 03/12/2026)** - thêm trên khối "sau NN1".
+>
+> RQ1 (phiếu `20261203-RQ1-tsudev` mục 7): **PR #467** (`chore/rq1-ra-quet-bao-mat`) - CI 16/17 xanh, chỉ "Bảo vệ bản quyền" đỏ vì chạm
+> workflow ⇒ 👤 chủ dự án duyệt rồi gộp. Đã đóng #428 #378 #462 #435 #391 #454. Gộp xong: dismiss #168/#169 "won't fix" (RC-1
+> `docs/THREAT_MODEL.md`), `@dependabot rebase` #370 (marked 18), chạy `gh-ra-quet.sh --cong`, đổi phiếu RQ1 sang ĐÓNG. Bẫy lockfile
+> npm 10 vs 11: AKB LES-20261203-1222-7fc8. Phiếu `LO4` đã gửi bộ quy ước (lỗi `--sau`).
+
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau NN1, 03/12/2026)** - thay khối "sau TM5C" bên dưới.
 >
 > Đã xong 03/12: **NN1** (nhánh `docs/nn1-nen-tang-giai-doan`): `docs/architecture.md` → `docs/ARCHITECTURE.md` (cổng 5g

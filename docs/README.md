@@ -22,6 +22,7 @@ token trả tiền mà không dùng đến.
 | Token API Cloudflare: tạo, sửa, lưu tệp, kiểm               | [cloudflare-tokens.md](cloudflare-tokens.md)                                       |
 | Phát hành app: tải lên R2, niêm phong, ký Ed25519           | [release-signing.md](release-signing.md)                                           |
 | Kế hoạch an toàn thông tin + Trung tâm an ninh phát hành    | [security-plan.md](security-plan.md)                                               |
+| Mô hình mối đe doạ + rủi ro chấp nhận (khung, RQ1)          | [THREAT_MODEL.md](THREAT_MODEL.md)                                                 |
 | Hồ sơ OpenSSF Best Practices (tự chứng nhận, có bằng chứng) | [best-practices.md](best-practices.md) · [`.json`](best-practices.json)            |
 | Vì sao repo mất Diễn đàn/Chợ/Tin nhắn                       | [refactor-personal-site.md](refactor-personal-site.md)                             |
 | Vì sao chỉ còn một cổng vào ở dev                           | [refactor-network-topology.md](refactor-network-topology.md)                       |

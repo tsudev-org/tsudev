@@ -11,6 +11,7 @@ const {
   edgeStats,
   pathPrefix,
   uaKind,
+  recordEdge,
   __resetEdgeStats,
 } = require('@tsumind/auth')
 const { app } = require('../src/index')
@@ -131,6 +132,23 @@ describe('edgeGuard trong app content', () => {
     process.env.EDGE_MODE = 'tat'
     expect((await request(app).get(P)).status).not.toBe(403)
     expect(edgeStats().totals).toEqual({})
+  })
+})
+
+describe('recordEdge - log không bị giả dòng (RQ1, CodeQL js/log-injection)', () => {
+  it('xuống dòng và ký tự điều khiển trong pathname không lọt vào dòng log', () => {
+    __resetEdgeStats()
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {})
+    try {
+      recordEdge('thieu', 'GET', '/api/a\n[edge] gia mao\r\u001b[31m', 'curl/8')
+      expect(warn).toHaveBeenCalledTimes(1)
+      const line = String(warn.mock.calls[0]?.[0])
+      expect(/[\r\n]/.test(line) || line.includes('\u001b')).toBe(false)
+      expect(line).toContain('/api/a?[edge] gia mao')
+    } finally {
+      warn.mockRestore()
+      __resetEdgeStats()
+    }
   })
 })
 
