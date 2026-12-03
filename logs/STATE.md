@@ -8,8 +8,8 @@
 > (dòng "Theo vùng") - sửa ở cuối một phiên (không sửa giữa phiên: bust cache).
 >
 > Rà giao diện/bố cục 03/12 (chủ dự án yêu cầu): mọi việc giao diện còn mở gom vào **Phase UX3** (`docs/PLAN.md`) - kế hoạch
-> gốc phiếu `20261119-65` + `20261124-UX1` + TDD v2.0. 👤 cần quyết định bản sắc (sổ tay `TsuMIND/` navy/Exo 2 vs hiện trạng
-> đen/xanh/Be Vietnam Pro) trước UX3-a.
+> gốc phiếu `20261119-65` + `20261124-UX1` + TDD v2.0. Bản sắc (sổ tay `TsuMIND/` navy/Exo 2 vs hiện trạng
+> đen/xanh/Be Vietnam Pro) - ĐÃ CHỌN: ADR-0007 giữ hệ token hiện tại; phiếu HD3 + XD4 gửi bộ quy ước.
 >
 > Phiếu MỞ chưa xử lý (chưa commit): `20261203-CT0` (G0 dọn thay đổi), `20261203-RQ1-tsudev` (rà quét bảo mật, hạn 48 giờ - ưu
 > tiên cao), `20261203-WEB1/WEB2_tsudisk` (thẻ TsuDisk `/apps`). Phase kế: **RQ1** (hạn), rồi WEB TsuDisk, TK2, NN1b, UX3.

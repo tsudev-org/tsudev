@@ -87,9 +87,8 @@ Rà 03/12/2026 mọi phiếu/kế hoạch giao diện. Kế hoạch gốc ĐÃ C
 ⚠️ TDD v2.0 viết TRƯỚC ADR-0005: `/settings/*` nay ở `apps/id`, admin + Studio ở `apps/console` ⇒ ánh xạ lại cột "file sẽ sửa".
 Mỗi mục dưới một Phase/một PR, theo thứ tự:
 
-- [ ] 👤 **Quyết định bản sắc** (chặn UX3-a..c): sổ tay `TsuMIND/` (chưa commit) đề xuất Midnight Navy `#0A1B3D` + Electric
-      Blue, phông Exo 2/Inter/JetBrains Mono, viết hoa "TSUMIND"; hiện trạng do chủ dự án chốt 10-25/11: đen `#0A0A0A` + xanh
-      logo, Be Vietnam Pro, Chivo Mono (số 0 trơn), "TsuMIND". Giữ hiện trạng hay chuyển (đi qua bộ quy ước, TM7b `data-product`)
+- [x] **Quyết định bản sắc** - ADR-0007 (03/12/2026, chủ dự án ủy quyền agent chọn): giữ hệ token hiện tại (đen `#0A0A0A` + xanh
+      lơ logo, Be Vietnam Pro, Chivo Mono, "TsuMIND"); lấy từ sổ tay phần logo/OG/favicon/giọng văn; lệch sổ tay ⇒ phiếu `XD` bộ quy ước
 - [ ] UX3-a = UX1-e/P5 PR 5.1-5.3: `RoleGate` + `AdminLayout` (rà lại ở `apps/console`), header mới (mega-menu Hệ sinh thái bấm-để-mở,
       `CommandPalette` Ctrl+K dùng `/api/search`, menu tài khoản), `SettingsLayout` 8 mục + `StickyBar` ở `apps/id`
 - [ ] UX3-b = P5 PR 5.4-5.6: phiên 14 ngày + BFF kiểm `Origin`; axe + cuộn ngang trong `smoke.spec.js`; ⛔ chân trang lưới icon app (cổng bản quyền)
