@@ -42,6 +42,7 @@ chuyên đề. Bản đồ đầy đủ: [`docs/00-INDEX.md`](docs/00-INDEX.md).
 | **Pháp lý Việt Nam**: dữ liệu cá nhân (Luật 91/2025, NĐ 356/2025), TMĐT (NĐ 248/2026), an ninh mạng (Luật 116/2025); mẫu chính sách, hồ sơ Bộ Công an, thông báo website | [`docs/LEGAL_COMPLIANCE.md`](docs/LEGAL_COMPLIANCE.md), [`templates/legal/`](templates/legal/README.md) |
 | Quy tắc `.gitignore` | [`docs/GITIGNORE_POLICY.md`](docs/GITIGNORE_POLICY.md) |
 | Nhánh, commit, PR, phát hành | [`docs/GIT_WORKFLOW.md`](docs/GIT_WORKFLOW.md) |
+| **Repo đặt ở đâu trên máy, tên chuẩn `<org>/<kind>-<slug>`, `CLAUDE.md`/`AGENTS.md` tầng nào** | [`docs/PROJECTS_LAYOUT.md`](docs/PROJECTS_LAYOUT.md) (ADR-0010), kế hoạch [`docs/PROJECTS_MIGRATION.md`](docs/PROJECTS_MIGRATION.md) |
 | Hạ tầng 0 đồng | [`docs/FREE_TIER_STACK.md`](docs/FREE_TIER_STACK.md) |
 | Chọn ngôn ngữ, framework | [`docs/LANGUAGE_SELECTION.md`](docs/LANGUAGE_SELECTION.md) |
 | **Đăng nhập, đăng ký, xác minh tài khoản** | [`docs/AUTH_AND_ACCOUNT.md`](docs/AUTH_AND_ACCOUNT.md) |
@@ -187,7 +188,8 @@ Khi (a) hàng đợi trong `logs/STATE.md` cạn, (b) được yêu cầu bàn g
 
 1. Ghi vào `logs/STATE.md`: việc đã làm, việc dang dở **kèm bước tiếp theo cụ
    thể**, quyết định quan trọng.
-2. Tạo phiếu bàn giao `logs/handover/YYYYMMDD-NN_<chủ-đề>.md` theo mẫu, đủ để
+2. Tạo phiếu bàn giao `logs/handover/YYYYMMDD_BG-<NNNN>_<chu-de>.md` theo mẫu (mã cấp bằng `tsu-phieu moi BG <chu-de>`,
+   từ `v13.15.0`, [ADR-0017](docs/adr/0017-so-dang-ky-dinh-danh.md) - mọi mã phiếu cấp phát toàn hệ, không tự đoán số), đủ để
    phiên sau làm tiếp **không cần hỏi lại**, kể cả khi máy tắt đột ngột.
 3. Nhả toàn bộ khóa của mình trong `logs/LOCKS.md`.
 4. Dọn tàn dư: xóa file tạm, không để thay đổi chưa commit nằm ngoài phạm vi
