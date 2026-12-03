@@ -14,13 +14,14 @@ Hậu kiểm 03/12: #468 (làn A: bộ lọc log-injection `edge.ts`); #469 (là
 sha256 khớp); #470 (làn B: `deploy-frontend.js` chọn token tầng 0/1/OAuth, không in token, `--kiem` chỉ đọc). Ba PR gộp; Approve #469/#470
 do chủ dự án chạy lệnh `!`. Deploy `tsumind.com` `deploy-2026.12.03.2` (Worker `cf0dd490`, chủ dự án chạy): `/apps` có TsuDisk.
 
-> 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (DP-0002 gần xong, 04/12/2026)** - thêm trên khối "sau HD9R XONG".
+> 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau DP-0002 XONG, 04/12/2026)** - thêm trên khối "sau HD9R XONG".
 >
-> Nhánh `chore/dp-0002-sync-standards-13-20` (gồm cả commit HD9R `cb77137`): sync `13.20.0`, cổng ĐẠT 15 lưu ý. Nhánh riêng
-> `chore/dp-0002-codeowners-maintainers`: CODEOWNERS ⇒ `@tsumind-org/maintainers` + `doi_ten_duoc_phep` (tệp bảo vệ ⇒ chủ dự án duyệt).
-> 👤 Ruleset id 27323681 `main - bảo vệ nhánh chính` ⇒ `main-protection`: chủ dự án chạy
-> `! GH_TOKEN=$(gh auth token --user tsumind-tsudev) gh api -X PUT repos/tsumind-org/tsumind/rulesets/27323681 -f name=main-protection`.
-> Sau gộp CODEOWNERS: `codeowners/errors` = 0 ⇒ đóng phiếu DP-0002, nhắn phiên điều phối. Phase kế: TM7 B7 → WEB-0002 3a → UX3-a.
+> Phase DP-0002 XONG: #485 `1a5eb1e` (sync bộ quy ước `13.20.0` + HD9R), #486 `12ed629` (CODEOWNERS ⇒ `@tsumind-org/maintainers`);
+> ruleset ⇒ `main-protection` (chủ dự án chạy, luật không đổi); `codeowners/errors` = 0 trên `main`. Phiếu DP-0002 HOÀN THÀNH.
+> Chủ dự án đã áp mẫu quyền `ap-mau-quyen.py --ghi` (vòng đời PR: create/update-branch/merge/rerun/push nhánh) ⇒ agent tự đi trọn PR
+> thường; tệp bảo vệ vẫn chờ chủ dự án Approve. Bộ quy ước đã có `13.21.0` (HD-0002, mẫu quyền) ⇒ sync ở lần kế.
+> Việc còn ghi nhận: nâng cổng bản quyền theo lưu ý 5d (script chưa đọc `doi_ten_duoc_phep`), 5h `workflow_dispatch:`, 5i kế hoạch huy hiệu,
+> `tokens:check` vào `.husky/pre-push`. Phase kế: **TM7 B7** → WEB-0002 3a → UX3-a.
 
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau HD9R XONG, 04/12/2026)** - thêm trên khối "sau DP-0001 XONG".
 >
