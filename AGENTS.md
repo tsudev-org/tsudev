@@ -9,25 +9,26 @@ Toàn bộ quy ước chung nằm trong bản sao chỉ-đọc tại
 
 Bản quy ước repo này đang dùng: xem [`.standards-version`](.standards-version).
 
-| Cần gì                                 | Đọc file nào                            |
-| -------------------------------------- | --------------------------------------- |
-| Điểm vào, nguyên tắc chung             | `.standards/AGENTS.md`                  |
-| Quy trình phiên, khóa file, bàn giao   | `.standards/docs/AGENT_PROTOCOL.md`     |
-| Bảo mật bắt buộc                       | `.standards/docs/SECURITY_BASELINE.md`  |
-| Quy tắc `.gitignore`                   | `.standards/docs/GITIGNORE_POLICY.md`   |
-| Nhánh, commit, PR, phát hành           | `.standards/docs/GIT_WORKFLOW.md`       |
-| Giao diện và token                     | `.standards/docs/DESIGN_SYSTEM.md`      |
-| Cấu trúc thư mục                       | `.standards/docs/PROJECT_STRUCTURE.md`  |
-| Chọn ngôn ngữ, framework               | `.standards/docs/LANGUAGE_SELECTION.md` |
-| Hạ tầng 0 đồng                         | `.standards/docs/FREE_TIER_STACK.md`    |
-| Trình soạn thảo nội dung               | `.standards/docs/RICH_TEXT_EDITOR.md`   |
-| Tìm kiếm và lọc tiếng Việt             | `.standards/docs/SEARCH_AND_FILTER.md`  |
-| Kiểm thử và chất lượng mã              | `.standards/docs/TESTING_QUALITY.md`    |
-| Khả năng truy cập                      | `.standards/docs/ACCESSIBILITY.md`      |
-| Đăng nhập, đăng ký, xác minh tài khoản | `.standards/docs/AUTH_AND_ACCOUNT.md`   |
-| Bảng bản ghi, bộ chọn số bản ghi       | `.standards/docs/DATA_TABLE.md`         |
-| Logo, favicon, icon ứng dụng           | `.standards/docs/BRAND_ASSETS.md`       |
-| tsudev.com, ảnh đại diện, trang hồ sơ  | `.standards/docs/ECOSYSTEM_IDENTITY.md` |
+| Cần gì                                 | Đọc file nào                                             |
+| -------------------------------------- | -------------------------------------------------------- |
+| Điểm vào, nguyên tắc chung             | `.standards/AGENTS.md`                                   |
+| Quy trình phiên, khóa file, bàn giao   | `.standards/docs/AGENT_PROTOCOL.md`                      |
+| Bảo mật bắt buộc                       | `.standards/docs/SECURITY_BASELINE.md`                   |
+| Quy tắc `.gitignore`                   | `.standards/docs/GITIGNORE_POLICY.md`                    |
+| Nhánh, commit, PR, phát hành           | `.standards/docs/GIT_WORKFLOW.md`                        |
+| Giao diện và token                     | `.standards/docs/DESIGN_SYSTEM.md`                       |
+| Cấu trúc thư mục                       | `.standards/docs/PROJECT_STRUCTURE.md`                   |
+| Chọn ngôn ngữ, framework               | `.standards/docs/LANGUAGE_SELECTION.md`                  |
+| Hạ tầng 0 đồng                         | `.standards/docs/FREE_TIER_STACK.md`                     |
+| Trình soạn thảo nội dung               | `.standards/docs/RICH_TEXT_EDITOR.md`                    |
+| Tìm kiếm và lọc tiếng Việt             | `.standards/docs/SEARCH_AND_FILTER.md`                   |
+| Kiểm thử và chất lượng mã              | `.standards/docs/TESTING_QUALITY.md`                     |
+| Khả năng truy cập                      | `.standards/docs/ACCESSIBILITY.md`                       |
+| Đăng nhập, đăng ký, xác minh tài khoản | `.standards/docs/AUTH_AND_ACCOUNT.md`                    |
+| Bảng bản ghi, bộ chọn số bản ghi       | `.standards/docs/DATA_TABLE.md`                          |
+| Logo, favicon, icon ứng dụng           | `.standards/docs/BRAND_ASSETS.md`                        |
+| tsudev.com, ảnh đại diện, trang hồ sơ  | `.standards/docs/ECOSYSTEM_IDENTITY.md`                  |
+| Mã phiếu, Phase, ADR, nhánh, tag       | `.standards/docs/NAMING_CONVENTION.md` mục 19 + ADR-0017 |
 
 `MUST NOT` sửa bất kỳ file nào trong `.standards/`. Cần đổi quy ước thì mở đề
 xuất tại repo `tsudev-standards` theo `.standards/docs/SYNC.md` mục 1.
@@ -93,10 +94,11 @@ Chi tiết: `docs/ban-quyen.md`.
 ### B.1c. Nơi nhận phiếu `WEB` của toàn hệ (bộ quy ước v12.1.0, phiếu `20261202-PH3`)
 
 Repo này là website chính `tsumind.com`, nơi **duy nhất** nhận phiếu `WEB` (`AGENT_PROTOCOL.md` 7.2, `PRODUCT_POLICY.md`
-5.1 điểm 7). Phiên sản phẩm chỉ THÊM tệp `logs/handover/YYYYMMDD-WEB<n>_<ten-san-pham>.md` (mẫu
-`.standards/docs/templates/PHIEU_WEBSITE_CHINH.md`), không commit, không sửa tệp khác của repo này.
+5.1 điểm 7). Phiên sản phẩm chỉ THÊM tệp phiếu (mẫu `.standards/docs/templates/PHIEU_WEBSITE_CHINH.md`), không commit, không sửa
+tệp khác của repo này. Từ 04/12/2026 tên tệp là `logs/handover/YYYYMMDD_WEB-NNNN_<ten-san-pham>.md`, mã cấp bằng
+`tsu-phieu moi WEB <ten-san-pham> --repo ~/projects/tsudev --tao` (ADR-0017); phiếu cũ `YYYYMMDD-WEB<n>_*` giữ nguyên tên.
 
-- **Mở phiên**: liệt kê `grep -l "Trạng thái\*\*: MỞ" logs/handover/*-WEB*.md`; xử lý từng phiếu.
+- **Mở phiên**: liệt kê `grep -l "Trạng thái\*\*: MỞ" logs/handover/*WEB*.md`; xử lý từng phiếu.
 - **Đối chiếu trước khi sửa**: đo website sản phẩm thật (`curl` trang chủ + `/og-image.png`, chữ trạng thái nền tảng,
   phiên bản, lệnh `winget`/`scoop`). Khớp ⇒ sửa danh bạ `packages/ui/src/lib/ecosystem.ts` (+ `data/trust.json` nếu
   đổi URL), test, PR, deploy. Lệch ⇒ gửi phiếu `XD` cho repo sản phẩm, KHÔNG tự sửa số liệu theo phiếu.
@@ -104,6 +106,16 @@ Repo này là website chính `tsumind.com`, nơi **duy nhất** nhận phiếu `
   trong `ecosystem.ts` suy ra `pausedPlatforms`; thẻ ghi "<nền tảng>: tạm dừng phát triển". Chủ dự án ấn định ngày
   cho một nền tảng ⇒ thêm ngoại lệ (test đối chiếu bảng mục 4 của ADR-0009).
 - **Đóng phiếu**: điền mục "Kết quả" (URL đã đo, commit/PR, ngày), đổi trạng thái `ĐÓNG`, commit phiếu cùng PR.
+
+### B.1d. Mã phiếu, Phase, ADR (ADR-0017, bộ quy ước v13.15.0, phiếu `DP-0001.tsumind`)
+
+- Phiếu mới (gửi đi hay viết cho chính repo) từ 04/12/2026: `tsu-phieu moi <LOAI> <chu-de> --repo <repo nhận> --tao` ⇒ tệp
+  `logs/handover/YYYYMMDD_<LOAI>-NNNN_<chu-de>.md`. Không tự đặt `YYYYMMDD-<MÃ><n>` hay `YYYYMMDD-NN` (cổng 5k TRƯỢT).
+  Gọi nhau bằng đúng mã ("tiếp KN-0007"). Chủ đề chỉ `[a-z0-9-]`, không tên bí mật/người/khách hàng (repo Public).
+- Phase xử lý phiếu: id = mã phiếu; Phase khác `P<n>`; id cũ giữ nguyên. ADR mới lấy số bằng `tsu-phieu adr-so`.
+- Nhánh `<loại>/<id-phase>-<mô-tả>` (loại thêm `perf`, `sec`); tag `v<SemVer>` hoặc `deploy-YYYY.MM.DD.N`, không dời/dùng lại.
+- Mở Phase mới: `tsu-phieu don --kiem` rồi `--xoa` phiếu đóng > 30 ngày, commit cùng `logs/handover/DA-DON.tsv`;
+  đọc lại phiếu đã dọn: `tsu-phieu tra <mã>`.
 
 ### B.2. Nợ chuẩn đang mở
 

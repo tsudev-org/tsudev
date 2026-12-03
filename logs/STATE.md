@@ -14,6 +14,20 @@ Hậu kiểm 03/12: #468 (làn A: bộ lọc log-injection `edge.ts`); #469 (là
 sha256 khớp); #470 (làn B: `deploy-frontend.js` chọn token tầng 0/1/OAuth, không in token, `--kiem` chỉ đọc). Ba PR gộp; Approve #469/#470
 do chủ dự án chạy lệnh `!`. Deploy `tsumind.com` `deploy-2026.12.03.2` (Worker `cf0dd490`, chủ dự án chạy): `/apps` có TsuDisk.
 
+> 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau DP-0001 XONG, 03/12/2026)** - thêm trên khối "sau HD9B XONG".
+>
+> Phase DP-0001 XONG (nhánh `chore/dp-0001-sync-standards-13-15`, chờ đẩy + PR): bộ quy ước `12.1.0` ⇒ `13.15.0`, cổng ĐẠT 15 lưu ý;
+> dọn 13 phiếu đóng (`logs/handover/DA-DON.tsv`); `AGENTS.md` B.1d - **từ 04/12 phiếu mới cấp mã bằng `tsu-phieu moi`**, Phase xử
+> lý phiếu id = mã phiếu, Phase khác `P<n>`. Phiếu DP-0001 HOÀN THÀNH. Lưu ý cổng mới chưa làm: 5h thêm `workflow_dispatch:` vào
+> `ci.yml` + `bao-ve-ban-quyen-tu-kiem.yml`; 5i "Kế hoạch huy hiệu" trong PLAN (CERTIFICATION.md mục 3); 5d nâng cổng bản quyền theo
+> `.standards/templates/ban-quyen/README.md` + `doi_ten_duoc_phep` (tệp nhạy cảm - chủ dự án duyệt).
+> Bộ quy ước mới nhất đã là `v13.16.0` (TM12: chữ hiển thị TsuMIND, ECOSYSTEM_IDENTITY v4.3.0/BRAND_ASSETS v4.6.0) ⇒ lần sync kế lên
+> `13.16.0`. Phiên điều phối đã ghi DP-0001 vào `ID1_TRACKER.md` (bộ quy ước PR #237).
+> Sự cố trong PR #484: sync làm lệch `productAccents.generated.ts` (màu `guard`, `tmylink`) ⇒ CI Lint đỏ, pre-push không bắt
+> (AKB `ISS-20261203-2350-3618`, phiếu `KN-0002` ĐÃ XỬ LÝ ở bộ quy ước `13.17.3`). Việc riêng (tệp cổng, PR riêng): thêm
+> `npm run tokens:check` vào `.husky/pre-push`. Sau mọi lần sync: `npm run tokens:sync && npm run products:gen` trước commit.
+> Phase kế: **HD9R** (favicon huy hiệu) → TM7 B7 → UX3-a.
+
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau HD9B XONG, 03/12/2026)** - thêm trên khối "sau UX3-m XONG + deploy".
 >
 > Phase HD9B XONG: #482 gộp `677f57d` (bảng `AppVersionHistory`, `recent` trong `versions.json`, `kiemBanKe` chặn ký khi vi phạm); Neon
