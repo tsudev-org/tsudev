@@ -23,6 +23,9 @@ do chủ dự án chạy lệnh `!`. Deploy `tsumind.com` `deploy-2026.12.03.2` 
 > `.standards/templates/ban-quyen/README.md` + `doi_ten_duoc_phep` (tệp nhạy cảm - chủ dự án duyệt).
 > Bộ quy ước mới nhất đã là `v13.16.0` (TM12: chữ hiển thị TsuMIND, ECOSYSTEM_IDENTITY v4.3.0/BRAND_ASSETS v4.6.0) ⇒ lần sync kế lên
 > `13.16.0`. Phiên điều phối đã ghi DP-0001 vào `ID1_TRACKER.md` (bộ quy ước PR #237).
+> Sự cố trong PR #484: sync làm lệch `productAccents.generated.ts` (màu `guard`, `tmylink`) ⇒ CI Lint đỏ, pre-push không bắt
+> (AKB `ISS-20261203-2350-3618`, phiếu `KN-0002` ĐÃ XỬ LÝ ở bộ quy ước `13.17.3`). Việc riêng (tệp cổng, PR riêng): thêm
+> `npm run tokens:check` vào `.husky/pre-push`. Sau mọi lần sync: `npm run tokens:sync && npm run products:gen` trước commit.
 > Phase kế: **HD9R** (favicon huy hiệu) → TM7 B7 → UX3-a.
 
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau HD9B XONG, 03/12/2026)** - thêm trên khối "sau UX3-m XONG + deploy".
