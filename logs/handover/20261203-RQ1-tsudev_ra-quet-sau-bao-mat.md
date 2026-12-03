@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-RQ1-tsudev (`HD` + yêu cầu chủ dự án; phiếu mẹ `20261203-RQ1` ở bộ quy ước)
 - **Từ**: `tsumind-org/tsumind-standards` (phiên điều phối `tsudev-standards-87`) - **Đến**: `tsumind-org/tsumind` (`~/projects/tsudev`)
 - **Thời điểm**: 10:44 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG (03/12/2026, sau gộp #467)
 - **Ưu tiên / hạn**: cao - chủ dự án yêu cầu trực tiếp 03/12/2026; báo về trong 48 giờ (ADR-0011 mục 2.5)
 - **AKB**: `tsudisk#LES-20261203-0154`
 
@@ -32,7 +32,7 @@ Script: `.standards/scripts/gh-ra-quet.sh` sau khi sync `v13.0.0`; trước đó
 - [x] 6. Cấu hình: secret scanning + push protection + Dependabot alerts/security updates + private vulnerability reporting BẬT (repo
       Public; Private theo lớp bù ADR-0006); CodeQL default setup HOẶC workflow riêng. **KHÔNG tự sửa ruleset**: báo điều kiện ADR-0011
       mục 2.4 (tài khoản `nguoi-duyet` có quyền `write`? PR nào đang mở sẽ bị chặn?) để phiên điều phối áp.
-- [ ] 7. Điền mục 7 (số trước/sau từng loại, PR), rồi `SendMessage` một dòng cho phiên điều phối `tsudev-standards`.
+- [x] 7. Điền mục 7 (số trước/sau từng loại, PR), rồi `SendMessage` một dòng cho phiên điều phối `tsudev-standards`.
 
 ## 3. Bằng chứng - số "trước" do phiên điều phối đo (chỉ đọc, từ xa, 10:44 03/12/2026)
 
@@ -76,7 +76,11 @@ Script: `.standards/scripts/gh-ra-quet.sh` sau khi sync `v13.0.0`; trước đó
   `nguyentrangtinhsu` duyệt trước khi gộp; #378 + PR RQ1 chạm workflow nên vốn đã chờ chủ dự án.
 - **Cấu hình**: secret scanning + push protection BẬT, Dependabot alerts + security updates BẬT, private vulnerability reporting
   BẬT, CodeQL bằng workflow riêng (default setup `not-configured` - đúng, không bật cả hai). Không sửa gì.
-- **Ngày**: 03/12/2026
+- **Sau gộp #467** (03/12/2026): dismiss #168 #169 "won't fix" (RC-1); `@dependabot rebase` #370. CodeQL trên `main` mở #178
+  `js/log-injection` (`packages/auth/src/edge.ts`): bộ lọc cũ thay `\n` bằng `?` - CodeQL chỉ nhận `replace(..., '')` thay bằng chuỗi
+  RỖNG ⇒ sửa ở PR `fix/rq1-sau-gop`. `gh-ra-quet.sh --cong` (v13.3.0): còn 2 vi phạm - #107 Branch-Protection (phiên điều phối áp
+  ruleset ADR-0011) và #370 `marked` 18 MAJOR quá 7 ngày (chờ CI sau rebase + chủ dự án duyệt).
+- **Ngày**: 03/12/2026 - đã `SendMessage` báo phiên điều phối `tsudev-standards-87`. Phiếu ĐÓNG sau khi #467 gộp + dismiss #168/#169.
 - **Ghi chú cho phiên gửi**: `gh-ra-quet.sh --sau` hỏng khi `npm audit` khác 0 (pipefail + `|| echo 0`) - phiếu
   `20261203-LO4` ở bộ quy ước. Lockfile: `npm install --package-lock-only` khi CÓ `node_modules` bỏ rơi mục gói bị override
   (terser/ws biến mất khỏi lock) - phải sinh trong worktree không `node_modules` (bài học cho mọi repo npm làm RQ1 mục 3).

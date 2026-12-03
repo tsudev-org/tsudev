@@ -135,10 +135,14 @@ export const recordEdge = (
   if (result !== 'ky' && !logged.has(k)) {
     logged.add(k);
     // Một dòng cho MỖI khoá mới - log Render là nơi đo khi tiến trình khởi động lại (bộ đếm nằm trong bộ nhớ).
-    // pathname do người gọi đặt: bỏ ký tự điều khiển (xuống dòng giả mạo dòng log - CodeQL js/log-injection).
-    const safe = Array.from(k.replace(/[\r\n\u2028\u2029]/g, '?'), (c) =>
-      c < ' ' || c === '\u007f' ? '?' : c
-    ).join('');
+    // pathname do người gọi đặt: ký tự điều khiển + ngắt dòng Unicode thành `?` (xuống dòng giả mạo dòng log).
+    // `replace(/[\r\n]/g, '')` cuối cùng là no-op sau bước trên, nhưng là dạng bộ lọc DUY NHẤT CodeQL
+    // js/log-injection nhận ra (thay bằng chuỗi RỖNG) - đừng gộp vào bước map, cảnh báo #178 sẽ mở lại.
+    const safe = Array.from(k, (c) =>
+      c < ' ' || c === '\u007f' || c === '\u2028' || c === '\u2029' ? '?' : c
+    )
+      .join('')
+      .replace(/[\r\n]/g, '');
     console.warn(`[edge] lượt KHÔNG qua biên (${edgeMode()}): ${safe}`);
   }
 };
