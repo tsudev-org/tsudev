@@ -32,7 +32,7 @@ Script: `.standards/scripts/gh-ra-quet.sh` sau khi sync `v13.0.0`; trước đó
 - [x] 6. Cấu hình: secret scanning + push protection + Dependabot alerts/security updates + private vulnerability reporting BẬT (repo
       Public; Private theo lớp bù ADR-0006); CodeQL default setup HOẶC workflow riêng. **KHÔNG tự sửa ruleset**: báo điều kiện ADR-0011
       mục 2.4 (tài khoản `nguoi-duyet` có quyền `write`? PR nào đang mở sẽ bị chặn?) để phiên điều phối áp.
-- [ ] 7. Điền mục 7 (số trước/sau từng loại, PR), rồi `SendMessage` một dòng cho phiên điều phối `tsudev-standards`.
+- [x] 7. Điền mục 7 (số trước/sau từng loại, PR), rồi `SendMessage` một dòng cho phiên điều phối `tsudev-standards`.
 
 ## 3. Bằng chứng - số "trước" do phiên điều phối đo (chỉ đọc, từ xa, 10:44 03/12/2026)
 
@@ -76,7 +76,7 @@ Script: `.standards/scripts/gh-ra-quet.sh` sau khi sync `v13.0.0`; trước đó
   `nguyentrangtinhsu` duyệt trước khi gộp; #378 + PR RQ1 chạm workflow nên vốn đã chờ chủ dự án.
 - **Cấu hình**: secret scanning + push protection BẬT, Dependabot alerts + security updates BẬT, private vulnerability reporting
   BẬT, CodeQL bằng workflow riêng (default setup `not-configured` - đúng, không bật cả hai). Không sửa gì.
-- **Ngày**: 03/12/2026
+- **Ngày**: 03/12/2026 - đã `SendMessage` báo phiên điều phối `tsudev-standards-87`. Phiếu ĐÓNG sau khi #467 gộp + dismiss #168/#169.
 - **Ghi chú cho phiên gửi**: `gh-ra-quet.sh --sau` hỏng khi `npm audit` khác 0 (pipefail + `|| echo 0`) - phiếu
   `20261203-LO4` ở bộ quy ước. Lockfile: `npm install --package-lock-only` khi CÓ `node_modules` bỏ rơi mục gói bị override
   (terser/ws biến mất khỏi lock) - phải sinh trong worktree không `node_modules` (bài học cho mọi repo npm làm RQ1 mục 3).
