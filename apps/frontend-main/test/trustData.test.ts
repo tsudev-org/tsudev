@@ -48,9 +48,10 @@ describe('data/trust.json - bằng chứng tự kiểm chứng được', () => 
       const app = ECOSYSTEM_APPS.find((a) => a.id === id);
       expect(app).toBeDefined();
       expect(app!.website).toMatch(/^https:\/\//);
-      expect({ id, url }).toEqual({
+      // So tiền tố bằng chuỗi, không dựng RegExp từ dữ liệu (CodeQL js/incomplete-sanitization).
+      expect({ id, underWebsite: url.startsWith(`${app!.website}/`) }).toEqual({
         id,
-        url: expect.stringMatching(new RegExp(`^${app!.website!.replace(/\./g, '\\.')}/`)),
+        underWebsite: true,
       });
     }
   });

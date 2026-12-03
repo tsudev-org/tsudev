@@ -2,7 +2,8 @@
 # Kiểm callback GitHub OAuth của tsumind.com (chỉ đọc, không đăng nhập). In redirect_uri site gửi + phản ứng của GitHub.
 set -u
 J=$(mktemp); trap 'rm -f "$J"' EXIT
-csrf=$(curl -s -c "$J" -b "$J" https://tsumind.com/api/auth/csrf | python3 -c 'import sys,json;print(json.load(sys.stdin)["csrfToken"])')
+r=$(curl -s -c "$J" -b "$J" https://tsumind.com/api/auth/csrf)
+csrf=$(printf '%s' "$r" | python3 -c 'import sys,json;print(json.load(sys.stdin)["csrfToken"])')
 loc=$(curl -s -o /dev/null -w '%{redirect_url}' -c "$J" -b "$J" -X POST \
   --data-urlencode "csrfToken=$csrf" --data-urlencode "callbackUrl=https://tsumind.com/" \
   https://tsumind.com/api/auth/signin/github)

@@ -15,7 +15,7 @@
  * Cách dùng: `npm run test:cham` (so với origin/main) · `node scripts/test-cham.js --base <ref>` · `--dry` chỉ liệt kê.
  * Mã thoát: 0 mọi test chạy được đều xanh · 1 có test đỏ.
  */
-const { execSync, spawnSync } = require('node:child_process');
+const { execFileSync, spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const net = require('node:net');
 const path = require('node:path');
@@ -25,12 +25,17 @@ const args = process.argv.slice(2);
 const base = args.includes('--base') ? args[args.indexOf('--base') + 1] : 'origin/main';
 const dry = args.includes('--dry');
 
-const sh = (cmd) => execSync(cmd, { cwd: ROOT, encoding: 'utf8' }).trim();
+// Gọi git bằng mảng tham số, KHÔNG qua shell: `--base <ref>` đến từ dòng lệnh (CodeQL js/indirect-command-line-injection).
+const git = (...a) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8' }).trim();
+if (base.startsWith('-')) {
+  console.error(`test-cham: --base không hợp lệ: ${base}`);
+  process.exit(1);
+}
 
 // Tệp đổi: so với điểm rẽ nhánh + tệp chưa commit (kể cả chưa theo dõi).
-const mergeBase = sh(`git merge-base ${base} HEAD`);
+const mergeBase = git('merge-base', base, 'HEAD');
 const changed = new Set(
-  [sh(`git diff --name-only ${mergeBase}`), sh('git ls-files --others --exclude-standard')]
+  [git('diff', '--name-only', mergeBase), git('ls-files', '--others', '--exclude-standard')]
     .join('\n')
     .split('\n')
     .filter(Boolean)
