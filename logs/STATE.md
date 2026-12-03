@@ -14,6 +14,14 @@ Hậu kiểm 03/12: #468 (làn A: bộ lọc log-injection `edge.ts`); #469 (là
 sha256 khớp); #470 (làn B: `deploy-frontend.js` chọn token tầng 0/1/OAuth, không in token, `--kiem` chỉ đọc). Ba PR gộp; Approve #469/#470
 do chủ dự án chạy lệnh `!`. Deploy `tsumind.com` `deploy-2026.12.03.2` (Worker `cf0dd490`, chủ dự án chạy): `/apps` có TsuDisk.
 
+> 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (DP-0002 gần xong, 04/12/2026)** - thêm trên khối "sau HD9R XONG".
+>
+> Nhánh `chore/dp-0002-sync-standards-13-20` (gồm cả commit HD9R `cb77137`): sync `13.20.0`, cổng ĐẠT 15 lưu ý. Nhánh riêng
+> `chore/dp-0002-codeowners-maintainers`: CODEOWNERS ⇒ `@tsumind-org/maintainers` + `doi_ten_duoc_phep` (tệp bảo vệ ⇒ chủ dự án duyệt).
+> 👤 Ruleset id 27323681 `main - bảo vệ nhánh chính` ⇒ `main-protection`: chủ dự án chạy
+> `! GH_TOKEN=$(gh auth token --user tsumind-tsudev) gh api -X PUT repos/tsumind-org/tsumind/rulesets/27323681 -f name=main-protection`.
+> Sau gộp CODEOWNERS: `codeowners/errors` = 0 ⇒ đóng phiếu DP-0002, nhắn phiên điều phối. Phase kế: TM7 B7 → WEB-0002 3a → UX3-a.
+
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau HD9R XONG, 04/12/2026)** - thêm trên khối "sau DP-0001 XONG".
 >
 > Phase HD9R XONG - không áp dụng (nhánh `docs/hd9r-khong-ap-dung`): website không có service worker nên luôn là bản mới nhất, không có
