@@ -84,7 +84,7 @@ mới (phiếu 20261113-04 ở từng repo game), đổi dòng `SOURCES` sang UR
 
 ## Logo vector xoá nền (24/11/2026)
 
-Tsu Swico, TsuDisk, Sound Db, Tsu Contact được giao dạng PNG nhỏ (441-1024 px) vẽ trên ô nền navy/than chì: trên trang
+TsuSwico, TsuDisk, Sound Db, TsuContact được giao dạng PNG nhỏ (441-1024 px) vẽ trên ô nền navy/than chì: trên trang
 Sáng thành khối tối, phóng to thì mờ. `build-vector-marks.js` lấy ảnh GỐC ở repo sản phẩm (đối chiếu SHA-256), xoá nền
 bằng khoá màu toàn ảnh + khử nhân, lượng tử hoá về 1-3 màu (k-means hạt giống cố định), trace từng màu bằng `vtracer`
 (Rust, `cargo install vtracer --version 0.6.4 --locked`), tối ưu bằng SVGO. Ra 7-17 kB mỗi bản, sắc nét ở mọi cỡ.

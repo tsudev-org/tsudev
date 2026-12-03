@@ -130,8 +130,8 @@ describe('biểu tượng phân biệt được từng sản phẩm (13/11/2026)
 
   it('tên trafficmonitor là tên chính thức hiện hành, không phải tên cũ', () => {
     const tm = ECOSYSTEM_APPS.find((a) => a.id === 'trafficmonitor');
-    // Tsu Tramon từ 24/11/2026 (phiếu 20261124-TM1); repo/website cũ chỉ còn sống nhờ chuyển hướng.
-    expect(tm?.name).toBe('Tsu Tramon');
+    // TsuTramon từ 24/11/2026 (phiếu 20261124-TM1); repo/website cũ chỉ còn sống nhờ chuyển hướng.
+    expect(tm?.name).toBe('TsuTramon');
     // Tên miền tsumind.com từ TM10 (đo 03/12/2026: tên cũ 301); tên cũ giữ ở oldWebsites để ghép gói ở kho.
     expect(tm?.website).toBe('https://tramon.tsumind.com');
     expect(tm?.oldWebsites).toContain('https://trafficmonitor.tsudev.com');
@@ -160,10 +160,10 @@ describe('gói APT/RPM suy từ catalog.json của kho, không gõ tay (phiếu 
     }
   });
 
-  it('kênh Scoop/Homebrew khớp thực tế đã đo (tsudev-trafficmonitor, Tsu Swico, files, Lotus Share)', () => {
+  it('kênh Scoop/Homebrew khớp thực tế đã đo (tsudev-trafficmonitor, TsuSwico, files, Lotus Share)', () => {
     const by = (id: string) => ECOSYSTEM_APPS.find((a) => a.id === id);
     expect(by('trafficmonitor')?.scoop).toBe('tsudev-trafficmonitor');
-    // Tsu Swico (16/11/2026): gói mới `tsuswico`; `tsudev-swico` là gói chuyển tiếp, KHÔNG hiện.
+    // TsuSwico (16/11/2026): gói mới `tsuswico`; `tsudev-swico` là gói chuyển tiếp, KHÔNG hiện.
     expect(by('swico')?.scoop).toBe('tsuswico');
     expect((PKG_CATALOG.scoop as { name: string }[]).map((p) => p.name)).not.toContain(
       'tsudev-swico'

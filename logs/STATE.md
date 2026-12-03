@@ -14,6 +14,12 @@ Hậu kiểm 03/12: #468 (làn A: bộ lọc log-injection `edge.ts`); #469 (là
 sha256 khớp); #470 (làn B: `deploy-frontend.js` chọn token tầng 0/1/OAuth, không in token, `--kiem` chỉ đọc). Ba PR gộp; Approve #469/#470
 do chủ dự án chạy lệnh `!`. Deploy `tsumind.com` `deploy-2026.12.03.2` (Worker `cf0dd490`, chủ dự án chạy): `/apps` có TsuDisk.
 
+> 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau TM7 B7a, 03/12/2026)** - thêm trên khối "sau TK2".
+>
+> TM7 B7a (nhánh `chore/tm7-ten-san-pham-viet-lien`, CHƯA đẩy): tên sản phẩm viết liền (`TsuCwico`...) ở `ecosystem.ts` + test + chú
+> thích ⇒ `check-naming` mặc định = 0 trên tệp theo dõi; full = 1846 (chi tiết PLAN TM7). Gợi ý: bật `NAMING_STRICT=1` cho chế độ
+> MẶC ĐỊNH trong CI ngay (chặn viết sai tên mới) - ⛔ chạm workflow ⇒ cổng Bảo vệ bản quyền, chờ chủ dự án duyệt. Phase kế: TK2b, NN1b, UX3.
+
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau TK2, 03/12/2026)** - thêm trên khối "sau RQ1"; khối "sau WEB TsuDisk" nằm ở PR #469.
 >
 > TK2 XONG (PR #470 gộp `6e351c6`): deploy 3 Worker đọc tầng 1 `cloudflare-tsumind-workers.env` (đã đủ R2 + D1), kiểm trước bằng

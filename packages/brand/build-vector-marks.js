@@ -7,7 +7,7 @@
  *   node packages/brand/build-vector-marks.js swico disk # chỉ vài id
  *   node packages/brand/build-vector-marks.js --check    # CI: tệp đã commit có khớp dây chuyền không
  *
- * Vì sao: bốn logo (Tsu Swico, TsuDisk, Sound Db, Tsu Contact) được giao dạng PNG 441-1024 px vẽ trên ô nền
+ * Vì sao: bốn logo (TsuSwico, TsuDisk, Sound Db, TsuContact) được giao dạng PNG 441-1024 px vẽ trên ô nền
  * navy/than chì. Đặt lên trang Sáng thì thành một khối tối, và phóng to thì mờ. Dây chuyền này:
  *
  *   1. Tải ẢNH GỐC từ repo sản phẩm (nguồn sự thật - BRAND_ASSETS mục 15), đối chiếu SHA-256 đã ghi.

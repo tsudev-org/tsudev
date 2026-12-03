@@ -62,7 +62,7 @@ const SOURCES = {
   compass: { src: 'https://compass.tsudev.com/icon-512.png' },
   cwico: { src: 'https://cwico.tsudev.com/brand/logo-cwico.png' },
   // Phiếu 20261120-LG1: Quly Thu Chi phục vụ logo trên ô nền TRẮNG đục (chỉ góc trong suốt) ⇒ 'no-white'.
-  // Tsu Swico, TsuDisk, Sound Db, Tsu Contact (logo trên ô nền tối) chuyển sang SVG xoá nền 24/11/2026:
+  // TsuSwico, TsuDisk, Sound Db, TsuContact (logo trên ô nền tối) chuyển sang SVG xoá nền 24/11/2026:
   // `build-vector-marks.js`.
   qulythuchi: { src: 'https://qulythuchi.tsudev.com/brand/logo-qulythuchi.png', mode: 'no-white' },
   // Trò chơi: năm game đã phục vụ logo riêng trên website của mình (16/11/2026, phiếu
