@@ -11,8 +11,8 @@
 >
 > Cổng "Bảo vệ bản quyền" `startup_failure` từ 03/12 01:19Z: policy org 15243 khớp theo tên repo, thiếu `tsumind` - chủ dự án đã thêm
 > (giữ `tsudev`). PR Dependabot mở (#462 #454 #435 #391 #370) chạy lại cổng khi Dependabot rebase - ĐỪNG đóng/mở lại PR Dependabot.
-> #396, #378 đỏ từ trước (không liên quan). Token máy `tsudev-tsudev` nay có scope `admin:org` nhưng chỉ là member org (vô dụng) -
-> 👤 có thể thu lại: `gh auth refresh -h github.com -r admin:org` (trình duyệt đăng nhập `tsudev-tsudev`).
+> #396, #378 đỏ từ trước (không liên quan). `tsudev-tsudev` chỉ là MEMBER org (admin: `nguyentrangtinhsu`, `tsumind-tsudev`) - scope
+> `admin:org` vô dụng, đã thu lại 03/12; policy org chỉ sửa trên web bằng tài khoản admin. `gh` active: `tsudev-tsudev`.
 > `.env` dòng `MAIL_FROM=tsudev <...>` thiếu nháy ⇒ `set -a; . ./.env` dừng ở đó (XK2 4.4) - 👤/ủy quyền sửa (tệp bí mật).
 >
 > **Đo PKCE thật (UIF1B điều 3) ĐẠT cả `tsumind.com/oidc` lẫn `tsudev.com/oidc`** - UIF1B, TM5C ĐÓNG; đã ghi mục 4 phiếu TM5B ở
