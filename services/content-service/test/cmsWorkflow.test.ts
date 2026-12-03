@@ -25,7 +25,7 @@ const mk = (username: string, role: string) =>
   prisma.user.create({
     data: {
       username,
-      email: `${username}@tsudev.local`,
+      email: `${username}@tsumind.local`,
       role,
       emailVerifiedAt: new Date(),
       totp: { create: TOTP_ON },

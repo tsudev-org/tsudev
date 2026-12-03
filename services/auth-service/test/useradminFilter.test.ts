@@ -58,7 +58,7 @@ beforeAll(async () => {
     // Ép 2FA (G6): requireOwner đòi TOTP đã xác nhận hoặc passkey.
     data: {
       username: OWNER,
-      email: `${OWNER}@tsudev.local`,
+      email: `${OWNER}@tsumind.local`,
       role: 'OWNER',
       totp: { create: { secretEnc: 'test', confirmedAt: new Date() } },
     },
@@ -67,7 +67,7 @@ beforeAll(async () => {
   await prisma.user.create({
     data: {
       username: PW_ONLY,
-      email: `${PW_ONLY}@tsudev.local`,
+      email: `${PW_ONLY}@tsumind.local`,
       role: 'MEMBER',
       passwordHash: HASH_GIA_LAP,
       lastLoginAt: new Date('2026-08-01T00:00:00Z'),
@@ -80,7 +80,7 @@ beforeAll(async () => {
   await prisma.user.create({
     data: {
       username: GH_ONLY,
-      email: `${GH_ONLY}@tsudev.local`,
+      email: `${GH_ONLY}@tsumind.local`,
       role: 'AUTHOR',
       lastLoginAt: new Date('2026-08-20T00:00:00Z'),
       lastLoginMethod: 'oauth:github',
@@ -94,7 +94,7 @@ beforeAll(async () => {
   await prisma.user.create({
     data: {
       username: BOTH,
-      email: `${BOTH}@tsudev.local`,
+      email: `${BOTH}@tsumind.local`,
       role: 'MEMBER',
       passwordHash: HASH_GIA_LAP,
       emailVerifiedAt: new Date(),

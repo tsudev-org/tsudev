@@ -23,7 +23,7 @@ const bearer = async (secret: string, zone: 'main' | 'console') => ({
 beforeAll(async () => {
   await prisma.user.deleteMany({ where: { username: AUTHOR } })
   await prisma.user.create({
-    data: { username: AUTHOR, email: `${AUTHOR}@tsudev.test`, role: 'AUTHOR' },
+    data: { username: AUTHOR, email: `${AUTHOR}@tsumind.test`, role: 'AUTHOR' },
   })
 })
 afterAll(async () => {

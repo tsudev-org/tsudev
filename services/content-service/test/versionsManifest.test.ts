@@ -276,7 +276,7 @@ describe('POST /api/admin/versions/:product/:channel + GET bản kê', () => {
     ).toBe(401)
     expect((await raise({ latest: '26.11.2601', url: TAG }, {})).status).toBe(401)
     await prisma.user.create({
-      data: { username: MEMBER, email: `${MEMBER}@tsudev.local`, role: 'MEMBER' },
+      data: { username: MEMBER, email: `${MEMBER}@tsumind.local`, role: 'MEMBER' },
     })
     const bearer = `Bearer ${await signIdentity({ sub: MEMBER }, process.env.INTERNAL_IDENTITY_SECRET)}`
     expect(
@@ -291,7 +291,7 @@ describe('POST /api/admin/versions/:product/:channel + GET bản kê', () => {
     await prisma.user.create({
       data: {
         username: MEMBER,
-        email: `${MEMBER}@tsudev.local`,
+        email: `${MEMBER}@tsumind.local`,
         role: 'MEMBER',
         suspendedAt: new Date(),
       },

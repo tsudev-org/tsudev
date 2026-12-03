@@ -11,7 +11,7 @@
  * chuẩn hoá. Ký tự điều khiển (tab, xuống dòng - trình duyệt xoá chúng khỏi URL)
  * bị từ chối trước.
  */
-const GOC = 'https://tsudev.invalid';
+const GOC = 'https://tsumind.invalid';
 
 export function safeNext(raw: unknown, fallback = '/'): string {
   if (typeof raw !== 'string' || !raw.startsWith('/')) return fallback;

@@ -92,7 +92,7 @@ describe('route: đăng ký và quên mật khẩu đòi Turnstile khi đã cấ
   test('register token sai ⇒ 400 turnstile_failed', async () => {
     const res = await request(app).post('/api/identity/register').send({
       username: 'khong-tao',
-      email: 'x@tsudev.local',
+      email: 'x@tsumind.local',
       password: 'x',
       turnstileToken: 'sai',
     })

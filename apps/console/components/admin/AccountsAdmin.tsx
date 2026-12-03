@@ -523,7 +523,7 @@ export function AccountsAdmin({ status, Frame, onSignIn }: AccountsAdminProps) {
       <Frame>
         <Card className="mx-auto max-w-md p-8 text-center">
           <h1 className="mb-2 text-lg font-semibold text-fg">Không có quyền</h1>
-          <p className="text-fg-secondary">Trang này chỉ dành cho tài khoản chủ sở hữu (tsudev).</p>
+          <p className="text-fg-secondary">Trang này chỉ dành cho tài khoản chủ sở hữu (OWNER).</p>
         </Card>
       </Frame>
     );
@@ -532,7 +532,7 @@ export function AccountsAdmin({ status, Frame, onSignIn }: AccountsAdminProps) {
     <Frame>
       <SectionHeading eyebrow="Chủ sở hữu" title="Quản lý tài khoản" />
       <p className="mt-2 text-sm text-fg-muted">
-        Tạo tài khoản, phân quyền, thu hồi vai trò và phiên. Chỉ chủ sở hữu (tsudev) dùng được.
+        Tạo tài khoản, phân quyền, thu hồi vai trò và phiên. Chỉ chủ sở hữu (OWNER) dùng được.
       </p>
 
       {msg && (

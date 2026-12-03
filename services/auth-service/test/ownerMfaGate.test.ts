@@ -17,7 +17,7 @@ export {}
 process.env.NODE_ENV = 'test'
 process.env.INTERNAL_IDENTITY_SECRET = 'khoa-test-du-dai-cho-hmac-256-bit!!'
 process.env.TOTP_ENCRYPTION_KEY = 'khoa-ma-hoa-totp-du-dai-cho-test-0123456789'
-process.env.NEXT_PUBLIC_MAIN_URL ||= 'https://tsudev.test'
+process.env.NEXT_PUBLIC_MAIN_URL ||= 'https://tsumind.test'
 delete process.env.INTERNAL_API_TOKEN
 
 const fs = require('fs')
@@ -64,7 +64,7 @@ beforeEach(async () => {
   startedAt = new Date()
   await prisma.user.deleteMany({ where: { username: { startsWith: P } } })
   const u = await prisma.user.create({
-    data: { username: OWNER, email: `${OWNER}@tsudev.local`, displayName: OWNER, role: 'OWNER' },
+    data: { username: OWNER, email: `${OWNER}@tsumind.local`, displayName: OWNER, role: 'OWNER' },
   })
   ownerId = u.id
 })

@@ -17,8 +17,8 @@ test('idUrl suy id.<host> giữ giao thức + cổng; biến ID_URL thắng', ()
   delete process.env.NEXT_PUBLIC_ID_URL
   expect(mainUrl()).toBe('https://tsudev.com')
   expect(idUrl()).toBe('https://id.tsudev.com')
-  process.env.NEXT_PUBLIC_MAIN_URL = 'http://tsudev.test:8443'
-  expect(idUrl()).toBe('http://id.tsudev.test:8443')
+  process.env.NEXT_PUBLIC_MAIN_URL = 'http://tsumind.test:8443'
+  expect(idUrl()).toBe('http://id.tsumind.test:8443')
   process.env.ID_URL = 'https://cong.example/'
   expect(idUrl()).toBe('https://cong.example')
 })

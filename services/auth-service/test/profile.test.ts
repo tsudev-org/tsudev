@@ -56,7 +56,7 @@ beforeEach(async () => {
   await prisma.user.create({
     data: {
       username: USER,
-      email: `${USER}@tsudev.local`,
+      email: `${USER}@tsumind.local`,
       displayName: 'Tên cũ',
       role: 'MEMBER',
       passwordHash: await hashPassword(OLD_PW),
@@ -65,7 +65,7 @@ beforeEach(async () => {
   await prisma.user.create({
     data: {
       username: PASSKEY_ONLY,
-      email: `${PASSKEY_ONLY}@tsudev.local`,
+      email: `${PASSKEY_ONLY}@tsumind.local`,
       role: 'MEMBER',
     },
   })
@@ -122,7 +122,7 @@ describe('hồ sơ - đọc và sửa', () => {
     })
     const row = await read(USER)
     expect(row.username).toBe(USER)
-    expect(row.email).toBe(`${USER}@tsudev.local`)
+    expect(row.email).toBe(`${USER}@tsumind.local`)
   })
 
   test('chưa đăng nhập ⇒ 401, không phải 404', async () => {

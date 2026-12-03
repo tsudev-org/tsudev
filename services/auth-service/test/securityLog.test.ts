@@ -63,16 +63,16 @@ beforeAll(async () => {
   const pwHash = await hashPassword(PW)
   const [a, b] = await Promise.all([
     prisma.user.create({
-      data: { username: U1, email: `${U1}@tsudev.local`, role: 'AUTHOR', passwordHash: pwHash },
+      data: { username: U1, email: `${U1}@tsumind.local`, role: 'AUTHOR', passwordHash: pwHash },
     }),
     prisma.user.create({
-      data: { username: U2, email: `${U2}@tsudev.local`, role: 'MEMBER', passwordHash: pwHash },
+      data: { username: U2, email: `${U2}@tsumind.local`, role: 'MEMBER', passwordHash: pwHash },
     }),
     prisma.user.create({
       // Ép 2FA (G6): requireOwner đòi TOTP đã xác nhận hoặc passkey.
       data: {
         username: OWN,
-        email: `${OWN}@tsudev.local`,
+        email: `${OWN}@tsumind.local`,
         role: 'OWNER',
         passwordHash: pwHash,
         totp: { create: { secretEnc: 'test', confirmedAt: new Date() } },

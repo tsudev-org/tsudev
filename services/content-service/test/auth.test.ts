@@ -33,7 +33,7 @@ beforeAll(async () => {
     update: { role: 'MEMBER' },
     create: {
       username: MEMBER,
-      email: `${MEMBER}@tsudev.local`,
+      email: `${MEMBER}@tsumind.local`,
       displayName: MEMBER,
       role: 'MEMBER',
     },
@@ -107,7 +107,7 @@ describe('content-service: ép 2FA cho ADMIN', () => {
   beforeEach(async () => {
     await prisma.user.deleteMany({ where: { username: ADMIN } })
     const u = await prisma.user.create({
-      data: { username: ADMIN, email: `${ADMIN}@tsudev.local`, displayName: ADMIN, role: 'ADMIN' },
+      data: { username: ADMIN, email: `${ADMIN}@tsumind.local`, displayName: ADMIN, role: 'ADMIN' },
     })
     adminId = u.id
   })
