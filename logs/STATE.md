@@ -14,6 +14,14 @@ Hậu kiểm 03/12: #468 (làn A: bộ lọc log-injection `edge.ts`); #469 (là
 sha256 khớp); #470 (làn B: `deploy-frontend.js` chọn token tầng 0/1/OAuth, không in token, `--kiem` chỉ đọc). Ba PR gộp; Approve #469/#470
 do chủ dự án chạy lệnh `!`. Deploy `tsumind.com` `deploy-2026.12.03.2` (Worker `cf0dd490`, chủ dự án chạy): `/apps` có TsuDisk.
 
+> 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (TM7 B7b xong một phần, 04/12/2026)** - DP-0002 đã XONG (khối ghi ở PR #487, chờ duyệt).
+>
+> Nhánh `chore/tm7-b7-naming-full` (CHƯA đẩy, chưa PR): dữ liệu giả + chữ hiển thị ⇒ TsuMIND, allowlist nhóm "hợp đồng vĩnh viễn"
+> theo nội dung ⇒ `check-naming` full 1819 → 1353; test/lint/typecheck xanh.
+> Còn của B7: tên miền `tsudev.com` (B9: gom một chỗ + `TMNC-EXCEPTION`), tên repo cũ, winget (B10), chữ/chú thích sót, `ci.yml:243`
+> (tệp nhạy cảm, PR riêng). WEB-0002: Release đầu `v26.12.0401` đã có ⇒ mục 3b + 3c MỞ KHOÁ (tin phiên tsutmylink 04/12).
+> Phase kế: đẩy + PR B7b → tiếp B7 (B9 tên miền) → WEB-0002 3b/3c → UX3-a.
+
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (DP-0002 gần xong, 04/12/2026)** - thêm trên khối "sau HD9R XONG".
 >
 > Nhánh `chore/dp-0002-sync-standards-13-20` (gồm cả commit HD9R `cb77137`): sync `13.20.0`, cổng ĐẠT 15 lưu ý. Nhánh riêng
