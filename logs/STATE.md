@@ -2,10 +2,10 @@
 
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau RQ1, 03/12/2026)** - thêm trên khối "sau NN1".
 >
-> RQ1 (phiếu `20261203-RQ1-tsudev` mục 7): **PR #467** (`chore/rq1-ra-quet-bao-mat`) - CI 16/17 xanh, chỉ "Bảo vệ bản quyền" đỏ vì chạm
-> workflow ⇒ 👤 chủ dự án duyệt rồi gộp. Đã đóng #428 #378 #462 #435 #391 #454. Gộp xong: dismiss #168/#169 "won't fix" (RC-1
-> `docs/THREAT_MODEL.md`), `@dependabot rebase` #370 (marked 18), chạy `gh-ra-quet.sh --cong`, đổi phiếu RQ1 sang ĐÓNG. Bẫy lockfile
-> npm 10 vs 11: AKB LES-20261203-1222-7fc8. Phiếu `LO4` đã gửi bộ quy ước (lỗi `--sau`).
+> RQ1 ĐÓNG (03/12): #467 gộp, dismiss #168/#169 (RC-1), `@dependabot rebase` #370. PR `fix/rq1-sau-gop`: sửa cảnh báo #178
+> `js/log-injection` (CodeQL chỉ nhận `replace(..., '')`). Còn: #370 `marked` 18 (CI rồi 👤 duyệt), #107 chờ phiên điều phối áp ruleset
+> ADR-0011. `.standards` còn v12.1.0 (mới nhất v13.3.0) - sync bộ quy ước là việc riêng; `gh-ra-quet.sh` chạy từ
+> `~/projects/tsudev-standards/tsudev-standards/scripts/`. Bẫy lockfile npm 10 vs 11: AKB LES-20261203-1222-7fc8.
 
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau NN1, 03/12/2026)** - thay khối "sau TM5C" bên dưới.
 >
