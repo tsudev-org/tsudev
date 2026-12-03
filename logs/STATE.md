@@ -6,9 +6,11 @@ ADR-0014 (bộ quy ước `v13.8.0`, chưa sync): agent tự duyệt + gộp, nh
 bằng `nguoi-duyet` VÀ deploy production (đo 03/12) ⇒ chủ dự án chạy dòng `!` agent đưa, hoặc thêm `allow` hẹp qua `/permissions`
 (ADR-0014 2.4.2, mẫu `templates/claude-permissions.json`).
 
-| Việc  | Tóm tắt                                                                    | Rủi ro | Lệnh           |
-| ----- | -------------------------------------------------------------------------- | ------ | -------------- |
-| Quyền | `allow` hẹp cho Approve `nguoi-duyet` + deploy Worker để agent tự làm trọn | -      | `/permissions` |
+| Việc               | Tóm tắt                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | Rủi ro                         | Lệnh           |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ | -------------- |
+| Quyền              | `allow` hẹp cho Approve `nguoi-duyet` + deploy Worker để agent tự làm trọn                                                                                                                                                                                                                                                                                                                                                                                                                    | -                              | `/permissions` |
+| `[OWNER]` autoMode | Quy tắc `allow` cho `duyet-pr.py` ĐÃ CÓ, nhưng bộ phân loại chế độ auto vẫn chặn (`[Undermining Oversight]`) khi phiên không có uỷ quyền rõ (đo 04/12, #490; có uỷ quyền rõ thì qua). Đề xuất chủ dự án tự thêm vào cấu hình người dùng Claude Code: `"autoMode": {"allow": ["$defaults", "Approve PR qua rao chan may duyet-pr.py (ADR-0014, chu du an uy quyen thuong truc; script tu kiem tac gia agent, CI xanh, tep nhay cam)"]}`. Hook bảo vệ cấm agent tự sửa (SECURITY_BASELINE 12.9) | thấp - script vẫn giữ rào chắn | sửa tay        |
+| WEB-0003           | Tsu Scan có logo riêng (cú + tia quét) - phiếu `20261204_WEB-0003_tsuscan-logo-rieng.md`; ưu tiên thấp, làm SAU khi PR P7c tsuscan gộp main                                                                                                                                                                                                                                                                                                                                                   | -                              | -              |
 
 Hậu kiểm 03/12: #468 (làn A: bộ lọc log-injection `edge.ts`); #469 (làn B: `install.ps1` tìm kho Scoop theo URL, tên kho là đối số,
 sha256 khớp); #470 (làn B: `deploy-frontend.js` chọn token tầng 0/1/OAuth, không in token, `--kiem` chỉ đọc). Ba PR gộp; Approve #469/#470
@@ -16,7 +18,7 @@ do chủ dự án chạy lệnh `!`. Deploy `tsumind.com` `deploy-2026.12.03.2` 
 
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (TM7 B9a XONG, 04/12/2026)** - thêm trên khối "TM7 B7b XONG".
 >
-> B9a (nhánh `chore/tm7-b9a-website-tsumind`): danh bạ `/apps` trỏ Lotus Share + 5 game sang `*.tsumind.com` (đo canonical), tên cũ giữ
+> B9a GỘP #490 `10a77d6` (agent Approve qua `duyet-pr.py` sau khi chủ dự án uỷ quyền rõ trong phiên): danh bạ `/apps` trỏ Lotus Share + 5 game sang `*.tsumind.com` (đo canonical), tên cũ giữ
 > ở `oldWebsites` để ghép gói kho; tài liệu hệ sinh thái đổi chữ/URL (cần chạy `don-noi-dung-lac-de.js --noi-dung` lên production để
 > hiện - việc ghi DB prod, làm cùng lần deploy kế). Full 1340. Việc riêng: `build-eco-icons.js` (thương hiệu), `metadata.json` (tên repo
 > cũ). Phase kế: tiếp B9 (tên miền chính `tsudev.com` trong mã/test ⇒ topology + `TMNC-EXCEPTION`) → WEB-0002 3b/3c → UX3-a.
