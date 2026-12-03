@@ -78,9 +78,9 @@ Nghiệm thu: CI xanh, hai điều đo ở trên đạt.
 - [x] Xếp tầng ⇒ bảng ở `AGENTS.md` B.1; `cloudflare.env` (hạ tầng) KHÔNG dùng để deploy (test canh)
 - [x] `scripts/cloudflare-token.js` + `deploy-frontend.js`: môi trường (tầng 0) → `cloudflare-tsumind-workers.env` (tầng 1) → OAuth `wrangler-tsudev`; `--kiem` chỉ đọc (token sống, account ghim, đủ quyền theo Worker); test `apps/frontend-main/test/cloudflareToken.test.ts`
 - [x] Đo `--kiem` 03/12: `id`, `console` ĐẠT bằng tầng 1; `frontend-main` thiếu R2 (403) + D1 (401) ⇒ OAuth (khớp account)
-- [ ] 👤 Thêm quyền `Workers R2 Storage: Edit` + `D1: Edit` cho token `tsumind-workers-deploy-20261202` (Edit, giá trị không đổi) ⇒ `--kiem` frontend-main đạt
-- [ ] Deploy thật một Worker bằng tầng 1 (xin xác nhận chủ dự án) + nghiệm thu `docs/deployment.md`
-- [ ] HT1: sổ hạn thiếu `~/.config/tsudev/render.env` (`RENDER_API_KEY`), `~/.config/tsudev/neon.env`, `~/.config/tsudev/resend.env` - báo phiên điều phối
+- [x] 👤 Chủ dự án thêm `Workers R2 Storage: Edit` + `D1: Edit` cho token `tsumind-workers-deploy-20261202` (03/12) ⇒ `--kiem` đạt cả 3 Worker bằng tầng 1
+- [x] Deploy thật `tsudev-console` bằng tầng 1 (03/12, version `c9e59f61`): `console.tsumind.com`/`console.tsudev.com` 302 về Access, `tsumind.com` 200
+- [x] HT1: sổ hạn thiếu `render.env`, `neon.env`, `tsudev/resend.env` - đã gửi phiếu `20261203-HT1T` cho bộ quy ước
 
 Nghiệm thu: `--kiem` đạt cả 3 Worker bằng tầng 1; một lần deploy thật đạt; bảng tầng ở `AGENTS.md` B.1.
 

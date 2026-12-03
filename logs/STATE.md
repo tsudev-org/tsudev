@@ -2,9 +2,11 @@
 
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau TK2, 03/12/2026)** - thêm trên khối "sau RQ1"; khối "sau WEB TsuDisk" nằm ở PR #469.
 >
-> TK2 (nhánh `chore/tk2-token-tang`): deploy đọc token tầng 1 `cloudflare-tsumind-workers.env` + `--kiem` chỉ đọc
-> (`npm --workspace apps/<app> run deploy -- --kiem`); bảng tầng token ở `AGENTS.md` B.1. 👤 token workers thiếu R2 + D1 ⇒ Worker
-> `tsudev` vẫn qua OAuth `wrangler-tsudev`. PR #469 (TsuDisk, chạm `install.ps1`) + #468 chờ chủ dự án. Phiếu mới `20261203-FM1` (Chivo Mono qua `var(--font-mono)`) làm cùng XD4R khi sync bộ quy ước `13.6.0`. Phase kế: TK2b (👤), NN1b, UX3.
+> TK2 XONG (PR #470 `chore/tk2-token-tang`): deploy 3 Worker đọc tầng 1 `cloudflare-tsumind-workers.env` (đã đủ R2 + D1), kiểm trước bằng
+> `npm --workspace apps/<app> run deploy -- --kiem`; deploy thật `tsudev-console` `c9e59f61` đạt. Bảng tầng token ở `AGENTS.md` B.1; phiếu
+> TK1-ADR3 ĐÓNG phần tầng 1; HT1 ⇒ phiếu `20261203-HT1T` bộ quy ước. PR #469 (TsuDisk, chạm `install.ps1`) chờ chủ dự án duyệt; #468 xanh.
+> Phiếu `20261203-FM1` làm cùng XD4R khi sync bộ quy ước `13.6.0`+ (HD6 đã thành ADR-0014 bản `13.8.0` - sync khi phát hành).
+> Phase kế: TK2b (👤 Environment `production` + secret CI), NN1b, UX3.
 
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau RQ1, 03/12/2026)** - thêm trên khối "sau NN1".
 >

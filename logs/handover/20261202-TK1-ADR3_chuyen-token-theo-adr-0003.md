@@ -54,10 +54,12 @@ Repo này đang dùng: `~/.config/tsudev/cloudflare-access.env` (hết hiệu l�
 - [x] `scripts/cloudflare-token.js` + `scripts/deploy-frontend.js`: tầng 0 (môi trường) → tầng 1 → OAuth `wrangler-tsudev`
       (dự phòng); account ghim `9541f44e…`; `--kiem` chỉ đọc. Đo 03/12: `id`/`console` ĐẠT tầng 1; `frontend-main` thiếu
       `Workers R2 Storage: Edit` + `D1: Edit` ⇒ 👤 thêm quyền cho token `tsumind-workers-deploy-20261202` (Edit, giá trị không đổi).
-- [ ] Deploy thật bằng tầng 1 - chờ chủ dự án xác nhận.
+- [x] Chủ dự án thêm R2 + D1 cho token workers (03/12) ⇒ `--kiem` đạt `frontend-main`/`id`/`console` bằng tầng 1.
+- [x] Deploy thật `tsudev-console` bằng tầng 1 (03/12, version `c9e59f61`); `console.*` 302 về Access, `tsumind.com` 200. PR #470.
+- [x] HT1 ⇒ phiếu `20261203-HT1T` ở bộ quy ước.
 - [ ] Tầng 0 ⇒ Phase TK2b (`docs/PLAN.md`): 👤 Environment `production` + secret CI riêng; workflow chạm cổng bản quyền.
 - HT1 - báo phiên điều phối (tên, không giá trị): sổ hạn thiếu `~/.config/tsudev/render.env` (`RENDER_API_KEY`, dashboard Render ›
   Account Settings › API Keys - Render không có hạn ⇒ cần quyết định xoay định kỳ), `~/.config/tsudev/neon.env` (`NEON_DATABASE_URL`,
   mật khẩu role Neon), `~/.config/tsudev/resend.env` (trùng vai trò với `~/.config/tsumind/resend.env` - đề xuất gộp).
 - Token cũ hết chỗ dùng trong repo này: `~/.config/tsudev/cloudflare-access.env` (đã không còn trên máy), `~/.config/tsudev/cloudflare.env`.
-- **Trạng thái**: MỞ (chờ 👤 quyền R2/D1 + deploy thật + TK2b)
+- **Trạng thái**: ĐÓNG phần tầng 1 (03/12/2026); tầng 0 chuyển Phase TK2b (`docs/PLAN.md`)
