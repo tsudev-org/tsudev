@@ -14,6 +14,17 @@ Hậu kiểm 03/12: #468 (làn A: bộ lọc log-injection `edge.ts`); #469 (là
 sha256 khớp); #470 (làn B: `deploy-frontend.js` chọn token tầng 0/1/OAuth, không in token, `--kiem` chỉ đọc). Ba PR gộp; Approve #469/#470
 do chủ dự án chạy lệnh `!`. Deploy `tsumind.com` `deploy-2026.12.03.2` (Worker `cf0dd490`, chủ dự án chạy): `/apps` có TsuDisk.
 
+> 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau UX3-m XONG + deploy, 03/12/2026)** - thêm trên khối "sau UX3-m phần thẻ app".
+>
+> Phase UX3-m XONG: #478 (Postgres dev), #479 (Tsu Tmy LINK), #477 (UX3-m) gộp; deploy `tsumind.com` `deploy-2026.12.03.3` (agent chạy,
+> token tầng 1); đo production đạt ⇒ phiếu LO1 + WEB1 + WEB2 HOÀN THÀNH. Hậu kiểm ADR-0014: #478 + #479 Approve qua `duyet-pr.py`
+> (đọc toàn diff, kết luận trong nội dung Approve); #477 (tệp thương hiệu) chủ dự án Approve trực tiếp. `[OWNER]` PR #480 thêm
+> `.github/check-ghim-duyet.txt` ("Bảo vệ bản quyền") - bộ phân loại chặn agent tự duyệt (`[Undermining Oversight]`, đúng: tệp quyết định
+> check nào công cụ duyệt bỏ qua) ⇒ chủ dự án duyệt + gộp; có nó thì PR tệp thương hiệu sau agent tự đi trọn.
+> Ghi nhận chưa làm: `eco-contributors.js` không token + cạn hạn mức API ghi im lặng mọi repo thành `private`/0 (nên dừng hẳn khi API lỗi);
+> test `apps/frontend-main` chập chờn 1 lần ở pre-push (chưa rõ test nào). Phase kế: phiếu HD9B (trường `recent` bản kê phiên bản có
+> ký - Phase riêng) + HD9R (huy hiệu favicon bản cũ) từ bộ quy ước; TM7 B7 phần còn lại; UX3-a.
+
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau UX3-m phần thẻ app, 03/12/2026)** - thêm trên khối "sau LO1 XONG".
 >
 > UX3-m (nhánh `feat/ux3-m-the-tac-gia`): thẻ app "Tác giả" + ảnh chữ TSUMIND (wordmark cắt từ master, không gạch chân, hai bản theo

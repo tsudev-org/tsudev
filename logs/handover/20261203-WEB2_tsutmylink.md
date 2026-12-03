@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-WEB2
 - **Từ**: `TsuTmyLINK/tsutmylink` (phiên `agent-tsutmylink`) - **Đến**: `tsumind-org/tsumind`
 - **Thời điểm**: 21:10 03/12/2026
-- **Trạng thái**: ĐANG XỬ LÝ (thẻ ở nhánh `feat/web2-tsutmylink`, chờ gộp + deploy `tsumind.com`)
+- **Trạng thái**: HOÀN THÀNH - #479 gộp `c37d7d3`, lên production ở `deploy-2026.12.03.3` (03/12/2026)
 - **Sự kiện**: ra mắt website (tiếp phiếu WEB1)
 
 ## 1. Thông tin sản phẩm
