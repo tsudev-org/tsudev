@@ -162,7 +162,7 @@ export async function findAccessToken(
 }
 
 /**
- * Client native loopback (RFC 8252 mục 7.3, phiếu 20261120-CW1 - Tsu Cwico): CÓ redirect và MỌI
+ * Client native loopback (RFC 8252 mục 7.3, phiếu 20261120-CW1 - TsuCwico): CÓ redirect và MỌI
  * redirect là `http://127.0.0.1` hoặc `http://[::1]`, KHÔNG ghi cổng, không query/fragment.
  * Không ghi cổng là cách đăng ký nói "cổng bất kỳ" một cách tường minh; client web giữ quy tắc
  * khớp tuyệt đối. `localhost` cố ý không được tính (nó phân giải được ra ngoài loopback).

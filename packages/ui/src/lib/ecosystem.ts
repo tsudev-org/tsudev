@@ -248,11 +248,11 @@ export const ECOSYSTEM_APPS: EcoApp[] = (
   [
     {
       id: 'trafficmonitor',
-      // Tên sản phẩm Tsu Tramon từ 24/11/2026 (repo tsumind-org/tsutramon, phiếu 20261124-TM1).
+      // Tên sản phẩm TsuTramon từ 24/11/2026 (repo tsumind-org/tsutramon, phiếu 20261124-TM1).
       // GIỮ: id `trafficmonitor` (data-product, logo), gói Scoop `tsudev-trafficmonitor`.
       // winget `tsudev.TrafficMonitor` CHƯA có (PR winget-pkgs #477193 chờ duyệt) - đừng
       // thêm trường `winget` trước khi gói vào kho.
-      name: 'Tsu Tramon',
+      name: 'TsuTramon',
       tagline:
         'Theo dõi tốc độ mạng, CPU, RAM trên thanh tác vụ Windows - bản Việt hoá, gia cố bảo mật của TrafficMonitor.',
       category: 'system',
@@ -270,9 +270,9 @@ export const ECOSYSTEM_APPS: EcoApp[] = (
     },
     {
       id: 'cwico',
-      // Tên sản phẩm Tsu Cwico từ 16/11/2026 (repo tsumind-org/tsucwico, phiếu 20261116-90).
+      // Tên sản phẩm TsuCwico từ 16/11/2026 (repo tsumind-org/tsucwico, phiếu 20261116-90).
       // GIỮ: id `cwico`, winget `tsudev.cwico`, cwico.tsudev.com, logo.
-      name: 'Tsu Cwico',
+      name: 'TsuCwico',
       tagline:
         'Rà quét sâu và gỡ phần mềm thừa trên Windows - chặn cứng thành phần hệ thống, tạo điểm khôi phục trước mỗi lần chạy.',
       category: 'system',
@@ -290,9 +290,9 @@ export const ECOSYSTEM_APPS: EcoApp[] = (
     },
     {
       id: 'swico',
-      // Tên sản phẩm Tsu Swico từ 16/11/2026 (ADR-0001 repo tsumind-org/tsuswico, phiếu 20261116-S1).
+      // Tên sản phẩm TsuSwico từ 16/11/2026 (ADR-0001 repo tsumind-org/tsuswico, phiếu 20261116-S1).
       // GIỮ: id `swico`, winget `tsudev.SWICO`, swico.tsudev.com, lệnh swico.exe.
-      name: 'Tsu Swico',
+      name: 'TsuSwico',
       tagline:
         'Kiểm tra bản quyền Windows, Office và thu thập cấu hình phần cứng bằng một tệp .exe - dữ liệu không rời khỏi máy.',
       category: 'system',
@@ -423,9 +423,9 @@ export const ECOSYSTEM_APPS: EcoApp[] = (
     },
     {
       id: 'contact',
-      // Tên sản phẩm Tsu Contact từ 16/11/2026 (repo tsumind-org/tsucontact, phiếu 20261116-C1).
+      // Tên sản phẩm TsuContact từ 16/11/2026 (repo tsumind-org/tsucontact, phiếu 20261116-C1).
       // GIỮ: id `contact`, contact.tsudev.com. Winget `tsudev.TsuContact` chưa phát hành ⇒ chưa khai.
-      name: 'Tsu Contact',
+      name: 'TsuContact',
       tagline:
         'Chuyển danh bạ CSV sang vCard (.vcf) để nạp vào điện thoại, có xem trước từng trang.',
       category: 'files',

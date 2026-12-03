@@ -36,7 +36,7 @@ const PLAN: PlanKind = 'pro_year';
 /**
  * Danh sách ĐÓNG (PRODUCT_POLICY 3.7.1), CHỈ quyền lợi đang chạy thật: Q1 huy hiệu, Q2 giao diện
  * Pro. Q3 (đồng bộ + sao lưu đám mây) đã BỎ (PRODUCT_POLICY v2.0.0 mục 7, phiếu SYN1) - dữ liệu
- * chỉ ở thiết bị, đồng bộ trực tiếp qua Tsu Link miễn phí cho mọi người.
+ * chỉ ở thiết bị, đồng bộ trực tiếp qua TsuLink miễn phí cho mọi người.
  */
 const FEATURES = [
   'Huy hiệu Pro cạnh tên tài khoản (ẩn được)',

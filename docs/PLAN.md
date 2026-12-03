@@ -14,6 +14,8 @@ Kế hoạch theo Phase (`.standards/docs/AGENT_PROTOCOL.md` mục 4.2). Hàng �
 - [x] B11 URL GitHub `tsumind-org` (#430, #432); CODEOWNERS ở #431 (chờ chủ dự án duyệt)
 - [x] B4 + B8: gói `@tsumind/*`, `TSUMIND_*`, `com.tsumind.*` (#434, phiếu `20261201-TM7P`)
 - [ ] B7 cổng `NAMING_STRICT=1` trong CI - CHỈ bật khi `check-naming` full = 0 (sau B4, B9)
+  - [x] B7a (03/12, nhánh `chore/tm7-ten-san-pham-viet-lien`): tên sản phẩm viết liền `TsuCwico`/`TsuSwico`/`TsuContact`/`TsuTramon`/`TsuLink` (NAMING_CONVENTION 3.4, chủ dự án chốt 27/11) ⇒ `check-naming` mặc định = 0 trên tệp git theo dõi (còn 23 dòng ở 2 tệp đặc tả gốc `20261127-*.md` chưa theo dõi); CI job Lint chạy `npm run naming:check` (`NAMING_STRICT=1`, chế độ mặc định)
+  - [ ] Full còn 1846 dòng (03/12): frontend-main 277, auth-service 241, packages/ui 155, content 78, console 57 - phần lớn tên miền `tsudev.com`/định danh cầu nối giữ tới TM11 ⇒ gắn `TMNC-EXCEPTION` hoặc đổi theo TM7b B9
 
 Nghiệm thu: phiếu TM7 mục 6.
 
@@ -120,6 +122,30 @@ Mỗi mục dưới một Phase/một PR, theo thứ tự:
 - [ ] Đóng phiếu cũ còn "MỞ" đã xong thực chất: `20261110-05`, `20261125-UX2` (đo production sau UX2-b)
 
 Nghiệm thu mỗi mục: tiêu chí ở phiếu 65 / TDD 23 + `budget:js` + axe 0 critical/serious hai chế độ + 390 px không cuộn ngang.
+
+## Phase LO1 - Cổng `id.`: điều hướng về `tsumind.com` (phiếu `20261203-LO1`, từ tsutmylink)
+
+- [ ] `SiteHeader`/`SiteFooter` (`packages/ui`) nhận `navBase`; `apps/id` (và `apps/console` nếu dùng lại header) truyền `MAIN_URL` ⇒ logo,
+      Trang chủ/Ứng dụng/Blog/Tài liệu/Tải ứng dụng/`/search` là URL tuyệt đối; `frontend-main` giữ href tương đối; KHÔNG bỏ `/` khỏi `GATE_PATHS`
+- [ ] `apps/id/pages/login.tsx`, `signup.tsx`: `/terms`, `/privacy` dùng `MAIN_URL`
+- [ ] Bỏ `interest-cohort` khỏi `Permissions-Policy` (cả `tsumind.com` và `id.`)
+- [ ] CSP `img-src` cổng id `CDN_SRC` còn `cdn.tsudev.com` - xác nhận/thêm `cdn.tsumind.com`
+- [ ] Test hồi quy: render header với `navBase` + E2E bấm logo + 4 mục từ `/login` và `/settings/security`
+
+Nghiệm thu: phiếu LO1 mục 6 (đi thẳng tới `https://tsumind.com/...`, không vòng 307; hết cảnh báo `interest-cohort`).
+
+## Phase UX3-m - Tái cấu trúc modal/thẻ ứng dụng (phiếu `20261203-LO1` mục 2C, chủ dự án yêu cầu)
+
+`EcoAppCard.tsx`, `DownloadModal.tsx`, `HomeShowcase.tsx` - chuyên nghiệp, hiện đại, nhất quán lớp nền:
+
+- [ ] `ecoAuthorLine` (`packages/ui/src/lib/ecosystem.ts`) ⇒ dữ liệu có cấu trúc `{ author, contributors }`; nhãn "Author" ⇒ "Tác giả" (+ test)
+- [ ] Sau "Tác giả": ảnh wordmark "TSUMIND" (từ `public/brand/tsumind-lockup-*`), không gạch chân, đổi màu theo nền (Tối: chữ trắng; Sáng:
+      màu gốc), `alt="TsuMIND"`
+- [ ] Chỉ có tác giả TsuMIND (0 người đóng góp ngoài) ⇒ nhãn "Tự phát triển"
+- [ ] "N Contributors" ⇒ nhãn (pill) "N Người đóng góp" có icon, đạt WCAG AA cả hai chế độ
+- [ ] Rà bố cục, khoảng cách, phân cấp chữ, nút tải/nền tảng, trạng thái tạm dừng (ADR-0009); ảnh chụp trước-sau 360/768/1366/1920 sáng + tối
+
+Nghiệm thu: phiếu LO1 mục 6 + `contrast.test.ts` + axe 0 critical/serious hai chế độ.
 
 ## Phase TM7b - Phần chờ (làm ngay khi điều kiện đạt, không chờ phiếu mới)
 

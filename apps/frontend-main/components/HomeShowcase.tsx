@@ -228,7 +228,7 @@ function AppsVisual() {
   return (
     <div className="flex h-full min-h-72 items-center justify-center p-8" aria-hidden="true">
       <div className="grid grid-cols-4 gap-3 md:gap-4">
-        {/* Logo vector nền trong suốt (Tsu Swico, Disk, SoundDB, Contact) có HAI bản: `logo` nét
+        {/* Logo vector nền trong suốt (TsuSwico, Disk, SoundDB, Contact) có HAI bản: `logo` nét
             trắng cho nền Tối, `logoLight` nét tối cho nền Sáng. Vẽ cả hai, `.tsu-eco-dark`/`.tsu-eco-light`
             chỉ hiện bản hợp với `data-theme` - đúng như modal ở /apps (EcoIcon). Trước 26/11/2026 khối
             này chỉ vẽ `logo` nên ở chế độ Sáng logo trắng chìm vào nền (chủ dự án báo). */}
