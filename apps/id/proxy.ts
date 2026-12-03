@@ -12,6 +12,8 @@ import { LEGACY_MAIN_URLS } from '../../packages/ui/src/lib/siteUrls';
  *    ba DUY NHẤT là Turnstile (`challenges.cloudflare.com`, CONTROL_PLANE 2.4 "Turnstile khi có dấu hiệu dò").
  *    `form-action` mở thêm tên chính tắc cho nút Cho phép/Từ chối của trang đồng ý OIDC (cookie `_interaction`) và
  *    tên CŨ: `/api/oidc-consent-legacy` chuyển 303 sang issuer cũ, mà `form-action` áp cả lên chuyển hướng sau form.
+ *    Chặng cuối tới `redirect_uri` của app KHÔNG mở ở đây: host chính trả trang chuyển tiếp 200 (frontend-main
+ *    lib/oidcResume.ts) để kết thúc lượt gửi form trước khi tới app (TM5C).
  * 3. **TM5b (ADR-0006)**: host cổng cũ (`id.<tên cũ>`) ⇒ 301 sang cổng chính tắc, giữ path + query (link trong thư cũ).
  */
 const DEV = process.env.NODE_ENV !== 'production';

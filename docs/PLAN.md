@@ -49,9 +49,10 @@ Nghiệm thu: CI xanh, hai điều đo ở trên đạt.
 
 ### TM5C - việc còn lại sau TM5b (phiếu `20261203-TM5C`, làm trước NN1)
 
-- [ ] GitHub callback ⇒ `https://tsumind.com/api/auth/callback/github` (👤 bấm, chủ dự án thử đăng nhập GitHub)
+- [x] GitHub callback ⇒ `https://tsumind.com/api/auth/callback/github` (👤 bấm, chủ dự án thử đăng nhập GitHub) - XONG 03/12
 - [ ] Đo điều 3 UIF1B: `scripts/tm5b/do-pkce.mjs` (agent viết) + 👤 đăng nhập một lần; cả issuer mới và issuer cũ (khẳng định HMAC)
-  - [x] Lỗi phát hiện khi đo: trang đồng ý ở cổng `id.` trả 403 `origin` (meta `no-referrer` ⇒ `Origin: null`) - sửa `strict-origin` + test, deploy Worker id
+  - [x] Lỗi phát hiện khi đo: trang đồng ý ở cổng `id.` trả 403 `origin` (meta `no-referrer` ⇒ `Origin: null`) - sửa `strict-origin` + test, deploy Worker id (#460)
+  - [x] Lỗi 2: `form-action` của cổng chặn chặng tới `redirect_uri` ⇒ trang chuyển tiếp 200 ở host chính (`lib/oidcResume.ts`), deploy Worker main
 - [ ] Đóng XK2: so `kid` phát hành dev/prod (in TRUNG/KHAC), 👤 trả lời một câu về `TOTP_ENCRYPTION_KEY`
 - [x] GI1T: noleak-inspect + gitleaks, 👤 xem tệp, đổi tên `scripts/console-env-sync.sh` + PR - XONG 03/12
 - [x] TMP1: liệt kê tên, xoá thư mục tạm cũ (giữ nếu có dump/backup) - XONG 03/12, không có dump
