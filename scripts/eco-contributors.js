@@ -54,6 +54,10 @@ const SKIP = new Set([...OWNER_LOGINS, ...AUTOMATION_LOGINS].map((l) => l.toLowe
 // tsumind-org/* hoặc repo còn sống dưới tài khoản cũ tsudev-tsudev (vd. app-la-ban) - nhưng KHÔNG BAO GIỜ một
 // tên đã chuyển/đổi tên (chỉ sống nhờ chuyển hướng của GitHub, ~/.claude/CLAUDE.md).
 const REPO_RE = /^(tsumind-org|tsudev-tsudev)\/[A-Za-z0-9._-]+$/;
+// Repo sản phẩm ở tổ chức RIÊNG của hệ (ngoài tsumind-org) - liệt kê TỪNG repo, không mở cả tổ chức. Thêm dòng chỉ
+// khi tài khoản tsumind-tsudev là admin của tổ chức đó (`gh api user/memberships/orgs/<tổ chức>`, đo 03/12/2026
+// TsuTmyLINK: admin, active). Đồng bộ với test packages/ui/test/ecosystem.test.ts.
+const EXTRA_REPOS = new Set(['TsuTmyLINK/tsutmylink']);
 const OLD_NAMES = new Set([
   'tsudev',
   'tsudev-files',
@@ -73,13 +77,14 @@ function fail(msg) {
   process.exit(1);
 }
 
-/** Đọc mọi `repo: '...'` trong ecosystem.ts (chỉ chấp nhận repo trong tsumind-org). */
+/** Đọc mọi `repo: '...'` trong ecosystem.ts (chỉ chấp nhận repo trong tsumind-org + EXTRA_REPOS). */
 function readRepos() {
   const src = fs.readFileSync(ECOSYSTEM, 'utf8');
   const repos = [...src.matchAll(/^\s*repo:\s*'([^']+)'/gm)].map((m) => m[1]);
   if (repos.length === 0) fail('không thấy trường `repo:` nào trong ecosystem.ts');
   for (const r of repos) {
-    if (!REPO_RE.test(r)) fail(`repo không hợp lệ (phải tsumind-org/* hoặc tsudev-tsudev/*): ${r}`);
+    if (!REPO_RE.test(r) && !EXTRA_REPOS.has(r))
+      fail(`repo không hợp lệ (phải tsumind-org/*, tsudev-tsudev/* hoặc trong EXTRA_REPOS): ${r}`);
     const [owner, name] = r.split('/');
     if (owner === 'tsudev-tsudev' && OLD_NAMES.has(name)) fail(`repo mang tên cũ đã chuyển: ${r}`);
   }
