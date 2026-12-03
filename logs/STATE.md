@@ -1,5 +1,12 @@
 # STATE.md - Trạng thái project (agent đọc đầu phiên, cập nhật cuối phiên)
 
+> 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau RQ1, 03/12/2026)** - thêm trên khối "sau NN1".
+>
+> RQ1 (phiếu `20261203-RQ1-tsudev` mục 7): nhánh `chore/rq1-ra-quet-bao-mat` (3 commit gom + 2 commit sửa) ĐÃ commit cục bộ, **CHƯA
+> đẩy** - chờ chủ dự án xác nhận `git push`. Sau khi đẩy: mở PR (chạm workflow ⇒ chờ chủ dự án duyệt), đóng #428 #378 #462 #435 #391
+> #454 kèm liên kết; gộp xong ⇒ dismiss #168/#169 (RC-1 `docs/THREAT_MODEL.md`), `@dependabot rebase` #370 (marked 18, CI xanh),
+> chạy lại `gh-ra-quet.sh --cong`, SendMessage phiên điều phối. Phiếu `LO4` gửi bộ quy ước (lỗi `--sau`). AKB LES-20261203-1222-7fc8.
+
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau NN1, 03/12/2026)** - thay khối "sau TM5C" bên dưới.
 >
 > Đã xong 03/12: **NN1** (nhánh `docs/nn1-nen-tang-giai-doan`): `docs/architecture.md` → `docs/ARCHITECTURE.md` (cổng 5g
