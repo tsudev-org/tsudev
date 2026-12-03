@@ -14,7 +14,7 @@ Kế hoạch theo Phase (`.standards/docs/AGENT_PROTOCOL.md` mục 4.2). Hàng �
 - [x] B11 URL GitHub `tsumind-org` (#430, #432); CODEOWNERS ở #431 (chờ chủ dự án duyệt)
 - [x] B4 + B8: gói `@tsumind/*`, `TSUMIND_*`, `com.tsumind.*` (#434, phiếu `20261201-TM7P`)
 - [ ] B7 cổng `NAMING_STRICT=1` trong CI - CHỈ bật khi `check-naming` full = 0 (sau B4, B9)
-  - [x] B7a (03/12, nhánh `chore/tm7-ten-san-pham-viet-lien`): tên sản phẩm viết liền `TsuCwico`/`TsuSwico`/`TsuContact`/`TsuTramon`/`TsuLink` (NAMING_CONVENTION 3.4, chủ dự án chốt 27/11) ⇒ `check-naming` mặc định = 0 trên tệp git theo dõi (còn 23 dòng ở 2 tệp đặc tả gốc `20261127-*.md` chưa theo dõi)
+  - [x] B7a (03/12, nhánh `chore/tm7-ten-san-pham-viet-lien`): tên sản phẩm viết liền `TsuCwico`/`TsuSwico`/`TsuContact`/`TsuTramon`/`TsuLink` (NAMING_CONVENTION 3.4, chủ dự án chốt 27/11) ⇒ `check-naming` mặc định = 0 trên tệp git theo dõi (còn 23 dòng ở 2 tệp đặc tả gốc `20261127-*.md` chưa theo dõi); CI job Lint chạy `npm run naming:check` (`NAMING_STRICT=1`, chế độ mặc định)
   - [ ] Full còn 1846 dòng (03/12): frontend-main 277, auth-service 241, packages/ui 155, content 78, console 57 - phần lớn tên miền `tsudev.com`/định danh cầu nối giữ tới TM11 ⇒ gắn `TMNC-EXCEPTION` hoặc đổi theo TM7b B9
 
 Nghiệm thu: phiếu TM7 mục 6.

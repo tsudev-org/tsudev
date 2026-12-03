@@ -30,6 +30,7 @@
     "e2e:app": "npm run build:services && playwright test --config=e2e/playwright.config.js --project=app",
     "topology:gen": "node scripts/topology/gen-env.js",
     "topology:check": "node scripts/topology/check.js && node scripts/topology/gen-env.js --check",
+    "naming:check": "NAMING_STRICT=1 bash .standards/scripts/check-naming.sh",
     "tokens:sync": "node scripts/sync-tokens.js",
     "tokens:check": "node scripts/sync-tokens.js --check && node scripts/gen-product-accents.js --check",
     "products:gen": "node scripts/gen-product-accents.js",

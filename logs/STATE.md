@@ -16,9 +16,9 @@ do chủ dự án chạy lệnh `!`. Deploy `tsumind.com` `deploy-2026.12.03.2` 
 
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau TM7 B7a, 03/12/2026)** - thêm trên khối "sau TK2".
 >
-> TM7 B7a (nhánh `chore/tm7-ten-san-pham-viet-lien`, CHƯA đẩy): tên sản phẩm viết liền (`TsuCwico`...) ở `ecosystem.ts` + test + chú
-> thích ⇒ `check-naming` mặc định = 0 trên tệp theo dõi; full = 1846 (chi tiết PLAN TM7). Gợi ý: bật `NAMING_STRICT=1` cho chế độ
-> MẶC ĐỊNH trong CI ngay (chặn viết sai tên mới) - ⛔ chạm workflow ⇒ cổng Bảo vệ bản quyền, chờ chủ dự án duyệt. Phase kế: TK2b, NN1b, UX3.
+> TM7 B7a (nhánh `chore/tm7-ten-san-pham-viet-lien`): tên sản phẩm viết liền (`TsuCwico`...) ở `ecosystem.ts` + test + chú thích ⇒
+> `check-naming` mặc định = 0 trên tệp theo dõi; CI job Lint chạy `npm run naming:check` (`NAMING_STRICT=1`, chế độ mặc định - chủ
+> dự án cho agent tự làm 03/12). KHÔNG đưa vào pre-push (quét cả tệp chưa theo dõi). Full = 1846 (chi tiết PLAN TM7). Phase kế: TK2b, NN1b, UX3.
 
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau TK2, 03/12/2026)** - thêm trên khối "sau RQ1"; khối "sau WEB TsuDisk" nằm ở PR #469.
 >
