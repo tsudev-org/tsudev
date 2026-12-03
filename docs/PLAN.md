@@ -17,6 +17,16 @@ Kế hoạch theo Phase (`.standards/docs/AGENT_PROTOCOL.md` mục 4.2). Hàng �
 
 Nghiệm thu: phiếu HD9B mục 6. HD9R (favicon ghép huy hiệu) là Phase riêng sau khi sync bộ quy ước `13.14.0`.
 
+## Phase HD9R - Huy hiệu "bản cũ" chấm than (phiếu `20261203-HD9R`, APP_INTEGRITY v2.1.0 mục 2.6) - XONG 04/12/2026 (không áp dụng)
+
+- [x] Bộ quy ước đã có `13.15.0` (gồm `13.14.0`, DP-0001); đọc mục 2.6 + 8.1
+- [x] Phần riêng repo này (bản kê có `recent`) đã làm ở HD9B (#482)
+- [x] Website/PWA: `site.webmanifest` `display: standalone` nhưng KHÔNG có service worker (đo 04/12: không có `navigator.serviceWorker` trong
+      `apps/` + `packages/`) ⇒ mỗi lần mở tải trang từ máy chủ, luôn là bản mới nhất ⇒ `k` = 0 luôn ⇒ không có trạng thái "bản cũ" để báo
+- [x] Không có workflow phát hành sản phẩm chạy được ⇒ không cần `app-integrity.json` (mục 8.1; cổng 5e ĐẠT "không có workflow phát hành")
+
+Nghiệm thu: phiếu HD9R mục 7 ghi kết luận. Mở lại nếu thêm service worker có đệm trang (khi đó favicon ghép + `setAppBadge` theo mục 2.6).
+
 ## Phase DP-0001 - Sổ đăng ký định danh: sync bộ quy ước `13.15.0` + dọn phiếu đóng (phiếu `20261203_DP-0001.tsumind`, ADR-0017)
 
 - [x] `./scripts/sync-standards.sh` lên `13.15.0` (gộp luôn `13.14.0` cho HD9R); đọc ADR-0017 mục 2, `NAMING_CONVENTION.md` mục 19
