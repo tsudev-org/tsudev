@@ -14,6 +14,15 @@ Hậu kiểm 03/12: #468 (làn A: bộ lọc log-injection `edge.ts`); #469 (là
 sha256 khớp); #470 (làn B: `deploy-frontend.js` chọn token tầng 0/1/OAuth, không in token, `--kiem` chỉ đọc). Ba PR gộp; Approve #469/#470
 do chủ dự án chạy lệnh `!`. Deploy `tsumind.com` `deploy-2026.12.03.2` (Worker `cf0dd490`, chủ dự án chạy): `/apps` có TsuDisk.
 
+> 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau HD7W + vá pre-push, 03/12/2026)** - thêm trên khối "sau LO1".
+>
+> Phiếu `20261203-HD7W` mục 1 XONG (PR #474 gộp `a630514`): `AGENTS.md` B.1 trỏ `~/.config/tsumind/render.env` +
+> `~/.config/tsumind/neon-tsumind.env`, ghi chú vận hành Neon. Mục 2 (key Neon không hạn của `canh-site-cron`) + tách role ⇒ Phase TK2c.
+> PR #475 gộp `5f06428`: `.husky/pre-push` CHẶN khi đẩy nhánh khác nhánh đang mở (test-cham chỉ kiểm được cây làm việc - lần đẩy
+> đầu của LO1 vì thế không chạy test nào và CI đỏ `searchHeader.test.ts`). `git push` của agent bị bộ phân loại quyền chặn 03/12 ⇒
+> chủ dự án chạy `! git push ...` hoặc thêm `allow` hẹp qua `/permissions`. Bẫy: cổng Bảo vệ bản quyền ghim duyệt vào commit đầu PR ⇒
+> gộp các PR khác TRƯỚC, `update-branch` xong rồi mới xin duyệt (03/12 phải xin duyệt #473 hai lần).
+
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau LO1, 03/12/2026)** - thêm trên khối "sau TM7 B7a".
 >
 > LO1 (nhánh `fix/lo1-id-dieu-huong`): `navBase`/`NavBaseProvider` ở `packages/ui`, cổng `id` bọc `MAIN_URL` ⇒ header/footer trên `id.`

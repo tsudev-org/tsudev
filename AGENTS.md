@@ -54,11 +54,17 @@ Token nền tảng - account Cloudflare ghim `9541f44e84433a32b013ec31bae14848` 
 | `~/.config/tsumind/cloudflare-tsumind-workers.env`                 | 1 · `workers`        | deploy Worker `tsudev`/`tsudev-id`/`tsudev-console` (`scripts/cloudflare-token.js`, `--kiem` chỉ đọc trước khi ghi) | Workers chỉ cấp quyền theo account. 👤 thiếu R2 + D1 ⇒ Worker `tsudev` tạm OAuth `wrangler-tsudev` |
 | CI Environment `production` (chưa có)                              | 0                    | đích deploy (Phase TK2b)                                                                                            | site có dữ liệu cá nhân D2 ⇒ required reviewer chủ dự án                                           |
 | `~/.config/tsumind/cloudflare-access.env` (chưa có, token cũ chết) | 1 · `access`         | `scripts/cloudflare-access-console.sh`                                                                              | chỉ phiên điều phối/chủ dự án                                                                      |
-| `~/.config/tsudev/render.env` (`RENDER_API_KEY`)                   | 1 · `render` đọc log | đọc log backend                                                                                                     | Render chỉ cấp theo account                                                                        |
-| `~/.config/tsudev/neon.env` (`NEON_DATABASE_URL`)                  | 2                    | `db:migrate` + `pg_dump` production                                                                                 | cô lập theo project Neon, dữ liệu cá nhân chưa lên tầng 0                                          |
+| `~/.config/tsumind/render.env` (`RENDER_API_KEY`)                  | 1 · `render` đọc log | đọc log backend                                                                                                     | Render chỉ cấp theo account; key `tsumind-may-agent-20261203`, xoay 90 ngày (sổ hạn 2027-03-03)    |
+| `~/.config/tsumind/neon-tsumind.env` (`NEON_DATABASE_URL`)         | 2                    | `db:migrate` + `pg_dump` production                                                                                 | cô lập theo project Neon, dữ liệu cá nhân chưa lên tầng 0                                          |
+| Worker secret `NEON_API_KEY` (`canh-site-cron`)                    | 3 · chỉ đọc hạn mức  | cổng hạn mức Neon (`npm run cron:secret-neon`)                                                                      | key cá nhân `20261105-api-key-neon` KHÔNG hạn ⇒ 👤 thay key project-scoped có ngày (phiếu HD7W)    |
 | `~/.config/tsumind/resend.env`                                     | 2                    | gửi mail (bí mật Render, không đọc ở máy)                                                                           | khoá giới hạn theo domain                                                                          |
 
 `MUST NOT` dùng `~/.config/tsumind/cloudflare.env` (token hạ tầng `tsumind-infra`) để deploy - test `cloudflareToken.test.ts` canh.
+
+Neon (phiếu `20261203-HD7W`): nạp bằng `set -a; . ~/.config/tsumind/neon-tsumind.env; set +a` rồi chạy thử `psql "$NEON_DATABASE_URL" -c 'select 1'`
+trước khi migrate - chuỗi có `&channel_binding=require`, tệp ghi `KEY='giá trị'`; thiếu nháy thì biến rỗng và `psql` lặng lẽ rơi về socket
+cục bộ. Role `neondb_owner` là role DUY NHẤT, backend Render dùng chung ⇒ mỗi lần xoay mật khẩu (trước 2027-03-03) PHẢI sửa `DATABASE_URL`
+của Render `tsudev-backend` + deploy liền sau (reset không cắt kết nối đang mở). Tách role riêng cho backend và cho máy agent: Phase TK2c.
 
 ### B.1a. ⛔ Tên repo GitHub cũ là bất khả xâm phạm
 

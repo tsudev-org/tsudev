@@ -94,6 +94,19 @@ Nghiệm thu: `--kiem` đạt cả 3 Worker bằng tầng 1; một lần deploy 
 - [ ] Workflow `deploy.yml` (`workflow_dispatch` + `environment: production`, action ghim SHA) gọi `scripts/deploy-frontend.js` - đường token môi trường đã có; ⛔ chạm workflow ⇒ cổng Bảo vệ bản quyền
 - [ ] Bỏ đường OAuth `wrangler-tsudev` khi tầng 0/1 đủ
 
+## Phase TK2c - Token Render/Neon sau HD7W (phiếu `20261203-HD7W`, 03/12/2026)
+
+- [x] `AGENTS.md` B.1: `render.env` → `~/.config/tsumind/render.env`, `neon.env` → `~/.config/tsumind/neon-tsumind.env` (+ cách nạp/thử, bẫy
+      `channel_binding`, xoay Neon phải sửa Render cùng lúc); script/tài liệu vận hành trong repo không còn trỏ đường cũ (grep 03/12: chỉ
+      nhật ký/phiếu cũ - giữ nguyên làm lịch sử)
+- [ ] Xác nhận key Neon `20261105-api-key-neon` là secret `NEON_API_KEY` của Worker `canh-site-cron` (đối chiếu "Last used" sau một nhịp cron)
+- [ ] 👤 Tạo key Neon project-scoped (project `tsudev`, chỉ đọc hạn mức) tên `canh-site-cron-YYYYMMDD` ⇒ `npm run cron:secret-neon` ⇒ đo cổng
+      hạn mức chạy ⇒ xoá key cũ (chuyển trước, thu hồi sau) ⇒ `so-han.py them` (xoay 90 ngày)
+- [ ] Tách role Neon: `tsumind_backend` (Render) và role máy agent (migrate) thay `neondb_owner` dùng chung - tối thiểu quyền 12.4; cần
+      migration quyền + 👤 sửa `DATABASE_URL` Render
+
+Nghiệm thu: không tệp vận hành nào trỏ `~/.config/tsudev/{render,neon}.env`; key Neon có hạn + trong sổ hạn; backend và máy agent khác role.
+
 ## Phase NN1b - Khoảng trống ngôn ngữ mạnh 5.2 (từ NN1, 03/12/2026)
 
 - [ ] `packages/trust-crypto`: tách ba hàm FFI `unsafe extern "C"` ra mô-đun riêng, `// SAFETY:` từng khối, lõi `#![deny(unsafe_code)]` (crate có FFI nên `forbid` chỉ đặt ở mô-đun lõi); dựng lại + commit `.wasm` (job WASM so khớp)
