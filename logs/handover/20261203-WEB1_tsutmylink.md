@@ -4,7 +4,7 @@
 - **Từ**: `TsuTmyLINK/tsutmylink` (phiên `agent-tsutmylink`) - **Đến**: `tsumind-org/tsumind`
 - **Thời điểm**: 19:55 03/12/2026
 - **Trạng thái**: MỞ
-- **Sự kiện**: dựng mới (chưa lên tên miền riêng - chờ DNS, phiếu `20261203-HD7` ở bộ quy ước; sẽ gửi phiếu "ra mắt" khi trả 200)
+- **Sự kiện**: dựng mới (chưa lên tên miền riêng - chờ DNS, phiếu `20261203-HD8` ở bộ quy ước; sẽ gửi phiếu "ra mắt" khi trả 200)
 
 ## 1. Thông tin sản phẩm
 
@@ -16,7 +16,7 @@
 | Repo                       | `TsuTmyLINK/tsutmylink` (công khai; tổ chức riêng, không thuộc `tsumind-org`)                                                                                         |
 | Website sản phẩm           | `https://tmylink.tsumind.com` - trạng thái: **đang dựng** (Cloudflare Pages dự án `tsutmylink`, chờ DNS)                                                              |
 | Ảnh đại diện               | `https://tmylink.tsumind.com/og-image.png` (1200×630) - đã có trong bản dựng                                                                                          |
-| Biểu tượng + màu bản sắc   | `tokens/products/tmylink` **chưa có** (phiếu HD7); dấu tạm `site/public/brand/tmylink-mark.svg`                                                                       |
+| Biểu tượng + màu bản sắc   | `tokens/products/tmylink` **chưa có** (phiếu HD8); dấu tạm `site/public/brand/tmylink-mark.svg`                                                                       |
 | Nhóm danh mục trên `/apps` | văn phòng / công việc                                                                                                                                                 |
 
 ## 2. Nền tảng và tải về (ADR-0009)

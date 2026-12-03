@@ -171,9 +171,11 @@ Nghiệm thu: phiếu LO1 mục 6 (đi thẳng tới `https://tsumind.com/...`, 
 - [x] Thẻ app (`EcoAppCard`): `AuthorLine` dưới tên + hàng nhãn `AuthorBadges` (tác giả + danh mục) CHIẾM CẢ BỀ RỘNG thẻ (trong cột tên
       nhãn chồng 3 tầng ở mọi bề rộng); ảnh trước-sau 360/768/1366/1920 sáng + tối: `docs/thiet-ke/anh/ux3-m-the-ung-dung-truoc-sau.webp`;
       axe 0 critical/serious `/apps` 1280 + 390 hai chế độ, 0 cuộn ngang (đo 03/12 trên `next dev`); E2E `eco-cards.spec.js` cập nhật
-- [ ] Rà `DownloadModal.tsx` (trang `/projects/[slug]`) + `HomeShowcase.tsx` (trang chủ ISR): bố cục, nút tải/nền tảng, trạng thái tạm
-      dừng ADR-0009, ảnh trước-sau - CẦN backend + Postgres dev (đang hỏng control file `~/.tsudev/pgdata`, chờ chủ dự án quyết init lại
-      hay khôi phục) hoặc đo trên production sau deploy. Hai thành phần này không có dòng tác giả nên 4 mục trên không chạm tới chúng
+- [x] Rà `DownloadModal.tsx` (đo 03/12 bằng trang nháp dữ liệu mẫu - Postgres dev vẫn hỏng): tab macOS/Linux gắn "· Tạm dừng" + ghi chú
+      "Tạm dừng phát triển ... bản cuối, không nhận bản mới" (ADR-0009, ngoại lệ `ADR0009_CONTINUING` theo slug; `lib/releasePlatform.ts`);
+      thanh tab nay có ←/→/Home/End + `tabIndex` lăn + `tabpanel` (chú thích cũ đòi mà mã chưa làm); test `releasePlatform.test.ts`;
+      axe 0 critical/serious hộp thoại 360 + 1366 hai chế độ. `HomeShowcase.tsx`: không có dòng tác giả/trạng thái nền tảng, bố cục ổn
+      360-1920 hai chế độ, 0 cuộn ngang - không cần sửa
 
 Nghiệm thu: phiếu LO1 mục 6 + `contrast.test.ts` + axe 0 critical/serious hai chế độ.
 
