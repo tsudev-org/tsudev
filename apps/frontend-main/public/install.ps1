@@ -93,18 +93,31 @@ foreach ($item in $plan) {
     winget install --id $id -e --source winget --accept-package-agreements --accept-source-agreements
     if ($LASTEXITCODE -ne 0) { Fail "winget trả mã $LASTEXITCODE" }
   } else {
-    # 2. Scoop. Bản mới trả đối tượng có .Name, bản cũ trả chuỗi - StrictMode cấm đọc .Name trên chuỗi.
-    $buckets = @(scoop bucket list | ForEach-Object {
-        if ($_.PSObject.Properties['Name']) { $_.Name } else { "$_".Trim() }
-      })
-    # Tên kho cục bộ `tsumind` từ 03/12/2026 (phiếu 20261203-WEB2). Máy đã thêm cùng kho dưới tên cũ `tsudev`
-    # thì dùng tiếp tên đó - không thêm bản sao thứ hai của cùng một kho.
-    $local = 'tsumind'
-    if ($buckets -contains 'tsumind') {
-      # đã có kho tên mới
-    } elseif ($buckets -contains 'tsudev') {
-      $local = 'tsudev'
-    } else {
+    # 2. Scoop. Tìm kho đã thêm THEO URL (PACKAGING.md 1.1, bộ quy ước 13.6.0): tên cục bộ chuẩn `tsumind` từ 03/12/2026
+    # (phiếu 20261203-WEB2), máy cũ có thể đã thêm cùng kho dưới tên `tsudev` hay tên khác - dùng tiếp tên đó, KHÔNG
+    # thêm bản sao thứ hai. URL cũ `tsudev-org/...` chuyển hướng về cùng kho nên cũng tính.
+    # Bản mới trả đối tượng có .Name/.Source, bản cũ trả chuỗi tên - StrictMode cấm đọc .Name trên chuỗi.
+    $want = @('github.com/tsumind-org/scoop-bucket', 'github.com/tsudev-org/scoop-bucket')
+    $local = $null
+    $names = @()
+    foreach ($b in @(scoop bucket list)) {
+      if ($b.PSObject.Properties['Name']) {
+        $names += $b.Name
+        if ($b.PSObject.Properties['Source']) {
+          $src = ("$($b.Source)".Trim().ToLower() -replace '^https?://', '' -replace '\.git$', '').TrimEnd('/')
+          if ($want -contains $src -and -not $local) { $local = $b.Name }
+        }
+      } else {
+        $names += "$b".Trim()
+      }
+    }
+    if (-not $local) {
+      # Scoop cũ không trả URL: đoán theo tên chuẩn rồi tên cũ.
+      if ($names -contains 'tsumind') { $local = 'tsumind' }
+      elseif ($names -contains 'tsudev') { $local = 'tsudev' }
+    }
+    if (-not $local) {
+      $local = 'tsumind'
       Say "thêm bucket tsumind ($ScoopBucket)"
       scoop bucket add tsumind $ScoopBucket
     }
