@@ -3551,11 +3551,20 @@ async function nangPhienBan(
   if (!v.ok) return res.status(409).json({ error: 'download_unverified', reason: v.reason })
 
   const now = new Date()
-  const row = await prisma.appVersionChannel.upsert({
-    where: { product_channel: { product, channel } },
-    create: { product, channel, latest, url: url || null, verifiedAt: now, raisedBy: actor.name },
-    update: { latest, url: url || null, verifiedAt: now, raisedBy: actor.name },
-  })
+  const data = { url: url || null, verifiedAt: now, raisedBy: actor.name }
+  // Cùng giao dịch: `latest` và lịch sử (nguồn của `recent`, APP_INTEGRITY 2.6) không bao giờ lệch nhau.
+  const [row] = await prisma.$transaction([
+    prisma.appVersionChannel.upsert({
+      where: { product_channel: { product, channel } },
+      create: { product, channel, latest, ...data },
+      update: { latest, ...data },
+    }),
+    prisma.appVersionHistory.upsert({
+      where: { product_channel_version: { product, channel, version: latest } },
+      create: { product, channel, version: latest, ...data },
+      update: data,
+    }),
+  ])
   await prisma.trustAuditLog.create({
     data: {
       actorId: actor.id,
