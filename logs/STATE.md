@@ -1,5 +1,18 @@
 # STATE.md - Trạng thái project (agent đọc đầu phiên, cập nhật cuối phiên)
 
+## Chờ chủ dự án
+
+ADR-0014 (bộ quy ước `v13.8.0`, chưa sync) cho agent tự duyệt + gộp; bộ phân loại quyền Claude Code chặn `gh pr review --approve` bằng
+nhãn `nguoi-duyet` (mục 2.4, đo 03/12 ở #469) ⇒ mỗi PR một dòng `!` (đã rà, mọi check xanh):
+
+| Việc    | Tóm tắt                                                                                                | Rủi ro | Lệnh                                                                                                         |
+| ------- | ------------------------------------------------------------------------------------------------------ | ------ | ------------------------------------------------------------------------------------------------------------ |
+| PR #469 | TsuDisk `/apps` + kho Scoop `tsumind` (`install.ps1`, làn B - đã rà)                                   | thấp   | `! GH_TOKEN=$(gh auth token --user nguyentrangtinhsu) gh pr review 469 --repo tsumind-org/tsumind --approve` |
+| PR #470 | TK2 token tầng 1 + `--kiem` (`deploy-frontend.js`, làn B - đã rà)                                      | thấp   | `! GH_TOKEN=$(gh auth token --user nguyentrangtinhsu) gh pr review 470 --repo tsumind-org/tsumind --approve` |
+| Quyền   | Thêm quy tắc `allow` hẹp theo `templates/claude-permissions.json` (ADR-0014 2.4.2) để agent tự Approve | -      | `/permissions`                                                                                               |
+
+Hậu kiểm: PR #468 tự gộp 03/12 (làn A, đã rà: bộ lọc log-injection `edge.ts` + tài liệu).
+
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau TK2, 03/12/2026)** - thêm trên khối "sau RQ1"; khối "sau WEB TsuDisk" nằm ở PR #469.
 >
 > TK2 XONG (PR #470 `chore/tk2-token-tang`): deploy 3 Worker đọc tầng 1 `cloudflare-tsumind-workers.env` (đã đủ R2 + D1), kiểm trước bằng
