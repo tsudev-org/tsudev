@@ -157,7 +157,7 @@ Nghiệm thu mỗi mục: tiêu chí ở phiếu 65 / TDD 23 + `budget:js` + axe
 
 Nghiệm thu: phiếu LO1 mục 6 (đi thẳng tới `https://tsumind.com/...`, không vòng 307; hết cảnh báo `interest-cohort`).
 
-## Phase UX3-m - Tái cấu trúc modal/thẻ ứng dụng (phiếu `20261203-LO1` mục 2C, chủ dự án yêu cầu)
+## Phase UX3-m - Tái cấu trúc modal/thẻ ứng dụng (phiếu `20261203-LO1` mục 2C, chủ dự án yêu cầu) - XONG 03/12/2026
 
 `EcoAppCard.tsx`, `DownloadModal.tsx`, `HomeShowcase.tsx` - chuyên nghiệp, hiện đại, nhất quán lớp nền:
 
@@ -178,6 +178,10 @@ Nghiệm thu: phiếu LO1 mục 6 (đi thẳng tới `https://tsumind.com/...`, 
       360-1920 hai chế độ, 0 cuộn ngang - không cần sửa
 
 Nghiệm thu: phiếu LO1 mục 6 + `contrast.test.ts` + axe 0 critical/serious hai chế độ.
+
+Đã nghiệm thu 03/12/2026: #477 gộp `98f07cc`, deploy `deploy-2026.12.03.3`; đo production trang chủ + `/apps`, Sáng + Tối, 1280 + 390 px:
+11/11 dòng "Tác giả" có ảnh chữ TSUMIND tải xong, 0 chữ "Author/Contributor", 0 cuộn ngang, axe 0 critical/serious (đo với `bypassCSP`
+vì CSP production chặn chèn axe - E2E `eco-cards.spec.js` trỏ production trượt đúng ở bước đó, mọi khẳng định trước nó đạt).
 
 ## Phase TM7b - Phần chờ (làm ngay khi điều kiện đạt, không chờ phiếu mới)
 
