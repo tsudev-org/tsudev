@@ -14,6 +14,15 @@ Hậu kiểm 03/12: #468 (làn A: bộ lọc log-injection `edge.ts`); #469 (là
 sha256 khớp); #470 (làn B: `deploy-frontend.js` chọn token tầng 0/1/OAuth, không in token, `--kiem` chỉ đọc). Ba PR gộp; Approve #469/#470
 do chủ dự án chạy lệnh `!`. Deploy `tsumind.com` `deploy-2026.12.03.2` (Worker `cf0dd490`, chủ dự án chạy): `/apps` có TsuDisk.
 
+> 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau LO1, 03/12/2026)** - thêm trên khối "sau TM7 B7a".
+>
+> LO1 (nhánh `fix/lo1-id-dieu-huong`): `navBase`/`NavBaseProvider` ở `packages/ui`, cổng `id` bọc `MAIN_URL` ⇒ header/footer trên `id.`
+> là URL tuyệt đối tới `tsumind.com`; `/terms`, `/privacy` của login/signup dùng `MAIN_URL`; bỏ `interest-cohort` (id + console);
+> `CDN_SRC` → `cdn.tsumind.com` (cả hai tên CDN chưa có DNS). Còn: E2E `id-nav.spec.js` chờ CI `e2e-app` (Postgres dev ở máy hỏng
+> control file - chưa sửa, cần chủ dự án quyết init lại hay khôi phục); sau gộp ⇒ deploy Worker `id` + `console` rồi đo phiếu mục 6.
+> Ghi nhận thêm (chưa làm): CSP `img-src` của cổng id không cho ảnh đại diện Google/GitHub; chữ "Đăng nhập ở tsudev.com" ở
+> `apps/console/components/ConsoleLayout.tsx`. Phase kế: UX3-m.
+
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau TM7 B7a, 03/12/2026)** - thêm trên khối "sau TK2".
 >
 > TM7 B7a (nhánh `chore/tm7-ten-san-pham-viet-lien`): tên sản phẩm viết liền (`TsuCwico`...) ở `ecosystem.ts` + test + chú thích ⇒

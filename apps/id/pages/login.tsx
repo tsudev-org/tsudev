@@ -332,11 +332,21 @@ export default function LoginPage({ oauth }: LoginProps) {
         />
         <span>
           Tôi đã đọc và chấp nhận{' '}
-          <a className="text-link hover:underline" href="/terms" target="_blank" rel="noopener">
+          <a
+            className="text-link hover:underline"
+            href={`${MAIN_URL}/terms`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Điều khoản dịch vụ
           </a>{' '}
           và{' '}
-          <a className="text-link hover:underline" href="/privacy" target="_blank" rel="noopener">
+          <a
+            className="text-link hover:underline"
+            href={`${MAIN_URL}/privacy`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Chính sách quyền riêng tư
           </a>
           .

@@ -23,6 +23,7 @@ import { TableOfContents } from './components/TableOfContents';
 import { RecordFooter } from './components/RecordFooter';
 import { usePageSize, pageAfterResize } from './lib/usePageSize';
 import { CONSOLE_URL, ID_URL, LEGACY_MAIN_URLS, MAIN_URL } from './lib/siteUrls';
+import { NavBaseProvider, useNavBase, withBase } from './lib/navBase';
 import {
   ECOSYSTEM_APPS,
   ECO_GAMES,
@@ -39,6 +40,9 @@ import {
 } from './lib/ecosystem';
 
 export {
+  NavBaseProvider,
+  useNavBase,
+  withBase,
   CONSOLE_URL,
   ID_URL,
   LEGACY_MAIN_URLS,

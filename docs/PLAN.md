@@ -125,12 +125,21 @@ Nghiệm thu mỗi mục: tiêu chí ở phiếu 65 / TDD 23 + `budget:js` + axe
 
 ## Phase LO1 - Cổng `id.`: điều hướng về `tsumind.com` (phiếu `20261203-LO1`, từ tsutmylink)
 
-- [ ] `SiteHeader`/`SiteFooter` (`packages/ui`) nhận `navBase`; `apps/id` (và `apps/console` nếu dùng lại header) truyền `MAIN_URL` ⇒ logo,
-      Trang chủ/Ứng dụng/Blog/Tài liệu/Tải ứng dụng/`/search` là URL tuyệt đối; `frontend-main` giữ href tương đối; KHÔNG bỏ `/` khỏi `GATE_PATHS`
-- [ ] `apps/id/pages/login.tsx`, `signup.tsx`: `/terms`, `/privacy` dùng `MAIN_URL`
-- [ ] Bỏ `interest-cohort` khỏi `Permissions-Policy` (cả `tsumind.com` và `id.`)
-- [ ] CSP `img-src` cổng id `CDN_SRC` còn `cdn.tsudev.com` - xác nhận/thêm `cdn.tsumind.com`
-- [ ] Test hồi quy: render header với `navBase` + E2E bấm logo + 4 mục từ `/login` và `/settings/security`
+- [x] `SiteHeader`/`SiteFooter`/`Layout` (`packages/ui`) nhận `navBase` (prop, hoặc `NavBaseProvider` - `lib/navBase.tsx`); `apps/id/_app.tsx`
+      bọc `NavBaseProvider base={MAIN_URL}` (phủ cả `AuthShell` dùng chung) ⇒ logo, Trang chủ/Ứng dụng/Blog/Tài liệu/Tải ứng dụng/`/search`,
+      Giao diện/Huy hiệu và mọi liên kết tương đối của chân trang là URL tuyệt đối; `frontend-main` giữ tương đối; `/` vẫn trong `GATE_PATHS`.
+      `apps/console` dùng `ConsoleLayout` riêng (không dùng header chung) - `/`, `/login` của nó là đường của chính console, không đổi
+- [x] `apps/id/pages/login.tsx`, `signup.tsx`: `/terms`, `/privacy` dùng `MAIN_URL` (thêm `noreferrer` cho `target="_blank"`)
+- [x] Bỏ `interest-cohort` khỏi `Permissions-Policy` (`apps/id`, `apps/console`; `tsumind.com` vốn không có - cảnh báo đo được ở đó là
+      sau khi đi qua `id.`)
+- [x] CSP `img-src` `CDN_SRC` (id + console) `cdn.tsudev.com` → `cdn.tsumind.com` (D-18). Đo 03/12: CẢ HAI tên chưa có DNS (miền R2
+      tuỳ chỉnh chưa gắn, gắn ở UX3-e)
+- [x] Test hồi quy: `packages/ui/test/navBase.test.ts` (render header + footer 3 trạng thái phiên, có/không `navBase`, quét nguồn),
+      `apps/id/test/navBase.test.ts` (href tương đối của cổng chỉ là đường cổng; `_app` bọc provider; không `interest-cohort`)
+- [ ] E2E `e2e/tests/id-nav.spec.js` (project `app`): logo + 4 mục từ `/login` và `/settings/security`, phản hồi điều hướng đầu tiên từ
+      site chính và không 3xx - CHƯA chạy được ở máy (Postgres dev `~/.tsudev/pgdata` báo `control file appears to be corrupt`) ⇒ đo ở
+      CI job `e2e-app`
+- [ ] Sau deploy `id` + đo production theo phiếu mục 6 ⇒ đóng phiếu LO1
 
 Nghiệm thu: phiếu LO1 mục 6 (đi thẳng tới `https://tsumind.com/...`, không vòng 307; hết cảnh báo `interest-cohort`).
 
