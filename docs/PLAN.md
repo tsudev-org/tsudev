@@ -149,10 +149,11 @@ Nghiệm thu mỗi mục: tiêu chí ở phiếu 65 / TDD 23 + `budget:js` + axe
       tuỳ chỉnh chưa gắn, gắn ở UX3-e)
 - [x] Test hồi quy: `packages/ui/test/navBase.test.ts` (render header + footer 3 trạng thái phiên, có/không `navBase`, quét nguồn),
       `apps/id/test/navBase.test.ts` (href tương đối của cổng chỉ là đường cổng; `_app` bọc provider; không `interest-cohort`)
-- [ ] E2E `e2e/tests/id-nav.spec.js` (project `app`): logo + 4 mục từ `/login` và `/settings/security`, phản hồi điều hướng đầu tiên từ
+- [x] E2E `e2e/tests/id-nav.spec.js` (project `app`): logo + 4 mục từ `/login` và `/settings/security`, phản hồi điều hướng đầu tiên từ
       site chính và không 3xx - CHƯA chạy được ở máy (Postgres dev `~/.tsudev/pgdata` báo `control file appears to be corrupt`) ⇒ đo ở
       CI job `e2e-app`
-- [ ] Sau deploy `id` + đo production theo phiếu mục 6 ⇒ đóng phiếu LO1
+- [x] Sau deploy `id` + đo production theo phiếu mục 6 (03/12: #473 gộp `2574dc5`, E2E 10/10 trên CI; Worker `tsudev-id` `8e9b9fa1`,
+      `tsudev-console` `aae26720`; tiêu chí 1 + 2 của phiếu ĐẠT - phiếu chờ tiêu chí 3 = UX3-m)
 
 Nghiệm thu: phiếu LO1 mục 6 (đi thẳng tới `https://tsumind.com/...`, không vòng 307; hết cảnh báo `interest-cohort`).
 
