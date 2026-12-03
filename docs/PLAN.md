@@ -3,12 +3,12 @@
 Kế hoạch theo Phase (`.standards/docs/AGENT_PROTOCOL.md` mục 4.2). Hàng đợi việc ngắn hạn vẫn ở `logs/STATE.md` và phiếu
 `logs/handover/`; tệp này giữ các Phase dài và điều kiện mở khoá.
 
-## Phase DP-0002 - Định danh tiếng Anh: sync bộ quy ước `13.20.0` + team `maintainers` (phiếu `20261204_DP-0002.tsumind`, NAMING_CONVENTION 20)
+## Phase DP-0002 - Định danh tiếng Anh: sync bộ quy ước `13.20.0` + team `maintainers` (phiếu `20261204_DP-0002.tsumind`, NAMING_CONVENTION 20) - XONG 04/12/2026
 
 - [x] Sync `13.15.0` ⇒ `13.20.0` (gộp `13.16.0` TM12), `scripts/sync-standards.sh` theo bản trung tâm; tokens + màu nhấn sinh lại không lệch; cổng ĐẠT 15 lưu ý
 - [x] CODEOWNERS `@tsumind-org/chu-so-huu` ⇒ `@tsumind-org/maintainers` + `doi_ten_duoc_phep` trong `config/ban-quyen.json` (nhánh `chore/dp-0002-codeowners-maintainers`, chủ dự án duyệt)
-- [ ] 👤 Đổi tên ruleset `main - bảo vệ nhánh chính` (id 27323681) ⇒ `main-protection` (dòng `!` chủ dự án)
-- [ ] Sau gộp: `gh api repos/tsumind-org/tsumind/codeowners/errors` = 0
+- [x] 👤 Đổi tên ruleset `main - bảo vệ nhánh chính` (id 27323681) ⇒ `main-protection` (chủ dự án chạy 04/12, luật không đổi)
+- [x] Sau gộp (#485 `1a5eb1e`, #486 `12ed629`): `codeowners/errors` = 0 trên `main`
 
 Nghiệm thu: phiếu DP-0002 mục 2.
 
