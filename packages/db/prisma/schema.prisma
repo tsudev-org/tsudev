@@ -1012,6 +1012,20 @@ model AppVersionChannel {
   @@id([product, channel])
 }
 
+/// HD9B (APP_INTEGRITY 2.6): mọi phiên bản ĐÃ ĐO TẢI ĐƯỢC của một kênh - nguồn của `recent` trong bản kê, để app
+/// đếm số bản chậm (huy hiệu vàng/đỏ). Chỉ ghi khi `nangPhienBan` vượt chốt chặn đo URL; không có đường nào khác.
+model AppVersionHistory {
+  product    String
+  channel    String
+  version    String
+  url        String?
+  verifiedAt DateTime
+  raisedBy   String
+  createdAt  DateTime @default(now())
+
+  @@id([product, channel, version])
+}
+
 /// INT1-b (APP_INTEGRITY 4, PRODUCT_POLICY 7.7): nhật ký an ninh của lượt gọi API từ APP
 /// (`/ent/*`, OIDC userinfo) - `426`, header `X-Tsu-App` sai, chứng thực thất bại, `403`.
 /// KHÔNG gắn `User` (người gọi thường chưa xác thực) và KHÔNG chứa nội dung người dùng: IP

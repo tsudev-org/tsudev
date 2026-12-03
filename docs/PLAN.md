@@ -3,6 +3,19 @@
 Kế hoạch theo Phase (`.standards/docs/AGENT_PROTOCOL.md` mục 4.2). Hàng đợi việc ngắn hạn vẫn ở `logs/STATE.md` và phiếu
 `logs/handover/`; tệp này giữ các Phase dài và điều kiện mở khoá.
 
+## Phase HD9B - Trường `recent` trong bản kê phiên bản (phiếu `20261203-HD9B`, APP_INTEGRITY v2.1.0 mục 2.6)
+
+- [x] Kiểm app đã phát hành có cổng KHÔNG từ chối trường lạ (TRƯỚC khi ký bản kê có `recent`): tsudisk `26.11.2702`
+      (`JsonDocument` + `TryGetProperty`) bỏ qua; tsucwico `26.11.1901` chưa có cổng; tsutmylink chưa phát hành, đã đọc `recent`
+- [x] Bảng lịch sử `AppVersionHistory` (sản phẩm, kênh, phiên bản đã đo tải được) + migration điền từ `AppVersionChannel`
+- [x] Mỗi lần nâng (`nangPhienBan`) ghi lịch sử trong cùng giao dịch
+- [x] `buildBody` phát `recent` (giảm dần, không trùng, `recent[0]` == `latest`, ≤ 10, ≤ `latest`); `kiemBanKe` kiểm ràng buộc (kể cả
+      `platforms` khi có), sai ⇒ không ký
+- [x] Test ràng buộc + test tích hợp nâng hai lần ⇒ `recent` hai mục
+- [ ] Migrate Neon TRƯỚC, gộp SAU; đo `versions.json` production có `recent`; điền mục 7 phiếu
+
+Nghiệm thu: phiếu HD9B mục 6. HD9R (favicon ghép huy hiệu) là Phase riêng sau khi sync bộ quy ước `13.14.0`.
+
 ## Phase TM7 - Đổi tên TsuDEV → TsuMIND trong mã (phiếu `20261130-TM7`)
 
 - [x] B0 bộ quy ước `v10.7.0` (#432)

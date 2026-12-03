@@ -211,17 +211,132 @@ export function jwks(): { keys: Array<Record<string, unknown>> } {
 // ---------------------------------------------------------------------------
 
 export type ChannelRow = { product: string; channel: string; latest: string; url: string | null }
+/** Một phiên bản đã đo tải được của một kênh (bảng `AppVersionHistory`). */
+export type HistoryRow = { product: string; channel: string; version: string }
+
+/** Trần số mục `recent` (APP_INTEGRITY 2.6). */
+export const RECENT_MAX = 10
+
+/**
+ * `recent` của một kênh (APP_INTEGRITY 2.6): phiên bản đã đo tải được, giảm dần, không trùng,
+ * `recent[0]` == `latest`, chỉ phiên bản ≤ `latest`, tối đa `RECENT_MAX`. `latest` luôn có mặt dù
+ * lịch sử thiếu nó - nó đã qua chốt chặn đo URL lúc được nâng.
+ */
+export function recentOf(latest: string, versionsOfChannel: string[]): string[] {
+  const set = new Set(
+    versionsOfChannel.filter((x) => VERSION_RE.test(x) && compareCore(x, latest) <= 0)
+  )
+  set.add(latest)
+  // Hai chuỗi khác nhau có thể bằng nhau về số (`26.12.0101` và `26.12.101`): giữ một.
+  // `latest` đứng đầu đúng chuỗi đã nâng; phần còn lại nhỏ hơn hẳn `latest` và nhỏ hơn hẳn mục trước.
+  const out = [latest]
+  let prev = latest
+  for (const x of [...set].sort((a, b) => compareCore(b, a) || a.localeCompare(b))) {
+    if (compareCore(x, prev) >= 0) continue
+    out.push(x)
+    prev = x
+  }
+  return out.slice(0, RECENT_MAX)
+}
+
+/**
+ * Ràng buộc bản kê mà pipeline PHẢI kiểm trước khi ký (APP_INTEGRITY 2.1.1, 2.6). Trả danh sách lỗi;
+ * rỗng = ký được. Kiểm cả `platforms` dù bản kê này chưa phát nó, để lần thêm `platforms` không phải
+ * nhớ viết lại cổng.
+ */
+export function kiemBanKe(manifest: unknown): string[] {
+  const errs: string[] = []
+  const isObj = (x: unknown): x is Record<string, unknown> =>
+    typeof x === 'object' && x !== null && !Array.isArray(x)
+  const kiemRecent = (where: string, entry: Record<string, unknown>) => {
+    const latest = entry.latest
+    if (typeof latest !== 'string' || !VERSION_RE.test(latest)) {
+      errs.push(`${where}: latest không hợp lệ`)
+      return
+    }
+    if (entry.recent === undefined) return
+    const r = entry.recent
+    if (!Array.isArray(r) || r.length === 0)
+      return void errs.push(`${where}: recent phải là mảng không rỗng`)
+    if (r.length > RECENT_MAX) errs.push(`${where}: recent quá ${RECENT_MAX} mục`)
+    if (!r.every((x) => typeof x === 'string' && VERSION_RE.test(x)))
+      return void errs.push(`${where}: recent có phần tử không phải phiên bản`)
+    if (r[0] !== latest) errs.push(`${where}: recent[0] khác latest`)
+    for (let i = 1; i < r.length; i++)
+      if (compareCore(r[i - 1], r[i]) <= 0)
+        errs.push(`${where}: recent không giảm dần/không trùng ở ${i}`)
+  }
+  if (!isObj(manifest) || !isObj(manifest.products)) return ['thiếu products']
+  for (const [pid, p] of Object.entries(manifest.products)) {
+    if (!isObj(p) || !isObj(p.channels)) {
+      errs.push(`${pid}: thiếu channels`)
+      continue
+    }
+    for (const [cid, c] of Object.entries(p.channels)) {
+      const where = `${pid}/${cid}`
+      if (!isObj(c)) {
+        errs.push(`${where}: không phải đối tượng`)
+        continue
+      }
+      kiemRecent(where, c)
+      if (c.platforms === undefined) continue
+      if (!isObj(c.platforms)) {
+        errs.push(`${where}: platforms không phải đối tượng`)
+        continue
+      }
+      const lats: string[] = []
+      for (const [plat, e] of Object.entries(c.platforms)) {
+        if (!isObj(e)) {
+          errs.push(`${where}/${plat}: không phải đối tượng`)
+          continue
+        }
+        kiemRecent(`${where}/${plat}`, e)
+        if (typeof e.latest === 'string') lats.push(e.latest)
+      }
+      const latest = typeof c.latest === 'string' ? c.latest : ''
+      // 2.1.1: `latest` cấp kênh = NHỎ NHẤT của mọi nền tảng - bản cũ chỉ đọc cấp kênh không bị khoá oan.
+      if (
+        lats.length &&
+        compareCore(
+          lats.reduce((a, b) => (compareCore(a, b) <= 0 ? a : b)),
+          latest
+        ) !== 0
+      )
+        errs.push(`${where}: latest cấp kênh khác phiên bản nhỏ nhất của platforms`)
+      if (
+        Array.isArray(c.recent) &&
+        c.recent.some((x) => typeof x === 'string' && compareCore(x, latest) > 0)
+      )
+        errs.push(`${where}: recent cấp kênh có phiên bản > latest`)
+    }
+  }
+  return errs
+}
 
 /** Dựng chuỗi JSON TẤT ĐỊNH (sắp theo sản phẩm, kênh) - cùng dữ liệu cùng byte. */
-export function buildBody(rows: ChannelRow[], issuedAtS: number): string {
-  const products: Record<string, { channels: Record<string, { latest: string; url?: string }> }> =
-    {}
+export function buildBody(
+  rows: ChannelRow[],
+  issuedAtS: number,
+  history: HistoryRow[] = []
+): string {
+  type Entry = { latest: string; recent: string[]; url?: string }
+  const products: Record<string, { channels: Record<string, Entry> }> = {}
+  const byChannel = new Map<string, string[]>()
+  for (const h of history) {
+    const k = `${h.product}\u0000${h.channel}`
+    const list = byChannel.get(k) ?? []
+    list.push(h.version)
+    byChannel.set(k, list)
+  }
   const sorted = [...rows].sort(
     (a, b) => a.product.localeCompare(b.product) || a.channel.localeCompare(b.channel)
   )
   for (const r of sorted) {
     const p = (products[r.product] ??= { channels: {} })
-    p.channels[r.channel] = r.url ? { latest: r.latest, url: r.url } : { latest: r.latest }
+    const recent = recentOf(r.latest, byChannel.get(`${r.product}\u0000${r.channel}`) ?? [])
+    p.channels[r.channel] = r.url
+      ? { latest: r.latest, recent, url: r.url }
+      : { latest: r.latest, recent }
   }
   return JSON.stringify({
     v: 1,
@@ -243,10 +358,16 @@ export function invalidate(): void {
 export async function current(now = Date.now()): Promise<Built | null> {
   if (!key) return null
   if (cache && now - cache.builtAt < REBUILD_AFTER_MS) return cache
-  const rows = await prisma.appVersionChannel.findMany({
-    select: { product: true, channel: true, latest: true, url: true },
-  })
-  const body = buildBody(rows, Math.floor(now / 1000))
+  const [rows, history] = await Promise.all([
+    prisma.appVersionChannel.findMany({
+      select: { product: true, channel: true, latest: true, url: true },
+    }),
+    prisma.appVersionHistory.findMany({ select: { product: true, channel: true, version: true } }),
+  ])
+  const body = buildBody(rows, Math.floor(now / 1000), history)
+  // Pipeline ký kiểm ràng buộc trước (APP_INTEGRITY 2.1.1, 2.6): sai ⇒ KHÔNG ký, ném 500 ồn ào.
+  const loi = kiemBanKe(JSON.parse(body))
+  if (loi.length) throw new Error(`Bản kê vi phạm ràng buộc, không ký: ${loi.join('; ')}`)
   const sig = signDetached(body)
   // Tự kiểm như app sẽ kiểm: hỏng ở đây (khoá lệch, WASM lỗi) thì ném 500 ồn ào thay vì
   // phát một chữ ký mà mọi app sẽ âm thầm bỏ qua.
