@@ -95,5 +95,11 @@ Phần xoay đã xong 03/12 (XK2 mục 4.3). Còn hai bí mật KHÔNG được 
   `<meta name="referrer" content="no-referrer">` (từ CP4 #426) ⇒ form POST mang `Origin: null` ⇒ 403 ở `oidc-consent.ts:94` VÀ
   `oidc-consent-legacy.ts:22`. Trang đồng ý ở cổng chưa từng hoàn tất từ 27/11. Sửa: meta `strict-origin` + test quét nguồn (nhánh
   `fix/tm5c-id-referrer-origin`), deploy Worker id, rồi chủ dự án chạy lại. Kèm: script bỏ qua `/callback` không có `code`/`error`.
+- **Mục 2 - lỗi 1 XONG** (#460 `3992a56`, Worker id `6e7f7ca2`): meta `strict-origin`; đo `id.tsumind.com`/`id.tsudev.com` trả đúng meta.
+- **Mục 2 - lỗi 2** (đo lại 4:31): Cho phép ⇒ trang đứng yên, callback không tới; `wrangler tail`: POST confirm 4:31:30 → resume
+  `GET /oidc/auth/<uid>` → POST confirm lần hai 4:31:34 ⇒ "hết hạn". Nguyên nhân: `form-action` của cổng chặn chặng tới
+  `redirect_uri`. Sửa: trang chuyển tiếp 200 ở host chính (`lib/oidcResume.ts`, chỉ nhận URL `/oidc/` của issuer đã biết), nhánh
+  `fix/tm5c-consent-form-action`, deploy Worker main.
+- **Mục 1 - XONG**: chủ dự án đăng nhập GitHub ở `id.tsumind.com` thành công (03/12). **Mục 4 - XONG**: GI1T ĐÓNG, #461 gộp.
 - **Mục 4**: `noleak-inspect` báo `MIXED_RAW` (thoát 3, 20 dòng không `KEY=VALUE`, quyền 755); `gitleaks dir --redact`: không thấy gì.
   HARD STOP 4a - đã dừng đọc, chờ chủ dự án xem tệp.

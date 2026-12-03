@@ -710,6 +710,11 @@ referrer policy: `no-referrer` (và `same-origin` khi khác origin) ⇒ `Origin:
 Cách dùng lại: chặn rò URL bằng `strict-origin` (chỉ gửi origin), không bằng `no-referrer`, ở mọi trang có form POST tới route
 kiểm `Origin`; canh bằng test quét nguồn (`apps/id/test/idGate.test.ts`). Đo đúng: thử chính `Origin: null` bằng curl.
 
+Lỗi thứ hai ngay sau, cùng luồng: CSP `form-action` của cổng áp cho CẢ chuỗi chuyển hướng sau lượt gửi form - tới tận
+`redirect_uri` của app (loopback cổng bất kỳ) - và chặn IM LẶNG: trang đứng yên, người dùng bấm lần hai, interaction đã dùng
+⇒ "hết hạn". Lần ra bằng `wrangler tail` hai Worker (thấy hai POST confirm cách 4 giây, callback không tới). Sửa: host chính trả
+trang chuyển tiếp 200 (meta refresh, `lib/oidcResume.ts`) để kết thúc lượt gửi form - giữ `form-action` chặt.
+
 ---
 
 ---

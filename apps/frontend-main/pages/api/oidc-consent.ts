@@ -6,6 +6,7 @@ import { readSessionToken } from '../../lib/sessionCookie';
 import { oidcCookies } from '../../lib/oidcCookie';
 import { ID_URL, LEGACY_MAIN_URLS, MAIN_URL } from '../../../../packages/ui/src/lib/siteUrls';
 import { legacyConfirmUrl, verifyLegacyConsent } from '../../lib/legacyConsent';
+import { resumePage } from '../../lib/oidcResume';
 import type { JWT } from 'next-auth/jwt';
 
 /**
@@ -23,6 +24,18 @@ import type { JWT } from 'next-auth/jwt';
  * (cookie phiên `.tsumind.com` không tới được host cũ).
  */
 const CONSENT_ORIGINS = new Set([MAIN_URL, ID_URL]);
+
+/**
+ * Thành công ⇒ trang chuyển tiếp 200, KHÔNG 303 thẳng tới resume (TM5C): `form-action` của cổng áp cho cả chuỗi chuyển
+ * hướng sau lượt gửi form, và chặng cuối tới `redirect_uri` của app bị chặn im lặng. Xem lib/oidcResume.ts.
+ */
+function sendResume(res: NextApiResponse, to: unknown): boolean {
+  const page = resumePage(to, [MAIN_URL, ...LEGACY_MAIN_URLS]);
+  if (!page) return false;
+  for (const [k, v] of Object.entries(page.headers)) res.setHeader(k, v);
+  res.status(page.status).send(page.body);
+  return true;
+}
 
 /** URL gốc cũ mà request này đang ở trên (theo host), hoặc rỗng. */
 export function legacyBaseOf(hostHeader: unknown): string {
@@ -74,9 +87,8 @@ async function legacyGet(req: NextApiRequest, res: NextApiResponse, uid: string)
       { name: c.sub, role: c.role, sessionVersion: c.sv } as JWT,
       c.allow
     );
-    const to = typeof r.data.redirectTo === 'string' ? r.data.redirectTo : '';
-    if (!r.ok || !to) return back('het-han');
-    return res.redirect(303, to);
+    if (!r.ok || !sendResume(res, r.data.redirectTo)) return back('het-han');
+    return;
   } catch {
     return back('ket-noi');
   }
@@ -112,11 +124,9 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   try {
     const { status, data, ok } = await finish(req, token, allow);
     if (isForm) {
-      // `redirectTo` do provider sinh: luôn là đường resume của chính issuer (tsudev.com/oidc/...).
-      const to = typeof data.redirectTo === 'string' ? data.redirectTo : '';
-      if (!ok || !to) return backToGate('het-han');
-      res.setHeader('Cache-Control', 'no-store');
-      return res.redirect(303, to);
+      // `redirectTo` do provider sinh: đường resume của chính issuer (<issuer>/auth/<uid>) - sendResume vẫn kiểm.
+      if (!ok || !sendResume(res, data.redirectTo)) return backToGate('het-han');
+      return;
     }
     return res.status(status).json(data);
   } catch {
