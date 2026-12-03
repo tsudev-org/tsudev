@@ -1,5 +1,6 @@
 {
   "repos": {
+    "TsuTmyLINK/tsutmylink": 0,
     "tsudev-tsudev/app-la-ban": 0,
     "tsumind-org/lotus-share": 240,
     "tsumind-org/qulythuchi": 0,
@@ -12,6 +13,7 @@
     "tsumind-org/tsutramon": 53
   },
   "visibility": {
+    "TsuTmyLINK/tsutmylink": "public",
     "tsudev-tsudev/app-la-ban": "public",
     "tsumind-org/lotus-share": "public",
     "tsumind-org/qulythuchi": "public",

@@ -254,8 +254,16 @@ describe('Author/Contributors trên thẻ app (ECO1-a)', () => {
     'swico',
   ];
 
-  it('mọi `repo` là tsumind-org/* hoặc tsudev-tsudev/*, không mang tên cũ đã chuyển', () => {
-    for (const app of ECOSYSTEM_APPS.filter((a) => a.repo)) {
+  it('mọi `repo` là tsumind-org/* hoặc tsudev-tsudev/* (hoặc đúng repo trong EXTRA_REPOS), không mang tên cũ đã chuyển', () => {
+    // Repo ở tổ chức riêng của hệ, liệt kê từng repo - khớp EXTRA_REPOS của scripts/eco-contributors.js.
+    const EXTRA_REPOS = ['TsuTmyLINK/tsutmylink'];
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const fs = require('node:fs');
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { join: noi } = require('node:path');
+    const src = fs.readFileSync(noi(__dirname, '../../../scripts/eco-contributors.js'), 'utf8');
+    for (const r of EXTRA_REPOS) expect(src).toContain(`'${r}'`);
+    for (const app of ECOSYSTEM_APPS.filter((a) => a.repo && !EXTRA_REPOS.includes(a.repo))) {
       expect({ id: app.id, repo: app.repo }).toEqual({
         id: app.id,
         repo: expect.stringMatching(/^(tsumind-org|tsudev-tsudev)\/[A-Za-z0-9._-]+$/),
@@ -368,6 +376,18 @@ describe('ADR-0009: Linux, macOS, iOS tạm dừng phát triển (phiếu 202612
             expect(ADR0009_PAUSED).toContain(p);
             expect(keep).not.toContain(p);
           }
+        } else if (o.status === 'soon') {
+          // "Sắp có" không được che một nền tảng ADR-0009 đang dừng (trừ ngoại lệ mục 4).
+          for (const p of o.icons)
+            expect({
+              id: app.id,
+              p,
+              dung: ADR0009_PAUSED.includes(p) && !keep.includes(p),
+            }).toEqual({
+              id: app.id,
+              p,
+              dung: false,
+            });
         } else {
           expect(o.reason).toBeTruthy();
         }
@@ -382,6 +402,17 @@ describe('ADR-0009: Linux, macOS, iOS tạm dừng phát triển (phiếu 202612
     expect(disk.otherPlatforms?.map((o) => [o.label, o.status])).toEqual([
       ['Linux, macOS', 'paused'],
       ['Android, iOS', 'na'],
+    ]);
+  });
+
+  it('Tsu Tmy LINK (WEB1, WEB2): website riêng, chưa có bản tải, Windows/Android sắp có', () => {
+    const t = ECOSYSTEM_APPS.find((a) => a.id === 'tmylink')!;
+    expect(t.website).toBe('https://tmylink.tsumind.com');
+    expect(t.platforms).toEqual([]);
+    expect(t.releases ?? t.winget ?? t.scoop ?? t.brew ?? t.pkg).toBeUndefined();
+    expect(t.otherPlatforms?.map((o) => [o.label, o.status])).toEqual([
+      ['Windows, Android', 'soon'],
+      ['Linux, macOS, iOS', 'paused'],
     ]);
   });
 
