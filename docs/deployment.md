@@ -18,7 +18,14 @@ npm --workspace apps/frontend-main run deploy    # build + deploy
 npm --workspace apps/frontend-main run cf-typegen  # sinh lại cloudflare-env.d.ts
 ```
 
-### Tài khoản Cloudflare: dùng cấu hình wrangler RIÊNG
+### Tài khoản Cloudflare: token tầng 1, dự phòng cấu hình wrangler RIÊNG
+
+Từ Phase TK2 (ADR-0003): `scripts/deploy-frontend.js` dùng token theo thứ tự `CLOUDFLARE_API_TOKEN` trong môi trường
+(tầng 0, CI) → `~/.config/tsumind/cloudflare-tsumind-workers.env` (tầng 1) → OAuth `wrangler-tsudev` (dưới đây), sau khi
+kiểm CHỈ ĐỌC token sống, đúng account ghim, đủ quyền cho Worker đó (`scripts/cloudflare-token.js`). Kiểm trước mỗi lần
+deploy: `npm --workspace apps/<frontend-main|id|console> run deploy -- --kiem` (không dựng, không ghi).
+Worker `tsudev` cần thêm R2 (`tsudev-next-cache`) + D1 (`tsudev-luot-xem`); token `workers` hiện chưa có hai quyền đó
+(đo 03/12/2026) nên Worker này vẫn đi đường OAuth dưới đây tới khi 👤 chủ dự án thêm quyền.
 
 `~/.config/.wrangler` (đăng nhập OAuth của wrangler) dùng CHUNG cho mọi phiên trên máy dev, và phiên của dự án
 khác có thể đăng nhập nó sang tài khoản khác bất cứ lúc nào (đã xảy ra 12/11/2026). Hệ TsuMIND dùng cấu hình riêng,

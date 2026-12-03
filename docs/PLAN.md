@@ -71,6 +71,25 @@ Nghiệm thu: CI xanh, hai điều đo ở trên đạt.
 | KN1      | Sau khi bộ quy ước `v12.3.0` được tag: sync, bỏ `scripts/cho-ci.sh` riêng, `npm run ci:cho` gọi `.standards/scripts/ci-cho.sh`          | sau tag v12.3.0                 |
 | NB1R     | Phase **NB1**: kiểm kê đường mạng của website, khai `network-egress.json` (Turnstile, video nhúng, OAuth là chức năng web - E5 + ADR)   | sau TK2, trước bản phát hành kế |
 
+## Phase TK2 - Token nền tảng theo ADR-0003 (phiếu `20261202-TK1-ADR3`, 03/12/2026)
+
+- [x] Bộ quy ước đã có ADR-0003 (`v12.1.0` ⊇ `v10.11.0`) - không cần sync thêm
+- [x] Kiểm kê chỗ đọc token (grep tên tệp/biến): deploy 3 Worker, `cloudflare-access-console.sh`, `console-env-sync.sh`, `r2:cors`, Neon/Render/Resend
+- [x] Xếp tầng ⇒ bảng ở `AGENTS.md` B.1; `cloudflare.env` (hạ tầng) KHÔNG dùng để deploy (test canh)
+- [x] `scripts/cloudflare-token.js` + `deploy-frontend.js`: môi trường (tầng 0) → `cloudflare-tsumind-workers.env` (tầng 1) → OAuth `wrangler-tsudev`; `--kiem` chỉ đọc (token sống, account ghim, đủ quyền theo Worker); test `apps/frontend-main/test/cloudflareToken.test.ts`
+- [x] Đo `--kiem` 03/12: `id`, `console` ĐẠT bằng tầng 1; `frontend-main` thiếu R2 (403) + D1 (401) ⇒ OAuth (khớp account)
+- [ ] 👤 Thêm quyền `Workers R2 Storage: Edit` + `D1: Edit` cho token `tsumind-workers-deploy-20261202` (Edit, giá trị không đổi) ⇒ `--kiem` frontend-main đạt
+- [ ] Deploy thật một Worker bằng tầng 1 (xin xác nhận chủ dự án) + nghiệm thu `docs/deployment.md`
+- [ ] HT1: sổ hạn thiếu `~/.config/tsudev/render.env` (`RENDER_API_KEY`), `~/.config/tsudev/neon.env`, `~/.config/tsudev/resend.env` - báo phiên điều phối
+
+Nghiệm thu: `--kiem` đạt cả 3 Worker bằng tầng 1; một lần deploy thật đạt; bảng tầng ở `AGENTS.md` B.1.
+
+## Phase TK2b - Tầng 0: deploy production qua CI (đích ADR-0003)
+
+- [ ] 👤 GitHub Environment `production` (chỉ nhánh `main`, required reviewer chủ dự án - dữ liệu D2) + secret `CLOUDFLARE_API_TOKEN` (token CI RIÊNG, nhóm workers + R2 + D1, hạn <= 30 ngày, ghi sổ hạn)
+- [ ] Workflow `deploy.yml` (`workflow_dispatch` + `environment: production`, action ghim SHA) gọi `scripts/deploy-frontend.js` - đường token môi trường đã có; ⛔ chạm workflow ⇒ cổng Bảo vệ bản quyền
+- [ ] Bỏ đường OAuth `wrangler-tsudev` khi tầng 0/1 đủ
+
 ## Phase NN1b - Khoảng trống ngôn ngữ mạnh 5.2 (từ NN1, 03/12/2026)
 
 - [ ] `packages/trust-crypto`: tách ba hàm FFI `unsafe extern "C"` ra mô-đun riêng, `// SAFETY:` từng khối, lõi `#![deny(unsafe_code)]` (crate có FFI nên `forbid` chỉ đặt ở mô-đun lõi); dựng lại + commit `.wasm` (job WASM so khớp)

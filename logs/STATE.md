@@ -1,5 +1,11 @@
 # STATE.md - Trạng thái project (agent đọc đầu phiên, cập nhật cuối phiên)
 
+> 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau TK2, 03/12/2026)** - thêm trên khối "sau RQ1"; khối "sau WEB TsuDisk" nằm ở PR #469.
+>
+> TK2 (nhánh `chore/tk2-token-tang`): deploy đọc token tầng 1 `cloudflare-tsumind-workers.env` + `--kiem` chỉ đọc
+> (`npm --workspace apps/<app> run deploy -- --kiem`); bảng tầng token ở `AGENTS.md` B.1. 👤 token workers thiếu R2 + D1 ⇒ Worker
+> `tsudev` vẫn qua OAuth `wrangler-tsudev`. PR #469 (TsuDisk, chạm `install.ps1`) + #468 chờ chủ dự án. Phiếu mới `20261203-FM1` (Chivo Mono qua `var(--font-mono)`) làm cùng XD4R khi sync bộ quy ước `13.6.0`. Phase kế: TK2b (👤), NN1b, UX3.
+
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau RQ1, 03/12/2026)** - thêm trên khối "sau NN1".
 >
 > RQ1 (phiếu `20261203-RQ1-tsudev` mục 7): **PR #467** (`chore/rq1-ra-quet-bao-mat`) - CI 16/17 xanh, chỉ "Bảo vệ bản quyền" đỏ vì chạm

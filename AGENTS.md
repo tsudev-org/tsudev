@@ -44,6 +44,21 @@ xuất tại repo `tsudev-standards` theo `.standards/docs/SYNC.md` mục 1.
 - **Website sản phẩm** (`PRODUCT_POLICY.md` 5.1): không áp dụng điểm 1-4 (đây là trang chủ hệ `tsumind.com`, áp điểm 5); bố cục khai ở `docs/ARCHITECTURE.md`
 - **Mức phân loại dữ liệu cao nhất**: D2
 - **Người liên hệ khi có sự cố**: chủ project tsudev
+- **Token nền tảng**: bảng dưới (ADR-0003, `SECURITY_BASELINE.md` 12.6; phiếu `20261202-TK1-ADR3`, Phase TK2)
+
+Token nền tảng - account Cloudflare ghim `9541f44e84433a32b013ec31bae14848` (`scripts/deploy-frontend.js`,
+`scripts/cloudflare-access-console.sh`, `wrangler.jsonc`):
+
+| Token (tệp máy agent, 600)                                         | Tầng / nhóm          | Dùng cho                                                                                                            | Lý do                                                                                              |
+| ------------------------------------------------------------------ | -------------------- | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `~/.config/tsumind/cloudflare-tsumind-workers.env`                 | 1 · `workers`        | deploy Worker `tsudev`/`tsudev-id`/`tsudev-console` (`scripts/cloudflare-token.js`, `--kiem` chỉ đọc trước khi ghi) | Workers chỉ cấp quyền theo account. 👤 thiếu R2 + D1 ⇒ Worker `tsudev` tạm OAuth `wrangler-tsudev` |
+| CI Environment `production` (chưa có)                              | 0                    | đích deploy (Phase TK2b)                                                                                            | site có dữ liệu cá nhân D2 ⇒ required reviewer chủ dự án                                           |
+| `~/.config/tsumind/cloudflare-access.env` (chưa có, token cũ chết) | 1 · `access`         | `scripts/cloudflare-access-console.sh`                                                                              | chỉ phiên điều phối/chủ dự án                                                                      |
+| `~/.config/tsudev/render.env` (`RENDER_API_KEY`)                   | 1 · `render` đọc log | đọc log backend                                                                                                     | Render chỉ cấp theo account                                                                        |
+| `~/.config/tsudev/neon.env` (`NEON_DATABASE_URL`)                  | 2                    | `db:migrate` + `pg_dump` production                                                                                 | cô lập theo project Neon, dữ liệu cá nhân chưa lên tầng 0                                          |
+| `~/.config/tsumind/resend.env`                                     | 2                    | gửi mail (bí mật Render, không đọc ở máy)                                                                           | khoá giới hạn theo domain                                                                          |
+
+`MUST NOT` dùng `~/.config/tsumind/cloudflare.env` (token hạ tầng `tsumind-infra`) để deploy - test `cloudflareToken.test.ts` canh.
 
 ### B.1a. ⛔ Tên repo GitHub cũ là bất khả xâm phạm
 
