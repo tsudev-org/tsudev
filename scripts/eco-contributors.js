@@ -37,7 +37,8 @@ const OUT = path.join(ROOT, 'packages', 'ui', 'src', 'lib', 'contributors.json')
 
 /** Tài khoản GitHub của chủ dự án - hiện chung một chữ "TsuMIND", không tính là contributor. */
 // `tsumind-tsudev`: tài khoản làm việc sau D-19 (phiếu BQ1C).
-const OWNER_LOGINS = ['nguyentrangtinhsu', 'tsudev-tsudev', 'tsumind-tsudev', 'b4djl1h'];
+// Tmy156: tài khoản của chủ dự án, người tạo repo gốc TsuTmyLINK/tsutmylink (chủ dự án xác nhận 03/12/2026).
+const OWNER_LOGINS = ['nguyentrangtinhsu', 'tsudev-tsudev', 'tsumind-tsudev', 'b4djl1h', 'Tmy156'];
 /** Tài khoản tự động không phải người (GitHub không gắn `type: Bot` cho chúng). */
 const AUTOMATION_LOGINS = [
   'claude',

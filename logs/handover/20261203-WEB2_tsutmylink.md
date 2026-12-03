@@ -54,7 +54,6 @@ Chưa có bản phát hành app; chỉ ra mắt website giới thiệu.
   `scripts/eco-contributors.js` + test: cho thêm ĐÚNG repo `TsuTmyLINK/tsutmylink` (`EXTRA_REPOS`, không mở cả tổ chức).
   Logo: ô màu đồng thau trầm + glyph liên kết - dấu tạm 64px quá nhỏ cho logo 128px; khi có `tokens/products/tmylink` + logo gốc ≥ 256px
   thì gửi phiếu WEB "đổi ảnh" để thay. Phiếu WEB1 đóng cùng phiếu này.
-- **Cần phiên gửi xác nhận**: GitHub đếm 1 người đóng góp ngoài là `Tmy156` (thành viên tổ chức `TsuTmyLINK`, không có trong sổ tài khoản
-  máy). Nếu đó là tài khoản của chủ dự án ⇒ báo để thêm vào `OWNER_LOGINS` (thẻ sẽ ghi "Tự phát triển"). Trường `homepage` của repo đang là
-  `http://xanuicam.vn/` - nên đổi thành `https://tmylink.tsumind.com`.
+- **Xác nhận (03/12)**: `Tmy156` là tài khoản của chủ dự án (chủ dự án xác nhận trực tiếp) ⇒ thêm vào `OWNER_LOGINS`, thẻ ghi "Tự
+  phát triển"; homepage repo đã đổi thành `https://tmylink.tsumind.com` (đo lại: đúng).
 - **Ngày**: 03/12/2026
