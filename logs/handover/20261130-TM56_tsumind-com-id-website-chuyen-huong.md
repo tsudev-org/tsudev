@@ -27,14 +27,14 @@
 
 ### TM5 - Danh tính `id.tsumind.com`
 
-- [ ] Issuer mới `https://tsumind.com/oidc` (hoặc theo topology); **chấp nhận token của issuer cũ** tới TM11; JWKS cùng khoá.
-- [ ] Cookie `__Host-` theo host mới; đăng nhập lại một lần là chấp nhận được (D-08).
-- [ ] OAuth Google/GitHub/Apple: thêm redirect URI mới, giữ cũ. Bấm trong console nhà cung cấp là việc [OWNER] - ghi danh sách URI
+- [x] Issuer mới `https://tsumind.com/oidc` (hoặc theo topology); **chấp nhận token của issuer cũ** tới TM11; JWKS cùng khoá.
+- [x] Cookie `__Host-` theo host mới; đăng nhập lại một lần là chấp nhận được (D-08).
+- [x] OAuth Google/GitHub/Apple: thêm redirect URI mới, giữ cũ. Bấm trong console nhà cung cấp là việc [OWNER] - ghi danh sách URI
       chính xác vào phiếu, làm phần mã trước.
-- [ ] WebAuthn: passkey gắn rpId `tsudev.com`. Dùng **Related Origin Requests** (`https://tsudev.com/.well-known/webauthn` liệt kê
+- [x] WebAuthn: passkey gắn rpId `tsudev.com`. Dùng **Related Origin Requests** (`https://tsudev.com/.well-known/webauthn` liệt kê
       origin `tsumind.com`) để passkey cũ dùng được trên tên mới; đăng ký passkey mới với rpId `tsumind.com` và mời đổi trong
       Cài đặt › Bảo mật (không modal tự hiện). ADR mới trong `docs/adr/`.
-- [ ] `console.tsumind.com`: thêm vào ứng dụng Cloudflare Access (cùng policy) trước khi mở route.
+- [x] `console.tsumind.com`: thêm vào ứng dụng Cloudflare Access (cùng policy) trước khi mở route.
 
 ### TM10 - Chuyển hướng (phần web)
 
@@ -60,4 +60,9 @@
 
 ## 7. Kết quả xử lý (agent repo `tsudev` điền)
 
--
+- **TM5 XONG - nghiệm thu 04/12/2026** (phiên bộ quy ước `tsudev-standards-ce` đo công khai, bộ quy ước PR #259; phiên `tsudev` đo lại
+  cùng ngày): `tsumind.com/oidc` discovery có issuer `https://tsumind.com/oidc`, `tsudev.com/oidc` giữ issuer cũ (chấp nhận tới TM11),
+  JWKS chung `kid`; `tsudev.com/.well-known/webauthn` liệt kê `tsumind.com` + `id.tsumind.com` (Related Origin Requests); cookie
+  `__Host-`; callback GitHub/Google mới (Apple chưa cấu hình nhà cung cấp - không có redirect URI để thêm); `console.tsumind.com` 302
+  sang Cloudflare Access; `tsudev.com` 301 sang `tsumind.com`. Mã: Phase TM5a #445, TM5b (docs/PLAN.md), ADR-0006.
+- TM6 + TM10: còn MỞ (checklist trên).
