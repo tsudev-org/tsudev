@@ -95,3 +95,7 @@ Liên kết header đọc trên trang `/login` của cổng: `"" -> /`, `Trang c
 - **Đã làm**: 2C đưa vào `docs/PLAN.md` thành Phase `UX3-m`; 2A + 2B thành Phase `LO1` (làm ở ngữ cảnh kế, PR riêng) - PR #472
 - **Ngày**: 03/12/2026
 - **Ghi chú cho phiên gửi**: cảm ơn bằng chứng Playwright; phiếu giữ MỞ tới khi Phase LO1 gộp + đo production
+- **LO1 (03/12/2026, nhánh `fix/lo1-id-dieu-huong`)**: 2A theo đúng đề xuất (`navBase` + `NavBaseProvider` ở `_app` của cổng, phủ cả
+  `AuthShell`); `/terms`/`/privacy` dùng `MAIN_URL`; 2B: bỏ `interest-cohort` (id + console - `tsumind.com` vốn không có), `CDN_SRC` →
+  `cdn.tsumind.com` (đo: cả hai tên CDN chưa có DNS); console dùng `ConsoleLayout` riêng nên không cùng lớp lỗi. Test đơn vị + E2E
+  `id-nav.spec.js`. Chờ CI + deploy `id` để đo mục 6.

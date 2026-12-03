@@ -53,7 +53,7 @@ describe('CSP', () => {
     const external = new Set(csp.match(/https?:[^ ;]*/g));
     for (const u of external) {
       expect(u).toMatch(
-        /^https:\/\/(challenges\.cloudflare\.com|cdn\.tsudev\.com|tsumind\.com|tsudev\.com)$/
+        /^https:\/\/(challenges\.cloudflare\.com|cdn\.tsumind\.com|tsumind\.com|tsudev\.com)$/
       );
     }
     // TM5b: tên cũ trong form-action vì `/api/oidc-consent-legacy` 303 sang issuer cũ (form-action áp cả chuyển hướng).

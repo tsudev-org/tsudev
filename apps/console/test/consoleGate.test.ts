@@ -26,7 +26,7 @@ describe('CSP', () => {
     const external = new Set(csp.match(/https?:[^ ;]*/g));
     for (const u of external) {
       expect(u).toMatch(
-        /^https:\/\/((\*\.)?[0-9a-f]{32}\.r2\.cloudflarestorage\.com|cdn\.tsudev\.com|www\.youtube-nocookie\.com|player\.vimeo\.com)$/
+        /^https:\/\/((\*\.)?[0-9a-f]{32}\.r2\.cloudflarestorage\.com|cdn\.tsumind\.com|www\.youtube-nocookie\.com|player\.vimeo\.com)$/
       );
     }
   });
