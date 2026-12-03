@@ -24,6 +24,8 @@ const { Layout } = require('../src/components/Layout');
 const { NavBaseProvider, withBase } = require('../src/lib/navBase');
 
 const MAIN = 'https://tsumind.com';
+// So ORIGIN đã phân tích, không so chuỗi đầu (CodeQL js/incomplete-url-substring-sanitization). Href tương đối ⇒ ''.
+const originOf = (h: string) => (/^https?:\/\//.test(h) ? new URL(h).origin : '');
 const hrefs = (html: string) =>
   [...html.matchAll(/\s(?:href|action)="([^"]*)"/g)]
     .map((m) => m[1] ?? '')
@@ -64,7 +66,7 @@ describe.each([
         React.createElement(SiteFooter, { navBase: MAIN })
       )
     );
-    expect(hrefs(html).some((h) => h.startsWith('https://sai.example'))).toBe(false);
+    expect(hrefs(html).some((h) => originOf(h) === 'https://sai.example')).toBe(false);
     expect(hrefs(html)).toContain(`${MAIN}/apps`);
   });
 
@@ -72,7 +74,7 @@ describe.each([
     const all = hrefs(render(React.createElement(Layout, { active: '/' })));
     for (const p of ['/', '/apps', '/blog', '/docs', '/search', '/privacy'])
       expect(all).toContain(p);
-    expect(all.some((h) => h.startsWith(MAIN))).toBe(false);
+    expect(all.some((h) => originOf(h) === originOf(MAIN))).toBe(false);
   });
 });
 

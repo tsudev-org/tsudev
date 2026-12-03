@@ -11,7 +11,12 @@ import React, { createContext, useContext } from 'react';
  */
 const NavBaseContext = createContext('');
 
-const stripSlash = (u: string) => u.replace(/\/+$/, '');
+// Vòng lặp thay regex `/\/+$/` - CodeQL js/polynomial-redos với chuỗi nhiều `/` (đầu vào từ props).
+const stripSlash = (u: string) => {
+  let end = u.length;
+  while (end > 0 && u[end - 1] === '/') end--;
+  return u.slice(0, end);
+};
 
 export const NavBaseProvider = ({
   base,
