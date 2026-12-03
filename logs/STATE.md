@@ -1,5 +1,25 @@
 # STATE.md - Trạng thái project (agent đọc đầu phiên, cập nhật cuối phiên)
 
+> 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau TM5C, 03/12/2026)** - thay khối "sau TM5b" bên dưới (đã xong).
+>
+> Đã xong 03/12 (phiên TM5C, phiếu `20261203-TM5C` mục 7): callback GitHub (👤 đổi, đăng nhập GitHub OK); cron `canh-site-cron`
+> version `84b71d9b` (`SITE_URL=https://tsumind.com`); TMP1 ĐÓNG (xoá ~146 MB); GI1T ĐÓNG (#461 `scripts/console-env-sync.sh`);
+> **XK2 ĐÓNG**: kid phát hành prod KHAC dev (4.4), `TOTP_ENCRYPTION_KEY` prod GIỮ - 2 bí mật TOTP prod giải bằng khoá dev cũ = 0 (4.5).
+> Đo PKCE phát hiện 2 lỗi trang đồng ý (chưa từng hoàn tất từ 27/11): (1) meta `no-referrer` ⇒ `Origin: null` ⇒ 403 - #460
+> `3992a56`, Worker `tsudev-id` `6e7f7ca2`; (2) CSP `form-action` của cổng chặn chặng redirect tới app - #463 `ce6a0e0` trang chuyển
+> tiếp 200 (`lib/oidcResume.ts`), Worker `tsudev` `8afa5dc6`. HANDOFF §0.7 + AKB ISS-20261203-1047-9a51, LES-...-817d, LES-...-eb9e.
+>
+> Cổng "Bảo vệ bản quyền" `startup_failure` từ 03/12 01:19Z: policy org 15243 khớp theo tên repo, thiếu `tsumind` - chủ dự án đã thêm
+> (giữ `tsudev`). PR Dependabot mở (#462 #454 #435 #391 #370) chạy lại cổng khi Dependabot rebase - ĐỪNG đóng/mở lại PR Dependabot.
+> #396, #378 đỏ từ trước (không liên quan). Token máy `tsudev-tsudev` nay có scope `admin:org` nhưng chỉ là member org (vô dụng) -
+> 👤 có thể thu lại: `gh auth refresh -h github.com -r admin:org` (trình duyệt đăng nhập `tsudev-tsudev`).
+> `.env` dòng `MAIL_FROM=tsudev <...>` thiếu nháy ⇒ `set -a; . ./.env` dừng ở đó (XK2 4.4) - 👤/ủy quyền sửa (tệp bí mật).
+>
+> **Đo PKCE thật (UIF1B điều 3) ĐẠT cả `tsumind.com/oidc` lẫn `tsudev.com/oidc`** - UIF1B, TM5C ĐÓNG; đã ghi mục 4 phiếu TM5B ở
+> `tsudev-ui-flutter`, `tsutramon` (chưa commit ở repo đó - phiên repo đó tự commit). Script `scripts/tm5b/do-pkce.mjs` dùng lại được.
+>
+> Phase kế: **NN1** (`docs/PLAN.md` "Hàng đợi phiếu"). Prompt: `tiếp NN1`.
+
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau TM5b, 03/12/2026)** - thay hai khối 🔔 bên dưới (đã xong).
 >
 > Đã xong 03/12 (phiên `tsudev-19`): **TM5b** (#457 `1101113`, ADR-0006 mục "Thực thi TM5b"): `tsumind.com` CHÍNH tắc;
