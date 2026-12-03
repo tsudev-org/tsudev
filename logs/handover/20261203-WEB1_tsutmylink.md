@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-WEB1
 - **Từ**: `TsuTmyLINK/tsutmylink` (phiên `agent-tsutmylink`) - **Đến**: `tsumind-org/tsumind`
 - **Thời điểm**: 19:55 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: HOÀN THÀNH - tiếp ở phiếu `20261203-WEB2` (ra mắt, PR #479)
 - **Sự kiện**: dựng mới (chưa lên tên miền riêng - chờ DNS, phiếu `20261203-HD8` ở bộ quy ước; sẽ gửi phiếu "ra mắt" khi trả 200)
 
 ## 1. Thông tin sản phẩm
@@ -49,4 +49,4 @@ Chưa có bản phát hành.
 - **Đã cập nhật**: chưa đăng thẻ vào `/apps` (`packages/ui/src/lib/ecosystem.ts`) theo mục 3; chờ phiếu "ra mắt" khi tên miền trả 200.
   Lưu ý khi đăng: repo ở tổ chức `TsuTmyLINK` (không thuộc `tsumind-org`) ⇒ `npm run eco:contributors` phải đọc được repo đó; chưa có
   `tokens/products/tmylink` ⇒ thẻ không có dải màu sản phẩm (không đoán màu)
-- **Ngày**: 03/12/2026 - phiếu giữ MỞ tới phiếu "ra mắt"
+- **Ngày**: 03/12/2026 - đóng: phiếu "ra mắt" `20261203-WEB2` tới cùng ngày, thẻ thêm ở PR #479
