@@ -31,7 +31,7 @@ passkey 2FA, OpenID Connect sign-in for ecosystem apps). Licensed under [Apache-
 
 - Contributing, tests and versioning: [`CONTRIBUTING.md`](CONTRIBUTING.md) - issues in English are welcome.
 - Security reports: privately, see [`.github/SECURITY.md`](.github/SECURITY.md).
-- Architecture: [`docs/architecture.md`](docs/architecture.md); security design and threat model:
+- Architecture: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md); security design and threat model:
   [`docs/security-plan.md`](docs/security-plan.md); OpenSSF Best Practices answers:
   [`docs/best-practices.md`](docs/best-practices.md) (project [16731](https://www.bestpractices.dev/projects/16731), passing).
 - Every production deployment is tagged `vYYYY.MM.DD.N`: <https://github.com/tsumind-org/tsumind/tags>.
@@ -96,7 +96,7 @@ Không có lệnh `test` ở gốc - test chạy theo từng service.
 
 | Chủ đề                             | File                                               |
 | ---------------------------------- | -------------------------------------------------- |
-| Bản đồ hệ thống, luồng request     | [docs/architecture.md](docs/architecture.md)       |
+| Bản đồ hệ thống, luồng request     | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)       |
 | Chạy local, biến môi trường        | [docs/development.md](docs/development.md)         |
 | SSO, JWT, RBAC                     | [docs/auth.md](docs/auth.md)                       |
 | Unit test, E2E, chẩn đoán CI       | [docs/testing.md](docs/testing.md)                 |

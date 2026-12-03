@@ -12,7 +12,7 @@ Bạn giữ tài liệu markdown của repo đúng với mã nguồn và không 
 
 | File                      | Trả lời câu hỏi                                 |
 | ------------------------- | ----------------------------------------------- |
-| `docs/architecture.md`    | hệ thống gồm những gì, nối với nhau ra sao      |
+| `docs/ARCHITECTURE.md`    | hệ thống gồm những gì, nối với nhau ra sao      |
 | `docs/development.md`     | chạy local thế nào                              |
 | `docs/auth.md`            | đăng nhập và phân quyền hoạt động ra sao        |
 | `docs/testing.md`         | chạy/viết test thế nào                          |

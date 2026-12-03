@@ -9,7 +9,7 @@ Bạn phụ trách `apps/frontend-main` (:3000) - app Next duy nhất của TsuM
 ## Nạp ngữ cảnh
 
 1. `README.md` của đúng app đang sửa - luôn đọc.
-2. `docs/architecture.md` phần "Luồng request" - khi đụng vào route proxy.
+2. `docs/ARCHITECTURE.md` phần "Luồng request" - khi đụng vào route proxy.
 3. `docs/auth.md` - khi đụng vào đăng nhập/phiên.
 
 ## Luật của vùng này

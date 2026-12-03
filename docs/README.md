@@ -5,7 +5,7 @@ token trả tiền mà không dùng đến.
 
 | Đang làm việc ở đâu                                         | Đọc file nào                                                                       |
 | ----------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| Mới vào repo, cần bản đồ tổng thể                           | [architecture.md](architecture.md)                                                 |
+| Mới vào repo, cần bản đồ tổng thể                           | [ARCHITECTURE.md](ARCHITECTURE.md)                                                 |
 | Dựng môi trường, chạy local, gỡ lỗi khởi động               | [development.md](development.md)                                                   |
 | Địa chỉ nào là chính tắc, hình dạng đường dẫn               | [url-convention.md](url-convention.md)                                             |
 | Đăng nhập, mật khẩu, 2FA, passkey, RBAC                     | [auth.md](auth.md)                                                                 |

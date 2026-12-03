@@ -60,16 +60,46 @@ Nghiệm thu: CI xanh, hai điều đo ở trên đạt.
 
 ## Hàng đợi phiếu 02/12/2026 (xếp ở phiên `tsudev-19`, 03/12)
 
-| Phiếu    | Việc còn lại                                                                                                                          | Khi nào                         |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
-| TM10M    | XONG cùng TM5b                                                                                                                        | -                               |
-| UT1      | XONG: không job macOS/iOS/Linux nào (đo 03/12); `/apps` theo ADR-0009 từ PH3                                                          | -                               |
-| TMP1     | XONG 03/12 (TM5C): đã xoá ~146 MB, không có dump                                                                                      | bất kỳ                          |
-| GI1T     | XONG 03/12: chủ dự án xem - chỉ là mã ⇒ đổi tên `scripts/console-env-sync.sh` + PR                                                    | -                               |
-| NN1      | Phase **NN1**: `docs/ARCHITECTURE.md` "Nền tảng theo giai đoạn" (website gốc) + 2 dòng `AGENTS.md` B.1 + đối chiếu 6 quy tắc 5.2      | sau TM5b                        |
-| TK1-ADR3 | Phase **TK2**: xếp tầng token trong `AGENTS.md` B.1, đích tầng 0 (workflow deploy CI + Environment secret 👤)                         | sau NN1                         |
-| KN1      | Sau khi bộ quy ước `v12.3.0` được tag: sync, bỏ `scripts/cho-ci.sh` riêng, `npm run ci:cho` gọi `.standards/scripts/ci-cho.sh`        | sau tag v12.3.0                 |
-| NB1R     | Phase **NB1**: kiểm kê đường mạng của website, khai `network-egress.json` (Turnstile, video nhúng, OAuth là chức năng web - E5 + ADR) | sau TK2, trước bản phát hành kế |
+| Phiếu    | Việc còn lại                                                                                                                            | Khi nào                         |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
+| TM10M    | XONG cùng TM5b                                                                                                                          | -                               |
+| UT1      | XONG: không job macOS/iOS/Linux nào (đo 03/12); `/apps` theo ADR-0009 từ PH3                                                            | -                               |
+| TMP1     | XONG 03/12 (TM5C): đã xoá ~146 MB, không có dump                                                                                        | bất kỳ                          |
+| GI1T     | XONG 03/12: chủ dự án xem - chỉ là mã ⇒ đổi tên `scripts/console-env-sync.sh` + PR                                                      | -                               |
+| NN1      | XONG 03/12: `docs/architecture.md` → `docs/ARCHITECTURE.md` (cổng 5g đòi đúng tên) + 3 mục; 3 dòng `AGENTS.md` B.1; khoảng trống ⇒ NN1b | -                               |
+| TK1-ADR3 | Phase **TK2**: xếp tầng token trong `AGENTS.md` B.1, đích tầng 0 (workflow deploy CI + Environment secret 👤)                           | sau NN1                         |
+| KN1      | Sau khi bộ quy ước `v12.3.0` được tag: sync, bỏ `scripts/cho-ci.sh` riêng, `npm run ci:cho` gọi `.standards/scripts/ci-cho.sh`          | sau tag v12.3.0                 |
+| NB1R     | Phase **NB1**: kiểm kê đường mạng của website, khai `network-egress.json` (Turnstile, video nhúng, OAuth là chức năng web - E5 + ADR)   | sau TK2, trước bản phát hành kế |
+
+## Phase NN1b - Khoảng trống ngôn ngữ mạnh 5.2 (từ NN1, 03/12/2026)
+
+- [ ] `packages/trust-crypto`: tách ba hàm FFI `unsafe extern "C"` ra mô-đun riêng, `// SAFETY:` từng khối, lõi `#![deny(unsafe_code)]` (crate có FFI nên `forbid` chỉ đặt ở mô-đun lõi); dựng lại + commit `.wasm` (job WASM so khớp)
+- [ ] Job WASM thêm `cargo clippy -- -D warnings` + `cargo audit`/`cargo deny` (⛔ chạm workflow - cổng Bảo vệ bản quyền, chờ chủ dự án duyệt)
+- [ ] `docs/THREAT_MODEL.md` (STRIDE) tổng hợp từ `docs/security-plan.md` + ADR - đúng tên chuẩn
+
+Nghiệm thu: job WASM xanh với clippy/audit; bảng 5.2 ở `docs/ARCHITECTURE.md` hết "Khoảng trống".
+
+## Phase UX3 - Giao diện/bố cục tsumind.com: việc còn mở (gom 03/12/2026)
+
+Rà 03/12/2026 mọi phiếu/kế hoạch giao diện. Kế hoạch gốc ĐÃ CHỐT, không thiết kế lại: phiếu `20261119-65` (P4-P9), phiếu
+`20261124-UX1` (UX1-a..g), `docs/thiet-ke/tsu-tdd-v2.md` chương 4-13 + 23. Đã xong: P1-P3 (rà quét, TDD v2.0), P4 trừ PR 4.3
+(UX1-a/b/d: Studio, trình soạn, E2E), UX2-a/b/c (chống nháy, nền Sáng giấy, hoạ tiết), STD50 (bố cục `cong`), ECO1-a.
+⚠️ TDD v2.0 viết TRƯỚC ADR-0005: `/settings/*` nay ở `apps/id`, admin + Studio ở `apps/console` ⇒ ánh xạ lại cột "file sẽ sửa".
+Mỗi mục dưới một Phase/một PR, theo thứ tự:
+
+- [ ] 👤 **Quyết định bản sắc** (chặn UX3-a..c): sổ tay `TsuMIND/` (chưa commit) đề xuất Midnight Navy `#0A1B3D` + Electric
+      Blue, phông Exo 2/Inter/JetBrains Mono, viết hoa "TSUMIND"; hiện trạng do chủ dự án chốt 10-25/11: đen `#0A0A0A` + xanh
+      logo, Be Vietnam Pro, Chivo Mono (số 0 trơn), "TsuMIND". Giữ hiện trạng hay chuyển (đi qua bộ quy ước, TM7b `data-product`)
+- [ ] UX3-a = UX1-e/P5 PR 5.1-5.3: `RoleGate` + `AdminLayout` (rà lại ở `apps/console`), header mới (mega-menu Hệ sinh thái bấm-để-mở,
+      `CommandPalette` Ctrl+K dùng `/api/search`, menu tài khoản), `SettingsLayout` 8 mục + `StickyBar` ở `apps/id`
+- [ ] UX3-b = P5 PR 5.4-5.6: phiên 14 ngày + BFF kiểm `Origin`; axe + cuộn ngang trong `smoke.spec.js`; ⛔ chân trang lưới icon app (cổng bản quyền)
+- [ ] UX3-c = UX1-f/P6: `/apps/[slug]`, `/install`, docs 3 cột + mục lục, blog theo chuyên mục/thẻ, `/changelog`, `/security` + `security.txt`, trang lỗi
+- [ ] UX3-d = UX1-g: Lighthouse CI LCP ≤ 2,5 s / CLS ≤ 0,1
+- [ ] UX3-e = UX1-c/PR 4.3: tải ảnh WebP lên R2 - ⛔ 👤 tạo bucket media + miền (nay `media.tsumind.com`, không `media.tsudev.com`)
+- [ ] P7 (CÓ migration, Neon TRƯỚC merge) → P8 (báo cáo nội dung, xuất dữ liệu, nhật ký) → P9 (header A+, CSP nonce, uptime) theo phiếu 65
+- [ ] Đóng phiếu cũ còn "MỞ" đã xong thực chất: `20261110-05`, `20261125-UX2` (đo production sau UX2-b)
+
+Nghiệm thu mỗi mục: tiêu chí ở phiếu 65 / TDD 23 + `budget:js` + axe 0 critical/serious hai chế độ + 390 px không cuộn ngang.
 
 ## Phase TM7b - Phần chờ (làm ngay khi điều kiện đạt, không chờ phiếu mới)
 

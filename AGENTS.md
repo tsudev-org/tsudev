@@ -39,7 +39,9 @@ xuất tại repo `tsudev-standards` theo `.standards/docs/SYNC.md` mục 1.
 ### B.1. Repo này là gì
 
 - **Loại**: website
-- **Stack**: TypeScript / Next.js (monorepo)
+- **Stack**: TypeScript `strict` / Next.js (monorepo) + Rust→WASM (ký phát hành); đối chiếu `LANGUAGE_SELECTION.md` 5.2 ở `docs/ARCHITECTURE.md`
+- **Thứ tự nền tảng** (ADR-0009, `LANGUAGE_SELECTION.md` 5.3): chỉ Website (website gốc hệ sinh thái); đang ở Website; không bản cài riêng
+- **Website sản phẩm** (`PRODUCT_POLICY.md` 5.1): không áp dụng điểm 1-4 (đây là trang chủ hệ `tsumind.com`, áp điểm 5); bố cục khai ở `docs/ARCHITECTURE.md`
 - **Mức phân loại dữ liệu cao nhất**: D2
 - **Người liên hệ khi có sự cố**: chủ project tsudev
 
