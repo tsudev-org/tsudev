@@ -45,13 +45,21 @@ export type EcoOtherPlatform = {
   label: string;
   /** Biểu tượng hiện trước nhãn, theo thứ tự. */
   icons: readonly EcoPlatform[];
-  status: 'paused' | 'na';
+  /**
+   * `paused` = tạm dừng phát triển (ADR-0009, chỉ nền tảng trong `ADR0009_PAUSED`); `na` = không áp dụng (kèm
+   * `reason`); `soon` = đang phát triển, chưa có bản tải (phiếu `20261203-WEB2` Tsu Tmy LINK) - chỉ cho nền tảng
+   * KHÔNG bị ADR-0009 dừng.
+   */
+  status: 'paused' | 'na' | 'soon';
   /** Lý do (hiện ở `title`) - bắt buộc với `na`. */
   reason?: string;
 };
 
 /** Nhãn của nền tảng không áp dụng (vd. app quản lý phân vùng trên điện thoại). */
 export const ECO_NA_LABEL = 'Không áp dụng';
+
+/** Nhãn của nền tảng đang phát triển, chưa có bản tải (`EcoOtherPlatform.status = 'soon'`). */
+export const ECO_SOON_LABEL = 'Sắp có';
 
 export type EcoApp = {
   /** Khoá ổn định - dùng cho React key và tham số chọn nhiều. */
@@ -355,6 +363,27 @@ export const ECOSYSTEM_APPS: EcoApp[] = (
       logoLight: '/eco/disk-light.svg',
       tint: ['#b45309', '#78350f'],
       icon: 'M4 13 6 5h12l2 8M4 13h16v6H4zM8 16h5M16.5 16h.01',
+    },
+    {
+      id: 'tmylink',
+      // Ra mắt website 03/12/2026 (phiếu 20261203-WEB1 dựng mới, 20261203-WEB2 ra mắt; đo tmylink.tsumind.com 200,
+      // /en/ 200). Repo ở tổ chức RIÊNG `TsuTmyLINK` (ngoài tsumind-org), công khai. Chưa có bản phát hành ⇒ KHÔNG
+      // `releases`/winget/scoop; Windows (Phase P8) + Android (P9) "Sắp có". Danh mục "văn phòng / công việc" của phiếu
+      // chưa có trong `EcoCategory` ⇒ xếp "Tiện ích". Chưa có logo riêng (dấu tạm 64px của website quá nhỏ để làm
+      // logo 128px; `tokens/products/tmylink` chờ bộ quy ước v13.13.0) ⇒ ô màu đồng thau trầm + glyph liên kết.
+      name: 'Tsu Tmy LINK',
+      tagline:
+        'Bàn làm việc số cho cán bộ xã, phường: mọi hệ thống, văn bản và hạn xử lý ở một chỗ; dữ liệu chỉ ở trên máy.',
+      category: 'utility',
+      platforms: [],
+      otherPlatforms: [
+        { label: 'Windows, Android', icons: ['windows', 'android'], status: 'soon' },
+        { label: 'Linux, macOS, iOS', icons: ['linux', 'apple'], status: 'paused' },
+      ],
+      website: 'https://tmylink.tsumind.com',
+      repo: 'TsuTmyLINK/tsutmylink',
+      tint: ['#8a6a2b', '#4d3a14'],
+      icon: 'M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1',
     },
     {
       id: 'files',
