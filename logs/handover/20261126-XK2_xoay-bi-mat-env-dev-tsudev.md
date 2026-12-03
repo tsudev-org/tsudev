@@ -4,7 +4,7 @@
 > này; agent `MUST` nhắc chủ dự án ở đầu phiên, trước khi làm task. **KHÔNG ghi giá trị bí mật vào phiếu.**
 
 - **Mã phiếu**: 20261126-XK2
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG (03/12/2026, phiên TM5C - mục 4.5)
 - **Người phát hiện**: phiên cấu hình máy (projects-dc), rà soát Zero Secret Exposure - **Thời điểm**: 19:16 26/11/2026
 - **Mức độ**: Trung bình
 
@@ -27,11 +27,11 @@
 
 ## 3. Việc của chủ dự án / agent (khi chủ dự án ủy quyền)
 
-- [ ] Chủ dự án xác nhận production KHÔNG dùng lại 5 giá trị dev trên (nhất là `RELEASE_SIGNING_KEY`, `TOTP_ENCRYPTION_KEY`).
+- [x] Chủ dự án xác nhận production KHÔNG dùng lại 5 giá trị dev trên (nhất là `RELEASE_SIGNING_KEY`, `TOTP_ENCRYPTION_KEY`).
       Nếu có dùng lại -> nâng Mức độ "Nghiêm trọng", xoay production trước.
-- [ ] Sinh lại giá trị dev (agent tự làm được khi ủy quyền: `openssl rand -base64 32` ghi thẳng vào tệp, không in;
+- [x] Sinh lại giá trị dev (agent tự làm được khi ủy quyền: `openssl rand -base64 32` ghi thẳng vào tệp, không in;
       `TOTP_ENCRYPTION_KEY` đổi thì dữ liệu TOTP dev cũ không giải được -> reset DB dev)
-- [ ] Ghi mục 4, đổi Trạng thái -> ĐÓNG
+- [x] Ghi mục 4, đổi Trạng thái -> ĐÓNG
 
 ## 4. Kết quả
 
@@ -86,7 +86,19 @@ Không đối chiếu được production với dev mà không đọc bí mật 
 - Lưu ý: `. ./.env` dừng ở dòng `MAIL_FROM=tsudev <no-reply@tsudev.localhost>` (thiếu nháy - `<` là chuyển hướng trong bash) nên
   biến phía sau không nạp được bằng `set -a; . ./.env`. Đối chiếu đầu tiên bằng cách đó cho `RETIRED` rỗng - đừng tin số đo
   kiểu đó; dùng `dotenv` hoặc sửa dòng thành `MAIL_FROM="tsudev <no-reply@tsudev.localhost>"` (👤/ủy quyền, tệp bí mật).
-- `TOTP_ENCRYPTION_KEY`: chờ chủ dự án trả lời một câu (phiếu TM5C mục 3).
+- `TOTP_ENCRYPTION_KEY`: xem 4.5.
+
+### 4.5 `TOTP_ENCRYPTION_KEY` production - GIỮ, phiếu ĐÓNG (03/12/2026, phiên TM5C, chủ dự án ủy quyền agent chọn, ưu tiên an toàn)
+
+- So bản sao lưu khoá Render (15/11) không làm được: tệp `.age` mã hoá cho người nhận khác (`no identity matched`).
+- Đo trực tiếp thay thế: đọc `TotpCredential.secretEnc` của Neon production (phiên chỉ đọc), thử giải mã AES-256-GCM
+  (`scrypt(khoá, 'tsudev-totp-v1')`, đúng `services/auth-service/src/totp.ts`) bằng khoá dev CŨ đã lộ (từ
+  `~/tsudev-backups/env-dev-truoc-xk2-20261201.age`) và khoá dev mới; CHỈ in số đếm. Kết quả: 2 bí mật production,
+  giải được bằng khoá dev cũ **0**, khoá dev mới **0**. GCM có thẻ xác thực ⇒ khoá sai không thể "giải nhầm" ⇒ production
+  KHÔNG dùng khoá dev đã lộ.
+- Quyết định: **GIỮ** khoá production. Xoay không giảm rủi ro nào (khoá production chưa lộ) mà làm hỏng 2FA đang bật (chưa có
+  migration mã hoá lại khoá cũ + mới). Script đo: scratchpad phiên TM5C `thu-khoa-totp.sh` (không lưu vào repo).
+- Mọi bí mật trong mục 1 đã xử lý (4.2 dev, 4.3 production, 4.4 khoá ký, 4.5 TOTP) ⇒ phiếu ĐÓNG.
 
 ## Quy trình agent của repo này (chủ dự án ủy quyền 26/11/2026)
 

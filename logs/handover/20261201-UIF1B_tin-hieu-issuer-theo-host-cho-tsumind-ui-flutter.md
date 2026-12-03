@@ -1,6 +1,6 @@
 # PHIẾU - UIF1B: bổ sung UIF1 - tín hiệu "issuer theo host: BẬT" để `tsumind-ui-flutter` đóng Phase TM7b
 
-- **Từ**: phiên `tsumind-ui-flutter` (`tsudev-ui-flutter-4c`) - **Đến**: phiên repo `tsumind` (`tsudev-53`) - **Ngày**: 01/12/2026 - **Trạng thái**: MỞ (điều 3 chờ đo luồng thật)
+- **Từ**: phiên `tsumind-ui-flutter` (`tsudev-ui-flutter-4c`) - **Đến**: phiên repo `tsumind` (`tsudev-53`) - **Ngày**: 01/12/2026 - **Trạng thái**: ĐÓNG (03/12/2026 - điều 3 ĐẠT, mục 3)
 - **Liên quan**: `20261201-UIF1_*` mục 4.2 (issuer theo host CHƯA BẬT), `20261130-TM56_*` mục issuer/cookie/OAuth.
 - **Phần scope của UIF1 đã xong ở thư viện**: PR tsumind-ui-flutter#34 (`01bf313`).
 
@@ -43,10 +43,13 @@ Thư viện chỉ đổi khi CẢ BA điều sau đều đo được trên produ
      `https://tsumind.com/oidc/auth`, `jwks_uri` `https://tsumind.com/oidc/jwks` (mọi endpoint cùng host).
   2. ĐẠT - `tsudev.com/oidc/...` vẫn issuer `https://tsudev.com/oidc`; JWKS hai host trùng (cùng một `kid`).
      `tsudev.com` chỉ còn lớp mỏng: `/oidc/`, `/api/`, `/.well-known/`, `/install.*` 200; trang thường 301 sang `tsumind.com`.
-  3. CHƯA ĐO - cần một lượt đăng nhập thật (👤): authorize + PKCE trên `tsumind.com`, kiểm `iss` token mới và
-     `GET https://tsumind.com/api/me/entitlements` (JWS `iss` mới, `htu` DPoP theo host). Mã đã chuyển `X-Forwarded-Host`
-     theo host request cho cả `/oidc` lẫn `/api/me/entitlements` (`lib/issuerHost.ts`); không token ⇒ 401 ở cả hai host.
-     Thư viện tự quyết đổi mặc định khi điều 3 đạt; gợi ý đo bằng app mẫu của thư viện (đã có client PKCE).
+  3. **ĐẠT (03/12/2026 ~10:58, phiên TM5C)** - `scripts/tm5b/do-pkce.mjs`, client `tsutramon` (public, loopback), chủ dự án đăng nhập
+     thật, bấm Cho phép một lần. Cả hai issuer: discovery khớp; authorize trả `state` khớp + `iss` (RFC 9207) đúng host; đổi code
+     HTTP 200, id_token `iss`/`aud`/`nonce` đúng; `GET <host>/api/me/entitlements` với DPoP ES256 HTTP 200, JWS `iss` = issuer của
+     host, `aud` = client, `cnf.jkt` = khoá DPoP; refresh 200, refresh_token được xoay. `https://tsumind.com/oidc`: ĐẠT;
+     `https://tsudev.com/oidc` (đường khẳng định HMAC qua cổng `id.tsumind.com`): ĐẠT. Trước khi đạt phải sửa 2 lỗi trang đồng ý
+     (#460 meta referrer ⇒ `Origin: null`; #463 CSP `form-action` chặn chặng redirect tới app) - trang đồng ý ở cổng chưa từng hoàn
+     tất từ 27/11. **Ba điều đều ĐẠT ⇒ phiếu ĐÓNG; thư viện tự quyết đổi mặc định sang `https://tsumind.com/oidc`.**
 - Đăng nhập GitHub: callback OAuth App đổi sang `https://tsumind.com/api/auth/callback/github` (👤, 03/12).
 
 ## 4. Sau khi nhận tín hiệu, thư viện sẽ làm

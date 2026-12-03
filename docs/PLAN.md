@@ -50,10 +50,10 @@ Nghiệm thu: CI xanh, hai điều đo ở trên đạt.
 ### TM5C - việc còn lại sau TM5b (phiếu `20261203-TM5C`, làm trước NN1)
 
 - [x] GitHub callback ⇒ `https://tsumind.com/api/auth/callback/github` (👤 bấm, chủ dự án thử đăng nhập GitHub) - XONG 03/12
-- [ ] Đo điều 3 UIF1B: `scripts/tm5b/do-pkce.mjs` (agent viết) + 👤 đăng nhập một lần; cả issuer mới và issuer cũ (khẳng định HMAC)
+- [x] Đo điều 3 UIF1B: `scripts/tm5b/do-pkce.mjs` (agent viết) + 👤 đăng nhập một lần; cả issuer mới và issuer cũ (khẳng định HMAC) - ĐẠT cả hai 03/12, UIF1B ĐÓNG
   - [x] Lỗi phát hiện khi đo: trang đồng ý ở cổng `id.` trả 403 `origin` (meta `no-referrer` ⇒ `Origin: null`) - sửa `strict-origin` + test, deploy Worker id (#460)
-  - [x] Lỗi 2: `form-action` của cổng chặn chặng tới `redirect_uri` ⇒ trang chuyển tiếp 200 ở host chính (`lib/oidcResume.ts`), deploy Worker main
-- [ ] Đóng XK2: so `kid` phát hành dev/prod (in TRUNG/KHAC), 👤 trả lời một câu về `TOTP_ENCRYPTION_KEY`
+  - [x] Lỗi 2: `form-action` của cổng chặn chặng tới `redirect_uri` ⇒ trang chuyển tiếp 200 ở host chính (`lib/oidcResume.ts`), deploy Worker main (#463, `8afa5dc6`)
+- [x] Đóng XK2: `kid` phát hành KHAC (4.4); `TOTP_ENCRYPTION_KEY` production không giải được bằng khoá dev cũ (0/2) ⇒ GIỮ, phiếu ĐÓNG (4.5, 03/12)
 - [x] GI1T: noleak-inspect + gitleaks, 👤 xem tệp, đổi tên `scripts/console-env-sync.sh` + PR - XONG 03/12
 - [x] TMP1: liệt kê tên, xoá thư mục tạm cũ (giữ nếu có dump/backup) - XONG 03/12, không có dump
 - [x] Deploy `canh-site-cron` (`SITE_URL=https://tsumind.com`) - XONG 03/12, version `84b71d9b`, `/dem` 200
@@ -64,7 +64,7 @@ Nghiệm thu: CI xanh, hai điều đo ở trên đạt.
 | -------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------- |
 | TM10M    | XONG cùng TM5b                                                                                                                        | -                               |
 | UT1      | XONG: không job macOS/iOS/Linux nào (đo 03/12); `/apps` theo ADR-0009 từ PH3                                                          | -                               |
-| TMP1     | Thông báo; thư mục tạm cũ 145 MB ở `~/.cache/tsumind-tmp-chuyen-20261202/` - 👤 quyết xoá                                             | bất kỳ                          |
+| TMP1     | XONG 03/12 (TM5C): đã xoá ~146 MB, không có dump                                                                                      | bất kỳ                          |
 | GI1T     | XONG 03/12: chủ dự án xem - chỉ là mã ⇒ đổi tên `scripts/console-env-sync.sh` + PR                                                    | -                               |
 | NN1      | Phase **NN1**: `docs/ARCHITECTURE.md` "Nền tảng theo giai đoạn" (website gốc) + 2 dòng `AGENTS.md` B.1 + đối chiếu 6 quy tắc 5.2      | sau TM5b                        |
 | TK1-ADR3 | Phase **TK2**: xếp tầng token trong `AGENTS.md` B.1, đích tầng 0 (workflow deploy CI + Environment secret 👤)                         | sau NN1                         |
