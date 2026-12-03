@@ -243,13 +243,33 @@ function withGithub(app: EcoAppInput & Pick<EcoApp, 'pausedPlatforms'>): EcoApp 
   };
 }
 
+/** Tác giả của một app, dạng có cấu trúc để giao diện tự trình bày (Phase UX3-m, phiếu 20261203-LO1 mục 2C). */
+export type EcoAuthorship = {
+  /** Luôn là TsuMIND - mọi app trong danh bạ do chủ dự án xây dựng, sở hữu. */
+  author: 'TsuMIND';
+  /** Người đóng góp NGOÀI tác giả, từ bản chụp `contributors.json` (repo PRIVATE luôn 0). */
+  contributors: number;
+  /** Không có người đóng góp ngoài ⇒ nhãn "Tự phát triển". */
+  selfDeveloped: boolean;
+};
+
+export function ecoAuthorship(app: Pick<EcoApp, 'contributors'>): EcoAuthorship {
+  const contributors = Math.max(0, app.contributors ?? 0);
+  return { author: 'TsuMIND', contributors, selfDeveloped: contributors === 0 };
+}
+
+/** "N người đóng góp" - tiếng Việt không chia số nhiều (thay "N Contributors" của ECO1-a). */
+export const ecoContributorsLabel = (n: number): string => `${n} người đóng góp`;
+
 /**
- * Dòng tác giả trên thẻ app (phiếu ECO1-a, chủ dự án chốt chữ 25/11/2026): "Author: TsuMIND" hoặc
- * "Author: TsuMIND + 3 Contributors" ("1 Contributor" số ít).
+ * Dòng tác giả dạng chữ trơn (đọc màn hình, mô tả, chỗ không vẽ được ảnh): "Tác giả: TsuMIND - Tự phát
+ * triển" hoặc "Tác giả: TsuMIND + 3 người đóng góp". Thẻ app vẽ bằng ảnh chữ TSUMIND + nhãn, không dùng chuỗi này.
  */
 export function ecoAuthorLine(app: Pick<EcoApp, 'contributors'>): string {
-  const n = app.contributors ?? 0;
-  return n > 0 ? `Author: TsuMIND + ${n} Contributor${n === 1 ? '' : 's'}` : 'Author: TsuMIND';
+  const a = ecoAuthorship(app);
+  return a.selfDeveloped
+    ? `Tác giả: ${a.author} - Tự phát triển`
+    : `Tác giả: ${a.author} + ${ecoContributorsLabel(a.contributors)}`;
 }
 
 export const ECOSYSTEM_APPS: EcoApp[] = (

@@ -29,6 +29,8 @@ import {
   ECO_GAMES,
   ECO_PLATFORM_LABEL,
   ECO_PAUSED_LABEL,
+  ADR0009_PAUSED,
+  ADR0009_CONTINUING,
   ECO_NA_LABEL,
   ECO_SOON_LABEL,
   ECO_CATEGORY_LABEL,
@@ -38,6 +40,8 @@ import {
   INSTALL_TARGETS,
   PKG_REPO,
   ecoAuthorLine,
+  ecoAuthorship,
+  ecoContributorsLabel,
 } from './lib/ecosystem';
 
 export {
@@ -52,6 +56,8 @@ export {
   ECO_GAMES,
   ECO_PLATFORM_LABEL,
   ECO_PAUSED_LABEL,
+  ADR0009_PAUSED,
+  ADR0009_CONTINUING,
   ECO_NA_LABEL,
   ECO_SOON_LABEL,
   ECO_CATEGORY_LABEL,
@@ -61,6 +67,8 @@ export {
   INSTALL_TARGETS,
   PKG_REPO,
   ecoAuthorLine,
+  ecoAuthorship,
+  ecoContributorsLabel,
   SiteHeader,
   SiteFooter,
   Button,
@@ -123,6 +131,7 @@ export type { BadgeTone } from './components/Badge';
 export type { TsuBadgeValue } from './components/TsuBadge';
 export type {
   EcoApp,
+  EcoAuthorship,
   EcoGame,
   EcoPlatform,
   EcoOtherPlatform,

@@ -7,6 +7,8 @@ import {
   guessInstallTarget,
   INSTALL_TARGETS,
   ecoAuthorLine,
+  ecoAuthorship,
+  ecoContributorsLabel,
   ADR0009_PAUSED,
   ADR0009_CONTINUING,
 } from '../src/lib/ecosystem';
@@ -322,11 +324,28 @@ describe('Author/Contributors trên thẻ app (ECO1-a)', () => {
     }
   });
 
-  it('dòng tác giả: không contributor / số ít / số nhiều', () => {
-    expect(ecoAuthorLine({ contributors: 0 })).toBe('Author: TsuMIND');
-    expect(ecoAuthorLine({})).toBe('Author: TsuMIND');
-    expect(ecoAuthorLine({ contributors: 1 })).toBe('Author: TsuMIND + 1 Contributor');
-    expect(ecoAuthorLine({ contributors: 3 })).toBe('Author: TsuMIND + 3 Contributors');
+  it('tác giả có cấu trúc (UX3-m): 0 người đóng góp ngoài ⇒ "Tự phát triển"', () => {
+    expect(ecoAuthorship({ contributors: 0 })).toEqual({
+      author: 'TsuMIND',
+      contributors: 0,
+      selfDeveloped: true,
+    });
+    expect(ecoAuthorship({})).toEqual({ author: 'TsuMIND', contributors: 0, selfDeveloped: true });
+    expect(ecoAuthorship({ contributors: 3 })).toEqual({
+      author: 'TsuMIND',
+      contributors: 3,
+      selfDeveloped: false,
+    });
+  });
+
+  it('nhãn tiếng Việt, không chia số nhiều kiểu tiếng Anh (phiếu LO1 mục 2C)', () => {
+    expect(ecoContributorsLabel(1)).toBe('1 người đóng góp');
+    expect(ecoContributorsLabel(3)).toBe('3 người đóng góp');
+    expect(ecoAuthorLine({ contributors: 0 })).toBe('Tác giả: TsuMIND - Tự phát triển');
+    expect(ecoAuthorLine({})).toBe('Tác giả: TsuMIND - Tự phát triển');
+    expect(ecoAuthorLine({ contributors: 1 })).toBe('Tác giả: TsuMIND + 1 người đóng góp');
+    expect(ecoAuthorLine({ contributors: 3 })).toBe('Tác giả: TsuMIND + 3 người đóng góp');
+    for (const app of ECOSYSTEM_APPS) expect(ecoAuthorLine(app)).not.toMatch(/Author|Contributor/);
   });
 });
 
