@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-HD9B (`HD` - đổi hợp đồng dùng chung: định dạng `versions.json`)
 - **Từ**: tsumind-standards (phiên điều phối) - **Đến**: tsumind (website chính, chủ pipeline ký `versions.json`)
 - **Thời điểm**: 03/12/2026
-- **Trạng thái**: ĐANG XỬ LÝ (mã xong ở nhánh `feat/hd9b-recent-ban-ke`; chờ migrate Neon + gộp + đo production)
+- **Trạng thái**: HOÀN THÀNH (03/12/2026, PR #482)
 - **Ưu tiên / hạn**: vừa - các app cần trường này để hiện huy hiệu đỏ (thiếu ⇒ app chỉ hiện vàng, không hỏng)
 - **AKB**: không
 
@@ -55,5 +55,8 @@ phải số thứ tự).
   `recent`. Bản kê production 03/12 chỉ có `tsudisk` (`github`, `scoop`).
 - **Lịch sử ban đầu**: chỉ `latest` hiện hành - tsudisk mới có đúng một Release (`v26.11.2702`), không có bản cũ nào để điền.
 - **Chưa làm**: `platforms` - bản kê của repo này chưa từng phát `platforms` (chưa app nào khai); `kiemBanKe` đã kiểm sẵn khi có.
+- **Production (03/12/2026)**: Neon migrate trước khi gộp (sao lưu `pg_dump` 18 mã hoá `age`); #482 gộp `677f57d`; Render dựng
+  lại; `https://tsumind.com/.well-known/tsudev/versions.json` có `recent` ở `tsudisk/github` + `tsudisk/scoop`, chữ ký tách kiểm bằng
+  `versions-jwks.json` (kid `tsu-versions-2026`) HỢP LỆ.
 - **Ngày**: 03/12/2026
 - **Ghi chú cho phiên gửi**: bộ quy ước repo này vẫn ở `v12.1.0`; sync `13.14.0` đi cùng Phase HD9R.

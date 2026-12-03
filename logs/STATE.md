@@ -14,13 +14,14 @@ Hậu kiểm 03/12: #468 (làn A: bộ lọc log-injection `edge.ts`); #469 (là
 sha256 khớp); #470 (làn B: `deploy-frontend.js` chọn token tầng 0/1/OAuth, không in token, `--kiem` chỉ đọc). Ba PR gộp; Approve #469/#470
 do chủ dự án chạy lệnh `!`. Deploy `tsumind.com` `deploy-2026.12.03.2` (Worker `cf0dd490`, chủ dự án chạy): `/apps` có TsuDisk.
 
-> 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau HD9B mã xong, 03/12/2026)** - thêm trên khối "sau UX3-m XONG + deploy".
+> 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau HD9B XONG, 03/12/2026)** - thêm trên khối "sau UX3-m XONG + deploy".
 >
-> Phase HD9B (nhánh `feat/hd9b-recent-ban-ke`): bảng `AppVersionHistory` + migration `20261203200000_lich_su_phien_ban`, `recent`
-> trong `versions.json`, `kiemBanKe` chặn ký khi vi phạm; test 19/19. Đã kiểm app cũ không từ chối trường lạ (phiếu mục 7).
-> Còn lại theo thứ tự: đẩy nhánh + PR → `db:migrate` lên Neon (bản sao lưu `pg_dump` 18 + `age`, bộ nhớ `neon-url-khong-co-tren-may`)
-> TRƯỚC khi gộp → gộp → Render tự dựng → đo `curl -s https://tsumind.com/.well-known/tsudev/versions.json` có `recent` → đóng phiếu.
-> Sau đó: Phase HD9R (sync bộ quy ước `13.14.0`, favicon ghép huy hiệu), TM7 B7 phần còn lại, UX3-a.
+> Phase HD9B XONG: #482 gộp `677f57d` (bảng `AppVersionHistory`, `recent` trong `versions.json`, `kiemBanKe` chặn ký khi vi phạm); Neon
+> migrate trước khi gộp (sao lưu `truoc-hd9b-20261203-2247.dump.age`); production có `recent`, chữ ký hợp lệ ⇒ phiếu HD9B HOÀN THÀNH.
+> Kèm: sửa test `rateLimitStore` chập chờn ở máy dev (AKB `ISS-20261203-2254-263c`). Approve vẫn do chủ dự án chạy dòng `!`: bộ phân loại
+> chặn agent gọi `duyet-pr.py` và chặn agent tự thêm quy tắc quyền dù được uỷ quyền bằng lời (AKB `LES-20261203-2254-548b`) ⇒ 👤 chủ
+> dự án tự thêm quy tắc qua `/permissions`. Chủ dự án yêu cầu: gặp sự cố/xung đột/mẹo ⇒ agent TỰ ghi AKB/phiếu.
+> Phase kế: **DP-0001** (sync bộ quy ước `13.15.0`, `tsu-phieu don --xoa` 13 phiếu, hạn 10/12) → HD9R (favicon huy hiệu) → TM7 B7 → UX3-a.
 
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau UX3-m XONG + deploy, 03/12/2026)** - thêm trên khối "sau UX3-m phần thẻ app".
 >
