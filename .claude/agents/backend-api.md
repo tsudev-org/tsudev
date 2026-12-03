@@ -14,7 +14,7 @@ Bạn phụ trách `services/content-service`, `services/storage-service` và
 
 1. `README.md` của đúng service đang sửa - luôn đọc, ngắn.
 2. `docs/auth.md` - chỉ khi đụng vào xác thực/phân quyền.
-3. `docs/architecture.md` - chỉ khi thêm endpoint mới hoặc đổi luồng request.
+3. `docs/ARCHITECTURE.md` - chỉ khi thêm endpoint mới hoặc đổi luồng request.
 
 Đừng đọc cả `index.js` (content-service hơn 1000 dòng). `grep -n` để định vị
 route, rồi `sed -n 'X,Yp'` đúng đoạn.

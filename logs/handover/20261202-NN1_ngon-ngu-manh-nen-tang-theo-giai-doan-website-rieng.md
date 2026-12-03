@@ -1,7 +1,7 @@
 # PHIẾU - NN1: ngôn ngữ mạnh, nền tảng theo giai đoạn, website sản phẩm riêng (bộ quy ước v11.0.0 + v11.1.0)
 
 - **Mã phiếu**: 20261202-NN1 - **Từ**: phiên điều phối (tsumind-standards) - **Đến**: phiên repo `tsudev`
-- **Trạng thái**: MỞ - **Gốc**: chủ dự án yêu cầu 02/12/2026; bộ quy ước phiếu `20261202-NN1`, `20261202-PH1`
+- **Trạng thái**: ĐÓNG 03/12/2026 (khai báo xong; khoảng trống ⇒ `docs/PLAN.md` Phase NN1b) - **Gốc**: chủ dự án yêu cầu 02/12/2026; bộ quy ước phiếu `20261202-NN1`, `20261202-PH1`
 - **Ưu tiên**: thường - làm sau việc đang dở; khai báo (mục 2) là PR nhỏ, phần thiếu thành Phase riêng trong `docs/PLAN.md`
 
 ## 1. Đồng bộ
@@ -33,7 +33,10 @@
 
 ## 7. Kết quả (phiên repo điền)
 
-- GĐ hiện tại / GĐ1-2-3:
-- Website (host, kiểu hero, thứ tự khối):
-- Khoảng trống 5.2 → Phase:
-- PR:
+- GĐ hiện tại / GĐ1-2-3: website gốc hệ sinh thái - chỉ Website (hàng "Web app" bảng 5.3 v4.0.0), đang ở Website; không job
+  macOS/iOS/Linux. Khai ở `docs/ARCHITECTURE.md` (đổi tên từ `docs/architecture.md` - cổng 5g đọc đúng tên hoa).
+- Website (host, kiểu hero, thứ tự khối): `https://tsumind.com`; hero bố cục `cong` + hoạ tiết `quang-sang`; hero → Sản phẩm →
+  Dự án → Bài viết nổi bật → "Tải về rồi mà Windows cảnh báo?". Trang gốc nên áp 5.1 điểm 5, không áp điểm 1-4.
+- Khoảng trống 5.2 → Phase: quy tắc 3 (Rust trust-crypto: FFI chưa tách mô-đun, chưa clippy/audit trong CI) và 5 (chưa có
+  `docs/THREAT_MODEL.md`) ⇒ Phase **NN1b**. Quy tắc 1, 2, 4, 6 đạt.
+- PR: nhánh `docs/nn1-nen-tang-giai-doan` (03/12/2026).

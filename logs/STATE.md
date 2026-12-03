@@ -1,5 +1,19 @@
 # STATE.md - Trạng thái project (agent đọc đầu phiên, cập nhật cuối phiên)
 
+> 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau NN1, 03/12/2026)** - thay khối "sau TM5C" bên dưới.
+>
+> Đã xong 03/12: **NN1** (nhánh `docs/nn1-nen-tang-giai-doan`): `docs/architecture.md` → `docs/ARCHITECTURE.md` (cổng 5g
+> đọc đúng tên hoa) + mục "Nền tảng theo giai đoạn", "Website", bảng đối chiếu 5.2; `AGENTS.md` B.1 thêm 3 dòng; phiếu NN1 ĐÓNG.
+> Khoảng trống 5.2 ⇒ **Phase NN1b** (Rust FFI/clippy/audit, `THREAT_MODEL.md`). `CLAUDE.md` còn trỏ `docs/architecture.md`
+> (dòng "Theo vùng") - sửa ở cuối một phiên (không sửa giữa phiên: bust cache).
+>
+> Rà giao diện/bố cục 03/12 (chủ dự án yêu cầu): mọi việc giao diện còn mở gom vào **Phase UX3** (`docs/PLAN.md`) - kế hoạch
+> gốc phiếu `20261119-65` + `20261124-UX1` + TDD v2.0. Bản sắc (sổ tay `TsuMIND/` navy/Exo 2 vs hiện trạng
+> đen/xanh/Be Vietnam Pro) - ĐÃ CHỌN: ADR-0007 giữ hệ token hiện tại; phiếu HD3 + XD4 gửi bộ quy ước.
+>
+> Phiếu MỞ chưa xử lý (chưa commit): `20261203-CT0` (G0 dọn thay đổi), `20261203-RQ1-tsudev` (rà quét bảo mật, hạn 48 giờ - ưu
+> tiên cao), `20261203-WEB1/WEB2_tsudisk` (thẻ TsuDisk `/apps`). Phase kế: **RQ1** (hạn), rồi WEB TsuDisk, TK2, NN1b, UX3.
+
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau TM5C, 03/12/2026)** - thay khối "sau TM5b" bên dưới (đã xong).
 >
 > Đã xong 03/12 (phiên TM5C, phiếu `20261203-TM5C` mục 7): callback GitHub (👤 đổi, đăng nhập GitHub OK); cron `canh-site-cron`

@@ -2,7 +2,7 @@
 > Đặc tả kỹ thuật gốc do chủ dự án ban hành, giữ nguyên làm đích đến và căn cứ
 > nghiệm thu. Khi tài liệu này và mã nguồn mâu thuẫn: **mã nguồn là hiện trạng,
 > tài liệu này là đích đến**. Muốn biết hệ thống đang thực sự chạy ra sao, đọc
-> [`docs/architecture.md`](docs/architecture.md) và [`README.md`](README.md).
+> [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) và [`README.md`](README.md).
 >
 > Chênh lệch đã biết tính đến 11/08/2026:
 > - `services/api-gateway` (§5) **chưa tồn tại** - vai trò gateway hiện do route

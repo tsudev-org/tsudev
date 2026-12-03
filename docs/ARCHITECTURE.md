@@ -130,3 +130,43 @@ ký thao tác quản trị tài khoản.
   dụng ĐƠN - nên đây từng là điểm lệch có chủ đích; đề xuất sửa từ repo này đã
   được trung tâm nhận. Hồ sơ:
   [`structure-upstream-proposal.md`](structure-upstream-proposal.md).
+
+## Nền tảng theo giai đoạn (`LANGUAGE_SELECTION.md` 5.3, ADR-0009)
+
+Khai ngày 03/12/2026 (phiếu `20261202-NN1`).
+
+- **Loại sản phẩm**: website gốc của hệ sinh thái (`tsumind.com`, tên cũ `tsudev.com` 301 trừ `/api/`, `/oidc/`,
+  `/.well-known/`, `install.*` - ADR-0006). Không phải website của MỘT sản phẩm; không có bản cài Windows/Android riêng.
+- **Thứ tự áp dụng**: hàng "Web app" của bảng 5.3 - chỉ Website. Giai đoạn hiện tại: **Website** (đang chạy, không có giai
+  đoạn kế). Không job CI dựng macOS/iOS/đóng gói Linux (cổng 5g, đo 03/12/2026).
+- **Đã phát hành giữ nguyên** (5.3 điểm 2): `install.ps1`/`install.sh` (`install.tsumind.com`) là script tải app của HỆ, không
+  phải nền tảng của repo này - giữ.
+- **Trang `/apps`** hiển thị nền tảng từng sản phẩm theo ADR-0009: "Tạm dừng phát triển" SUY RA từ `ADR0009_PAUSED`
+  (`packages/ui/src/lib/ecosystem.ts`, ngoại lệ Lotus Share Linux), dữ liệu lấy từ phiếu `WEB` của repo sản phẩm (`AGENTS.md` B.1c).
+- Lịch nền tảng (ADR-0009): không có - repo không có nền tảng đang dừng.
+
+## Website (`PRODUCT_POLICY.md` 5.1)
+
+Repo này là trang chủ hệ sinh thái, KHÔNG phải website sản phẩm: áp 5.1 điểm 5 (kỹ thuật, SEO, header bảo mật, ngân sách
+`budget:js` 170 KB, CSP băm không `unsafe-inline` cho script) cho chính trang; điểm 1-4 (website riêng mỗi sản phẩm) áp cho
+repo sản phẩm, trang này chỉ liên kết tới chúng.
+
+- **Host**: `https://tsumind.com` (chính tắc từ TM5b, 03/12/2026).
+- **Kiểu hero**: bố cục `cong` + hoạ tiết `quang-sang` (STD50, #358) - tiêu đề lớn hai dòng chữ, không ảnh thiết bị.
+- **Thứ tự khối trang chủ** (`apps/frontend-main/pages/index.tsx`): hero → "Sản phẩm của TsuMIND" (lưới thẻ, mở website riêng
+  từng app) → "Dự án của TsuMIND" (ẩn khi trống) → "Bài viết nổi bật" (ẩn khi trống) → khối "Tải về rồi mà Windows cảnh
+  báo?" (cài qua trình quản lý gói). Lưới danh mục nằm ở đầu `/apps` (UX2-a, 25/11/2026).
+- Việc giao diện còn mở: `docs/PLAN.md` "Phase UX3".
+
+## Ngôn ngữ mạnh - đối chiếu `LANGUAGE_SELECTION.md` 5.2 (03/12/2026)
+
+Dự án đang chạy giữ stack (mục 8 điểm 5); bảng dưới chỉ ghi đạt/khoảng trống. Khoảng trống ⇒ `docs/PLAN.md` "Phase NN1b".
+
+| Quy tắc 5.2                                                                                                              | Hiện trạng                                                                                                                                                                  | Kết luận                |
+| ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| 1. TS `strict` + `noUncheckedIndexedAccess`                                                                              | `tsconfig.base.json` bật cả hai, mọi workspace `extends`; `typecheck` + `typecheck:ts7` trong CI                                                                            | Đạt                     |
+| 2. Mã mới đọc dữ liệu không tin cậy an toàn bộ nhớ + fuzz                                                                | TypeScript (BFF, service) + Rust→WASM (ký Ed25519); không C/C++. Không có bộ phân tích định dạng tệp tự viết (tệp phát hành chỉ băm + ký, không phân tích) ⇒ không cần fuzz | Đạt                     |
+| 3. Rust `forbid(unsafe_code)` ở lõi, `unsafe` chỉ ở mô-đun FFI có `// SAFETY:`, `clippy -D warnings`, `cargo audit/deny` | `packages/trust-crypto/src/lib.rs` trộn lõi và ba hàm FFI `unsafe extern "C"` (có doc `# Safety`, chưa có `// SAFETY:` từng khối); job WASM chỉ `cargo test`                | **Khoảng trống** ⇒ NN1b |
+| 4. Cảnh báo = lỗi trong CI                                                                                               | `eslint --max-warnings 0`, `tsc --noEmit` (typecheck)                                                                                                                       | Đạt (Rust: xem 3)       |
+| 5. Kiến trúc bảo mật từ bản đầu                                                                                          | `docs/security-plan.md` + ADR; CSP băm, Argon2id, khẳng định danh tính HMAC, ký phát hành do máy chủ. Thiếu `docs/THREAT_MODEL.md` (STRIDE) đúng tên chuẩn                  | **Khoảng trống** ⇒ NN1b |
+| 6. Định dạng/giao thức mang phiên bản + tên thuật toán                                                                   | Chữ ký phát hành mang `kid` + JWKS `alg: EdDSA`; khẳng định danh tính BFF→service là JWT mang `alg` trong header, bên kiểm ghim `algorithms` (`@tsumind/identity-token`)    | Đạt                     |
