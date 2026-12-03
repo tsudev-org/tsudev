@@ -2,22 +2,23 @@
 
 ## Chờ chủ dự án
 
-ADR-0014 (bộ quy ước `v13.8.0`, chưa sync) cho agent tự duyệt + gộp; bộ phân loại quyền Claude Code chặn `gh pr review --approve` bằng
-nhãn `nguoi-duyet` (mục 2.4, đo 03/12 ở #469) ⇒ mỗi PR một dòng `!` (đã rà, mọi check xanh):
+ADR-0014 (bộ quy ước `v13.8.0`, chưa sync): agent tự duyệt + gộp, nhưng bộ phân loại quyền Claude Code chặn `gh pr review --approve`
+bằng `nguoi-duyet` VÀ deploy production (đo 03/12) ⇒ chủ dự án chạy dòng `!` agent đưa, hoặc thêm `allow` hẹp qua `/permissions`
+(ADR-0014 2.4.2, mẫu `templates/claude-permissions.json`).
 
-| Việc    | Tóm tắt                                                                                                | Rủi ro | Lệnh                                                                                                         |
-| ------- | ------------------------------------------------------------------------------------------------------ | ------ | ------------------------------------------------------------------------------------------------------------ |
-| PR #470 | TK2 token tầng 1 + `--kiem` (`deploy-frontend.js`, làn B - đã rà)                                      | thấp   | `! GH_TOKEN=$(gh auth token --user nguyentrangtinhsu) gh pr review 470 --repo tsumind-org/tsumind --approve` |
-| Quyền   | Thêm quy tắc `allow` hẹp theo `templates/claude-permissions.json` (ADR-0014 2.4.2) để agent tự Approve | -      | `/permissions`                                                                                               |
+| Việc  | Tóm tắt                                                                    | Rủi ro | Lệnh           |
+| ----- | -------------------------------------------------------------------------- | ------ | -------------- |
+| Quyền | `allow` hẹp cho Approve `nguoi-duyet` + deploy Worker để agent tự làm trọn | -      | `/permissions` |
 
-Hậu kiểm: PR #468 tự gộp 03/12 (làn A, đã rà: bộ lọc log-injection `edge.ts` + tài liệu). PR #469 gộp 03/12 (làn B, đã rà:
-`install.ps1` tìm kho Scoop theo URL, tên kho là đối số, sha256 khớp; chủ dự án Approve bằng lệnh `!`).
+Hậu kiểm 03/12: #468 (làn A: bộ lọc log-injection `edge.ts`); #469 (làn B: `install.ps1` tìm kho Scoop theo URL, tên kho là đối số,
+sha256 khớp); #470 (làn B: `deploy-frontend.js` chọn token tầng 0/1/OAuth, không in token, `--kiem` chỉ đọc). Ba PR gộp; Approve #469/#470
+do chủ dự án chạy lệnh `!`. Deploy `tsumind.com` `deploy-2026.12.03.2` (Worker `cf0dd490`, chủ dự án chạy): `/apps` có TsuDisk.
 
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau TK2, 03/12/2026)** - thêm trên khối "sau RQ1"; khối "sau WEB TsuDisk" nằm ở PR #469.
 >
-> TK2 XONG (PR #470 `chore/tk2-token-tang`): deploy 3 Worker đọc tầng 1 `cloudflare-tsumind-workers.env` (đã đủ R2 + D1), kiểm trước bằng
+> TK2 XONG (PR #470 gộp `6e351c6`): deploy 3 Worker đọc tầng 1 `cloudflare-tsumind-workers.env` (đã đủ R2 + D1), kiểm trước bằng
 > `npm --workspace apps/<app> run deploy -- --kiem`; deploy thật `tsudev-console` `c9e59f61` đạt. Bảng tầng token ở `AGENTS.md` B.1; phiếu
-> TK1-ADR3 ĐÓNG phần tầng 1; HT1 ⇒ phiếu `20261203-HT1T` bộ quy ước. #468, #469 đã gộp.
+> TK1-ADR3 ĐÓNG phần tầng 1; HT1 ⇒ phiếu `20261203-HT1T` bộ quy ước. #468, #469 đã gộp + deploy.
 > Phiếu `20261203-FM1` làm cùng XD4R khi sync bộ quy ước `13.6.0`+ (HD6 đã thành ADR-0014 bản `13.8.0` - sync khi phát hành).
 > Phase kế: TK2b (👤 Environment `production` + secret CI), NN1b, UX3.
 
