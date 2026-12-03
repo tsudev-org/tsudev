@@ -407,13 +407,15 @@ export const ECOSYSTEM_APPS: EcoApp[] = (
       id: 'lotus',
       // Đổi tên thành Lotus Share 12/11/2026 (phiếu ~/projects/logs/handover/20261112-02_yeu-cau-dong-goi-
       // doi-ten-lotus-share.md): repo, gói APT/RPM, Scoop, Homebrew đều là `lotus-share`; gói cũ
-      // `tsudev-lotus` chỉ còn là gói chuyển tiếp. Website giữ lotus.tsudev.com. Đo 12/11/2026.
+      // `tsudev-lotus` chỉ còn là gói chuyển tiếp. Đo 12/11/2026. Đo 04/12/2026: lotus.tsumind.com 200 và cả hai tên
+      // khai canonical tên mới (tên cũ vẫn 200, là homepage gói ở kho).
       name: 'Lotus Share',
       tagline:
         'Gửi tệp và tin nhắn giữa điện thoại, máy tính trong cùng mạng Wi-Fi - không cần Internet, mã hoá đầu cuối.',
       category: 'network',
       platforms: ['windows', 'android', 'apple', 'linux'],
-      website: 'https://lotus.tsudev.com',
+      website: 'https://lotus.tsumind.com',
+      oldWebsites: ['https://lotus.tsudev.com'],
       releases: 'https://github.com/tsumind-org/lotus-share/releases/latest',
       repo: 'tsumind-org/lotus-share',
       logo: '/eco/lotus.webp',
@@ -496,7 +498,8 @@ export const ECOSYSTEM_APPS: EcoApp[] = (
 
 /**
  * Trò chơi của hệ sinh thái (org GitHub `TsuGameLabs`) - chạy trên TRÌNH DUYỆT ở
- * `<id>.tsudev.com` (Cloudflare Pages): không bản cài, không GitHub Releases, repo
+ * `<id>.tsumind.com` (Cloudflare Pages; tên cũ `<id>.tsudev.com` vẫn 200 - đo 04/12/2026, trừ
+ * Núi Cấm 3D còn khai canonical tên cũ): không bản cài, không GitHub Releases, repo
  * private. Tách khỏi `ECOSYSTEM_APPS` vì không có lệnh cài, không lọc theo hệ điều hành.
  *
  * Nguồn sự thật: `danh-muc.json` của repo `TsuGameLabs/tsumind-game-kit` (phiếu
@@ -514,6 +517,8 @@ export type EcoGame = {
   genre: string;
   tagline: string;
   website: string;
+  /** Như `EcoApp.oldWebsites` - tên miền cũ còn sống, chỉ để ghép gói ở kho. */
+  oldWebsites?: readonly string[];
   openSource: false;
   /**
    * Bản cài máy tính trong kho APT/RPM (Tauri, repo `TsuGameLabs/tsumind-<id>-releases`) -
@@ -540,7 +545,8 @@ export const ECO_GAMES: EcoGame[] = (
       genre: 'Trò chơi khám phá',
       tagline:
         'Trò chơi khám phá vùng Núi Cấm (An Giang): ghép các ô cùng cấp trên lưới để nâng dần lên các biểu tượng của Núi Cấm. Phù hợp trẻ em, đồ hoạ tươi sáng, âm thanh nhẹ nhàng.',
-      website: 'https://xin-chao-nui-cam.tsudev.com',
+      website: 'https://xin-chao-nui-cam.tsumind.com',
+      oldWebsites: ['https://xin-chao-nui-cam.tsudev.com'],
       openSource: false,
       logo: '/eco/game-xin-chao-nui-cam.webp',
       tint: ['#16a34a', '#14532d'],
@@ -552,7 +558,8 @@ export const ECO_GAMES: EcoGame[] = (
       genre: 'Trò chơi hành động',
       tagline:
         'Điều khiển chú chim sáo vỗ cánh bay qua các vách đá Núi Cấm (An Giang), nhặt trái thốt nốt để thêm điểm. Sáu chặng từ Chân núi tới Vồ Bồ Hong, rèn tập trung và phản xạ.',
-      website: 'https://chu-chim-vo-canh.tsudev.com',
+      website: 'https://chu-chim-vo-canh.tsumind.com',
+      oldWebsites: ['https://chu-chim-vo-canh.tsudev.com'],
       openSource: false,
       logo: '/eco/game-chu-chim-vo-canh.webp',
       tint: ['#d97706', '#78350f'],
@@ -564,7 +571,8 @@ export const ECO_GAMES: EcoGame[] = (
       genre: 'Trò chơi giải đố',
       tagline:
         'Lật thẻ tìm cặp hình giống nhau qua nhiều cấp độ và chủ đề - rèn trí nhớ, sự tập trung và tư duy logic.',
-      website: 'https://lat-manh-ghep.tsudev.com',
+      website: 'https://lat-manh-ghep.tsumind.com',
+      oldWebsites: ['https://lat-manh-ghep.tsudev.com'],
       openSource: false,
       logo: '/eco/game-lat-manh-ghep.webp',
       tint: ['#c026d3', '#701a75'],
@@ -576,7 +584,8 @@ export const ECO_GAMES: EcoGame[] = (
       genre: 'Trò chơi trí tuệ',
       tagline:
         'Nối các cặp hình giống nhau bằng đường gấp khúc tối đa hai lần rẽ để xoá khỏi bảng; có điểm, combo và cấp độ tăng dần.',
-      website: 'https://noi-hinh-giong-nhau.tsudev.com',
+      website: 'https://noi-hinh-giong-nhau.tsumind.com',
+      oldWebsites: ['https://noi-hinh-giong-nhau.tsudev.com'],
       openSource: false,
       logo: '/eco/game-noi-hinh-giong-nhau.webp',
       tint: ['#0d9488', '#134e4a'],
@@ -590,7 +599,8 @@ export const ECO_GAMES: EcoGame[] = (
       // (PRODUCT_POLICY 3.7.7) - câu gốc nói về dự án thượng nguồn, dễ đọc thành chính trò chơi này.
       tagline:
         'Luyện gõ phím ngoại tuyến: đo WPM, độ chính xác, theo dõi tiến bộ cục bộ. Phát triển từ một dự án theo giấy phép MIT.',
-      website: 'https://luyen-go-phim.tsudev.com',
+      website: 'https://luyen-go-phim.tsumind.com',
+      oldWebsites: ['https://luyen-go-phim.tsudev.com'],
       openSource: false,
       logo: '/eco/game-luyen-go-phim.webp',
       tint: ['#4f46e5', '#1e1b4b'],
