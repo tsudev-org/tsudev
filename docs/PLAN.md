@@ -3,6 +3,15 @@
 Kế hoạch theo Phase (`.standards/docs/AGENT_PROTOCOL.md` mục 4.2). Hàng đợi việc ngắn hạn vẫn ở `logs/STATE.md` và phiếu
 `logs/handover/`; tệp này giữ các Phase dài và điều kiện mở khoá.
 
+## Phase DP-0002 - Định danh tiếng Anh: sync bộ quy ước `13.20.0` + team `maintainers` (phiếu `20261204_DP-0002.tsumind`, NAMING_CONVENTION 20)
+
+- [x] Sync `13.15.0` ⇒ `13.20.0` (gộp `13.16.0` TM12), `scripts/sync-standards.sh` theo bản trung tâm; tokens + màu nhấn sinh lại không lệch; cổng ĐẠT 15 lưu ý
+- [x] CODEOWNERS `@tsumind-org/chu-so-huu` ⇒ `@tsumind-org/maintainers` + `doi_ten_duoc_phep` trong `config/ban-quyen.json` (nhánh `chore/dp-0002-codeowners-maintainers`, chủ dự án duyệt)
+- [ ] 👤 Đổi tên ruleset `main - bảo vệ nhánh chính` (id 27323681) ⇒ `main-protection` (dòng `!` chủ dự án)
+- [ ] Sau gộp: `gh api repos/tsumind-org/tsumind/codeowners/errors` = 0
+
+Nghiệm thu: phiếu DP-0002 mục 2.
+
 ## Phase HD9B - Trường `recent` trong bản kê phiên bản (phiếu `20261203-HD9B`, APP_INTEGRITY v2.1.0 mục 2.6) - XONG 03/12/2026
 
 - [x] Kiểm app đã phát hành có cổng KHÔNG từ chối trường lạ (TRƯỚC khi ký bản kê có `recent`): tsudisk `26.11.2702`
@@ -16,6 +25,16 @@ Kế hoạch theo Phase (`.standards/docs/AGENT_PROTOCOL.md` mục 4.2). Hàng �
       chữ ký `tsu-versions-2026` hợp lệ; phiếu đóng
 
 Nghiệm thu: phiếu HD9B mục 6. HD9R (favicon ghép huy hiệu) là Phase riêng sau khi sync bộ quy ước `13.14.0`.
+
+## Phase HD9R - Huy hiệu "bản cũ" chấm than (phiếu `20261203-HD9R`, APP_INTEGRITY v2.1.0 mục 2.6) - XONG 04/12/2026 (không áp dụng)
+
+- [x] Bộ quy ước đã có `13.15.0` (gồm `13.14.0`, DP-0001); đọc mục 2.6 + 8.1
+- [x] Phần riêng repo này (bản kê có `recent`) đã làm ở HD9B (#482)
+- [x] Website/PWA: `site.webmanifest` `display: standalone` nhưng KHÔNG có service worker (đo 04/12: không có `navigator.serviceWorker` trong
+      `apps/` + `packages/`) ⇒ mỗi lần mở tải trang từ máy chủ, luôn là bản mới nhất ⇒ `k` = 0 luôn ⇒ không có trạng thái "bản cũ" để báo
+- [x] Không có workflow phát hành sản phẩm chạy được ⇒ không cần `app-integrity.json` (mục 8.1; cổng 5e ĐẠT "không có workflow phát hành")
+
+Nghiệm thu: phiếu HD9R mục 7 ghi kết luận. Mở lại nếu thêm service worker có đệm trang (khi đó favicon ghép + `setAppBadge` theo mục 2.6).
 
 ## Phase DP-0001 - Sổ đăng ký định danh: sync bộ quy ước `13.15.0` + dọn phiếu đóng (phiếu `20261203_DP-0001.tsumind`, ADR-0017)
 
