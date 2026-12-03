@@ -171,7 +171,11 @@ export default function EcoAppCard({
           ))}
       </div>
 
-      <PlatformRow platforms={app.platforms} paused={app.pausedPlatforms} />
+      <PlatformRow
+        platforms={app.platforms}
+        paused={app.pausedPlatforms}
+        other={app.otherPlatforms}
+      />
     </article>
   );
 }

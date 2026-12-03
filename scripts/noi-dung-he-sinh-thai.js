@@ -76,8 +76,8 @@ Có sẵn trong Windows, không cần thêm nguồn:
 ## Scoop (Windows, không cần quyền quản trị)
 
 \`\`\`powershell
-scoop bucket add tsudev https://github.com/tsumind-org/scoop-bucket
-scoop install tsudev/tsudev-trafficmonitor
+scoop bucket add tsumind https://github.com/tsumind-org/scoop-bucket
+scoop install tsumind/tsudev-trafficmonitor
 \`\`\`
 
 Có trong bucket: tsudev-trafficmonitor, tsuswico, tsucwico, tsucontact, tsudev-files, lotus-share. Cập nhật: \`scoop update *\`.

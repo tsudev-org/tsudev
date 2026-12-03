@@ -7,19 +7,26 @@ nhãn `nguoi-duyet` (mục 2.4, đo 03/12 ở #469) ⇒ mỗi PR một dòng `!`
 
 | Việc    | Tóm tắt                                                                                                | Rủi ro | Lệnh                                                                                                         |
 | ------- | ------------------------------------------------------------------------------------------------------ | ------ | ------------------------------------------------------------------------------------------------------------ |
-| PR #469 | TsuDisk `/apps` + kho Scoop `tsumind` (`install.ps1`, làn B - đã rà)                                   | thấp   | `! GH_TOKEN=$(gh auth token --user nguyentrangtinhsu) gh pr review 469 --repo tsumind-org/tsumind --approve` |
 | PR #470 | TK2 token tầng 1 + `--kiem` (`deploy-frontend.js`, làn B - đã rà)                                      | thấp   | `! GH_TOKEN=$(gh auth token --user nguyentrangtinhsu) gh pr review 470 --repo tsumind-org/tsumind --approve` |
 | Quyền   | Thêm quy tắc `allow` hẹp theo `templates/claude-permissions.json` (ADR-0014 2.4.2) để agent tự Approve | -      | `/permissions`                                                                                               |
 
-Hậu kiểm: PR #468 tự gộp 03/12 (làn A, đã rà: bộ lọc log-injection `edge.ts` + tài liệu).
+Hậu kiểm: PR #468 tự gộp 03/12 (làn A, đã rà: bộ lọc log-injection `edge.ts` + tài liệu). PR #469 gộp 03/12 (làn B, đã rà:
+`install.ps1` tìm kho Scoop theo URL, tên kho là đối số, sha256 khớp; chủ dự án Approve bằng lệnh `!`).
 
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau TK2, 03/12/2026)** - thêm trên khối "sau RQ1"; khối "sau WEB TsuDisk" nằm ở PR #469.
 >
 > TK2 XONG (PR #470 `chore/tk2-token-tang`): deploy 3 Worker đọc tầng 1 `cloudflare-tsumind-workers.env` (đã đủ R2 + D1), kiểm trước bằng
 > `npm --workspace apps/<app> run deploy -- --kiem`; deploy thật `tsudev-console` `c9e59f61` đạt. Bảng tầng token ở `AGENTS.md` B.1; phiếu
-> TK1-ADR3 ĐÓNG phần tầng 1; HT1 ⇒ phiếu `20261203-HT1T` bộ quy ước. PR #469 (TsuDisk, chạm `install.ps1`) chờ chủ dự án duyệt; #468 xanh.
+> TK1-ADR3 ĐÓNG phần tầng 1; HT1 ⇒ phiếu `20261203-HT1T` bộ quy ước. #468, #469 đã gộp.
 > Phiếu `20261203-FM1` làm cùng XD4R khi sync bộ quy ước `13.6.0`+ (HD6 đã thành ADR-0014 bản `13.8.0` - sync khi phát hành).
 > Phase kế: TK2b (👤 Environment `production` + secret CI), NN1b, UX3.
+
+> 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau WEB TsuDisk, 03/12/2026)** - thêm trên khối "sau RQ1".
+>
+> Phiếu `20261203-WEB1/WEB2_tsudisk` ĐÓNG (PR #469 đã gộp 03/12): `disk.tsumind.com`; trường mới `otherPlatforms`
+> (nền tảng chưa phát hành: tạm dừng / không áp dụng); tên kho Scoop cục bộ `tsudev` → `tsumind` cho mọi app, `install.ps1` dùng
+> tiếp kho tên cũ nếu có (sha256 cập nhật). Gửi phiếu `20261203-HD5` bộ quy ước (PACKAGING.md dòng 14).
+> TM7 B7 (`NAMING_STRICT=1`) CHƯA mở khoá: `check-naming` full = 1838 dòng (03/12). Phase kế: TK2, NN1b, UX3.
 
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau RQ1, 03/12/2026)** - thêm trên khối "sau NN1".
 >
