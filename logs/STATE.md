@@ -1,5 +1,12 @@
 # STATE.md - Trạng thái project (agent đọc đầu phiên, cập nhật cuối phiên)
 
+> 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau WEB TsuDisk, 03/12/2026)** - thêm trên khối "sau RQ1".
+>
+> Phiếu `20261203-WEB1/WEB2_tsudisk` ĐÓNG (nhánh `feat/web2-tsudisk`, chưa đẩy): `disk.tsumind.com`; trường mới `otherPlatforms`
+> (nền tảng chưa phát hành: tạm dừng / không áp dụng); tên kho Scoop cục bộ `tsudev` → `tsumind` cho mọi app, `install.ps1` dùng
+> tiếp kho tên cũ nếu có (sha256 cập nhật). Gửi phiếu `20261203-HD5` bộ quy ước (PACKAGING.md dòng 14). PR #468 (RQ1) CI xanh, chờ gộp.
+> TM7 B7 (`NAMING_STRICT=1`) CHƯA mở khoá: `check-naming` full = 1838 dòng (03/12). Phase kế: TK2, NN1b, UX3.
+
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (sau RQ1, 03/12/2026)** - thêm trên khối "sau NN1".
 >
 > RQ1 (phiếu `20261203-RQ1-tsudev` mục 7): **PR #467** (`chore/rq1-ra-quet-bao-mat`) - CI 16/17 xanh, chỉ "Bảo vệ bản quyền" đỏ vì chạm

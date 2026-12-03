@@ -97,11 +97,18 @@ foreach ($item in $plan) {
     $buckets = @(scoop bucket list | ForEach-Object {
         if ($_.PSObject.Properties['Name']) { $_.Name } else { "$_".Trim() }
       })
-    if ($buckets -notcontains 'tsudev') {
-      Say "thêm bucket tsudev ($ScoopBucket)"
-      scoop bucket add tsudev $ScoopBucket
+    # Tên kho cục bộ `tsumind` từ 03/12/2026 (phiếu 20261203-WEB2). Máy đã thêm cùng kho dưới tên cũ `tsudev`
+    # thì dùng tiếp tên đó - không thêm bản sao thứ hai của cùng một kho.
+    $local = 'tsumind'
+    if ($buckets -contains 'tsumind') {
+      # đã có kho tên mới
+    } elseif ($buckets -contains 'tsudev') {
+      $local = 'tsudev'
+    } else {
+      Say "thêm bucket tsumind ($ScoopBucket)"
+      scoop bucket add tsumind $ScoopBucket
     }
-    scoop install "tsudev/$($item.Name)"
+    scoop install "$local/$($item.Name)"
     if ($LASTEXITCODE -ne 0) { Fail "scoop trả mã $LASTEXITCODE" }
   }
   Say "đã cài $($item.Name)"

@@ -39,6 +39,20 @@ export const ECO_CATEGORY_LABEL: Record<EcoCategory, string> = {
   utility: 'Tiện ích',
 };
 
+/** Một dòng trạng thái nền tảng chưa phát hành - xem `EcoApp.otherPlatforms`. */
+export type EcoOtherPlatform = {
+  /** Vd. "Linux, macOS". */
+  label: string;
+  /** Biểu tượng hiện trước nhãn, theo thứ tự. */
+  icons: readonly EcoPlatform[];
+  status: 'paused' | 'na';
+  /** Lý do (hiện ở `title`) - bắt buộc với `na`. */
+  reason?: string;
+};
+
+/** Nhãn của nền tảng không áp dụng (vd. app quản lý phân vùng trên điện thoại). */
+export const ECO_NA_LABEL = 'Không áp dụng';
+
 export type EcoApp = {
   /** Khoá ổn định - dùng cho React key và tham số chọn nhiều. */
   id: string;
@@ -52,6 +66,12 @@ export type EcoApp = {
    * tải được, không nhận bản mới. KHÔNG gõ tay - suy từ `ADR0009_PAUSED` trừ `ADR0009_CONTINUING`.
    */
   pausedPlatforms: EcoPlatform[];
+  /**
+   * Nền tảng CHƯA từng phát hành mà website sản phẩm vẫn nêu trạng thái (phiếu `20261203-WEB2` TsuDisk) - hiện sau
+   * `platforms`. Nhãn tự viết vì `apple` gộp macOS với iOS mà hai bên có thể khác trạng thái. `paused` CHỈ hợp lệ
+   * cho nền tảng trong `ADR0009_PAUSED` (test canh); `na` = nền tảng không cho loại app này chạy, kèm `reason`.
+   */
+  otherPlatforms?: readonly EcoOtherPlatform[];
   /** Trang sản phẩm riêng - mở tab mới. */
   website?: string;
   /**
@@ -296,7 +316,19 @@ export const ECOSYSTEM_APPS: EcoApp[] = (
         'Quản lý phân vùng ổ cứng Windows an toàn: phân tích, lập kế hoạch, mở rộng ổ C: kể cả khi phân vùng Recovery chắn đường.',
       category: 'system',
       platforms: ['windows'],
-      website: 'https://disk.tsudev.com',
+      // Linux/macOS chưa từng phát hành - website sản phẩm ghi "tạm dừng" (ADR-0009), điện thoại không áp dụng
+      // (phiếu 20261203-WEB2, đo disk.tsumind.com 03/12/2026).
+      otherPlatforms: [
+        { label: 'Linux, macOS', icons: ['linux', 'apple'], status: 'paused' },
+        {
+          label: 'Android, iOS',
+          icons: ['android'],
+          status: 'na',
+          reason: 'Điện thoại không cho ứng dụng quản lý phân vùng ổ đĩa',
+        },
+      ],
+      website: 'https://disk.tsumind.com', // phiếu 20261203-WEB1; tên cũ vẫn 200
+      oldWebsites: ['https://disk.tsudev.com'],
       releases: 'https://github.com/tsumind-org/tsudisk/releases/latest',
       repo: 'tsumind-org/tsudisk',
       logo: '/eco/disk.svg',
@@ -565,7 +597,7 @@ export function installCommands(app: Installable): { channel: string; cmd: strin
   if (app.scoop)
     out.push({
       channel: 'Scoop',
-      cmd: `scoop bucket add tsudev https://github.com/tsumind-org/scoop-bucket; scoop install tsudev/${app.scoop}`,
+      cmd: `scoop bucket add tsumind https://github.com/tsumind-org/scoop-bucket; scoop install tsumind/${app.scoop}`,
     });
   if (app.brew)
     out.push({ channel: 'Homebrew', cmd: `brew install --cask tsumind-org/tap/${app.brew}` });
@@ -634,8 +666,8 @@ export function installPlan(items: Named[], target: InstallTarget): InstallPlan 
       covered.push({ name: i.name, channel: 'winget' });
     }
     if (scoop.length) {
-      steps.push('scoop bucket add tsudev https://github.com/tsumind-org/scoop-bucket');
-      steps.push(`scoop install ${scoop.map((i) => `tsudev/${i.scoop}`).join(' ')}`);
+      steps.push('scoop bucket add tsumind https://github.com/tsumind-org/scoop-bucket');
+      steps.push(`scoop install ${scoop.map((i) => `tsumind/${i.scoop}`).join(' ')}`);
       for (const i of scoop) covered.push({ name: i.name, channel: 'Scoop' });
     }
     for (const i of items) if (!i.winget && !i.scoop) missing.push(i.name);

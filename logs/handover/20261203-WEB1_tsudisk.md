@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-WEB1
 - **Từ**: `tsumind-org/tsudisk` (phiên `tsudisk-83`, agent-tsudisk) - **Đến**: `tsumind-org/tsumind`
 - **Thời điểm**: 02:30 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG (03/12/2026, website chính)
 - **Sự kiện**: đổi thông tin (URL website sản phẩm)
 
 ## 1. Thông tin sản phẩm (nguồn: `NAMING_CONVENTION.md`, `PRODUCT_POLICY.md` mục 5.1)
@@ -29,8 +29,8 @@
 
 ## 3. Việc cần làm trên `tsumind.com`
 
-- [ ] Thẻ TsuDisk trên `/apps`: đổi liên kết website `https://disk.tsudev.com` → `https://disk.tsumind.com`.
-- [ ] Không đổi gì khác (phiên bản, lệnh cài giữ nguyên). Lệnh Scoop/winget mới theo TM7 B10 sẽ báo bằng phiếu WEB sau.
+- [x] Thẻ TsuDisk trên `/apps`: đổi liên kết website `https://disk.tsudev.com` → `https://disk.tsumind.com`.
+- [x] Không đổi gì khác (phiên bản, lệnh cài giữ nguyên). Lệnh Scoop/winget mới theo TM7 B10 sẽ báo bằng phiếu WEB sau.
 
 ## 4. Ghi chú phát hành ngắn (nếu có phát hành)
 
@@ -44,6 +44,6 @@ Không có phát hành mới.
 
 ## 6. Kết quả (phiên website chính điền)
 
-- **Đã đối chiếu với website sản phẩm**:
-- **Đã cập nhật**:
-- **Ngày**:
+- **Đã đối chiếu với website sản phẩm**: `disk.tsumind.com` 200, `disk.tsudev.com` vẫn 200 (đo 03/12/2026).
+- **Đã cập nhật**: `ecosystem.ts` mục `disk`: `website` = `https://disk.tsumind.com`, `oldWebsites` = tên cũ (nhánh `feat/web2-tsudisk`).
+- **Ngày**: 03/12/2026

@@ -48,7 +48,7 @@ const CHANNELS: { name: string; os: string; icon: IconName; setup: string; note:
     name: 'Scoop',
     os: 'Windows',
     icon: 'windows',
-    setup: 'scoop bucket add tsudev https://github.com/tsumind-org/scoop-bucket',
+    setup: 'scoop bucket add tsumind https://github.com/tsumind-org/scoop-bucket',
     note: 'Cài không cần quyền quản trị; cập nhật: scoop update *.',
   },
   {
