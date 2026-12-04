@@ -16,6 +16,15 @@ Hậu kiểm 03/12: #468 (làn A: bộ lọc log-injection `edge.ts`); #469 (là
 sha256 khớp); #470 (làn B: `deploy-frontend.js` chọn token tầng 0/1/OAuth, không in token, `--kiem` chỉ đọc). Ba PR gộp; Approve #469/#470
 do chủ dự án chạy lệnh `!`. Deploy `tsumind.com` `deploy-2026.12.03.2` (Worker `cf0dd490`, chủ dự án chạy): `/apps` có TsuDisk.
 
+> 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (TM7 B9b XONG, 04/12/2026)** - thêm trên khối "TM7 B9a XONG".
+>
+> B9b (nhánh `chore/tm7-b9-ten-mien`): chữ/chú thích tên miền chính ⇒ `tsumind.com`, cầu nối tên cũ vào allowlist nhóm TẠM tới TM11/TM10
+> ⇒ `check-naming` full 1340 → 1053. **Lỗi phát hiện**: CORS bucket R2 chỉ cho `console.tsudev.com`, mà từ TM5b (03/12) tên đó
+> 301 sang `console.tsumind.com` ⇒ tải tệp lên từ trạm điều hành bị CORS chặn. Đã sửa `infrastructure/r2/cors.tsudev.json`;
+> 👤 sau khi gộp chủ dự án chạy `npm run r2:cors` (ghi production) rồi `npm run r2:cors:list` để đối chiếu.
+> Phase kế: B9c (`docs/` + cầu nối auth-service `TMNC-EXCEPTION`)
+> → WEB-0002 3b/3c → UX3-a.
+
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (TM7 B9a XONG, 04/12/2026)** - thêm trên khối "TM7 B7b XONG".
 >
 > B9a GỘP #490 `10a77d6` (agent Approve qua `duyet-pr.py` sau khi chủ dự án uỷ quyền rõ trong phiên): danh bạ `/apps` trỏ Lotus Share + 5 game sang `*.tsumind.com` (đo canonical), tên cũ giữ

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * CỔNG ĐẾM: tsudev.com đang phục vụ BAO NHIÊU nội dung thật.
+ * CỔNG ĐẾM: tsumind.com đang phục vụ BAO NHIÊU nội dung thật.
  *
  * Vì sao cổng này phải tồn tại, viết ra để không ai gỡ nó đi vì thấy trùng:
  *
@@ -20,7 +20,7 @@
  *   (ba lệnh trên đã gỡ cùng Toà soạn 29/10/2026 - giữ ở đây làm bài học)
  *   curl mã trạng thái    "trang có sống không"           → 200
  *
- * Cổng này hỏi câu còn thiếu: **"người lạ mở tsudev.com lúc này thì THẤY được
+ * Cổng này hỏi câu còn thiếu: **"người lạ mở tsumind.com lúc này thì THẤY được
  * mấy bài?"** Nó gọi production từ BÊN NGOÀI, không cần DATABASE_URL, không cần
  * biến môi trường nào - nên nó vẫn trả lời được đúng lúc database chết, tức đúng
  * lúc cần nhất.
@@ -42,7 +42,7 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 
 // Địa chỉ mặc định lấy từ `config/topology.json` - nguồn sự thật duy nhất về
-// tên miền. Cắm cứng 'https://tsudev.com' ở đây thì `topology:check` sẽ bắt, và
+// tên miền. Cắm cứng 'https://tsumind.com' ở đây thì `topology:check` sẽ bắt, và
 // nó bắt đúng: đổi tên miền mà cổng vẫn đo tên cũ là một cổng báo xanh về một
 // site không còn tồn tại.
 function baseMacDinh() {

@@ -1,9 +1,9 @@
 /**
- * Cổng xác thực `id.tsudev.com` (CP4, ADR-0005, `.standards` CONTROL_PLANE.md mục 2 + AUTH_AND_ACCOUNT mục 2.1).
+ * Cổng xác thực `id.tsumind.com` (CP4, ADR-0005, `.standards` CONTROL_PLANE.md mục 2 + AUTH_AND_ACCOUNT mục 2.1).
  *
  * Bản dựng RIÊNG, Worker riêng: nơi DUY NHẤT có giao diện đăng nhập, đăng ký, khôi phục, 2FA, passkey, QR, đồng ý
  * OIDC và bảo mật tài khoản. Issuer OIDC KHÔNG ở đây - vẫn là `https://tsudev.com/oidc`. Trang dùng lại thành phần của
- * `apps/frontend-main` qua `externalDir` (như console); đường không thuộc cổng được `proxy.ts` trả về tsudev.com.
+ * `apps/frontend-main` qua `externalDir` (như console); đường không thuộc cổng được `proxy.ts` trả về tsumind.com.
  *
  * Mọi trang `no-store`; `noindex` ở mọi trang trừ `/login` (CONTROL_PLANE mục 2.4). CSP nonce + Trusted Types do
  * `proxy.ts` đặt theo từng request.
@@ -19,7 +19,7 @@ const nextConfig = {
     '**': ['../../node_modules/jose/dist/browser/**', '../../node_modules/@panva/hkdf/dist/web/**'],
   },
 
-  // Provider đi qua cầu OAuth ở tsudev.com (lib/oauthBridge.ts) tới khi callback Google/GitHub trỏ về cổng (CP4b).
+  // Provider đi qua cầu OAuth ở tsumind.com (lib/oauthBridge.ts) tới khi callback Google/GitHub trỏ về cổng (CP4b).
   // Dev mặc định rỗng: máy dev thường không có khoá Google/GitHub, nút chết còn tệ hơn không có nút.
   env: {
     NEXT_PUBLIC_OAUTH_VIA_MAIN:

@@ -58,7 +58,7 @@ describe('data/trust.json - bằng chứng tự kiểm chứng được', () => 
 
   it('security.txt trỏ Policy về trang /security, và chân trang có liên kết', () => {
     const txt = readFileSync(join(__dirname, '../public/.well-known/security.txt'), 'utf8');
-    expect(txt).toMatch(/^Policy: https:\/\/tsudev\.com\/security$/m);
+    expect(txt).toMatch(/^Policy: https:\/\/tsumind\.com\/security$/m);
     const footer = readFileSync(
       join(__dirname, '../../../packages/ui/src/components/SiteFooter.tsx'),
       'utf8'

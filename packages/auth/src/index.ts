@@ -31,7 +31,7 @@ declare global {
     role?: string;
     /** Xem `IdentityClaims.sv` - đối chiếu với User.sessionVersion. */
     sv?: number;
-    /** Vùng đã ký khẳng định (`main` = tsudev.com, `console` = console.tsudev.com). Xem `requireConsole()`. */
+    /** Vùng đã ký khẳng định (`main` = tsumind.com, `console` = console.tsumind.com). Xem `requireConsole()`. */
     zone?: 'main' | 'console' | 'id';
   };
 }

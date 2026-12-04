@@ -2,7 +2,7 @@
   "rules": [
     {
       "allowed": {
-        "origins": ["https://console.tsudev.com"],
+        "origins": ["https://console.tsumind.com"],
         "methods": ["PUT", "GET", "HEAD"],
         "headers": ["Content-Type"]
       },

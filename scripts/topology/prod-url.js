@@ -12,7 +12,7 @@
 // Biến đặt sẵn trong shell thì Next KHÔNG ghi đè - nên script deploy truyền
 // giá trị này vào môi trường là cách duy nhất chắc chắn thắng .env.local.
 //
-//   node scripts/topology/prod-url.js main   →  https://tsudev.com
+//   node scripts/topology/prod-url.js main   →  https://tsumind.com
 
 const { loadTopology, prodUrl } = require('./load');
 

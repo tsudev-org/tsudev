@@ -27,7 +27,7 @@ Bản quy ước repo này đang dùng: xem [`.standards-version`](.standards-ve
 | Đăng nhập, đăng ký, xác minh tài khoản | `.standards/docs/AUTH_AND_ACCOUNT.md`                    |
 | Bảng bản ghi, bộ chọn số bản ghi       | `.standards/docs/DATA_TABLE.md`                          |
 | Logo, favicon, icon ứng dụng           | `.standards/docs/BRAND_ASSETS.md`                        |
-| tsudev.com, ảnh đại diện, trang hồ sơ  | `.standards/docs/ECOSYSTEM_IDENTITY.md`                  |
+| tsumind.com, ảnh đại diện, trang hồ sơ | `.standards/docs/ECOSYSTEM_IDENTITY.md`                  |
 | Mã phiếu, Phase, ADR, nhánh, tag       | `.standards/docs/NAMING_CONVENTION.md` mục 19 + ADR-0017 |
 
 `MUST NOT` sửa bất kỳ file nào trong `.standards/`. Cần đổi quy ước thì mở đề

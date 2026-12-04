@@ -4,7 +4,7 @@ _Tiếng Việt ở dưới. Issues and pull requests are welcome in English or 
 
 ## English
 
-TsuMIND is the website `tsudev.com` (Next.js on Cloudflare Workers) and its backend services (Express + Prisma on
+TsuMIND is the website `tsumind.com` (Next.js on Cloudflare Workers) and its backend services (Express + Prisma on
 PostgreSQL). It is deployed continuously from `main`.
 
 - **Bugs and feature requests**: open an issue with the _Bug report_ or _Feature request_ form:

@@ -11,20 +11,20 @@ triển**: mỗi bản có SHA-256 do máy chủ tính và chữ ký Ed25519 ng�
 được. Kèm **dự án & bản quyền** (giấy phép, trạng thái đăng ký quyền tác giả),
 blog, kho tài liệu và **xác thực**.
 
-Một sản phẩm của [TsuMIND](https://tsudev.com).
+Một sản phẩm của [TsuMIND](https://tsumind.com).
 
 Miễn phí, mã nguồn mở (Apache-2.0); TsuMIND Pro là tuỳ chọn để ủng hộ tác giả
-([tsudev.com/pro](https://tsudev.com/pro)).
+([tsumind.com/pro](https://tsumind.com/pro)).
 
 **Hạng sản phẩm: A - Web có tài khoản** (`.standards/docs/AUTH_AND_ACCOUNT.md`
 mục 1). Hạng A `MUST NOT` tự dựng kho người dùng riêng: danh tính của hệ sinh
-thái là một, ở `tsudev.com`.
+thái là một, ở `tsumind.com`.
 
 Monorepo npm workspaces. Đặc tả gốc: [`documents-tsudev.md`](documents-tsudev.md).
 
 ## English summary
 
-tsudev is the source of [tsudev.com](https://tsudev.com), the home of the tsudev open-source ecosystem: an app
+tsudev is the source of [tsumind.com](https://tsumind.com), the home of the tsudev open-source ecosystem: an app
 directory with one-command installers (winget, Scoop, Homebrew, APT/DNF), signed downloads (server-computed SHA-256 +
 Ed25519 signatures), a blog, documentation and the shared account system (passwords hashed with Argon2id, TOTP and
 passkey 2FA, OpenID Connect sign-in for ecosystem apps). Licensed under [Apache-2.0](LICENSE).

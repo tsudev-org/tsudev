@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Dọn nội dung LẠC ĐỀ khỏi tsudev.com - XOÁ MỀM (đặt `deletedAt`), đảo được.
+ * Dọn nội dung LẠC ĐỀ khỏi tsumind.com - XOÁ MỀM (đặt `deletedAt`), đảo được.
  *
  * Bối cảnh (đo 10/11/2026 trên production, từ bên ngoài):
  *  - `/projects` có 3 mục là thư viện/công cụ NỘI BỘ của chính repo này

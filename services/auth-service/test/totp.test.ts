@@ -55,7 +55,7 @@ describe('TOTP theo RFC 6238', () => {
   })
 
   test('otpauth URI mang đủ tham số ứng dụng xác thực cần', () => {
-    const uri = otpauthUri('GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ', 'alice@tsudev.com')
+    const uri = otpauthUri('GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ', 'alice@tsumind.com')
     expect(uri).toContain('otpauth://totp/')
     expect(uri).toContain('digits=6')
     expect(uri).toContain('period=30')

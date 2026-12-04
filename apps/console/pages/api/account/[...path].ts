@@ -1,7 +1,7 @@
 // Proxy CÓ PHIÊN của trạm điều hành tới auth-service (CP2, CP3). `useradmin/*`, `payadmin/*` và bí danh thư nội bộ
-// chỉ đi qua đây - proxy công khai của tsudev.com không còn chuyển chúng.
+// chỉ đi qua đây - proxy công khai của tsumind.com không còn chuyển chúng.
 //
-// Khác proxy của tsudev.com ở ba điểm, mỗi điểm là một lớp của CONTROL_PLANE.md mục 3:
+// Khác proxy của tsumind.com ở ba điểm, mỗi điểm là một lớp của CONTROL_PLANE.md mục 3:
 //  - khẳng định danh tính ký ở VÙNG `console` (L5) - backend từ chối khẳng định vùng main cho useradmin;
 //  - chuyển tiếp JWT Cloudflare Access xuống backend để kiểm lại ở đó (L2);
 //  - danh sách trắng CHỈ gồm thao tác điều hành + step-up, không có route tự phục vụ của người dùng.

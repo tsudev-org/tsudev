@@ -1159,7 +1159,7 @@ app.post(
 )
 
 // ---------------------------------------------------------------------------
-// P4 OIDC - trang đồng ý ở tsudev.com gọi qua BFF. BFF chuyển cookie `_interaction`
+// P4 OIDC - trang đồng ý ở tsumind.com gọi qua BFF. BFF chuyển cookie `_interaction`
 // của trình duyệt trong `x-oidc-cookie` (provider ký nó - không giả được) và khẳng
 // định danh tính người đang đăng nhập; service tra lại User từ DB.
 // ---------------------------------------------------------------------------
@@ -1191,7 +1191,7 @@ app.post(
   })
 )
 
-// CP4: trang đồng ý ở cổng `id.` đọc tóm tắt THEO UID (cookie `_interaction` ở host tsudev.com không tới được
+// CP4: trang đồng ý ở cổng `id.` đọc tóm tắt THEO UID (cookie `_interaction` ở host tsumind.com không tới được
 // `id.`). Không cần đăng nhập - trang gọi cả lúc chưa có phiên để biết gợi ý lối đăng nhập. Nằm ngoài tiền tố
 // `/api/identity/oidc` (gác `auth`). Hoàn tất vẫn đi `finish` bên dưới, có cookie + phiên.
 app.get(

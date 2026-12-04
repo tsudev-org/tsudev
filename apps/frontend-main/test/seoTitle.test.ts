@@ -12,8 +12,8 @@ describe('tieuDeDayDu - tiêu đề tab không lặp tên site', () => {
     expect(tieuDeDayDu('Nội quy tsumind')).toBe('Nội quy tsumind');
   });
   test('tên site ở giữa câu hoặc dính chữ khác vẫn nối', () => {
-    expect(tieuDeDayDu('tsudev.com có giao diện mới')).toBe(
-      'tsudev.com có giao diện mới - TsuMIND'
+    expect(tieuDeDayDu('tsumind.com có giao diện mới')).toBe(
+      'tsumind.com có giao diện mới - TsuMIND'
     );
     expect(tieuDeDayDu('Cài tsudev-files')).toBe('Cài tsudev-files - TsuMIND');
   });

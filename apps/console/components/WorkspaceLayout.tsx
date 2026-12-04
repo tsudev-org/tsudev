@@ -10,7 +10,7 @@ import Seo from './Seo';
  * Vỏ trang của vùng Studio (TDD 4.1, 8.1 - ED-03, UX1-a): thanh bên thu gọn được
  * + thanh tiêu đề dính (đường dẫn vụn + hành động) + vùng làm việc.
  *
- * Bọc trong khung của trạm điều hành (CP3: Studio chạy ở console.tsudev.com).
+ * Bọc trong khung của trạm điều hành (CP3: Studio chạy ở console.tsumind.com).
  *
  * Gác ở đây chỉ để dọn giao diện. Cổng quyền THẬT là `requireAuthor` của
  * content-service (đọc `User.role` trong DB, fail closed) - trang nhận 403 thì

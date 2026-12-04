@@ -18,7 +18,7 @@
  * `'unsafe-inline'` chỉ cho phép `<style>` nội tuyến và thuộc tính `style=`. Nó
  * KHÔNG cho phép stylesheet từ host ngoài. Và `font-src` không có
  * `fonts.gstatic.com`. Nghĩa là **Inter và JetBrains Mono chưa bao giờ nạp được
- * trên production**: mọi người xem tsudev.com bằng font dự phòng của máy họ -
+ * trên production**: mọi người xem tsumind.com bằng font dự phòng của máy họ -
  * Windows ra Segoe UI, Android ra Roboto, macOS ra SF Pro, Linux ra thứ khác
  * nữa. Mỗi thiết bị một font, đúng phản đề của yêu cầu "hiển thị tối ưu trên
  * mọi loại thiết bị".
@@ -99,7 +99,7 @@ const HO_FONT = [
 ];
 
 /**
- * Chỉ giữ ba subset này. `cyrillic`, `cyrillic-ext` và `greek` bị BỎ: tsudev.com
+ * Chỉ giữ ba subset này. `cyrillic`, `cyrillic-ext` và `greek` bị BỎ: tsumind.com
  * là site tiếng Việt, và mỗi subset giữ lại là một file nữa phải tải, phải lưu
  * trong git, phải đi qua CDN. Mười hai file bị bỏ ở đây.
  *

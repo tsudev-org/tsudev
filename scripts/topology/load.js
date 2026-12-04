@@ -120,7 +120,7 @@ function managedEnv(topo, env = 'dev') {
     if (n.internalEnv) out[n.internalEnv] = internalUrl(topo, n.id, env);
   });
   // Cả lý do tồn tại của dev-proxy: cookie phiên đặt trên .tsudev.localhost thì
-  // app và các subdomain (auth, cdn) dùng chung, y như .tsudev.com trên
+  // app và các subdomain (auth, cdn) dùng chung, y như .tsumind.com trên
   // production. Ở chế độ ports thì để trống - mọi thứ đã ở trên localhost nên
   // vốn chung kho cookie, đặt domain vào chỉ tổ sai.
   out.NEXTAUTH_COOKIE_DOMAIN = topo.dev.mode === 'proxy' ? `.${topo.dev.domain}` : '';
