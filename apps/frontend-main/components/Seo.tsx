@@ -47,6 +47,9 @@ export default function Seo({
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={canonical} />
+      {/* Website một ngôn ngữ (vi): hreflang tự trỏ + x-default cùng canonical (phiếu LO-0003, TM6). */}
+      <link rel="alternate" hrefLang="vi" href={canonical} />
+      <link rel="alternate" hrefLang="x-default" href={canonical} />
       {noindex && <meta name="robots" content="noindex, nofollow" />}
 
       <meta property="og:site_name" content={SITE_NAME} />

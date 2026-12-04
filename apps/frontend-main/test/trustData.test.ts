@@ -56,6 +56,23 @@ describe('data/trust.json - bằng chứng tự kiểm chứng được', () => 
     }
   });
 
+  it('tuyên bố liên tục khoá ký: khoá Ed25519 công khai hợp lệ + ngày kiểm (LO-0003)', () => {
+    const k = trust.releaseKey;
+    expect(k.kid).toMatch(/^tsu-\d{4}-\d{2}-[0-9a-f]{6}$/);
+    // Ed25519: 32 byte ⇒ 43 ký tự base64url không đệm.
+    expect(k.x).toMatch(/^[A-Za-z0-9_-]{43}$/);
+    expect(k.measured).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    const page = readFileSync(join(__dirname, '../pages/security.tsx'), 'utf8');
+    expect(page).toContain('id="lien-tuc-khoa"');
+    expect(page).toContain('RELEASE_KEY.x');
+  });
+
+  it('Seo khai hreflang vi + x-default trỏ canonical (LO-0003)', () => {
+    const seo = readFileSync(join(__dirname, '../components/Seo.tsx'), 'utf8');
+    expect(seo).toContain('hrefLang="vi" href={canonical}');
+    expect(seo).toContain('hrefLang="x-default" href={canonical}');
+  });
+
   it('security.txt trỏ Policy về trang /security, và chân trang có liên kết', () => {
     const txt = readFileSync(join(__dirname, '../public/.well-known/security.txt'), 'utf8');
     expect(txt).toMatch(/^Policy: https:\/\/tsudev\.com\/security$/m);

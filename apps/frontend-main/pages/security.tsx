@@ -21,6 +21,7 @@ type Missing = { id: string; name: string; reason: string };
 const EVIDENCE = trust.evidence as Evidence[];
 const MISSING = trust.notApplicable as Missing[];
 const PRODUCT_SECURITY = trust.products as Record<string, string>;
+const RELEASE_KEY = trust.releaseKey;
 
 const link = 'text-link underline-offset-2 hover:underline';
 const ext = { target: '_blank', rel: 'noopener noreferrer' } as const;
@@ -127,6 +128,39 @@ export default function SecurityPage() {
               Tài liệu
             </a>
             .
+          </p>
+        </section>
+
+        <section aria-labelledby="lien-tuc-khoa">
+          <h2 id="lien-tuc-khoa" className="text-xl font-semibold text-fg">
+            Tuyên bố liên tục khoá ký
+          </h2>
+          <p className="mt-3 text-fg-secondary">
+            Hệ sinh thái đổi tên từ TsuDEV thành TsuMIND (tên miền <code>tsudev.com</code> chuyển
+            sang <code>tsumind.com</code>). Việc đổi tên <strong>không đổi khoá ký</strong>: khoá ký
+            bản phát hành của website, khoá ký updater và khoá ký gói của từng sản phẩm giữ nguyên.
+            Một bản cài hay bản cập nhật ký bằng khoá khác với khoá đã công bố là dấu hiệu giả mạo -
+            đừng cài.
+          </p>
+          <dl className="mt-4 grid gap-x-4 gap-y-1 text-sm sm:grid-cols-[auto_1fr]">
+            <dt className="text-fg-muted">Khoá ký bản phát hành (kid)</dt>
+            <dd className="font-mono text-fg break-all">{RELEASE_KEY.kid}</dd>
+            <dt className="text-fg-muted">Thuật toán</dt>
+            <dd className="text-fg">{RELEASE_KEY.alg}</dd>
+            <dt className="text-fg-muted">Khoá công khai (x, base64url)</dt>
+            <dd className="font-mono text-fg break-all">{RELEASE_KEY.x}</dd>
+          </dl>
+          <p className="mt-3 text-fg-secondary">
+            Cách kiểm: mở{' '}
+            <a className={link} href="/.well-known/tsudev-release-jwks.json">
+              /.well-known/tsudev-release-jwks.json
+            </a>{' '}
+            trên cả <code>tsumind.com</code> và <code>tsudev.com</code> - hai nơi phải trả cùng{' '}
+            <code>kid</code> và <code>x</code> như trên (kiểm ngày{' '}
+            {formatDateVN(RELEASE_KEY.measured)}). Khoá updater của từng sản phẩm được công bố trên
+            trang An toàn của sản phẩm đó. Khoá chỉ thay khi bị lộ hoặc hết hạn theo kế hoạch xoay
+            khoá, và khi đó khoá cũ được giữ trong JWKS để kiểm bản phát hành cũ - không bao giờ vì
+            đổi tên.
           </p>
         </section>
 
