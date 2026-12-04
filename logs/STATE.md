@@ -24,6 +24,8 @@ do chủ dự án chạy lệnh `!`. Deploy `tsumind.com` `deploy-2026.12.03.2` 
 > LO-0003 (PR #494): tuyên bố khoá ký ở `/security` + `hreflang`; GỘP `75e2994`, đã deploy `deploy-2026.12.04.1`; TM6 còn lại ghi ở mục 7
 > phiếu TM56 (3 link sản phẩm chờ website mới, trang pháp lý, `data-product`). Agent không tự Approve / ghi CORS được (chế độ auto chặn) ⇒ chủ dự án chạy dòng `!`.
 > Thẻ deploy bị hook `pre-push` (test-cham) từ chối ⇒ `release-tag.js` không đẩy được thẻ; đẩy tay `SKIP_TEST_CHAM=1` khi CI đã xanh.
+> Phiếu MỚI `DP-0005.tsudev` (hạn 18/12/2026, chưa làm): `/.well-known/tsumind/key-continuity/` + cổng CI + sync bộ quy ước >= `13.25.0`;
+> mục tuyên bố ở `/security` (#494) phải đổi theo khuôn phiếu này. Hai phiếu `DP-0005`, `WEB-0003` còn chưa theo dõi trong git.
 > Phase kế: B9c (nhánh `chore/tm7-b9c-docs` đã tạo; `docs/` + cầu nối auth-service `TMNC-EXCEPTION`) → WEB-0002 3b/3c → UX3-a.
 
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (TM7 B9a XONG, 04/12/2026)** - thêm trên khối "TM7 B7b XONG".
