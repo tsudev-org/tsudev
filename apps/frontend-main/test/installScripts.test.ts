@@ -61,7 +61,12 @@ describe('install.sh / install.ps1', () => {
   });
 
   test('mã winget trong install.ps1 = mã winget ĐÃ có trong danh bạ /apps', () => {
-    const inScript = [...ps.matchAll(/'tsudev-[a-z]+' = '([^']+)'/g)].map((m) => m[1]).sort();
+    const rows = [...ps.matchAll(/^\s*'(tsu[a-z0-9-]+)' = '([^']+)'/gm)];
+    const inScript = rows.map((m) => m[2]).sort();
+    // Tên gói (khoá) = tên gói Scoop của chính app đó (WEB-0004) - người dùng gõ cùng một tên cho cả hai kênh.
+    for (const [, name, id] of rows) {
+      expect(ECOSYSTEM_APPS.find((a) => a.winget === id)?.scoop).toBe(name);
+    }
     const inData = ECOSYSTEM_APPS.map((a) => a.winget)
       .filter((x): x is string => Boolean(x))
       .sort();
