@@ -10,8 +10,8 @@ import type { GetServerSidePropsContext, NextApiRequest } from 'next';
  * thầm, trong nhiều ngày.
  *
  * `pages/api/auth/[...nextauth].ts` phải khai `cookies.sessionToken.name` tường
- * minh để đặt được thuộc tính `domain` (cookie phải dùng chung giữa `tsudev.com`
- * và `www.tsudev.com`). Nhưng khai tên tường minh nghĩa là **bỏ quy ước đặt tên
+ * minh để đặt được thuộc tính `domain` (cookie phải dùng chung giữa `tsumind.com`
+ * và `www.tsumind.com`). Nhưng khai tên tường minh nghĩa là **bỏ quy ước đặt tên
  * của next-auth**: trên HTTPS nó tự thêm tiền tố `__Secure-`.
  *
  * `getToken()` thì đi theo quy ước đó. Không truyền `cookieName`, nó suy ra tên

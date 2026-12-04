@@ -64,8 +64,8 @@ const ALLOWED_HOSTS = [
   'play.google.com',
   'apps.microsoft.com',
   'apps.apple.com',
-  'tsudev.com',
   'tsumind.com',
+  'tsudev.com', // TMNC-EXCEPTION: bản phát hành cũ còn trỏ tên cũ (cầu nối tới TM11)
 ]
 /**
  * Host hợp lệ ⇒ trả CHÍNH phần tử hằng trong danh sách (không phải chuỗi người gọi gửi), để

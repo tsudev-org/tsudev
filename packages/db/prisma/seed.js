@@ -43,7 +43,7 @@ async function main() {
     update: {},
     create: {
       username: 'alice',
-      email: 'alice@tsudev.com',
+      email: 'alice@tsumind.com',
       displayName: 'Alice',
       role: 'MEMBER',
     },
@@ -53,7 +53,7 @@ async function main() {
     update: {},
     create: {
       username: 'bob',
-      email: 'bob@tsudev.com',
+      email: 'bob@tsumind.com',
       displayName: 'Bob',
       role: 'VIP',
     },
@@ -141,9 +141,9 @@ async function main() {
       slug: 'tsudev-trust-crypto',
       name: 'Ký bản phát hành TsuMIND',
       summary:
-        'Thư viện ký Ed25519 viết bằng Rust biên dịch sang WASM - ký checksum của mọi tệp cài đặt phát hành trên tsudev.com.',
+        'Thư viện ký Ed25519 viết bằng Rust biên dịch sang WASM - ký checksum của mọi tệp cài đặt phát hành trên tsumind.com.',
       descriptionMd:
-        '## Ký bản phát hành\n\nDự án cá nhân không có chứng chỉ ký mã thương mại. Mỗi bản phát hành trên tsudev.com vì thế kèm SHA-256 và một chữ ký Ed25519 xác minh được độc lập qua JWKS công khai - không cần tin máy chủ TsuMIND.\n',
+        '## Ký bản phát hành\n\nDự án cá nhân không có chứng chỉ ký mã thương mại. Mỗi bản phát hành trên tsumind.com vì thế kèm SHA-256 và một chữ ký Ed25519 xác minh được độc lập qua JWKS công khai - không cần tin máy chủ TsuMIND.\n',
       kind: 'LIBRARY',
       status: 'BETA',
       version: '0.1.0',

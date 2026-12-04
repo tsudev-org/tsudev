@@ -109,10 +109,10 @@ export default function LoginPage({ oauth }: LoginProps) {
     if (needTotp) totpRef.current?.focus();
   }, [needTotp]);
 
-  // CHỈ chấp nhận đường dẫn trong cổng hoặc URL tuyệt đối của ba origin của hệ (CP4: tsudev.com, console.,
+  // CHỈ chấp nhận đường dẫn trong cổng hoặc URL tuyệt đối của ba origin của hệ (CP4: tsumind.com, console.,
   // id.). `callbackUrl` đến từ URL, nên một giá trị như `https://ke-tan-cong.example` (hay
   // `/\ke-tan-cong.example`) biến trang đăng nhập thành bàn đạp chuyển hướng mở. Xem lib/safeNext.ts.
-  // Không có đích ⇒ về trang chủ tsudev.com (người dùng bấm "Đăng nhập" từ đó).
+  // Không có đích ⇒ về trang chủ tsumind.com (người dùng bấm "Đăng nhập" từ đó).
   const next = safeReturn(
     router.query.callbackUrl,
     [MAIN_URL, CONSOLE_URL, ID_URL],
@@ -438,7 +438,7 @@ export default function LoginPage({ oauth }: LoginProps) {
  */
 export const getServerSideProps: GetServerSideProps<LoginProps> = async () => {
   // CP4: đọc thẳng mảng provider của NextAuth ở chính Worker này (không tự gọi HTTP vào mình), cộng provider đi qua
-  // cầu OAuth ở tsudev.com (lib/oauthBridge.ts) tới khi callback của Google/GitHub trỏ về cổng.
+  // cầu OAuth ở tsumind.com (lib/oauthBridge.ts) tới khi callback của Google/GitHub trỏ về cổng.
   const own = authOptions.providers.map((p) => ({ id: p.id, name: p.name, type: p.type }));
   const bridged = OAUTH_VIA_MAIN.filter((id) => !own.some((p) => p.id === id)).map((id) => ({
     id,

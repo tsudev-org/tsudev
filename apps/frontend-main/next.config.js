@@ -171,7 +171,7 @@ const nextConfig = {
           // tabnabbing và rò trạng thái qua XS-Leaks). Đăng nhập OAuth đi bằng
           // chuyển hướng toàn trang, không bằng cửa sổ bật - nên không vỡ gì.
           { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
-          // Tài nguyên của tsudev.com chỉ được NHÚNG bởi chính hệ *.tsudev.com
+          // Tài nguyên của tsumind.com chỉ được NHÚNG bởi chính hệ *.tsudev.com
           // (logo, ảnh đại diện ở các site con). Site ngoài nhúng thì trình duyệt
           // chặn - không ai dựng lại được giao diện tsudev bằng tài nguyên thật.
           { key: 'Cross-Origin-Resource-Policy', value: 'same-site' },

@@ -11,7 +11,7 @@ import { fetchOidcSummary, legacyBaseOfIssuer } from '../../../lib/oidcSummary';
  * theo host (TM5, ADR-0006): `https://tsumind.com/oidc` chính tắc, `https://tsudev.com/oidc` cho app đã cài; provider
  * chuyển trình duyệt tới đây (`interactions.url`).
  *
- * - Tóm tắt (tên client, scope, gợi ý lối đăng nhập) đọc THEO UID - cookie `_interaction` ở host tsudev.com không
+ * - Tóm tắt (tên client, scope, gợi ý lối đăng nhập) đọc THEO UID - cookie `_interaction` ở host tsumind.com không
  *   tới được cổng.
  * - Chưa đăng nhập ⇒ `/login` của cổng rồi quay lại; `idp_hint` hợp lệ ⇒ mở thẳng provider đó (QT4).
  * - Cho phép/Từ chối là FORM POST về `tsudev.com/oidc/interaction/<uid>/confirm`: cùng site nên cookie `_interaction`

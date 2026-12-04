@@ -41,12 +41,12 @@ describe('renderMarkdown: ranh giới XSS', () => {
   });
 
   test('link hợp lệ vẫn giữ nguyên - vá không được làm hỏng nội dung thật', () => {
-    expect(renderMarkdown('[a](https://tsudev.com/x?y=1)')).toContain(
-      'href="https://tsudev.com/x?y=1"'
+    expect(renderMarkdown('[a](https://tsumind.com/x?y=1)')).toContain(
+      'href="https://tsumind.com/x?y=1"'
     );
     expect(renderMarkdown('[a](/blog/bai-viet)')).toContain('href="/blog/bai-viet"');
     expect(renderMarkdown('[a](#muc-2)')).toContain('href="#muc-2"');
-    expect(renderMarkdown('[a](mailto:x@tsudev.com)')).toContain('href="mailto:x@tsudev.com"');
+    expect(renderMarkdown('[a](mailto:x@tsumind.com)')).toContain('href="mailto:x@tsumind.com"');
   });
 
   test('markdown cơ bản vẫn hoạt động', () => {

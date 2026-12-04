@@ -26,7 +26,7 @@ Cloudflare vẫn là `tsudev-newsroom-cron`** - xem chú thích ở `wrangler.js
 
 ## Phát hành
 
-Chạy từ **gốc repo**, sau `npx wrangler whoami` (tài khoản chủ zone `tsudev.com`):
+Chạy từ **gốc repo**, sau `npx wrangler whoami` (tài khoản chủ zone `tsumind.com`):
 
 ```bash
 npm run cron:deploy

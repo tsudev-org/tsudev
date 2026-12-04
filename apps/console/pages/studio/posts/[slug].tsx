@@ -759,7 +759,7 @@ export default function StudioPostEditor() {
                 />
               )}
               <div className="p-3">
-                <p className="text-xs text-fg-muted">tsudev.com</p>
+                <p className="text-xs text-fg-muted">tsumind.com</p>
                 <p className="truncate text-sm font-medium text-fg">
                   {form.title || 'Tiêu đề bài'}
                 </p>

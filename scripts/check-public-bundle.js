@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 'use strict';
-// CP3 (ADR-0005, .standards CONTROL_PLANE.md mục 3 + 9): bundle CÔNG KHAI của tsudev.com không được mang mã điều
+// CP3 (ADR-0005, .standards CONTROL_PLANE.md mục 3 + 9): bundle CÔNG KHAI của tsumind.com không được mang mã điều
 // hành. Mọi thao tác quản trị, Studio, duyệt bài, thanh toán thủ công, quản lý tài khoản đã dời sang
-// console.tsudev.com (sau Cloudflare Access). Một import vô tình kéo lại một trang hay một proxy quản trị vào
+// console.tsumind.com (sau Cloudflare Access). Một import vô tình kéo lại một trang hay một proxy quản trị vào
 // apps/frontend-main thì cổng nguồn (consoleSplit.test.ts) có thể không thấy - cổng này đọc ĐẦU RA của bản dựng.
 //
 // Quét sau `next build` (hay `opennextjs-cloudflare build`):
@@ -63,7 +63,7 @@ for (const f of files) {
   }
 }
 
-// CP4 (chuẩn "một cổng đăng nhập"): trang nhận thông tin đăng nhập chỉ ở cổng `id.` - bản dựng của tsudev.com không
+// CP4 (chuẩn "một cổng đăng nhập"): trang nhận thông tin đăng nhập chỉ ở cổng `id.` - bản dựng của tsumind.com không
 // được có trang nào trong số đó (next.config.js chỉ chuyển 308).
 const ID_ONLY_PAGES = [
   'login',

@@ -1,4 +1,4 @@
-// Thẻ deploy của tsudev.com (`scripts/release-tag.js`).
+// Thẻ deploy của tsumind.com (`scripts/release-tag.js`).
 //
 // Phiếu toàn hệ 20261117-V1 bước 8: thẻ `v...` trong hệ tsudev dành cho PHIÊN BẢN APP
 // (`v26.11.1704`), nên website đổi sang `deploy-YYYY.MM.DD.N`. Thẻ `v20...` cũ là bất

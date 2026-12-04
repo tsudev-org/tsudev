@@ -31,7 +31,7 @@ import type { Role } from '@tsumind/types';
 
 /** Ai ký. Kiểm ở phía service để một token từ hệ khác không dùng lại được. */
 export const ISSUER = 'tsudev-bff';
-/** Ký cho ai - vùng `main` (Worker công khai `tsudev.com`). Giữ nguyên chuỗi cũ để khẳng định đang bay không gãy. */
+/** Ký cho ai - vùng `main` (Worker công khai `tsumind.com`). Giữ nguyên chuỗi cũ để khẳng định đang bay không gãy. */
 export const AUDIENCE = 'tsudev-services';
 
 /**
@@ -43,7 +43,7 @@ export const AUDIENCE = 'tsudev-services';
  * cùng một khoá cho hai vùng vẫn không đổi được `aud`.
  */
 //
-// Vùng `id` (CP4, cổng id.tsudev.com): quyền ngang `main` (không qua được route điều hành), nhưng khoá riêng - lộ
+// Vùng `id` (CP4, cổng id.tsumind.com): quyền ngang `main` (không qua được route điều hành), nhưng khoá riêng - lộ
 // secret của Worker cổng không ký được cho Worker công khai và ngược lại, xoay được độc lập.
 export type Zone = 'main' | 'console' | 'id';
 export const ZONES: readonly Zone[] = ['main', 'console', 'id'];

@@ -57,3 +57,29 @@ services/auth-service/test/proReminders.test.ts:
 [^:]*:[0-9]*:.*tsudev-console
 [^:]*:[0-9]*:.*tsudev-id\b
 apps/[a-z-]*/wrangler\.jsonc:[0-9]*:.*"\(name\|service\)": "tsudev"
+
+# --- TẠM tới TM11: cầu nối tên miền cũ tsudev.com (ADR-0006, topology `legacyDomains`/`legacyExempt`; TM7 B9 04/12/2026) ---
+# App đã cài ghim issuer/API/bản kê/lệnh cài/QR trên tên cũ - proxy.ts phục vụ tại chỗ, không 301. Gỡ cùng lớp cầu nối ở TM11.
+[^:]*:[0-9]*:.*tsudev\.com/oidc
+[^:]*:[0-9]*:.*tsudev\.com/api/
+[^:]*:[0-9]*:.*tsudev\.com/\.well-known
+[^:]*:[0-9]*:.*tsudev\.com/install
+[^:]*:[0-9]*:.*tsudev\.com/x/
+# Route Worker + Canonical/biến môi trường còn khai tên cũ để lớp mỏng chạy.
+[^:]*:[0-9]*:.*"pattern": "\(www\.\|id\.\|console\.\)\?tsudev\.com"
+[^:]*:[0-9]*:.*LEGACY_MAIN_URLS
+[^:]*:[0-9]*:.*legacyDomains
+# Tệp mà TOÀN BỘ nội dung là lớp cầu nối hoặc test của nó.
+apps/frontend-main/lib/issuerHost\.ts:
+apps/frontend-main/lib/legacyConsent\.ts:
+apps/frontend-main/pages/api/well-known/webauthn\.ts:
+apps/frontend-main/test/legacyHost\.test\.ts:
+apps/frontend-main/test/legacyConsent\.test\.ts:
+apps/frontend-main/test/oidcResume\.test\.ts:
+# Test cơ chế "tên miền song song" (TMD1) lấy tsudev.com làm chính tắc giả định.
+apps/frontend-main/test/csp\.test\.ts:
+services/auth-service/test/tm5HostIssuers\.test\.ts:
+scripts/tm5b/
+# --- TẠM tới TM10: hộp thư @tsudev.com (Email Routing) còn là địa chỉ nhận thật; đổi khi @tsumind.com nhận được thư ---
+[^:]*:[0-9]*:.*[a-z*-]@tsudev\.com
+[^:]*:[0-9]*:.*INTERNAL_MAIL_DOMAIN

@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 'use strict';
-// Gắn thẻ phiên bản cho MỖI lần phát hành production của tsudev.com.
+// Gắn thẻ phiên bản cho MỖI lần phát hành production của tsumind.com.
 //
 // tsudev là website triển khai liên tục, không có bản phát hành dạng tệp. Nhưng
-// "bản đang chạy trên tsudev.com" vẫn phải có một tên duy nhất trong git để người
+// "bản đang chạy trên tsumind.com" vẫn phải có một tên duy nhất trong git để người
 // đọc đối chiếu được (OpenSSF Best Practices: version_unique, version_tags,
 // release_notes - phiếu 20261115-01). Trước tệp này không có thẻ nào, nên câu hỏi
 // "production đang chạy commit nào" chỉ trả lời được bằng nhật ký deploy.
@@ -131,7 +131,7 @@ function main() {
   }
   const lines = releaseNotes(prev);
   const msg = [
-    `tsudev.com ${name}`,
+    `tsumind.com ${name}`,
     '',
     `Production deployment at ${t.hm} ${t.d}/${t.m}/${t.y} (UTC+7), commit ${head.slice(0, 12)}.`,
     prev ? `Changes since ${prev}:` : 'Changes (first tagged deployment, last 20 commits on main):',

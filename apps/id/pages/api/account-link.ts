@@ -12,7 +12,7 @@ import { readSessionToken } from '../../../frontend-main/lib/sessionCookie';
 
 /**
  * POST /api/account-link { provider } - đặt cookie ý định liên kết (lib/linkIntent.ts) rồi
- * trang gọi `startOAuth(provider)` (cầu OAuth ở tsudev.com trong CP4a). Chỉ nhà cung cấp IdP đang bật; đòi phiên.
+ * trang gọi `startOAuth(provider)` (cầu OAuth ở tsumind.com trong CP4a). Chỉ nhà cung cấp IdP đang bật; đòi phiên.
  * DELETE /api/account-link - xoá cookie đó.
  */
 const COOKIE_DOMAIN = process.env.NEXTAUTH_COOKIE_DOMAIN || process.env.COOKIE_DOMAIN || undefined;

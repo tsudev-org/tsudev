@@ -1,7 +1,7 @@
 /**
- * Trạm điều hành `console.tsudev.com` (CP2, ADR-0005, `.standards` CONTROL_PLANE.md mục 3).
+ * Trạm điều hành `console.tsumind.com` (CP2, ADR-0005, `.standards` CONTROL_PLANE.md mục 3).
  *
- * Bản dựng RIÊNG, Worker riêng: mã điều hành không nằm trong bundle công khai của `tsudev.com`. Trang ở đây được
+ * Bản dựng RIÊNG, Worker riêng: mã điều hành không nằm trong bundle công khai của `tsumind.com`. Trang ở đây được
  * phép nhập thành phần/hàm thuần từ `apps/frontend-main` (`externalDir`) - chiều ngược lại (công khai nhập mã điều
  * hành) bị test quét nguồn chặn (`apps/frontend-main/test/consoleSplit.test.ts`).
  *
@@ -32,7 +32,7 @@ const nextConfig = {
     '**': ['../../node_modules/jose/dist/browser/**', '../../node_modules/@panva/hkdf/dist/web/**'],
   },
 
-  // Đường dẫn tương đối kế thừa từ thành phần của tsudev.com (cài 2FA, đăng nhập) ⇒ về đúng chỗ. Đăng nhập và
+  // Đường dẫn tương đối kế thừa từ thành phần của tsumind.com (cài 2FA, đăng nhập) ⇒ về đúng chỗ. Đăng nhập và
   // trang tài khoản ở cổng `id.` (CP4); quay về console sau khi đăng nhập.
   async redirects() {
     return [

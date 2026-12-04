@@ -32,7 +32,7 @@ const { chonToken, kiemToken, TANG1 } = require('./cloudflare-token');
 
 const ROOT = path.resolve(__dirname, '..');
 // `--app console` (CP2): cùng một đường phát hành an toàn (dời .env.local, kiểm tài khoản) cho Worker thứ hai.
-// `--app id` (CP4): cổng xác thực `id.tsudev.com`.
+// `--app id` (CP4): cổng xác thực `id.tsumind.com`.
 const APPS = ['frontend-main', 'console', 'id'];
 const appFlag = process.argv.indexOf('--app');
 const APP_NAME = appFlag > 0 ? process.argv[appFlag + 1] : 'frontend-main';
@@ -146,7 +146,7 @@ function chayDeploy(cfEnv) {
       NEXT_PUBLIC_MAIN_URL: mainUrl,
       // CP3: site công khai chuyển /admin, /studio sang đây và menu trỏ thẳng tới đây - cùng lý do phải đặt ở shell.
       NEXT_PUBLIC_CONSOLE_URL: prodUrl(loadTopology(), 'console'),
-      // CP4: liên kết đăng nhập/tài khoản trỏ thẳng cổng `id.`; tsudev.com chuyển 308 các trang cũ.
+      // CP4: liên kết đăng nhập/tài khoản trỏ thẳng cổng `id.`; tsumind.com chuyển 308 các trang cũ.
       NEXT_PUBLIC_ID_URL: prodUrl(loadTopology(), 'id'),
       // TM5b (ADR-0006): tên miền cũ - proxy.ts phục vụ lớp mỏng miễn trừ, 301 phần còn lại.
       NEXT_PUBLIC_LEGACY_MAIN_URLS: legacyProdUrls(loadTopology()).join(','),
