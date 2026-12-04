@@ -138,9 +138,8 @@ export default function SecurityPage() {
           <p className="mt-3 text-fg-secondary">
             Hệ sinh thái đổi tên từ TsuDEV thành TsuMIND (tên miền <code>tsudev.com</code> chuyển
             sang <code>tsumind.com</code>). Việc đổi tên <strong>không đổi khoá ký</strong>: khoá ký
-            bản phát hành của website, khoá ký updater và khoá ký gói của từng sản phẩm giữ nguyên.
-            Một bản cài hay bản cập nhật ký bằng khoá khác với khoá đã công bố là dấu hiệu giả mạo -
-            đừng cài.
+            bản phát hành đang dùng vẫn là khoá đã dùng trước khi đổi tên. Bản phát hành có chữ ký
+            không khớp khoá nào trong danh sách công bố dưới đây thì đừng cài.
           </p>
           <dl className="mt-4 grid gap-x-4 gap-y-1 text-sm sm:grid-cols-[auto_1fr]">
             <dt className="text-fg-muted">Khoá ký bản phát hành (kid)</dt>
@@ -157,10 +156,8 @@ export default function SecurityPage() {
             </a>{' '}
             trên cả <code>tsumind.com</code> và <code>tsudev.com</code> - hai nơi phải trả cùng{' '}
             <code>kid</code> và <code>x</code> như trên (kiểm ngày{' '}
-            {formatDateVN(RELEASE_KEY.measured)}). Khoá updater của từng sản phẩm được công bố trên
-            trang An toàn của sản phẩm đó. Khoá chỉ thay khi bị lộ hoặc hết hạn theo kế hoạch xoay
-            khoá, và khi đó khoá cũ được giữ trong JWKS để kiểm bản phát hành cũ - không bao giờ vì
-            đổi tên.
+            {formatDateVN(RELEASE_KEY.measured)}). Khi xoay khoá theo kế hoạch, khoá cũ vẫn ở lại
+            danh sách để kiểm bản phát hành cũ.
           </p>
         </section>
 
