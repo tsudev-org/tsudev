@@ -18,12 +18,12 @@ do chủ dự án chạy lệnh `!`. Deploy `tsumind.com` `deploy-2026.12.03.2` 
 
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (TM7 B9b XONG, 04/12/2026)** - thêm trên khối "TM7 B9a XONG".
 >
-> B9b (nhánh `chore/tm7-b9-ten-mien`): chữ/chú thích tên miền chính ⇒ `tsumind.com`, cầu nối tên cũ vào allowlist nhóm TẠM tới TM11/TM10
-> ⇒ `check-naming` full 1340 → 1053. **Lỗi phát hiện**: CORS bucket R2 chỉ cho `console.tsudev.com`, mà từ TM5b (03/12) tên đó
-> 301 sang `console.tsumind.com` ⇒ tải tệp lên từ trạm điều hành bị CORS chặn. Đã sửa `infrastructure/r2/cors.tsudev.json`;
-> 👤 sau khi gộp chủ dự án chạy `npm run r2:cors` (ghi production) rồi `npm run r2:cors:list` để đối chiếu.
-> Phase kế: B9c (`docs/` + cầu nối auth-service `TMNC-EXCEPTION`)
-> → WEB-0002 3b/3c → UX3-a.
+> B9b GỘP #493 `cc6c4d7`: tên miền chính trong mã ⇒ `tsumind.com`, cầu nối tên cũ vào allowlist nhóm TẠM tới TM11/TM10. CORS R2 đã áp
+> production (chủ dự án chạy): preflight PUT từ `console.tsumind.com` 204, tên cũ 403; chưa thử tải tệp thật trong Studio.
+> Tách khỏi B9b, cần PR riêng chủ dự án duyệt: `data/ung-ho.json`, `release-tag.js`, `deploy-frontend.js`, `releaseTag.test.ts`.
+> LO-0003 (PR #494): tuyên bố khoá ký ở `/security` + `hreflang`; còn deploy `tsumind.com` (kéo theo #490), rồi checklist TM6 trong
+> phiếu TM56 và nhắn phiên bộ quy ước. Agent không tự Approve / ghi CORS được (chế độ auto chặn) ⇒ chủ dự án chạy dòng `!`.
+> Phase kế: deploy + đóng LO-0003 → B9c (`docs/` + cầu nối auth-service `TMNC-EXCEPTION`) → WEB-0002 3b/3c → UX3-a.
 
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (TM7 B9a XONG, 04/12/2026)** - thêm trên khối "TM7 B7b XONG".
 >
