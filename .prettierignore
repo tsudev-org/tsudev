@@ -47,3 +47,8 @@ CLAUDE.md
 apps/frontend-main/next-env.d.ts
 apps/console/next-env.d.ts
 apps/id/next-env.d.ts
+
+# Tuyên bố liên tục khoá ký (DISTRIBUTION_TRUST 2.1, phiếu DP-0005): chữ ký phủ ĐÚNG từng byte tệp - prettier
+# định dạng lại một dấu cách là mọi chữ ký hỏng. Bản nháp ở docs/ cũng vậy: SHA-256 chốt trước khi ký.
+apps/frontend-main/public/.well-known/tsumind/key-continuity/
+docs/key-continuity/

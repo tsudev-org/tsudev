@@ -4,6 +4,7 @@ import Seo from '../components/Seo';
 import PageHeader from '../components/PageHeader';
 import { formatDateVN } from '../lib/format';
 import trust from '../data/trust.json';
+import { KEY_CONTINUITY, KEY_CONTINUITY_PATH } from '../lib/keyContinuity';
 
 /**
  * Trang An toàn & bằng chứng tin cậy (phiếu SEC2-e, 25/11/2026).
@@ -159,6 +160,42 @@ export default function SecurityPage() {
             {formatDateVN(RELEASE_KEY.measured)}). Khi xoay khoá theo kế hoạch, khoá cũ vẫn ở lại
             danh sách để kiểm bản phát hành cũ.
           </p>
+          <h3 className="mt-6 font-semibold text-fg">Tuyên bố đã ký theo từng sản phẩm</h3>
+          <p className="mt-2 text-fg-secondary">
+            Mỗi sản phẩm công bố một tệp nói rõ khoá ký không đổi, ký bằng chính khoá đó. Tải tệp và
+            chữ ký rồi kiểm bằng khoá công khai bạn đã có từ bản cũ. Sản phẩm chưa có trong danh
+            sách: tuyên bố đang chuẩn bị.
+          </p>
+          <ul className="mt-3 space-y-4">
+            {KEY_CONTINUITY.map((k) => {
+              const file = `${KEY_CONTINUITY_PATH}/${k.product}.json`;
+              const sig = `${file}.${k.keyId}.sig`;
+              return (
+                <li key={k.product} className="rounded-lg border border-line px-4 py-3">
+                  <p className="font-medium text-fg">{k.name}</p>
+                  <dl className="mt-2 grid gap-x-4 gap-y-1 text-sm sm:grid-cols-[auto_1fr]">
+                    <dt className="text-fg-muted">Vân tay khoá</dt>
+                    <dd className="font-mono text-fg break-all">{k.fingerprint}</dd>
+                    <dt className="text-fg-muted">Tệp</dt>
+                    <dd className="break-all">
+                      <a className={link} href={file}>
+                        {k.product}.json
+                      </a>{' '}
+                      ·{' '}
+                      <a className={link} href={sig}>
+                        chữ ký
+                      </a>
+                    </dd>
+                  </dl>
+                  <pre className="mt-2 overflow-x-auto rounded-md border border-line bg-subtle p-3 font-mono text-xs text-fg">
+                    <code>{`curl -fsSLO https://tsumind.com${file}
+curl -fsSLO https://tsumind.com${sig}
+${k.verify}`}</code>
+                  </pre>
+                </li>
+              );
+            })}
+          </ul>
         </section>
 
         <section aria-labelledby="toan-he">
