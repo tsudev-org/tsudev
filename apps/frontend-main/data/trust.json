@@ -75,5 +75,12 @@
     "sounddb": "https://sound.tsudev.com/security/",
     "qulythuchi": "https://qulythuchi.tsumind.com/security/"
   },
-  "productsChecked": "2026-12-03"
+  "productsChecked": "2026-12-03",
+  "releaseKey": {
+    "kid": "tsu-2026-08-efdb94",
+    "alg": "EdDSA (Ed25519)",
+    "x": "isvbOlZHyjs-tULuF_QjaZLDkSx_Re-UGj-ezVqrzuo",
+    "measured": "2026-12-04",
+    "note": "Đo 04/12/2026: JWKS phát hành ở tsumind.com và tsudev.com trả CÙNG khoá này."
+  }
 }
