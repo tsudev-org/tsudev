@@ -21,9 +21,10 @@ do chủ dự án chạy lệnh `!`. Deploy `tsumind.com` `deploy-2026.12.03.2` 
 > B9b GỘP #493 `cc6c4d7`: tên miền chính trong mã ⇒ `tsumind.com`, cầu nối tên cũ vào allowlist nhóm TẠM tới TM11/TM10. CORS R2 đã áp
 > production (chủ dự án chạy): preflight PUT từ `console.tsumind.com` 204, tên cũ 403; chưa thử tải tệp thật trong Studio.
 > Tách khỏi B9b, cần PR riêng chủ dự án duyệt: `data/ung-ho.json`, `release-tag.js`, `deploy-frontend.js`, `releaseTag.test.ts`.
-> LO-0003 (PR #494): tuyên bố khoá ký ở `/security` + `hreflang`; còn deploy `tsumind.com` (kéo theo #490), rồi checklist TM6 trong
-> phiếu TM56 và nhắn phiên bộ quy ước. Agent không tự Approve / ghi CORS được (chế độ auto chặn) ⇒ chủ dự án chạy dòng `!`.
-> Phase kế: deploy + đóng LO-0003 → B9c (`docs/` + cầu nối auth-service `TMNC-EXCEPTION`) → WEB-0002 3b/3c → UX3-a.
+> LO-0003 (PR #494): tuyên bố khoá ký ở `/security` + `hreflang`; GỘP `75e2994`, đã deploy `deploy-2026.12.04.1`; TM6 còn lại ghi ở mục 7
+> phiếu TM56 (3 link sản phẩm chờ website mới, trang pháp lý, `data-product`). Agent không tự Approve / ghi CORS được (chế độ auto chặn) ⇒ chủ dự án chạy dòng `!`.
+> Thẻ deploy bị hook `pre-push` (test-cham) từ chối ⇒ `release-tag.js` không đẩy được thẻ; đẩy tay `SKIP_TEST_CHAM=1` khi CI đã xanh.
+> Phase kế: B9c (nhánh `chore/tm7-b9c-docs` đã tạo; `docs/` + cầu nối auth-service `TMNC-EXCEPTION`) → WEB-0002 3b/3c → UX3-a.
 
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (TM7 B9a XONG, 04/12/2026)** - thêm trên khối "TM7 B7b XONG".
 >

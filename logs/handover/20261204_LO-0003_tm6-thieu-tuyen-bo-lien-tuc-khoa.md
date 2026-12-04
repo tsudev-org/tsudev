@@ -44,6 +44,6 @@ Nghiệm thu đổi tên phải đo nội dung trang (link ra ngoài, thẻ SEO,
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**: (1) tuyên bố khoá ký ở `/security` và (3) `hreflang`: PR #494, chờ duyệt + deploy. (2) `lotus` đã đổi ở #490, chờ deploy; `sound`/`contact.tsumind.com` chưa kết nối được, `compass.tsumind.com` 200 nhưng canonical còn tên cũ ⇒ giữ tới khi website sản phẩm chuyển. (4) checklist TM56: chưa làm, sau deploy.
+- **Đã làm**: (1) tuyên bố khoá ký ở `/security` và (3) `hreflang`: PR #494, đã lên production 04/12. (2) `lotus` đã đổi, đã lên production; `sound`/`contact.tsumind.com` chưa kết nối được, `compass.tsumind.com` 200 nhưng canonical còn tên cũ ⇒ giữ tới khi website sản phẩm chuyển. (4) bảng host + checklist TM6 đã điền ở phiếu TM56; còn 3 link sản phẩm, trang pháp lý, `data-product`.
 - **Ngày**: 04/12/2026
 - **Ghi chú cho phiên gửi**:

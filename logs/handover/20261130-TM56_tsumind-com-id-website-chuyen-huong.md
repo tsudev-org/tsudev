@@ -17,9 +17,9 @@
 
 ### TM6 - Website gốc `tsumind.com`
 
-- [ ] `config/topology.json`: `prod.domain` = `tsumind.com`, thêm `legacyDomains: ["tsudev.com"]` (một nguồn sự thật, P4-T01); mọi
+- [x] `config/topology.json`: `prod.domain` = `tsumind.com`, thêm `legacyDomains: ["tsudev.com"]` (một nguồn sự thật, P4-T01); mọi
       nơi sinh URL đọc từ đây (canonical, sitemap, OG, JSON-LD, email link, CSP, CORS).
-- [ ] Mỗi Worker/Pages (`main`, `tsudev-id`, `tsudev-console`, ...): thêm custom domain `*.tsumind.com` **song song** tên cũ.
+- [x] Mỗi Worker/Pages (`main`, `tsudev-id`, `tsudev-console`, ...): thêm custom domain `*.tsumind.com` **song song** tên cũ.
 - [ ] Hiển thị + SEO: TsuMIND, logo TM2 (`.standards/assets/brand/tsumind/`), `hreflang`, `robots.txt`, `manifest.webmanifest`,
       `og-image`; danh bạ `/apps` dùng tên chuẩn và định danh `com.tsumind.*` (chấp nhận cả `com.tsudev.*` trong thời gian cầu nối).
 - [ ] Trang pháp lý từ `.standards/templates/legal/` (phiếu TM3b); `/security` có Tuyên bố liên tục khoá (P7-T03: khoá ký giữ nguyên).
@@ -65,4 +65,16 @@
   JWKS chung `kid`; `tsudev.com/.well-known/webauthn` liệt kê `tsumind.com` + `id.tsumind.com` (Related Origin Requests); cookie
   `__Host-`; callback GitHub/Google mới (Apple chưa cấu hình nhà cung cấp - không có redirect URI để thêm); `console.tsumind.com` 302
   sang Cloudflare Access; `tsudev.com` 301 sang `tsumind.com`. Mã: Phase TM5a #445, TM5b (docs/PLAN.md), ADR-0006.
-- TM6 + TM10: còn MỞ (checklist trên).
+- **TM6 đo 04/12/2026 sau deploy `deploy-2026.12.04.1`** (phiếu LO-0003): `/security` có Tuyên bố liên tục khoá ký, `hreflang` `vi` +
+  `x-default` có trên trang chủ. Host:
+
+  | Host                  | Mã  | Ghi chú                        |
+  | --------------------- | --- | ------------------------------ |
+  | `tsumind.com`         | 200 |                                |
+  | `www.tsumind.com`     | 308 | về `tsumind.com`               |
+  | `id.tsumind.com`      | 307 | `/login` 200                   |
+  | `console.tsumind.com` | 302 | Cloudflare Access              |
+  | `cdn.tsumind.com`     | -   | không kết nối được (chưa dùng) |
+
+- TM6 CÒN MỞ: trang chủ còn link `sound`/`contact`/`compass.tsudev.com` (website tên mới chưa sẵn sàng); `data-product="tsudev"`; trang
+  pháp lý chưa đối chiếu với `.standards/templates/legal/`; định danh `com.tsumind.*` ở `/apps` chưa rà. TM10: còn MỞ.
