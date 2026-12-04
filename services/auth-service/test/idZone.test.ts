@@ -1,4 +1,4 @@
-// CP4: vùng ký `id` của cổng id.tsudev.com. Worker cổng ký bằng INTERNAL_IDENTITY_SECRET_ID (không giữ khoá vùng main):
+// CP4: vùng ký `id` của cổng id.tsumind.com. Worker cổng ký bằng INTERNAL_IDENTITY_SECRET_ID (không giữ khoá vùng main):
 //  1. khẳng định vùng id được nhận với quyền ngang main (route tài khoản thường);
 //  2. KHÔNG qua route điều hành (useradmin chỉ nhận vùng console);
 //  3. backend thiếu khoá vùng id ⇒ khẳng định vùng id bị từ chối (401), không rơi về khoá khác;

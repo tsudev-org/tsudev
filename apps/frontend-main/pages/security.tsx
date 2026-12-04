@@ -74,7 +74,7 @@ export default function SecurityPage() {
 
         <section aria-labelledby="bang-chung">
           <h2 id="bang-chung" className="text-xl font-semibold text-fg">
-            Bằng chứng tự kiểm chứng được - tsudev.com
+            Bằng chứng tự kiểm chứng được - tsumind.com
           </h2>
           <div className="mt-4 overflow-x-auto rounded-lg border border-line">
             <table className="w-full min-w-[560px] text-sm">
@@ -111,7 +111,7 @@ export default function SecurityPage() {
             Tự kiểm tệp tải về
           </h2>
           <p className="mt-3 text-fg-secondary">
-            SHA-256 của mọi tệp phát hành qua tsudev.com do máy chủ tự tính lúc niêm phong (không
+            SHA-256 của mọi tệp phát hành qua tsumind.com do máy chủ tự tính lúc niêm phong (không
             nhận giá trị khai từ người tải lên) và được ký Ed25519. So mã băm in trên trang tải với
             kết quả:
           </p>

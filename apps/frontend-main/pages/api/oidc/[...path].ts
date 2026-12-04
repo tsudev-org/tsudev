@@ -63,7 +63,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   const qs = req.url && req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
   // `oidc-provider` (proxy = true) dựng MỌI URL tuyệt đối trong discovery + chuyển hướng từ X-Forwarded-Host/Proto.
   // Thiếu host ⇒ nó dùng host của Render: discovery công bố `tsudev-backend.onrender.com/oidc/auth`, trình duyệt
-  // rời tsudev.com, và đường tương đối `/oidc/interaction/<uid>` (trang đồng ý của Next) mở trên Render - nơi
+  // rời tsumind.com, và đường tương đối `/oidc/interaction/<uid>` (trang đồng ý của Next) mở trên Render - nơi
   // không có trang đó (đo 17/11/2026, phiếu 20261117-SD1). Host CHỌN trong danh sách cấu hình (`issuerHost`):
   // người gọi không giả được tên miền ngoài danh sách vào discovery.
   const issuer = issuerHost(req.headers.host);

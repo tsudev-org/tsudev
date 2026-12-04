@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// Phông tự host + favicon dùng chung với tsudev.com: NGUỒN ở apps/frontend-main/public, chép vào public/ của console
+// Phông tự host + favicon dùng chung với tsumind.com: NGUỒN ở apps/frontend-main/public, chép vào public/ của console
 // lúc dựng (đã gitignore) - không giữ hai bản nhị phân trong git, không tải phông từ bên thứ ba (CSP `font-src 'self'`).
 const fs = require('fs');
 const path = require('path');

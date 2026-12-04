@@ -139,7 +139,7 @@ function expiryOrDefault(parsed: number): number {
 }
 
 export type AccountsAdminProps = {
-  /** Trạng thái phiên do trang chứa cấp: tsudev.com dùng `useSession`, console đọc ở máy chủ. */
+  /** Trạng thái phiên do trang chứa cấp: tsumind.com dùng `useSession`, console đọc ở máy chủ. */
   status: 'loading' | 'authenticated' | 'unauthenticated';
   /** Khung trang (header/footer) của nơi chứa. PHẢI là tham chiếu ổn định, nếu không cây con bị dựng lại mỗi lượt. */
   Frame: React.ComponentType<{ children: React.ReactNode }>;

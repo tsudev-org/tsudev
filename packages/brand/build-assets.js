@@ -262,7 +262,7 @@ async function buildOg(lockup) {
       </text>
       <text x="${OG_W / 2}" y="${OG_H - 46}" text-anchor="middle"
             font-family="DejaVu Sans, Verdana, sans-serif" font-size="24" fill="${dark.primary}">
-        tsudev.com
+        tsumind.com
       </text>
     </svg>`
   );

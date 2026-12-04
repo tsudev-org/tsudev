@@ -1,7 +1,7 @@
 /**
  * Phiên ở trạm điều hành: đọc MỘT lần ở máy chủ (getServerSideProps, lib/ssr.ts) rồi phát qua context. Cùng hình
  * dạng với `next-auth/react` ở phần trang điều hành dùng (`data.user.name/role`, `status`) - console không chạy
- * NextAuth (đăng nhập ở tsudev.com). Vai trò ở đây CHỈ để vẽ giao diện; cổng quyền thật đọc DB ở backend.
+ * NextAuth (đăng nhập ở tsumind.com). Vai trò ở đây CHỈ để vẽ giao diện; cổng quyền thật đọc DB ở backend.
  */
 import React, { createContext, useContext, useMemo } from 'react';
 

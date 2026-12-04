@@ -60,7 +60,7 @@ const server = (id) => ({
   command: `npm --workspace ${node(topo, id).workspace} run dev`,
   url: useProxy ? internalUrl(topo, id) : publicUrl(topo, id),
   cwd: ROOT,
-  // CP4: cổng `id.` giữ provider mật khẩu/passkey/QR (NEXTAUTH_ZONE=id); tsudev.com/login chuyển 308 sang đó.
+  // CP4: cổng `id.` giữ provider mật khẩu/passkey/QR (NEXTAUTH_ZONE=id); tsumind.com/login chuyển 308 sang đó.
   env: {
     ...webServerEnv,
     NEXTAUTH_URL: publicUrl(topo, id),

@@ -211,7 +211,7 @@ function svgDoc(w, h, layers) {
 const minify = (svg) =>
   optimize(svg, { multipass: true, floatPrecision: 1, plugins: ['preset-default'] }).data;
 
-/** Hai biến thể trong một tệp, đổi theo prefers-color-scheme (mặc định Tối, như tsudev.com). */
+/** Hai biến thể trong một tệp, đổi theo prefers-color-scheme (mặc định Tối, như tsumind.com). */
 function adaptive(darkSvg, lightSvg) {
   const inner = (s) => s.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
   const open = /^<svg[^>]*>/.exec(darkSvg)[0];

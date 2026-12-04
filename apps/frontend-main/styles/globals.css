@@ -32,7 +32,7 @@
    `'unsafe-inline'` chỉ cho phép \3c style> nội tuyến và thuộc tính style= - nó
    KHÔNG cho phép stylesheet từ host ngoài. Và `font-src` không có
    fonts.gstatic.com. Nên bản @import cũ bị chặn hai lần, không báo lỗi, và mọi
-   người xem tsudev.com bằng font dự phòng của máy họ: Windows ra Segoe UI,
+   người xem tsumind.com bằng font dự phòng của máy họ: Windows ra Segoe UI,
    Android ra Roboto, macOS ra SF Pro. Mỗi thiết bị một font.
 
    Lỗi đó không bộ test nào bắt được vì dev và E2E chạy http://localhost không có

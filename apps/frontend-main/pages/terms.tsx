@@ -64,7 +64,7 @@ const SECTIONS = [
           Mã nguồn các dự án gắn nhãn OPEN được phát hành theo giấy phép mở ghi ở từng dự án; dự án
           gắn nhãn PRIVATE không công khai mã nguồn. Bản phái sinh (fork) do bên khác phát hành
           không được dùng tên &quot;TsuMIND Pro&quot; và không được dùng máy chủ quyền lợi hay tài
-          khoản của tsudev.com để phục vụ người dùng của họ.
+          khoản của tsumind.com để phục vụ người dùng của họ.
         </p>
         <p>
           Chúng tôi có quyền bổ sung, thay đổi hoặc ngừng cung cấp một phần dịch vụ. Với thay đổi
