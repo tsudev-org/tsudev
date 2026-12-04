@@ -69,11 +69,15 @@ export function slugifyHeading(text: string): string {
     prev = s;
     s = s.replace(/<[^>]*>/g, '');
   } while (s !== prev);
-  return s
-    .replace(/&[a-z]+;|&#\d+;/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 80);
+  return (
+    s
+      .replace(/&[a-z]+;|&#\d+;/g, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 80)
+      // Cắt 80 ký tự có thể rơi đúng vào một gạch nối ⇒ gỡ gạch cuối LẦN NỮA (fast-check bắt 05/12/2026).
+      .replace(/-+$/, '')
+  );
 }
 
 export type Heading = { id: string; text: string; level: number };

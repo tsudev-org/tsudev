@@ -10,7 +10,7 @@
  * Mọi đường link dưới đây ĐÃ ĐO ngày 10/11/2026 (tên + logo đo lại 13/11/2026) (curl: website 200 kèm <title>
  * đúng sản phẩm; `releases/latest` có bản phát hành; gói winget có thư mục phiên
  * bản trong microsoft/winget-pkgs; gói Scoop / Homebrew được CI của bucket và tap
- * cài thử thật - đo 11/11/2026; gói `pkg` trong kho APT/RPM pkg.tsudev.com được CI
+ * cài thử thật - đo 11/11/2026; gói `pkg` trong kho APT/RPM pkg.tsumind.com được CI
  * của tsumind-org/linux-packages cài thật trên Ubuntu, Debian, Fedora - đo 11/11/2026). Thêm mục mới thì đo lại như vậy - một nút
  * "Tải về" trỏ vào trang 404 tệ hơn không có nút.
  *
@@ -97,7 +97,7 @@ export type EcoApp = {
   /** Cask Homebrew (tap tsumind-org/homebrew-tap) - suy từ catalog của tap, không gõ tay. */
   brew?: string;
   /**
-   * Gói trong kho APT/RPM `pkg.tsudev.com` - KHÔNG gõ tay: suy từ bản chụp
+   * Gói trong kho APT/RPM `pkg.tsumind.com` - KHÔNG gõ tay: suy từ bản chụp
    * `pkgCatalog.generated.ts` (catalog.json của kho) theo `website` = `homepage`.
    */
   pkg?: string;
@@ -277,7 +277,7 @@ export const ECOSYSTEM_APPS: EcoApp[] = (
     {
       id: 'trafficmonitor',
       // Tên sản phẩm TsuTramon từ 24/11/2026 (repo tsumind-org/tsutramon, phiếu 20261124-TM1).
-      // GIỮ: id `trafficmonitor` (data-product, logo), gói Scoop `tsudev-trafficmonitor`.
+      // GIỮ: id `trafficmonitor` (data-product, logo). Gói Scoop `tsutramon` từ 04/12/2026 (phiếu WEB-0004).
       // winget `tsudev.TrafficMonitor` CHƯA có (PR winget-pkgs #477193 chờ duyệt) - đừng
       // thêm trường `winget` trước khi gói vào kho.
       name: 'TsuTramon',
@@ -287,8 +287,6 @@ export const ECOSYSTEM_APPS: EcoApp[] = (
       platforms: ['windows'],
       // Tên miền tsumind.com từ TM10 (đo 03/12/2026: tramon.tsudev.com 301 sang đây).
       website: 'https://tramon.tsumind.com',
-      // Gói Scoop vẫn khai homepage cũ (chuyển hướng sang tramon) - giữ để ghép catalog.
-      oldWebsites: ['https://tramon.tsudev.com', 'https://trafficmonitor.tsudev.com'],
       releases: 'https://github.com/tsumind-org/tsutramon/releases/latest',
       repo: 'tsumind-org/tsutramon',
       upstream: 'zhongyang219/TrafficMonitor',
@@ -367,28 +365,30 @@ export const ECOSYSTEM_APPS: EcoApp[] = (
     {
       id: 'tmylink',
       // Ra mắt website 03/12/2026 (phiếu 20261203-WEB1 dựng mới, 20261203-WEB2 ra mắt; đo tmylink.tsumind.com 200,
-      // /en/ 200). Repo ở tổ chức RIÊNG `TsuTmyLINK` (ngoài tsumind-org), công khai. Chưa có bản phát hành ⇒ KHÔNG
-      // `releases`/winget/scoop; Windows (Phase P8) + Android (P9) "Sắp có". Danh mục "văn phòng / công việc" của phiếu
+      // /en/ 200). Repo ở tổ chức RIÊNG `TsuTmyLINK` (ngoài tsumind-org), công khai. Release đầu v26.12.0401 (03/12/2026)
+      // + gói Scoop `tsutmylink` (suy từ catalog) ⇒ Windows có bản tải (phiếu WEB-0002 3c/3d); winget chưa có; Android (P9) "Sắp có". Danh mục "văn phòng / công việc" của phiếu
       // chưa có trong `EcoCategory` ⇒ xếp "Tiện ích". Chưa có logo riêng (dấu tạm 64px của website quá nhỏ để làm
       // logo 128px; `tokens/products/tmylink` chờ bộ quy ước v13.13.0) ⇒ ô màu đồng thau trầm + glyph liên kết.
       name: 'Tsu Tmy LINK',
       tagline:
         'Bàn làm việc số cho cán bộ xã, phường: mọi hệ thống, văn bản và hạn xử lý ở một chỗ; dữ liệu chỉ ở trên máy.',
       category: 'utility',
-      platforms: [],
+      platforms: ['windows'],
       otherPlatforms: [
-        { label: 'Windows, Android', icons: ['windows', 'android'], status: 'soon' },
+        { label: 'Android', icons: ['android'], status: 'soon' },
         { label: 'Linux, macOS, iOS', icons: ['linux', 'apple'], status: 'paused' },
       ],
       website: 'https://tmylink.tsumind.com',
+      // Trang Release, không link thẳng tệp có số phiên bản (WEB-0002 3c).
+      releases: 'https://github.com/TsuTmyLINK/tsutmylink/releases/latest',
       repo: 'TsuTmyLINK/tsutmylink',
       tint: ['#8a6a2b', '#4d3a14'],
       icon: 'M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1',
     },
     {
       id: 'files',
-      // Tên sản phẩm TsuFiles từ 12/11/2026 (ADR-0003 repo tsumind-org/tsufiles). Tên gói Scoop/Homebrew/APT
-      // GIỮ `tsudev-files` (catalog pkg.tsudev.com) - đừng đổi theo tên hiển thị.
+      // Tên sản phẩm TsuFiles từ 12/11/2026 (ADR-0003 repo tsumind-org/tsufiles). Gói Scoop/Homebrew `tsufiles` từ
+      // 04/12/2026 (WEB-0004, LO-0011); gói APT/RPM vẫn `tsudev-files` - suy từ catalog, đừng gõ tay.
       name: 'TsuFiles',
       tagline:
         'Chuyển đổi tệp ngoại tuyến bằng kéo thả - hơn 260 định dạng, không tải tệp lên mạng.',
@@ -396,8 +396,7 @@ export const ECOSYSTEM_APPS: EcoApp[] = (
       // Linux + macOS tạm dừng phát triển ở bản 2.4.1 (ADR-0009; phiếu 20261202-WEB1, tsufiles ADR-0008) - giữ trong
       // `platforms` vì bản cuối vẫn tải được; nhãn "tạm dừng" suy từ ADR0009_PAUSED.
       platforms: ['windows', 'apple', 'linux'],
-      website: 'https://files.tsumind.com', // phiếu 20261202-WEB1; tên cũ vẫn 200 và là homepage gói ở kho
-      oldWebsites: ['https://files.tsudev.com'],
+      website: 'https://files.tsumind.com', // phiếu 20261202-WEB1
       repo: 'tsumind-org/tsufiles',
       logo: '/eco/files.webp',
       tint: ['#7c3aed', '#4c1d95'],
@@ -415,7 +414,6 @@ export const ECOSYSTEM_APPS: EcoApp[] = (
       category: 'network',
       platforms: ['windows', 'android', 'apple', 'linux'],
       website: 'https://lotus.tsumind.com',
-      oldWebsites: ['https://lotus.tsudev.com'],
       releases: 'https://github.com/tsumind-org/lotus-share/releases/latest',
       repo: 'tsumind-org/lotus-share',
       logo: '/eco/lotus.webp',
@@ -622,28 +620,28 @@ export const ECO_GAMES: EcoGame[] = (
 ).map(withCatalog);
 
 /**
- * Kho APT/RPM `pkg.tsudev.com` (tsudev-standards PACKAGING.md mục 5). Khóa chính RSA-4096 giữ ngoại tuyến;
+ * Kho APT/RPM `pkg.tsumind.com` (tsumind-standards PACKAGING.md mục 5; phiếu WEB-0005 - khoá trùng từng byte bản tên cũ). Khóa chính RSA-4096 giữ ngoại tuyến;
  * CI chỉ có khóa con ký. Vân tay này PHẢI khớp `keys/` của tsumind-org/linux-packages.
  */
 export const PKG_REPO = {
-  url: 'https://pkg.tsudev.com',
+  url: 'https://pkg.tsumind.com',
   source: 'https://github.com/tsumind-org/linux-packages',
-  keyring: 'https://pkg.tsudev.com/tsudev-archive-keyring.gpg',
+  keyring: 'https://pkg.tsumind.com/tsumind-archive-keyring.gpg',
   fingerprint: '3883 10F4 7FA8 224D 76C0  A9C7 9745 B6AF 3EA3 3C74',
 } as const;
 
 /** Lệnh thêm kho APT (dạng `signed-by`, không dùng `apt-key`) rồi cài gói. */
 export function aptCommand(pkg: string): string {
   return (
-    `curl -fsSL ${PKG_REPO.keyring} | sudo tee /usr/share/keyrings/tsudev.gpg >/dev/null && ` +
-    `echo "deb [signed-by=/usr/share/keyrings/tsudev.gpg] ${PKG_REPO.url}/apt stable main" | ` +
-    `sudo tee /etc/apt/sources.list.d/tsudev.list >/dev/null && sudo apt update && sudo apt install ${pkg}`
+    `curl -fsSL ${PKG_REPO.keyring} | sudo tee /usr/share/keyrings/tsumind.gpg >/dev/null && ` +
+    `echo "deb [signed-by=/usr/share/keyrings/tsumind.gpg] ${PKG_REPO.url}/apt stable main" | ` +
+    `sudo tee /etc/apt/sources.list.d/tsumind.list >/dev/null && sudo apt update && sudo apt install ${pkg}`
   );
 }
 
 /** Lệnh thêm kho RPM rồi cài gói (dnf kiểm chữ ký cả siêu dữ liệu lẫn gói). */
 export function dnfCommand(pkg: string): string {
-  return `sudo curl -fsSLo /etc/yum.repos.d/tsudev.repo ${PKG_REPO.url}/rpm/tsudev.repo && sudo dnf install ${pkg}`;
+  return `sudo curl -fsSLo /etc/yum.repos.d/tsumind.repo ${PKG_REPO.url}/rpm/tsumind.repo && sudo dnf install ${pkg}`;
 }
 
 /** Các kênh gói một sản phẩm có thể có - dùng chung cho app và trò chơi. */
@@ -749,14 +747,14 @@ export function installPlan(items: Named[], target: InstallTarget): InstallPlan 
     const names = pkgs.map((i) => i.pkg).join(' ');
     if (target === 'debian') {
       steps.push(
-        `curl -fsSL ${PKG_REPO.keyring} | sudo tee /usr/share/keyrings/tsudev.gpg >/dev/null`,
-        `echo "deb [signed-by=/usr/share/keyrings/tsudev.gpg] ${PKG_REPO.url}/apt stable main" | sudo tee /etc/apt/sources.list.d/tsudev.list >/dev/null`,
+        `curl -fsSL ${PKG_REPO.keyring} | sudo tee /usr/share/keyrings/tsumind.gpg >/dev/null`,
+        `echo "deb [signed-by=/usr/share/keyrings/tsumind.gpg] ${PKG_REPO.url}/apt stable main" | sudo tee /etc/apt/sources.list.d/tsumind.list >/dev/null`,
         'sudo apt update',
         `sudo apt install -y ${names}`
       );
     } else {
       steps.push(
-        `sudo curl -fsSLo /etc/yum.repos.d/tsudev.repo ${PKG_REPO.url}/rpm/tsudev.repo`,
+        `sudo curl -fsSLo /etc/yum.repos.d/tsumind.repo ${PKG_REPO.url}/rpm/tsumind.repo`,
         `sudo dnf install -y ${names}`
       );
     }

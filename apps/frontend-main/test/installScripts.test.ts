@@ -35,7 +35,7 @@ describe('install.sh / install.ps1', () => {
   test('install.sh không chạy mã tải về (không eval, không pipe vào shell)', () => {
     // Bỏ chuỗi HƯỚNG DẪN cách gọi script (`curl ... install.sh | sh -s --`) - đó là văn bản in ra
     // cho người dùng, không phải lệnh script tự chạy.
-    const body = code(sh, /^\s*#/).replaceAll('https://tsudev.com/install.sh | sh -s --', '');
+    const body = code(sh, /^\s*#/).replaceAll('https://tsumind.com/install.sh | sh -s --', '');
     expect(body).not.toMatch(/\beval\b/);
     expect(body).not.toMatch(/\|\s*(ba)?sh\b/);
     expect(body).not.toMatch(/\bsource\b|^\s*\.\s/m);
