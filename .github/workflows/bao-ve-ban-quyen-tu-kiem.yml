@@ -8,6 +8,7 @@ on:
       - 'scripts/bao-ve-ban-quyen*'
       - 'config/ban-quyen.json'
       - '.github/workflows/bao-ve-ban-quyen*'
+  workflow_dispatch:
 
 permissions:
   contents: read
