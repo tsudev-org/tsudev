@@ -15,7 +15,13 @@ Chủ dự án uỷ quyền 05/12: agent tự chọn phương án xoay khoá/b�
       `tsu-2026-08-efdb94` (RETIRED); [x] đo Neon 05/12: `ProjectRelease` 0 dòng ⇒ không bản nào cần ký lại; [x] script thêm
       `--go-kid <kid>` (từ chối kid đang ký / còn bản ký bằng kid) [x] chủ dự án chạy `--go-kid tsu-2026-08-efdb94` 05/12
       (RETIRED xoá, deploy `dep-dc9qbq0u01pc73b0vjjg` live); [x] JWKS phát hành trên tsumind.com + tsudev.com chỉ còn `tsu-2026-12-97f5c9`
-- [ ] Ký `docs/key-continuity/tsumind.json` - chờ phiếu XD-0007 (bộ quy ước chốt khuôn khi khoá cũ nghi lộ)
+- [ ] Ký `docs/key-continuity/tsumind.json` theo khuôn `v: 2` (XD-0007 ĐÓNG, bộ quy ước `13.42.0` phương án A):
+      [x] sync `13.42.0` [x] `tsumind.json` v2 (2 khoá cũ `compromised_suspected`: bản kê `retiring` tới 31/12, phát hành `retired`
+      05/12; khoá mới `replaces`; `trust_anchors` https + sigstore; `--nhap` đạt khuôn + vân tay) [x] workflow `ky-tuyen-bo.yml`
+      (Ed25519 khoá mới + Sigstore keyless, CHỈ khoá mới) - [ ] 👤 tạo Environment `production` (người duyệt = chủ dự án, chỉ `main`) +
+      secret `KC_VERSIONS_SIGNING_KEY`/`KC_RELEASE_SIGNING_KEY` [ ] 👤 duyệt PR (workflow = cổng ⛔) [ ] chạy workflow, chép artifact
+      vào `public/.well-known/tsumind/key-continuity/` [ ] CI website cài cosign + `keyContinuity.test.ts` chạy `--sigstore`
+      [ ] thêm neo `pinned-in-app` khi app ghim khoá mới ĐÃ phát hành (HD-0029)
 - [ ] Huỷ tệp khoá cũ trên máy: [x] nhóm A (05/12) - [ ] 👤 khoá phát hành cũ `tsu-2026-08-efdb94` (agent không được liệt kê thư mục bí mật) - [ ] khoá bản kê cũ sau khi app thay xong
 - [ ] Phase sau (XK-0001 còn lại): nhóm B `NEON_API_KEY`, nhóm C (OAuth GitHub/Google, Telegram), `VERSIONS_RAISE_TOKEN` (CI app dùng chung)
 
@@ -24,6 +30,7 @@ Chủ dự án uỷ quyền 05/12: agent tự chọn phương án xoay khoá/b�
 - [ ] Kiểm kê nơi gọi tên cũ: OAuth callback (Google/GitHub), passkey rpID + Related Origin Requests, OIDC issuer/redirect của app
       (sounddb, qulythuchi...), JWKS/bản kê app ghim, `install.*`, Turnstile, Access - chuyển sang tên mới + đo 200 TRƯỚC - [x] 05/12: đo 24h lưu lượng nhóm miễn (Analytics) + quét mã các repo; `tsumind.com` đã phục vụ đủ, khác duy nhất `issuer` OIDC
 - [x] Phiếu `HD-0027` (05/12) cho qulythuchi, sound-db, tsucwico, tsuswico, tsusync, tsutramon - chờ họ phát hành bản gọi tên mới
+      (05/12 tối: phiếu con sound-db bị sót ở lần gửi đầu ⇒ đã gửi bù; 6/6 phiếu con còn MỞ, chưa repo nào chuyển xong)
 - [ ] Bỏ `LEGACY_EXEMPT` dần theo nhóm khi bên gọi đã chuyển; cuối cùng 301 giữ đường dẫn cho mọi đường TRỪ
       `/.well-known/webauthn` (05/12: passkey rpID `tsudev.com` chỉ dùng được trên tên mới nhờ Related Origin Requests - trình duyệt tải
       tệp này tại CHÍNH rpID cũ; giữ 200 tới khi mọi passkey cũ đã đăng ký lại, đo bằng truy vấn đếm passkey theo rpID)
@@ -37,7 +44,7 @@ Chủ dự án uỷ quyền 05/12: agent tự chọn phương án xoay khoá/b�
 - [x] Thư mục tĩnh `/.well-known/tsumind/key-continuity/` (`_headers`, `.prettierignore` giữ nguyên byte)
 - [x] Cổng: `apps/frontend-main/test/keyContinuity.test.ts` chạy `kiem-lien-tuc-khoa.py` cho mọi tệp + đối chiếu `/security`
 - [x] `/security`: mục tuyên bố theo sản phẩm; kho gói Linux (WEB-0006) lên đầu tiên
-- [ ] `tsumind.json` (bản nháp `docs/key-continuity/`) - 👤 chủ dự án quyết xoay/ký khoá `tsu-versions-2026` (XK-0001 mục 5) rồi ký
+- [ ] `tsumind.json` - đã xoay (XK1), ký + công bố theo mục "Ký `docs/key-continuity/tsumind.json`" của Phase XK1
 - [ ] Nhận phiếu `WEB` của các sản phẩm còn lại
 
 Nghiệm thu: sau deploy, `curl -I` cả hai tên miền trả 200 + đúng Content-Type; `kiem-lien-tuc-khoa.py` thoát 0 trên tệp tải về.
@@ -225,6 +232,34 @@ Mỗi mục dưới một Phase/một PR, theo thứ tự:
 - [ ] Đóng phiếu cũ còn "MỞ" đã xong thực chất: `20261110-05`, `20261125-UX2` (đo production sau UX2-b)
 
 Nghiệm thu mỗi mục: tiêu chí ở phiếu 65 / TDD 23 + `budget:js` + axe 0 critical/serious hai chế độ + 390 px không cuộn ngang.
+
+## Phase UX3-n - Hoạ tiết theo thể loại thay nền gradient (chủ dự án yêu cầu + uỷ quyền agent chọn phương án, 05/12/2026)
+
+Thứ tự đã chốt (agent chọn theo uỷ quyền 05/12): **UX3-n → UX3-a..d (gồm `/settings/profile`) → Phase TEAM**.
+Lý do: UX3-n nhỏ, thấy ngay và tạo ra hệ hoạ tiết dùng lại cho cả site; UX3-a..d theo TDD v2 đã đo lỗi thật; TEAM cần migration + ADR.
+
+- [ ] Bỏ `linear-gradient` ở `HomeShowcase.tsx` (4 thẻ + băng chuyền trò chơi) và `EcoIcon.tsx`
+- [ ] Hệ hoạ tiết SVG nội tuyến theo thể loại, vẽ bằng token (không hex, không ảnh ngoài ⇒ không đụng CSP/`budget:js`): Ứng dụng = lưới
+      mạch, Tài liệu = dòng kẻ giấy, Blog = vân chữ/dấu ngoặc kép, Trò chơi = lưới điểm ảnh; độ đậm thấp, một nền liền mạch
+- [ ] Dùng chung cho thẻ app `/apps` (`EcoAppCard`) theo danh mục `ecosystem.ts`
+- [ ] `prefers-reduced-motion` tắt hiệu ứng chuyển động của hoạ tiết
+- [ ] Ảnh trước-sau 390/1366 Sáng + Tối vào `docs/thiet-ke/anh/`
+
+Nghiệm thu: `contrast.test.ts` (chữ trên nền hoạ tiết đạt AA hai chế độ), axe 0 critical/serious, 390 px không cuộn ngang, `budget:js` không tăng.
+
+## Phase TEAM - Trang Đội ngũ + hồ sơ công khai người đóng góp (chủ dự án yêu cầu 05/12/2026; sau P7)
+
+Quyết định agent (uỷ quyền 05/12; bảo mật/riêng tư đặt trước): hồ sơ công khai **chỉ tự bật (opt-in, mặc định tắt)** và chỉ cho
+AUTHOR+ hoặc người có đóng góp GitHub vào repo hệ sinh thái - không mở cho mọi tài khoản (giữ tinh thần LG-02, chống spam/mạo danh).
+
+- [ ] ADR của repo `docs/adr/0008-ho-so-cong-khai.md` (khác ADR-0008 bộ quy ước): sửa LG-02 + mục "Không làm" của TDD v2 (bỏ loại trừ `/authors/[username]`, đặt tên `/people/[username]`; `/author*` cũ đã 308 sang `/studio`)
+- [ ] Migration (Neon TRƯỚC merge): cờ `profilePublic`, liên kết GitHub đã xác minh qua OAuth (không tự khai), trường giới thiệu/liên kết
+- [ ] `/team`: lưới người đóng góp (nguồn `contributors.json` GitHub công khai + hồ sơ đã bật); `/people/[username]`: ảnh, giới thiệu,
+      các app đã đóng góp (theo `ecosystem.ts`), liên kết; ISR như trang đọc công khai
+- [ ] `/settings/profile`: công tắc "Hiện hồ sơ công khai" + xem trước thẻ hồ sơ
+- [ ] Hồ sơ tắt/không đủ điều kiện ⇒ 404 (không lộ sự tồn tại tài khoản); `noindex` khi chưa có nội dung
+
+Nghiệm thu: E2E bật/tắt hồ sơ, test 404 cho hồ sơ tắt, axe 0 critical/serious, ISR giữ cache khi backend lỗi.
 
 ## Phase LO1 - Cổng `id.`: điều hướng về `tsumind.com` (phiếu `20261203-LO1`, từ tsutmylink)
 

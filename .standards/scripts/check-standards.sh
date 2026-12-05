@@ -844,6 +844,13 @@ if [[ $IS_CENTRAL == 1 ]]; then
         fail "duyet-pr.py trượt kiểm thử - chạy: python3 scripts/agent-hooks/test-duyet-pr.py"
       fi
     fi
+    if [[ -f scripts/agent-hooks/test-duyet-moi-truong.py ]]; then
+      if python3 scripts/agent-hooks/test-duyet-moi-truong.py >/dev/null 2>&1; then
+        pass "duyet-moi-truong.py: rào chắn tự duyệt Environment (ADR-0022) - mọi ca kiểm thử đạt"
+      else
+        fail "duyet-moi-truong.py trượt kiểm thử - chạy: python3 scripts/agent-hooks/test-duyet-moi-truong.py"
+      fi
+    fi
   else
     warn "thiếu python3 - bỏ qua kiểm thử hook"
   fi
