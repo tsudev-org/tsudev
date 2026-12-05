@@ -37,7 +37,8 @@ do chủ dự án chạy lệnh `!`. Deploy `tsumind.com` `deploy-2026.12.03.2` 
 > `public/.well-known/tsumind/key-continuity/` + CI cài cosign chạy `--sigstore` (hạn DP-0005 18/12).
 > Cập nhật 05/12 chiều: Environment `production` dựng xong (chỉ `main`; người duyệt `nguyentrangtinhsu` + `tsumind-tsudev` - chủ dự án uỷ
 > quyền, khớp ADR-0022 ⇒ agent tự duyệt lượt ký qua `duyet-moi-truong.py`), 2 secret do chủ dự án nạp; workflow ký XONG; PR công bố mở.
-> Còn: deploy + đo; phiếu `HD-0036` (sync bộ quy ước v13.43.1 + thay đoạn B.1b `AGENTS.md`, làn bản quyền ADR-0023) - PR riêng.
+> **#504 chờ XD-0011** (bộ quy ước: cổng gạch ngang chặn em-dash trong checkpoint Rekor của `tsumind.json.sigstore.json` - tệp bất biến byte,
+> không sửa được) ⇒ sync bản vá rồi chạy lại. Còn: deploy + đo; phiếu `HD-0036` (sync bộ quy ước v13.43.1 + thay đoạn B.1b `AGENTS.md`, làn bản quyền ADR-0023) - PR riêng.
 
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (05/12/2026 tối, XK1 khoá phát hành)** - thêm trên khối "05/12/2026 chiều".
 >
