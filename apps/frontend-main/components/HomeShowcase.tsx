@@ -104,17 +104,15 @@ function GameCarousel() {
       aria-roledescription="băng chuyền"
       aria-label="Các trò chơi đang có"
     >
-      {/* Nền: logo của trò đang chọn phóng to + làm mờ, chồng dải màu riêng của trò. Mọi
-          lớp đều vẽ sẵn và chỉ đổi độ mờ ⇒ chuyển cảnh mượt, không tải lại ảnh. */}
+      {/* Nền: màu PHẲNG của trò + lưới điểm ảnh vẽ bằng màu thứ hai của trò (Phase UX3-n bỏ dải chuyển
+          sắc), chồng logo phóng to + làm mờ. Mọi lớp vẽ sẵn và chỉ đổi độ mờ ⇒ chuyển cảnh mượt. */}
       {games.map((x, k) => (
         <div
           key={x.id}
           aria-hidden="true"
-          className="tsu-sc-slide absolute inset-0"
+          className="tsu-sc-slide tsu-pt tsu-pt-pixel absolute inset-0"
           data-on={k === i ? 'true' : 'false'}
-          style={{
-            background: `linear-gradient(135deg, ${x.tint[0]}, ${x.tint[1]})`,
-          }}
+          style={{ backgroundColor: x.tint[0], ['--pt-color' as string]: x.tint[1] }}
         >
           {x.logo && (
             <img
@@ -318,7 +316,7 @@ export default function HomeShowcase({ posts }: { posts: Post[] }) {
           <article
             key={it.tone}
             data-side={right ? 'left' : undefined}
-            className={`tsu-sc tsu-sc-${it.tone} reveal ${right ? 'reveal-from-right md:ml-auto' : 'reveal-from-left'} group relative w-full overflow-hidden rounded-2xl border border-line md:w-[88%]`}
+            className={`tsu-sc tsu-pt tsu-sc-${it.tone} reveal ${right ? 'reveal-from-right md:ml-auto' : 'reveal-from-left'} group relative w-full overflow-hidden rounded-2xl border border-line md:w-[88%]`}
           >
             <div className={`grid md:grid-cols-2 ${right ? 'md:[&>*:first-child]:order-2' : ''}`}>
               <div className="relative flex flex-col justify-center p-7 md:p-10">
