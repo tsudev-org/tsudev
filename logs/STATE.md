@@ -16,18 +16,20 @@ Hậu kiểm 03/12: #468 (làn A: bộ lọc log-injection `edge.ts`); #469 (là
 sha256 khớp); #470 (làn B: `deploy-frontend.js` chọn token tầng 0/1/OAuth, không in token, `--kiem` chỉ đọc). Ba PR gộp; Approve #469/#470
 do chủ dự án chạy lệnh `!`. Deploy `tsumind.com` `deploy-2026.12.03.2` (Worker `cf0dd490`, chủ dự án chạy): `/apps` có TsuDisk.
 
-> 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (05/12/2026 trưa, XK1 đang chờ duyệt)** - thêm trên khối "05/12/2026 sáng, sau deploy".
+> 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (05/12/2026 chiều, XK1 nhóm A XONG)** - thêm trên khối "05/12/2026 sáng, sau deploy".
 >
-> #497 đã gộp. PR **#498** (`feat/xk1-xoay-prev`): bên kiểm Render nhận `<TÊN>_PREV` (identity 3 vùng, `INTERNAL_API_TOKEN`,
-> `EDGE_SIGNING_KEY_CONSOLE`, `POST_VIEWS_TOKEN`, `RELEASE_INTEGRITY_TOKEN`), `VERSIONS_SIGNING_KEYS_NEXT`, `scripts/xoay-bi-mat.sh`
-> (3 bước qua API tầng 1, giá trị cũ lấy THẲNG từ Render - tệp `~/.config/tsudev/keys/edge.env`/`console.env` mục EDGE đã LỖI THỜI, đo
-> bằng băm 05/12), `console-env-sync.sh` bỏ wrangler login. CI xanh 17 check; **👤 chủ dự án Approve** (chạm `docs/release-signing.md`).
-> SAU GỘP: chờ Render live ⇒ `./scripts/xoay-bi-mat.sh --buoc1` ⇒ `--buoc2` ⇒ đo (đăng nhập lại 1 lần do `NEXTAUTH_SECRET`, `/blog` có
-> nội dung, cron) ⇒ `--buoc3` ⇒ shred `~/.config/tsudev/keys/{edge,console,id}.env`; đặt Render
-> `VERSIONS_SIGNING_KEYS_NEXT=tsu-versions-2026b:<base64 public.pem>` ⇒ đo JWKS 2 khoá ⇒ phiếu HD cho tsucwico, tsutmylink, tsuguard, tsudisk.
-> Khoá mới `tsu-versions-2026b`: `~/.config/tsumind/khoa-ky/tsu-versions-2026b/` (x=`6WL-wocmhJK_ULIwy9UUcedAKT5jJZ3tEIliytVk4q0`).
-> Ảnh hưởng xoay `INTERNAL_IDENTITY_SECRET` (gốc HKDF): đếm thiết bị `AppInstallation` trùng tối đa 30 ngày, link huỷ nhận email cũ chết.
-> Khoá bản kê đang chạy = `versions-signing-2026.env` (26/11). TM11: HD-0027 đã gửi 6 repo. Nhận HD-0026 (linux-packages, `paused`) - chưa làm.
+> Chủ dự án uỷ quyền 05/12 (duyệt/gộp/xoay khoá). #498 gộp `a429127` (agent Approve qua `duyet-pr.py`; CodeQL #183 đóng dương tính
+> giả như #96). Nhóm A xoay XONG qua `_PREV` (`scripts/xoay-bi-mat.sh` 3 bước): đo thẳng Render bằng khoá mới, `/api/search` đầu-cuối
+> đủ kết quả sau khi xoá `_PREV`, log Render không có lượt `sai`; tệp `~/.config/tsudev/keys/{edge,console,id}.env` đã huỷ; bản gốc mới
+> `~/.config/tsumind/keys/noi-bo.env` (600). `NEXTAUTH_SECRET` đổi ⇒ mọi phiên đăng xuất một lần. JWKS bản kê có `tsu-versions-2026` +
+> `tsu-versions-2026b`; phiếu HD-0029 (4 app ghim), HD-0027 (TM11, 6 repo), XD-0007 (bộ quy ước: khuôn tuyên bố khi khoá cũ nghi lộ).
+> **👤 CHỦ DỰ ÁN**: `./scripts/xoay-khoa-phat-hanh.sh ~/.config/tsumind/khoa-ky/release-2026-12/key.env` (bộ phân loại chặn agent ghi
+> khoá ký lên Render) ⇒ OWNER "Ký lại" từng bản đang công bố ở Trung tâm an ninh (TOTP) ⇒ agent gỡ kid cũ khỏi RETIRED.
+> Còn MỞ: HD-0026 (linux-packages `paused`), XK-0001 nhóm B/C + `VERSIONS_RAISE_TOKEN`, TM11 chờ app, B9c, HD-0018.
+>
+> **[OWNER] Đề xuất quyền (SECURITY_BASELINE 12.9 - agent không tự cấp)**: chủ dự án 05/12 muốn agent bớt hỏi lại. Quy tắc hẹp nhất cho việc
+> đã bị chặn trong phiên: `Bash(./scripts/xoay-khoa-phat-hanh.sh:*)` (xoay khoá phát hành, script trong repo, không in giá trị). Thêm qua
+> `/permissions` → Allow. Không đề xuất quyền rộng (`Bash(*)`, `bypassPermissions`) - trái 12.9 và làm yếu tư thế bảo mật.
 
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (05/12/2026 sáng, sau deploy)** - thêm trên khối "05/12/2026, phiên tsudev-5d".
 >
