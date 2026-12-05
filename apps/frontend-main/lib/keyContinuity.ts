@@ -28,4 +28,14 @@ export const KEY_CONTINUITY: readonly KeyContinuityEntry[] = [
     verify:
       'gpgv --keyring /usr/share/keyrings/tsumind-archive-keyring.gpg linux-packages.json.linux-packages-archive.sig linux-packages.json',
   },
+  {
+    // XK1 + XD-0007 (05/12/2026): khuôn v2 - hai khoá cũ nghi lộ ĐÃ THAY, tệp chỉ ký bằng khoá mới + Sigstore keyless từ CI
+    // `main` (workflow `ky-tuyen-bo.yml`). Lệnh kiểm dùng Sigstore vì đó là neo duy nhất không phụ thuộc khoá có thể đã lộ.
+    product: 'tsumind',
+    name: 'tsumind.com - khoá ký bản phát hành và bản kê phiên bản (đã thay khoá nghi lộ)',
+    keyId: 'tsu-2026-12-97f5c9',
+    fingerprint: 'sha256:22e53a2e776ed006ed65f4ca992150edf47f1d52f4497ad94d3f71e3fd539816',
+    verify:
+      'cosign verify-blob --bundle tsumind.json.sigstore.json --certificate-identity https://github.com/tsumind-org/tsumind/.github/workflows/ky-tuyen-bo.yml@refs/heads/main --certificate-oidc-issuer https://token.actions.githubusercontent.com tsumind.json',
+  },
 ];

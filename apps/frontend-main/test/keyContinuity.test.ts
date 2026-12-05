@@ -12,11 +12,23 @@ const DRAFTS = path.join(ROOT, 'docs', 'key-continuity');
 const CHECKER = path.join(ROOT, '.standards', 'scripts', 'kiem-lien-tuc-khoa.py');
 
 const hasGpg = spawnSync('gpg', ['--version']).status === 0;
+const hasCosign = spawnSync('cosign', ['version']).status === 0;
+// Bó Sigstore `<ma>.json.sigstore.json` cũng đuôi .json nhưng KHÔNG phải một tuyên bố.
 const jsonIn = (dir: string) =>
-  fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.json')) : [];
+  fs.existsSync(dir)
+    ? fs.readdirSync(dir).filter((f) => f.endsWith('.json') && !f.endsWith('.sigstore.json'))
+    : [];
+// Neo `sigstore` khai trong tệp (bắt buộc khi có khoá nghi lộ - DISTRIBUTION_TRUST 2.1 điểm 5, XD-0007).
+const hasSigstoreAnchor = (text: string) => /"type":\s*"sigstore"/.test(text);
 
-function check(file: string, draft = false): number {
-  const args = ['-I', CHECKER, ...(draft ? ['--nhap'] : []), file];
+function check(file: string, draft = false, sigstore = false): number {
+  const args = [
+    '-I',
+    CHECKER,
+    ...(draft ? ['--nhap'] : []),
+    ...(sigstore ? ['--sigstore'] : []),
+    file,
+  ];
   return spawnSync('python3', args, { encoding: 'utf8' }).status ?? -1;
 }
 
@@ -30,13 +42,21 @@ describe('Tuyên bố liên tục khoá ký - tệp công bố', () => {
     // Khoá OpenPGP cần gpg để kiểm; runner GitHub có sẵn gpg, máy thiếu thì báo rõ thay vì xanh giả.
     if (text.includes('"alg": "openpgp"') && !hasGpg)
       throw new Error('thiếu gpg để kiểm chữ ký OpenPGP');
-    expect(check(path.join(PUBLISHED, name))).toBe(0);
+    // Có neo sigstore ⇒ PHẢI kiểm bó bằng cosign (CI cài sẵn); máy thiếu cosign thì báo rõ thay vì xanh giả.
+    const sigstore = hasSigstoreAnchor(text);
+    if (sigstore && !hasCosign) {
+      // CI (job "Migrate & test services") cài cosign ⇒ ở đó thiếu là ĐỎ. Máy dev không bắt buộc cài: bỏ qua kèm cảnh báo.
+      if (process.env.CI) throw new Error('thiếu cosign để kiểm bó Sigstore trong CI');
+      console.warn(`${name}: bỏ qua kiểm Sigstore - máy không có cosign (CI vẫn kiểm)`);
+      return;
+    }
+    expect(check(path.join(PUBLISHED, name), false, sigstore)).toBe(0);
   });
 
   test('mọi .sig đều đi kèm đúng một tệp .json cùng tên gốc', () => {
     const files = fs.readdirSync(PUBLISHED);
-    for (const sig of files.filter((f) => f.endsWith('.sig'))) {
-      expect(files).toContain(sig.replace(/\.json\..+\.sig$/, '.json'));
+    for (const sig of files.filter((f) => f.endsWith('.sig') || f.endsWith('.sigstore.json'))) {
+      expect(files).toContain(sig.replace(/\.json\.(.+\.sig|sigstore\.json)$/, '.json'));
     }
     // Không đặt gì khác ngoài tuyên bố + chữ ký (khoá riêng, tệp tạm...).
     expect(files.every((f) => f.endsWith('.json') || f.endsWith('.sig'))).toBe(true);

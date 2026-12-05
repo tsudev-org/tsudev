@@ -159,6 +159,8 @@ jobs:
           node-version: '22'
           cache: 'npm'
       - run: npm ci
+      # cosign cho `keyContinuity.test.ts`: tuyên bố có neo sigstore PHẢI được kiểm `--sigstore` (DISTRIBUTION_TRUST 2.1 điểm 5).
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
       - name: Prisma generate + migrate (deploy)
         run: |
           npm run db:generate

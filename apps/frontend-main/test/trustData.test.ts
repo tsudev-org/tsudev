@@ -67,6 +67,21 @@ describe('data/trust.json - bằng chứng tự kiểm chứng được', () => 
     expect(page).toContain('RELEASE_KEY.x');
   });
 
+  it('khoá phát hành trên /security = khoá release ĐANG hiệu lực trong tuyên bố tsumind.json (XK1)', () => {
+    // Sau khi xoay khoá phát hành (XK-0001, 05/12/2026), trust.json còn ghi khoá cũ nghi lộ và trang
+    // /security hiện nó như khoá hiện hành - không cổng nào đỏ. Nay buộc khớp tuyên bố đã ký.
+    const kc = JSON.parse(
+      readFileSync(join(__dirname, '../../../docs/key-continuity/tsumind.json'), 'utf8')
+    ) as { keys: { id: string; purpose: string; public_key: string; status?: string }[] };
+    const live = kc.keys.filter((k) => k.purpose === 'release' && !k.status);
+    expect(live.map((k) => k.id)).toEqual([trust.releaseKey.kid]);
+    const b64url = (live[0] as { public_key: string }).public_key
+      .replace(/\+/g, '-')
+      .replace(/\//g, '_')
+      .replace(/=+$/, '');
+    expect(trust.releaseKey.x).toBe(b64url);
+  });
+
   it('Seo khai hreflang vi + x-default trỏ canonical (LO-0003)', () => {
     const seo = readFileSync(join(__dirname, '../components/Seo.tsx'), 'utf8');
     expect(seo).toContain('hrefLang="vi" href={canonical}');

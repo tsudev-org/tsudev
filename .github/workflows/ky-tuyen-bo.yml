@@ -5,7 +5,8 @@
 #          (2) Sigstore keyless - danh tính = CHÍNH tệp này trên nhánh `main` (neo `sigstore` khai trong tuyên bố). Đổi tên tệp
 #              này ⇒ phải sửa `trust_anchors[].identity` rồi ký lại.
 # Chạy tay (workflow_dispatch) từ `main`. Environment `production` PHẢI được tạo TRƯỚC khi thêm secret: giới hạn nhánh CHỈ
-# `main` + người duyệt bắt buộc là chủ dự án; secret `KC_*` CHỈ đặt ở cấp environment (không cấp repo) - nếu không, người có
+# `main` + người duyệt bắt buộc (05/12: chủ dự án + tài khoản agent `tsumind-tsudev` - chủ dự án uỷ quyền theo ADR-0022, agent duyệt
+# CHỈ qua `duyet-moi-truong.py`: lý do, rà độc lập opus, input đã chốt, nhật ký); secret `KC_*` CHỈ đặt ở cấp environment (không cấp repo) - nếu không, người có
 # quyền ghi đẩy một nhánh với workflow đã sửa là rút được khoá riêng (dòng `if` bên dưới không chặn được việc đó).
 # Đầu ra chỉ gồm chữ ký CÔNG KHAI (artifact)
 # để chép vào `apps/frontend-main/public/.well-known/tsumind/key-continuity/`.

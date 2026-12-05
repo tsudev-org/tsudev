@@ -12,7 +12,7 @@ export const PRODUCT_PRIMARY: Readonly<Record<string, { light: string; dark: str
   qulythuchi: { light: '#05794F', dark: '#39BA81' },
   sounddb: { light: '#4B7403', dark: '#7DB530' },
   swico: { light: '#955C04', dark: '#E49324' },
-  tmylink: { light: '#786740', dark: '#B6A47B' },
+  tmylink: { light: '#8A5D66', dark: '#CA98A1' },
   trafficmonitor: { light: '#716A04', dark: '#B3A90F' },
   tsudev: { light: '#0868C4', dark: '#38BDF8' },
   tsumind: { light: '#046CB6', dark: '#4DAAFF' },
