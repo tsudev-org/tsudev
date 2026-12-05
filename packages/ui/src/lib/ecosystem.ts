@@ -440,12 +440,13 @@ export const ECOSYSTEM_APPS: EcoApp[] = (
     },
     {
       id: 'qulythuchi',
-      // Sản phẩm mới 18/11/2026 (phiếu 20261118-QT3, repo tsumind-org/qulythuchi, AGPL-3.0). Đăng nhập bằng tài khoản
-      // tsudev qua OIDC (client `qulythuchi`, phiếu QT1). Logo riêng từ 20/11/2026 (phiếu LG1, lấy từ website app).
+      // Sản phẩm mới 18/11/2026 (phiếu 20261118-QT3, repo tsumind-org/qulythuchi, AGPL-3.0). Từ 05/12/2026 KHÔNG tài khoản,
+      // không máy chủ - dữ liệu mã hoá chỉ ở trên máy (ADR-0025 của repo đó, ADR-0008 bộ quy ước; phiếu WEB-0007).
+      // Logo riêng từ 20/11/2026 (phiếu LG1, lấy từ website app).
       // Bản web /app/ dùng được ngay; bản cài ra ở P10 của repo đó ⇒ ngoại lệ C4 tạm (test/installChannels).
       name: 'Quly Thu Chi',
       tagline:
-        'Quản lý thu chi cá nhân mã hóa đầu-cuối: ghi nhanh, ngân sách, báo cáo - dùng ngay trên web.',
+        'Quản lý thu chi cá nhân, dữ liệu mã hóa và chỉ ở trên máy: không tài khoản, không máy chủ.',
       category: 'utility',
       platforms: ['android', 'windows', 'linux'],
       website: 'https://qulythuchi.tsumind.com', // đo 03/12/2026: qulythuchi.tsudev.com 301 sang đây
