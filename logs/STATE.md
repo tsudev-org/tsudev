@@ -26,6 +26,10 @@ do chủ dự án chạy lệnh `!`. Deploy `tsumind.com` `deploy-2026.12.03.2` 
 > **👤 CHỦ DỰ ÁN**: `./scripts/xoay-khoa-phat-hanh.sh ~/.config/tsumind/khoa-ky/release-2026-12/key.env` (bộ phân loại chặn agent ghi
 > khoá ký lên Render) ⇒ OWNER "Ký lại" từng bản đang công bố ở Trung tâm an ninh (TOTP) ⇒ agent gỡ kid cũ khỏi RETIRED.
 > Còn MỞ: HD-0026 (linux-packages `paused`), XK-0001 nhóm B/C + `VERSIONS_RAISE_TOKEN`, TM11 chờ app, B9c, HD-0018.
+>
+> **[OWNER] Đề xuất quyền (SECURITY_BASELINE 12.9 - agent không tự cấp)**: chủ dự án 05/12 muốn agent bớt hỏi lại. Quy tắc hẹp nhất cho việc
+> đã bị chặn trong phiên: `Bash(./scripts/xoay-khoa-phat-hanh.sh:*)` (xoay khoá phát hành, script trong repo, không in giá trị). Thêm qua
+> `/permissions` → Allow. Không đề xuất quyền rộng (`Bash(*)`, `bypassPermissions`) - trái 12.9 và làm yếu tư thế bảo mật.
 
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (05/12/2026 sáng, sau deploy)** - thêm trên khối "05/12/2026, phiên tsudev-5d".
 >
