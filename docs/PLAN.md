@@ -18,9 +18,9 @@ Chủ dự án uỷ quyền 05/12: agent tự chọn phương án xoay khoá/b�
 - [ ] Ký `docs/key-continuity/tsumind.json` theo khuôn `v: 2` (XD-0007 ĐÓNG, bộ quy ước `13.42.0` phương án A):
       [x] sync `13.42.0` [x] `tsumind.json` v2 (2 khoá cũ `compromised_suspected`: bản kê `retiring` tới 31/12, phát hành `retired`
       05/12; khoá mới `replaces`; `trust_anchors` https + sigstore; `--nhap` đạt khuôn + vân tay) [x] workflow `ky-tuyen-bo.yml`
-      (Ed25519 khoá mới + Sigstore keyless, CHỈ khoá mới) - [ ] 👤 tạo Environment `production` (người duyệt = chủ dự án, chỉ `main`) +
-      secret `KC_VERSIONS_SIGNING_KEY`/`KC_RELEASE_SIGNING_KEY` [ ] 👤 duyệt PR (workflow = cổng ⛔) [ ] chạy workflow, chép artifact
-      vào `public/.well-known/tsumind/key-continuity/` [ ] CI website cài cosign + `keyContinuity.test.ts` chạy `--sigstore`
+      (Ed25519 khoá mới + Sigstore keyless, CHỈ khoá mới) - [x] 👤 Environment `production` (chỉ `main`; duyệt: chủ dự án + `tsumind-tsudev` theo ADR-0022, 05/12) +
+      secret `KC_VERSIONS_SIGNING_KEY`/`KC_RELEASE_SIGNING_KEY` [x] #503 gộp `9dcdc59` [x] chạy workflow (run 47504816553, 05/12,
+      tự kiểm `--sigstore` đạt; 2 chữ ký Ed25519 khoá mới kiểm lại ở máy đạt) [x] chép artifact vào `public/.well-known/tsumind/key-continuity/` + mục `/security` [x] CI cài cosign + `keyContinuity.test.ts` chạy `--sigstore` [ ] deploy + đo 2 tên miền (Content-Type, byte khớp)
       [ ] thêm neo `pinned-in-app` khi app ghim khoá mới ĐÃ phát hành (HD-0029)
 - [ ] Huỷ tệp khoá cũ trên máy: [x] nhóm A (05/12) - [ ] 👤 khoá phát hành cũ `tsu-2026-08-efdb94` (agent không được liệt kê thư mục bí mật) - [ ] khoá bản kê cũ sau khi app thay xong
 - [ ] Phase sau (XK-0001 còn lại): nhóm B `NEON_API_KEY`, nhóm C (OAuth GitHub/Google, Telegram), `VERSIONS_RAISE_TOKEN` (CI app dùng chung)

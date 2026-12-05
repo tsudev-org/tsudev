@@ -31,6 +31,13 @@ do chủ dự án chạy lệnh `!`. Deploy `tsumind.com` `deploy-2026.12.03.2` 
 > **👤 XK1 ký tuyên bố (#503, workflow `ky-tuyen-bo.yml`)**: TRƯỚC khi thêm secret, tạo Environment `production` = giới hạn nhánh CHỈ
 > `main` + người duyệt bắt buộc là chủ dự án; rồi đặt `KC_VERSIONS_SIGNING_KEY`, `KC_RELEASE_SIGNING_KEY` (PEM PKCS#8 base64 của 2 khoá
 > MỚI) CHỈ ở cấp environment, nhập qua stdin. Thêm ở cấp repo hoặc environment không giới hạn nhánh ⇒ ai có quyền ghi cũng rút được khoá.
+> **#503 GỘP `9dcdc59` (05/12, chủ dự án Approve)**. Hook `duyet-pr.py` đã cài lại từ bộ quy ước `main` `7a8aa13` (XD-0009 làn bản quyền 7b,
+> #299) ⇒ từ nay agent tự duyệt + gộp PR chỉ đỏ cổng bản quyền (không chạm LICENSE/NOTICE/dấu hiệu). Kế: 👤 Environment + secret như trên ⇒
+> chạy workflow "Ký tuyên bố liên tục khoá" (input = `sha256sum docs/key-continuity/tsumind.json`) ⇒ agent chép artifact vào
+> `public/.well-known/tsumind/key-continuity/` + CI cài cosign chạy `--sigstore` (hạn DP-0005 18/12).
+> Cập nhật 05/12 chiều: Environment `production` dựng xong (chỉ `main`; người duyệt `nguyentrangtinhsu` + `tsumind-tsudev` - chủ dự án uỷ
+> quyền, khớp ADR-0022 ⇒ agent tự duyệt lượt ký qua `duyet-moi-truong.py`), 2 secret do chủ dự án nạp; workflow ký XONG; PR công bố mở.
+> Còn: deploy + đo; phiếu `HD-0036` (sync bộ quy ước v13.43.1 + thay đoạn B.1b `AGENTS.md`, làn bản quyền ADR-0023) - PR riêng.
 
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (05/12/2026 tối, XK1 khoá phát hành)** - thêm trên khối "05/12/2026 chiều".
 >
