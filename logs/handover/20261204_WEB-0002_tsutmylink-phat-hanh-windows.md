@@ -33,9 +33,9 @@
 - [ ] (b) Khi Release đầu công bố: `channels.github.latest` = `<V>`, `recent` = [`<V>`], `url` =
       `https://github.com/TsuTmyLINK/tsutmylink/releases/tag/v<V>`; `platforms.windows` (chưa `android` tới P9). Ký lại bằng
       `tsu-versions-2026` (app ghim JWKS, đối chiếu 03/12).
-- [ ] (c) `/apps`: thẻ Tsu Tmy LINK đổi Windows từ `soon` sang có bản tải, link = trang Release (không link thẳng tệp có số phiên bản),
+- [x] (c) `/apps`: thẻ Tsu Tmy LINK đổi Windows từ `soon` sang có bản tải, link = trang Release (không link thẳng tệp có số phiên bản),
       ghi rõ tệp chưa ký Authenticode như trang sản phẩm.
-- [ ] (d) Lệnh winget/Scoop: KHÔNG in cho tới khi gói có thật (mã winget `tsumind.TmyLINK` chờ chủ dự án duyệt, Scoop `tsutmylink`
+- [x] (d) Lệnh winget/Scoop: KHÔNG in cho tới khi gói có thật (mã winget `tsumind.TmyLINK` chờ chủ dự án duyệt, Scoop `tsutmylink`
       chưa vào bucket) - sẽ báo bằng phiếu WEB riêng; sinh lúc build từ `catalog.json`/winget-pkgs (`PACKAGING.md` 8.1).
 
 ## 4. Ghi chú phát hành ngắn
@@ -53,6 +53,6 @@ thiết bị; bộ cài theo người dùng (không cần quyền quản trị) 
 
 ## 6. Kết quả (phiên website chính điền)
 
-- **Đã đối chiếu với website sản phẩm**:
-- **Đã cập nhật**:
-- **Ngày**:
+- **Đã đối chiếu với website sản phẩm**: Release `v26.12.0401` Latest (03/12) trên `TsuTmyLINK/tsutmylink`; gói Scoop `tsutmylink` 26.12.0401 trong catalog bucket.
+- **Đã cập nhật**: 3c - thẻ `/apps` Windows có bản tải (link trang Release `latest`), Android "Sắp có"; 3d - lệnh Scoop suy từ catalog (winget chưa có ⇒ không in); gỡ ngoại lệ C4. CHƯA: 3a/3b bản kê `versions.json` (cần ký lại `tsu-versions-2026`, việc riêng) và dòng ghi chú "chưa ký Authenticode" trên thẻ (thẻ chưa có trường ghi chú - cần quyết định giao diện).
+- **Ngày**: 05/12/2026 (phiên tsudev-5d)
