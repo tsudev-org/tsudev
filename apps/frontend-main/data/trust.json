@@ -77,10 +77,10 @@
   },
   "productsChecked": "2026-12-03",
   "releaseKey": {
-    "kid": "tsu-2026-08-efdb94",
+    "kid": "tsu-2026-12-97f5c9",
     "alg": "EdDSA (Ed25519)",
-    "x": "isvbOlZHyjs-tULuF_QjaZLDkSx_Re-UGj-ezVqrzuo",
-    "measured": "2026-12-04",
-    "note": "Đo 04/12/2026: JWKS phát hành ở tsumind.com và tsudev.com trả CÙNG khoá này."
+    "x": "Lmc2G6nePByEzN9AFsJXoi_40OlMi4m-2XCjhLM7Jco",
+    "measured": "2026-12-05",
+    "note": "Đo 05/12/2026: JWKS phát hành ở tsumind.com và tsudev.com trả CÙNG khoá này, và CHỈ khoá này. Thay khoá tsu-2026-08-efdb94 (nghi lộ, XK-0001) - khớp docs/key-continuity/tsumind.json."
   }
 }
