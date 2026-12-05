@@ -3,6 +3,27 @@
 Kế hoạch theo Phase (`.standards/docs/AGENT_PROTOCOL.md` mục 4.2). Hàng đợi việc ngắn hạn vẫn ở `logs/STATE.md` và phiếu
 `logs/handover/`; tệp này giữ các Phase dài và điều kiện mở khoá.
 
+## Phase XK1 - Xoay khoá ký bản kê + toàn bộ bí mật nhóm A (phiếu XK-0001, chủ dự án uỷ quyền 05/12/2026)
+
+Chủ dự án uỷ quyền 05/12: agent tự chọn phương án xoay khoá/bảo mật tốt nhất. Quyết định: XOAY (không ký tuyên bố bằng khoá có thể đã lộ).
+
+- [ ] Nhóm A (XK-0001 mục 3): `EDGE_SIGNING_KEY*`, `INTERNAL_*`, `NEXTAUTH_SECRET`, token cron - qua `_PREV`, token tầng 1 (`tsu-kv`), không `wrangler login`
+- [ ] Khoá bản kê: sinh `tsu-versions-2026b` (CSPRNG, kho bí mật) ⇒ JWKS công bố CẢ hai ⇒ phiếu `HD` cho mọi repo app ghim thêm khoá mới
+      ⇒ khi các app đã phát hành bản ghim mới: ký bằng khoá mới, khoá cũ vào `VERSIONS_SIGNING_KEYS_RETIRED`
+- [ ] Khoá bản phát hành `RELEASE_SIGNING_KEY` (kid `tsu-2026-08-efdb94`): đối chiếu nơi lưu/ngày; trước 29/11 ⇒ xoay theo `docs/release-signing.md`
+      (khoá cũ vào `RELEASE_SIGNING_KEYS_RETIRED` TRƯỚC, niêm phong lại bản đang công bố)
+- [ ] Ký `docs/key-continuity/tsumind.json` bằng khoá MỚI (khai cả khoá cũ `changed: true` theo P7-T08 - hỏi phiên bộ quy ước khuôn ký chéo)
+- [ ] Huỷ tệp khoá cũ trên máy (`shred`) sau khi kiểm chứng
+
+## Phase TM11 - `tsudev.com` ⇒ `tsumind.com` 301 toàn site (chủ dự án uỷ quyền 05/12/2026)
+
+- [ ] Kiểm kê nơi gọi tên cũ: OAuth callback (Google/GitHub), passkey rpID + Related Origin Requests, OIDC issuer/redirect của app
+      (sounddb, qulythuchi...), JWKS/bản kê app ghim, `install.*`, Turnstile, Access - chuyển sang tên mới + đo 200 TRƯỚC
+- [ ] Phiếu `HD` cho repo app còn gọi `tsudev.com` (updater/bản kê/OIDC) - chờ họ phát hành bản gọi tên mới
+- [ ] Bỏ `LEGACY_EXEMPT` dần theo nhóm khi bên gọi đã chuyển; cuối cùng 301 giữ đường dẫn cho mọi đường
+- [ ] KHÔNG chuyển hướng `pkg.tsudev.com` (apt/dnf đã cài - WEB-0005); giữ đăng ký tên miền `tsudev.com` vĩnh viễn
+- [ ] Hết `TMNC-EXCEPTION` tạm tới TM11 ⇒ `check-naming` full giảm tương ứng (TM7 B7)
+
 ## Phase DP-0005 - Tuyên bố liên tục khoá ký: nơi công bố + cổng CI (phiếu `20261204_DP-0005.tsudev`, hạn 18/12/2026)
 
 - [x] Sync bộ quy ước `13.37.0` (05/12)

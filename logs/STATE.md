@@ -16,6 +16,19 @@ Hậu kiểm 03/12: #468 (làn A: bộ lọc log-injection `edge.ts`); #469 (là
 sha256 khớp); #470 (làn B: `deploy-frontend.js` chọn token tầng 0/1/OAuth, không in token, `--kiem` chỉ đọc). Ba PR gộp; Approve #469/#470
 do chủ dự án chạy lệnh `!`. Deploy `tsumind.com` `deploy-2026.12.03.2` (Worker `cf0dd490`, chủ dự án chạy): `/apps` có TsuDisk.
 
+> 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (05/12/2026 sáng, sau deploy)** - thêm trên khối "05/12/2026, phiên tsudev-5d".
+>
+> #495 GỘP `007769e`, #496 GỘP `7938ae9`, deploy **`deploy-2026.12.05.1`** (Worker Version `64c632b8`): đo production - `/apps` hết tên gói
+> cũ + `pkg.tsudev.com`; `install.sh` dùng `pkg.tsumind.com`, khớp `.sha256`; `/.well-known/tsumind/key-continuity/linux-packages.json(+.sig)`
+> 200 đúng byte + Content-Type trên CẢ hai tên miền, `kiem-lien-tuc-khoa.py` thoát 0; `/security` có mục mới. Đã báo linux-packages (LP3 bắt đầu).
+> Bẫy deploy (AKB `ISS-20261205-0804-99dd`): wrangler `fetch failed` sau build trên WSL ⇒ chạy với
+> `NODE_OPTIONS=--network-family-autoselection-attempt-timeout=3000`; ĐỪNG dùng `--dns-result-order=ipv4first` (làm hỏng wrangler).
+> "token không còn hiệu lực (HTTP 0)" = mạng mất, không phải token hết hạn.
+> **QUYẾT ĐỊNH CHỦ DỰ ÁN 05/12** (uỷ quyền agent tự chọn): đổi TOÀN BỘ tsudev ⇒ tsumind, `tsudev.com` 301 ⇒ `tsumind.com`, tự chọn cách xoay
+> khoá. Agent chốt: XOAY khoá bản kê (không ký tuyên bố bằng khoá có thể đã lộ) ⇒ Phase **XK1**; 301 toàn site theo thứ tự "chuyển nơi gọi +
+> đo 200 trước, bật 301 sau" ⇒ Phase **TM11** (PLAN). Việc thuộc repo app (ghim khoá mới, đổi URL updater/OIDC) ⇒ phiếu `HD` cho repo đó.
+> Chưa chạy: `don-noi-dung-lac-de.js --noi-dung` (tài liệu hệ sinh thái lên DB prod). Phase kế: **XK1** (bắt đầu nhóm A) → TM11 → B9c → HD-0018.
+
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (05/12/2026, phiên tsudev-5d)** - thêm trên khối "TM7 B9b XONG".
 >
 > ĐÃ LÀM: XD-0004/XD-0005 ĐÓNG (Neon: `rpPublicJwk` = NULL cho `qulythuchi`, `sounddb`; Entitlement chỉ có dòng OWNER ⇒ không cấp `.tsulic`).
