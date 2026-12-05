@@ -238,14 +238,20 @@ Nghiệm thu mỗi mục: tiêu chí ở phiếu 65 / TDD 23 + `budget:js` + axe
 Thứ tự đã chốt (agent chọn theo uỷ quyền 05/12): **UX3-n → UX3-a..d (gồm `/settings/profile`) → Phase TEAM**.
 Lý do: UX3-n nhỏ, thấy ngay và tạo ra hệ hoạ tiết dùng lại cho cả site; UX3-a..d theo TDD v2 đã đo lỗi thật; TEAM cần migration + ADR.
 
-- [ ] Bỏ `linear-gradient` ở `HomeShowcase.tsx` (4 thẻ + băng chuyền trò chơi) và `EcoIcon.tsx`
-- [ ] Hệ hoạ tiết SVG nội tuyến theo thể loại, vẽ bằng token (không hex, không ảnh ngoài ⇒ không đụng CSP/`budget:js`): Ứng dụng = lưới
-      mạch, Tài liệu = dòng kẻ giấy, Blog = vân chữ/dấu ngoặc kép, Trò chơi = lưới điểm ảnh; độ đậm thấp, một nền liền mạch
-- [ ] Dùng chung cho thẻ app `/apps` (`EcoAppCard`) theo danh mục `ecosystem.ts`
-- [ ] `prefers-reduced-motion` tắt hiệu ứng chuyển động của hoạ tiết
-- [ ] Ảnh trước-sau 390/1366 Sáng + Tối vào `docs/thiet-ke/anh/`
+- [x] Bỏ `linear-gradient` ở `HomeShowcase.tsx` (4 thẻ + băng chuyền trò chơi) và `EcoIcon.tsx` (nền phẳng `tint[0]` + hoạ tiết `tint[1]`)
+- [x] Hệ hoạ tiết SVG theo thể loại, vẽ bằng token (không hex, không ảnh ngoài ⇒ không đụng CSP/`budget:js`): Ứng dụng = lưới
+      mạch, Tài liệu = dòng kẻ giấy, Blog = vân chữ/dấu ngoặc kép, Trò chơi = lưới điểm ảnh; độ đậm thấp, một nền liền mạch.
+      Chốt kỹ thuật: `.tsu-pt` ở globals.css - ô lặp SVG data URI làm MASK trên nền token, vẽ ở `::before` của chính thẻ cha
+      (bản đầu là component SVG nội tuyến: +0,9 KB JS mỗi trang ⇒ trượt `budget:js`, bỏ)
+- [x] Dùng chung cho thẻ app `/apps` (`EcoAppCard`) theo danh mục `ecosystem.ts` (`tsu-pt-<category>`, độ đậm ×0,35 vì `--text-muted` Tối)
+- [x] `prefers-reduced-motion` tắt hiệu ứng chuyển động của hoạ tiết (trượt một ô bằng `mask-position` khi rê chuột)
+- [x] Ảnh trước-sau 390/1366 Sáng + Tối vào `docs/thiet-ke/anh/` (`ux3-n-*.webp`; ảnh "trước" chụp từ tsumind.com = `main` `9dcdc59`)
 
 Nghiệm thu: `contrast.test.ts` (chữ trên nền hoạ tiết đạt AA hai chế độ), axe 0 critical/serious, 390 px không cuộn ngang, `budget:js` không tăng.
+
+Đo 05/12/2026: `test/categoryPattern.test.ts` (đọc `--pt-a`/`--pt-k` từ CSS, đo chữ trên nền phủ hoạ tiết tối đa hai chế độ - 25 test xanh,
+tăng `--pt-a` mạch in lên 0,4 ⇒ 3 test đỏ); axe 0 critical/serious (`/`, `/apps` × 390/1366 × Sáng/Tối); 390 px không cuộn ngang;
+`budget:js` `/` 157,7 KB, `/apps` 154,4 KB = đúng `main` (byte gzip chênh +10/+11 B do tên lớp).
 
 ## Phase TEAM - Trang Đội ngũ + hồ sơ công khai người đóng góp (chủ dự án yêu cầu 05/12/2026; sau P7)
 

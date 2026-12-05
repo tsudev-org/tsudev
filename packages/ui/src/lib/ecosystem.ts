@@ -367,8 +367,8 @@ export const ECOSYSTEM_APPS: EcoApp[] = (
       // Ra mắt website 03/12/2026 (phiếu 20261203-WEB1 dựng mới, 20261203-WEB2 ra mắt; đo tmylink.tsumind.com 200,
       // /en/ 200). Repo ở tổ chức RIÊNG `TsuTmyLINK` (ngoài tsumind-org), công khai. Release đầu v26.12.0401 (03/12/2026)
       // + gói Scoop `tsutmylink` (suy từ catalog) ⇒ Windows có bản tải (phiếu WEB-0002 3c/3d); winget chưa có; Android (P9) "Sắp có". Danh mục "văn phòng / công việc" của phiếu
-      // chưa có trong `EcoCategory` ⇒ xếp "Tiện ích". Chưa có logo riêng (dấu tạm 64px của website quá nhỏ để làm
-      // logo 128px; `tokens/products/tmylink` chờ bộ quy ước v13.13.0) ⇒ ô màu đồng thau trầm + glyph liên kết.
+      // chưa có trong `EcoCategory` ⇒ xếp "Tiện ích". Logo riêng từ 05/12/2026 (phiếu WEB-0008, dấu nền trong suốt của
+      // website, `build-eco-icons.js`); `tint`/`icon` chỉ còn là dự phòng.
       name: 'Tsu Tmy LINK',
       tagline:
         'Bàn làm việc số cho cán bộ xã, phường: mọi hệ thống, văn bản và hạn xử lý ở một chỗ; dữ liệu chỉ ở trên máy.',
@@ -382,6 +382,7 @@ export const ECOSYSTEM_APPS: EcoApp[] = (
       // Trang Release, không link thẳng tệp có số phiên bản (WEB-0002 3c).
       releases: 'https://github.com/TsuTmyLINK/tsutmylink/releases/latest',
       repo: 'TsuTmyLINK/tsutmylink',
+      logo: '/eco/tmylink.webp',
       tint: ['#8a6a2b', '#4d3a14'],
       icon: 'M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1',
     },
@@ -440,12 +441,13 @@ export const ECOSYSTEM_APPS: EcoApp[] = (
     },
     {
       id: 'qulythuchi',
-      // Sản phẩm mới 18/11/2026 (phiếu 20261118-QT3, repo tsumind-org/qulythuchi, AGPL-3.0). Đăng nhập bằng tài khoản
-      // tsudev qua OIDC (client `qulythuchi`, phiếu QT1). Logo riêng từ 20/11/2026 (phiếu LG1, lấy từ website app).
+      // Sản phẩm mới 18/11/2026 (phiếu 20261118-QT3, repo tsumind-org/qulythuchi, AGPL-3.0). Từ 05/12/2026 KHÔNG tài khoản,
+      // không máy chủ - dữ liệu mã hoá chỉ ở trên máy (ADR-0025 của repo đó, ADR-0008 bộ quy ước; phiếu WEB-0007).
+      // Logo riêng từ 20/11/2026 (phiếu LG1, lấy từ website app).
       // Bản web /app/ dùng được ngay; bản cài ra ở P10 của repo đó ⇒ ngoại lệ C4 tạm (test/installChannels).
       name: 'Quly Thu Chi',
       tagline:
-        'Quản lý thu chi cá nhân mã hóa đầu-cuối: ghi nhanh, ngân sách, báo cáo - dùng ngay trên web.',
+        'Quản lý thu chi cá nhân, dữ liệu mã hóa và chỉ ở trên máy: không tài khoản, không máy chủ.',
       category: 'utility',
       platforms: ['android', 'windows', 'linux'],
       website: 'https://qulythuchi.tsumind.com', // đo 03/12/2026: qulythuchi.tsudev.com 301 sang đây

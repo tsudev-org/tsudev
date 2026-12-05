@@ -35,6 +35,9 @@ import EcoRibbon, { ribbonSrLabel } from './EcoRibbon';
  * repo GitHub trong bản chụp `contributors.json` (không gọi GitHub lúc chạy). Dưới tên app là dòng tác giả
  * (`AuthorLine` + `AuthorBadges`, Phase UX3-m). Thẻ PRIVATE không có nút GitHub/Releases trỏ repo nguồn -
  * `withGithub()` ở ecosystem.ts đã bỏ liên kết đó, test ecosystem.test.ts canh.
+ *
+ * Nền thẻ mang hoạ tiết theo danh mục (`tsu-pt tsu-pt-<category>`, Phase UX3-n): vẽ bằng CSS ở `::before`,
+ * mờ dần từ góc trên phải - xem khối HOẠ TIẾT THEO THỂ LOẠI ở globals.css.
  */
 type Props = {
   app: EcoApp;
@@ -138,7 +141,7 @@ export default function EcoAppCard({
       data-selected={selectable ? Boolean(selected) : undefined}
       data-product-accent={accent ? app.id : undefined}
       style={accent}
-      className={`tsu-glow-card ${accent ? 'tsu-sp-accent ' : ''}relative flex min-w-0 flex-col rounded-lg border bg-surface p-5 transition-colors ${
+      className={`tsu-glow-card tsu-pt tsu-pt-${app.category} ${accent ? 'tsu-sp-accent ' : ''}relative flex min-w-0 flex-col rounded-lg border bg-surface p-5 transition-colors ${
         selectable ? 'cursor-pointer' : ''
       } ${selected ? 'border-primary ring-1 ring-primary' : 'border-line'}`}
     >
