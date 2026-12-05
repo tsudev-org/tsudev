@@ -1,0 +1,37 @@
+{
+  "v": 1,
+  "type": "tsumind-key-continuity",
+  "product": "tsumind",
+  "effective_date": "2026-11-30",
+  "rename": {
+    "brand_from": "TsuDEV",
+    "brand_to": "TsuMIND",
+    "names_from": [
+      "tsudev"
+    ],
+    "name_to": "tsumind",
+    "repo_from": "https://github.com/tsudev-org/tsudev",
+    "repo_to": "https://github.com/tsumind-org/tsumind"
+  },
+  "keys": [
+    {
+      "id": "tsu-versions-2026",
+      "alg": "ed25519",
+      "purpose": "manifest",
+      "public_key": "ld1fFoBdWmYU/iTKEq8/0x+0KBWOo2U2KJIVLL8TVBI=",
+      "fingerprint": "sha256:bba58740bd3e052901b7ef605e79c2358983c73b29664f4f0d2172b5ea98aec8",
+      "changed": false,
+      "note": "Khoá ký bản kê phiên bản /.well-known/tsudev/versions.json (APP_INTEGRITY 2.1), JWKS versions-jwks.json, kid tsu-versions-2026"
+    },
+    {
+      "id": "tsu-2026-08-efdb94",
+      "alg": "ed25519",
+      "purpose": "release",
+      "public_key": "isvbOlZHyjs+tULuF/QjaZLDkSx/Re+UGj+ezVqrzuo=",
+      "fingerprint": "sha256:e8664392f9beb03ab925190ad5fd8434ad5c73f7e01a73b7e824ca20f5aec626",
+      "changed": false,
+      "note": "Khoá ký bản phát hành trên tsumind.com (JWKS /.well-known/tsudev-release-jwks.json, kid tsu-2026-08-efdb94)"
+    }
+  ],
+  "statement": "TsuDEV đổi tên thành TsuMIND (ngày hiệu lực ở trên). Sản phẩm vẫn do cùng chủ dự án phát triển và phát hành; mọi khoá ký liệt kê trong tệp này GIỮ NGUYÊN, không đổi theo tên. Tệp này được ký bằng chính từng khoá đó: bản phát hành ký bằng khoá khác, hoặc tuyên bố không kèm đủ chữ ký hợp lệ, là KHÔNG chính thức."
+}

@@ -22,3 +22,13 @@
 /install.*.sha256
   Cache-Control: no-cache
   Content-Type: text/plain; charset=utf-8
+
+# Tuyên bố liên tục khoá ký (phiếu DP-0005): phục vụ NGUYÊN BYTE - .json là application/json, chữ ký .sig là văn bản.
+/.well-known/tsumind/key-continuity/*.json
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public,max-age=300
+  X-Content-Type-Options: nosniff
+/.well-known/tsumind/key-continuity/*.sig
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public,max-age=300
+  X-Content-Type-Options: nosniff
