@@ -21,7 +21,14 @@ do chủ dự án chạy lệnh `!`. Deploy `tsumind.com` `deploy-2026.12.03.2` 
 > mẫu ADR-0022: `python3 ~/projects/tsudev-standards/tsudev-standards/scripts/agent-hooks/ap-mau-quyen.py --ghi` (chạy từ repo, KHÔNG từ bản
 > sao trong thư mục hook - LO-0016) + tự thêm khối `autoMode.allow` từ `templates/claude-permissions.json` (XD-0006).
 
-> 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (05/12/2026 khuya, hàng đợi PR)** - thêm trên khối "05/12/2026 đêm".
+> 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (05/12/2026 khuya, sau #504)** - thêm trên khối "05/12/2026 khuya, hàng đợi PR".
+>
+> #370 đã gộp (chủ dự án). #504 GỘP `a1245f3` (cập nhật nhánh, Approve còn hiệu lực, CI 17 xanh, rà độc lập opus ĐẠT): bộ quy ước
+> v13.44.1 + `tsumind.json` v2 công bố ở `public/.well-known/tsumind/key-continuity/` + `/security` hiện khoá mới. HD-0036: #509 GỘP
+> `3c6f034` (`AGENTS.md` B.1b làn bản quyền, agent duyệt qua `duyet-pr.py`). **👤 Chủ dự án duyệt tay #510** (chép cổng
+> `bao-ve-ban-quyen.mjs` chuẩn + `workflow_dispatch` cho tự kiểm - chạm chính cổng, làn bản quyền không cho qua). Gửi LO-0018 (mẫu tự
+> kiểm bỏ path workflow cổng) - bộ quy ước đã vá ở `13.46.1` ⇒ sync khi tiện. **👤 Deploy** `scripts/deploy-frontend.js` rồi đo
+> `/.well-known/tsumind/key-continuity/tsumind.json` trên 2 tên miền (Content-Type, byte khớp) ⇒ đánh `[x]` XK1. Còn chờ: #489, #396.
 >
 > Đã gộp: #505 (UX3-n), #506 (WEB-0007 Quly Thu Chi), #507 (WEB-0008 logo Tsu Tmy LINK), #480, #427. **Chưa deploy** ⇒ `/apps` +
 > hoạ tiết lên `tsumind.com` ở lần deploy kế (👤 `scripts/deploy-frontend.js`).
