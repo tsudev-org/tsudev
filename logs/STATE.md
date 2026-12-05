@@ -16,6 +16,12 @@ Hậu kiểm 03/12: #468 (làn A: bộ lọc log-injection `edge.ts`); #469 (là
 sha256 khớp); #470 (làn B: `deploy-frontend.js` chọn token tầng 0/1/OAuth, không in token, `--kiem` chỉ đọc). Ba PR gộp; Approve #469/#470
 do chủ dự án chạy lệnh `!`. Deploy `tsumind.com` `deploy-2026.12.03.2` (Worker `cf0dd490`, chủ dự án chạy): `/apps` có TsuDisk.
 
+> 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (05/12/2026 tối, XK1 khoá phát hành)** - thêm trên khối "05/12/2026 chiều".
+>
+> Đo Neon (chỉ đọc): `ProjectRelease` 0 dòng ⇒ mục 👤 "xác nhận Trung tâm an ninh" đã trả lời bằng dữ liệu. `scripts/xoay-khoa-phat-hanh.sh`
+> thêm `--go-kid <kid>`. **👤** chạy `! ./scripts/xoay-khoa-phat-hanh.sh --go-kid tsu-2026-08-efdb94` ⇒ agent đo JWKS phát hành chỉ còn
+> `tsu-2026-12-97f5c9` rồi huỷ tệp khoá phát hành cũ. Chờ khác: HD-0029 (tsudisk đã ghim #125, chờ phát hành; 3 app còn MỞ), XD-0007 MỞ.
+
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (05/12/2026 chiều, XK1 nhóm A XONG)** - thêm trên khối "05/12/2026 sáng, sau deploy".
 >
 > Chủ dự án uỷ quyền 05/12 (duyệt/gộp/xoay khoá). #498 gộp `a429127` (agent Approve qua `duyet-pr.py`; CodeQL #183 đóng dương tính
