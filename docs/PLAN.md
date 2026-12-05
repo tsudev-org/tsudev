@@ -11,11 +11,12 @@ Chủ dự án uỷ quyền 05/12: agent tự chọn phương án xoay khoá/b�
       `scripts/xoay-bi-mat.sh`); đo đầu-cuối + log Render sạch; `NEWSROOM_TICK_TOKEN` gỡ; tệp cũ đã huỷ (05/12)
 - [ ] Khoá bản kê: [x] sinh `tsu-versions-2026b` [x] JWKS công bố cả hai (`VERSIONS_SIGNING_KEYS_NEXT`) [x] phiếu HD-0029 (tsucwico,
       tsutmylink, tsuguard, tsudisk) - [ ] khi app đã phát hành bản ghim mới: ký bằng khoá mới, GỠ khoá cũ (nghi lộ, không vào RETIRED)
-- [ ] Khoá bản phát hành: [x] chủ dự án chạy `scripts/xoay-khoa-phat-hanh.sh` (05/12) ⇒ ký bằng `tsu-2026-12-97f5c9`, JWKS có cả kid cũ
-      `tsu-2026-08-efdb94` (RETIRED); API công khai: 0 dự án công bố ⇒ có lẽ không bản nào cần ký lại - 👤 xác nhận ở Trung tâm an ninh
-      (bản `KHOA_DA_NGHI` ⇒ "Ký lại"), rồi gỡ kid cũ khỏi `RELEASE_SIGNING_KEYS_RETIRED`
+- [x] Khoá bản phát hành: [x] chủ dự án chạy `scripts/xoay-khoa-phat-hanh.sh` (05/12) ⇒ ký bằng `tsu-2026-12-97f5c9`, JWKS có cả kid cũ
+      `tsu-2026-08-efdb94` (RETIRED); [x] đo Neon 05/12: `ProjectRelease` 0 dòng ⇒ không bản nào cần ký lại; [x] script thêm
+      `--go-kid <kid>` (từ chối kid đang ký / còn bản ký bằng kid) [x] chủ dự án chạy `--go-kid tsu-2026-08-efdb94` 05/12
+      (RETIRED xoá, deploy `dep-dc9qbq0u01pc73b0vjjg` live); [x] JWKS phát hành trên tsumind.com + tsudev.com chỉ còn `tsu-2026-12-97f5c9`
 - [ ] Ký `docs/key-continuity/tsumind.json` - chờ phiếu XD-0007 (bộ quy ước chốt khuôn khi khoá cũ nghi lộ)
-- [ ] Huỷ tệp khoá cũ trên máy: [x] nhóm A (05/12) - [ ] khoá bản kê + phát hành cũ sau khi thay xong
+- [ ] Huỷ tệp khoá cũ trên máy: [x] nhóm A (05/12) - [ ] 👤 khoá phát hành cũ `tsu-2026-08-efdb94` (agent không được liệt kê thư mục bí mật) - [ ] khoá bản kê cũ sau khi app thay xong
 - [ ] Phase sau (XK-0001 còn lại): nhóm B `NEON_API_KEY`, nhóm C (OAuth GitHub/Google, Telegram), `VERSIONS_RAISE_TOKEN` (CI app dùng chung)
 
 ## Phase TM11 - `tsudev.com` ⇒ `tsumind.com` 301 toàn site (chủ dự án uỷ quyền 05/12/2026)

@@ -16,6 +16,17 @@ Hậu kiểm 03/12: #468 (làn A: bộ lọc log-injection `edge.ts`); #469 (là
 sha256 khớp); #470 (làn B: `deploy-frontend.js` chọn token tầng 0/1/OAuth, không in token, `--kiem` chỉ đọc). Ba PR gộp; Approve #469/#470
 do chủ dự án chạy lệnh `!`. Deploy `tsumind.com` `deploy-2026.12.03.2` (Worker `cf0dd490`, chủ dự án chạy): `/apps` có TsuDisk.
 
+> **[OWNER] Uỷ quyền toàn phần 05/12 tối** (duyệt mọi PR, đóng Dependabot, xử lý mọi cảnh báo): hook `[Quyền agent]` chặn agent chạm
+> cấu hình quyền Claude Code (12.9) ⇒ chuyển phiếu **XD-0008** cho bộ quy ước (đã nhắn `tsudev-standards-22`). Trong lúc chờ, chủ dự án tự áp
+> mẫu ADR-0022: `python3 ~/projects/tsudev-standards/tsudev-standards/scripts/agent-hooks/ap-mau-quyen.py --ghi` (chạy từ repo, KHÔNG từ bản
+> sao trong thư mục hook - LO-0016) + tự thêm khối `autoMode.allow` từ `templates/claude-permissions.json` (XD-0006).
+
+> 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (05/12/2026 tối, XK1 khoá phát hành)** - thêm trên khối "05/12/2026 chiều".
+>
+> Đo Neon (chỉ đọc): `ProjectRelease` 0 dòng ⇒ mục 👤 "xác nhận Trung tâm an ninh" đã trả lời bằng dữ liệu. `scripts/xoay-khoa-phat-hanh.sh`
+> thêm `--go-kid <kid>`; chủ dự án đã chạy (RETIRED xoá, deploy live) ⇒ JWKS phát hành 2 tên miền chỉ còn `tsu-2026-12-97f5c9`. **👤** huỷ
+> tệp khoá phát hành cũ `tsu-2026-08-efdb94` (`shred -u`; agent bị chặn liệt kê `~/.config/*`). Chờ khác: HD-0029 (tsudisk đã ghim #125, chờ phát hành; 3 app còn MỞ), XD-0007 MỞ.
+
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (05/12/2026 chiều, XK1 nhóm A XONG)** - thêm trên khối "05/12/2026 sáng, sau deploy".
 >
 > Chủ dự án uỷ quyền 05/12 (duyệt/gộp/xoay khoá). #498 gộp `a429127` (agent Approve qua `duyet-pr.py`; CodeQL #183 đóng dương tính
