@@ -7,8 +7,8 @@ Kế hoạch theo Phase (`.standards/docs/AGENT_PROTOCOL.md` mục 4.2). Hàng �
 
 Chủ dự án uỷ quyền 05/12: agent tự chọn phương án xoay khoá/bảo mật tốt nhất. Quyết định: XOAY (không ký tuyên bố bằng khoá có thể đã lộ).
 
-- [ ] Nhóm A (XK-0001 mục 3): `EDGE_SIGNING_KEY*`, `INTERNAL_*`, `NEXTAUTH_SECRET`, token cron - qua `_PREV`, token tầng 1 (`tsu-kv`), không `wrangler login`
-- [ ] Khoá bản kê: sinh `tsu-versions-2026b` (CSPRNG, kho bí mật) ⇒ JWKS công bố CẢ hai ⇒ phiếu `HD` cho mọi repo app ghim thêm khoá mới
+- [ ] Nhóm A (XK-0001 mục 3): `EDGE_SIGNING_KEY*`, `INTERNAL_*`, `NEXTAUTH_SECRET`, token cron - qua `_PREV`, token tầng 1 (`tsu-kv`), không `wrangler login` - [x] Mã bên kiểm nhận `_PREV` + `VERSIONS_SIGNING_KEYS_NEXT` + `scripts/xoay-bi-mat.sh` (PR #498, 05/12) - 👤 chờ chủ dự án Approve - [ ] Sau gộp + Render live: `xoay-bi-mat.sh --buoc1` ⇒ `--buoc2` ⇒ đo (đăng nhập, `/blog` có nội dung, cron) ⇒ `--buoc3`
+- [ ] Khoá bản kê: [x] sinh `tsu-versions-2026b` (05/12, `~/.config/tsumind/khoa-ky/tsu-versions-2026b/`, bản `.age` ở ổ sao lưu) - còn ⇒ JWKS công bố CẢ hai ⇒ phiếu `HD` cho mọi repo app ghim thêm khoá mới
       ⇒ khi các app đã phát hành bản ghim mới: ký bằng khoá mới, khoá cũ vào `VERSIONS_SIGNING_KEYS_RETIRED`
 - [ ] Khoá bản phát hành `RELEASE_SIGNING_KEY` (kid `tsu-2026-08-efdb94`): đối chiếu nơi lưu/ngày; trước 29/11 ⇒ xoay theo `docs/release-signing.md`
       (khoá cũ vào `RELEASE_SIGNING_KEYS_RETIRED` TRƯỚC, niêm phong lại bản đang công bố)
@@ -18,8 +18,8 @@ Chủ dự án uỷ quyền 05/12: agent tự chọn phương án xoay khoá/b�
 ## Phase TM11 - `tsudev.com` ⇒ `tsumind.com` 301 toàn site (chủ dự án uỷ quyền 05/12/2026)
 
 - [ ] Kiểm kê nơi gọi tên cũ: OAuth callback (Google/GitHub), passkey rpID + Related Origin Requests, OIDC issuer/redirect của app
-      (sounddb, qulythuchi...), JWKS/bản kê app ghim, `install.*`, Turnstile, Access - chuyển sang tên mới + đo 200 TRƯỚC
-- [ ] Phiếu `HD` cho repo app còn gọi `tsudev.com` (updater/bản kê/OIDC) - chờ họ phát hành bản gọi tên mới
+      (sounddb, qulythuchi...), JWKS/bản kê app ghim, `install.*`, Turnstile, Access - chuyển sang tên mới + đo 200 TRƯỚC - [x] 05/12: đo 24h lưu lượng nhóm miễn (Analytics) + quét mã các repo; `tsumind.com` đã phục vụ đủ, khác duy nhất `issuer` OIDC
+- [x] Phiếu `HD-0027` (05/12) cho qulythuchi, sound-db, tsucwico, tsuswico, tsusync, tsutramon - chờ họ phát hành bản gọi tên mới
 - [ ] Bỏ `LEGACY_EXEMPT` dần theo nhóm khi bên gọi đã chuyển; cuối cùng 301 giữ đường dẫn cho mọi đường
 - [ ] KHÔNG chuyển hướng `pkg.tsudev.com` (apt/dnf đã cài - WEB-0005); giữ đăng ký tên miền `tsudev.com` vĩnh viễn
 - [ ] Hết `TMNC-EXCEPTION` tạm tới TM11 ⇒ `check-naming` full giảm tương ứng (TM7 B7)

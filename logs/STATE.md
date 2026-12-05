@@ -16,6 +16,19 @@ Hậu kiểm 03/12: #468 (làn A: bộ lọc log-injection `edge.ts`); #469 (là
 sha256 khớp); #470 (làn B: `deploy-frontend.js` chọn token tầng 0/1/OAuth, không in token, `--kiem` chỉ đọc). Ba PR gộp; Approve #469/#470
 do chủ dự án chạy lệnh `!`. Deploy `tsumind.com` `deploy-2026.12.03.2` (Worker `cf0dd490`, chủ dự án chạy): `/apps` có TsuDisk.
 
+> 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (05/12/2026 trưa, XK1 đang chờ duyệt)** - thêm trên khối "05/12/2026 sáng, sau deploy".
+>
+> #497 đã gộp. PR **#498** (`feat/xk1-xoay-prev`): bên kiểm Render nhận `<TÊN>_PREV` (identity 3 vùng, `INTERNAL_API_TOKEN`,
+> `EDGE_SIGNING_KEY_CONSOLE`, `POST_VIEWS_TOKEN`, `RELEASE_INTEGRITY_TOKEN`), `VERSIONS_SIGNING_KEYS_NEXT`, `scripts/xoay-bi-mat.sh`
+> (3 bước qua API tầng 1, giá trị cũ lấy THẲNG từ Render - tệp `~/.config/tsudev/keys/edge.env`/`console.env` mục EDGE đã LỖI THỜI, đo
+> bằng băm 05/12), `console-env-sync.sh` bỏ wrangler login. CI xanh 17 check; **👤 chủ dự án Approve** (chạm `docs/release-signing.md`).
+> SAU GỘP: chờ Render live ⇒ `./scripts/xoay-bi-mat.sh --buoc1` ⇒ `--buoc2` ⇒ đo (đăng nhập lại 1 lần do `NEXTAUTH_SECRET`, `/blog` có
+> nội dung, cron) ⇒ `--buoc3` ⇒ shred `~/.config/tsudev/keys/{edge,console,id}.env`; đặt Render
+> `VERSIONS_SIGNING_KEYS_NEXT=tsu-versions-2026b:<base64 public.pem>` ⇒ đo JWKS 2 khoá ⇒ phiếu HD cho tsucwico, tsutmylink, tsuguard, tsudisk.
+> Khoá mới `tsu-versions-2026b`: `~/.config/tsumind/khoa-ky/tsu-versions-2026b/` (x=`6WL-wocmhJK_ULIwy9UUcedAKT5jJZ3tEIliytVk4q0`).
+> Ảnh hưởng xoay `INTERNAL_IDENTITY_SECRET` (gốc HKDF): đếm thiết bị `AppInstallation` trùng tối đa 30 ngày, link huỷ nhận email cũ chết.
+> Khoá bản kê đang chạy = `versions-signing-2026.env` (26/11). TM11: HD-0027 đã gửi 6 repo. Nhận HD-0026 (linux-packages, `paused`) - chưa làm.
+
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (05/12/2026 sáng, sau deploy)** - thêm trên khối "05/12/2026, phiên tsudev-5d".
 >
 > #495 GỘP `007769e`, #496 GỘP `7938ae9`, deploy **`deploy-2026.12.05.1`** (Worker Version `64c632b8`): đo production - `/apps` hết tên gói
