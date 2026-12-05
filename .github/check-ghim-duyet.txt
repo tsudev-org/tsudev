@@ -1,0 +1,5 @@
+# Check đòi lượt Approve ĐÚNG commit đầu PR (ADR-0014 2.4.1, ADR-0015 bộ quy ước): `duyet-pr.py` đọc tệp này từ
+# NHÁNH MẶC ĐỊNH và chỉ bỏ qua các check dưới đây khi kiểm "mọi check xanh" TRƯỚC lúc Approve - vì chính lượt Approve
+# làm chúng xanh. Bảo vệ nhánh vẫn bắt buộc chúng xanh mới gộp được (chạy lại riêng check sau khi Approve).
+# Mỗi dòng một tên check (đúng tên job). Thêm dòng = PR riêng.
+Bảo vệ bản quyền
