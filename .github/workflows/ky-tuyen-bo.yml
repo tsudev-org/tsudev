@@ -4,7 +4,10 @@
 # Ký bằng: (1) hai khoá MỚI tsu-versions-2026b + tsu-2026-12-97f5c9 (Ed25519, secret của Environment `production`);
 #          (2) Sigstore keyless - danh tính = CHÍNH tệp này trên nhánh `main` (neo `sigstore` khai trong tuyên bố). Đổi tên tệp
 #              này ⇒ phải sửa `trust_anchors[].identity` rồi ký lại.
-# Chạy tay (workflow_dispatch) từ `main`; Environment `production` có chủ dự án duyệt. Đầu ra chỉ gồm chữ ký CÔNG KHAI (artifact)
+# Chạy tay (workflow_dispatch) từ `main`. Environment `production` PHẢI được tạo TRƯỚC khi thêm secret: giới hạn nhánh CHỈ
+# `main` + người duyệt bắt buộc là chủ dự án; secret `KC_*` CHỈ đặt ở cấp environment (không cấp repo) - nếu không, người có
+# quyền ghi đẩy một nhánh với workflow đã sửa là rút được khoá riêng (dòng `if` bên dưới không chặn được việc đó).
+# Đầu ra chỉ gồm chữ ký CÔNG KHAI (artifact)
 # để chép vào `apps/frontend-main/public/.well-known/tsumind/key-continuity/`.
 name: Ký tuyên bố liên tục khoá
 
@@ -59,6 +62,7 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
+          trap 'shred -u "${RUNNER_TEMP}/k.pem" 2>/dev/null || true' EXIT
           ky() { # $1 = kid, $2 = tên biến chứa PEM PKCS#8 base64 (không bao giờ in giá trị)
             local pem="${RUNNER_TEMP}/k.pem"
             [[ -n "${!2:-}" ]] || { echo "thiếu secret cho $1"; exit 1; }
