@@ -1,7 +1,7 @@
 # PHIẾU XOAY KHOÁ - khoá nội bộ console/edge
 
 - **Mã phiếu**: XK-0001
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐANG XỬ LÝ (nhóm A xong 05/12/2026)
 - **Người phát hiện**: phiên bộ quy ước `tsudev-standards` (phiếu cha `tsumind-standards/logs/handover/20261202-XK3_*`) - **Thời điểm**: 04/12/2026
 - **Mức độ**: Cao
 - **Căn cứ**: `SECURITY_BASELINE.md` v3.15.0 mục 12.3 điểm 3, [ADR-0019](agent tự xoay, bộ quy ước v13.29.0); mẫu `XOAY_KHOA.md`
@@ -60,6 +60,19 @@ wrangler dùng chung - trái ADR-0003): sửa sang token tầng 1 trong cùng Ph
 ## 4. Kết quả
 
 - <ngày> - <tên bí mật> - <nhóm> - <nơi đã cập nhật> - <cách kiểm chứng> - <đã thu hồi cũ: có/chưa> - <ai>
+- 05/12/2026 - `EDGE_SIGNING_KEY`, `EDGE_SIGNING_KEY_CONSOLE`, `INTERNAL_IDENTITY_SECRET{,_ID,_CONSOLE}`, `INTERNAL_API_TOKEN`,
+  `POST_VIEWS_TOKEN`, `RELEASE_INTEGRITY_TOKEN` - A - Render `tsudev-backend` + Worker `tsudev`, `tsudev-id`, `tsudev-console`,
+  `tsudev-newsroom-cron` qua `_PREV` (`scripts/xoay-bi-mat.sh`, PR #498) - đo thẳng Render bằng khoá mới (edge/token/lượt xem/3 vùng danh
+  tính qua cổng, khoá sai 401), `/api/search` đầu-cuối 200 đủ kết quả SAU khi xoá `_PREV`, log Render không có lượt `sai` - cũ: CÓ (xoá
+  `_PREV`, huỷ `~/.config/tsudev/keys/{edge,console,id}.env`) - agent
+- 05/12/2026 - `NEXTAUTH_SECRET` - A - 3 Worker (cùng giá trị) - `/api/auth/providers` 200; mọi phiên đăng xuất một lần - cũ: CÓ - agent
+- 05/12/2026 - `NEWSROOM_TICK_TOKEN` - A - gỡ khỏi Worker cron (không mã nào đọc từ 29/10) - cũ: CÓ (đã gỡ) - agent
+- 05/12/2026 - khoá bản kê `tsu-versions-2026` - ký - sinh `tsu-versions-2026b`, JWKS công bố cả hai (`VERSIONS_SIGNING_KEYS_NEXT`),
+  phiếu HD-0029 cho app ghim thêm - cũ: CHƯA (máy chủ còn ký bằng khoá cũ tới khi app phát hành bản ghim mới) - agent
+- 05/12/2026 - `RELEASE_SIGNING_KEY` - ký - khoá mới đã sinh (`~/.config/tsumind/khoa-ky/release-2026-12/`, bản `.age`); đặt lên Render bị
+  bộ phân loại chặn ⇒ 👤 chủ dự án chạy `scripts/xoay-khoa-phat-hanh.sh` + OWNER ký lại bản đang công bố - cũ: CHƯA
+- Còn của phiếu: nhóm B `NEON_API_KEY`, nhóm C (`GITHUB/GOOGLE_CLIENT_SECRET`, `TELEGRAM_BOT_TOKEN`), `VERSIONS_RAISE_TOKEN` (trên máy
+  từ 26/11, dùng chung với CI của app) - Phase sau.
 
 Xong thì đổi Trạng thái -> ĐÓNG và nhắn phiên bộ quy ước (cập nhật bảng XK3).
 

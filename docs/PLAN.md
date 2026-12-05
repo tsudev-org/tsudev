@@ -7,13 +7,16 @@ Kế hoạch theo Phase (`.standards/docs/AGENT_PROTOCOL.md` mục 4.2). Hàng �
 
 Chủ dự án uỷ quyền 05/12: agent tự chọn phương án xoay khoá/bảo mật tốt nhất. Quyết định: XOAY (không ký tuyên bố bằng khoá có thể đã lộ).
 
-- [ ] Nhóm A (XK-0001 mục 3): `EDGE_SIGNING_KEY*`, `INTERNAL_*`, `NEXTAUTH_SECRET`, token cron - qua `_PREV`, token tầng 1 (`tsu-kv`), không `wrangler login` - [x] Mã bên kiểm nhận `_PREV` + `VERSIONS_SIGNING_KEYS_NEXT` + `scripts/xoay-bi-mat.sh` (PR #498, 05/12) - 👤 chờ chủ dự án Approve - [ ] Sau gộp + Render live: `xoay-bi-mat.sh --buoc1` ⇒ `--buoc2` ⇒ đo (đăng nhập, `/blog` có nội dung, cron) ⇒ `--buoc3`
-- [ ] Khoá bản kê: [x] sinh `tsu-versions-2026b` (05/12, `~/.config/tsumind/khoa-ky/tsu-versions-2026b/`, bản `.age` ở ổ sao lưu) - còn ⇒ JWKS công bố CẢ hai ⇒ phiếu `HD` cho mọi repo app ghim thêm khoá mới
-      ⇒ khi các app đã phát hành bản ghim mới: ký bằng khoá mới, khoá cũ vào `VERSIONS_SIGNING_KEYS_RETIRED`
-- [ ] Khoá bản phát hành `RELEASE_SIGNING_KEY` (kid `tsu-2026-08-efdb94`): đối chiếu nơi lưu/ngày; trước 29/11 ⇒ xoay theo `docs/release-signing.md`
-      (khoá cũ vào `RELEASE_SIGNING_KEYS_RETIRED` TRƯỚC, niêm phong lại bản đang công bố)
-- [ ] Ký `docs/key-continuity/tsumind.json` bằng khoá MỚI (khai cả khoá cũ `changed: true` theo P7-T08 - hỏi phiên bộ quy ước khuôn ký chéo)
-- [ ] Huỷ tệp khoá cũ trên máy (`shred`) sau khi kiểm chứng
+- [x] Nhóm A (XK-0001 mục 3): `EDGE_SIGNING_KEY*`, `INTERNAL_*`, `NEXTAUTH_SECRET`, token cron qua `_PREV` bằng API tầng 1 (PR #498,
+      `scripts/xoay-bi-mat.sh`); đo đầu-cuối + log Render sạch; `NEWSROOM_TICK_TOKEN` gỡ; tệp cũ đã huỷ (05/12)
+- [ ] Khoá bản kê: [x] sinh `tsu-versions-2026b` [x] JWKS công bố cả hai (`VERSIONS_SIGNING_KEYS_NEXT`) [x] phiếu HD-0029 (tsucwico,
+      tsutmylink, tsuguard, tsudisk) - [ ] khi app đã phát hành bản ghim mới: ký bằng khoá mới, GỠ khoá cũ (nghi lộ, không vào RETIRED)
+- [ ] Khoá bản phát hành `RELEASE_SIGNING_KEY` (kid `tsu-2026-08-efdb94`, tạo 08/2026 ⇒ nghi lộ): [x] khoá mới sinh (05/12) - 👤 chạy
+      `scripts/xoay-khoa-phat-hanh.sh ~/.config/tsumind/khoa-ky/release-2026-12/key.env` (agent bị bộ phân loại chặn) ⇒ OWNER ký lại bản
+      đang công bố (Trung tâm an ninh, TOTP) ⇒ gỡ kid cũ khỏi RETIRED
+- [ ] Ký `docs/key-continuity/tsumind.json` - chờ phiếu XD-0007 (bộ quy ước chốt khuôn khi khoá cũ nghi lộ)
+- [ ] Huỷ tệp khoá cũ trên máy: [x] nhóm A (05/12) - [ ] khoá bản kê + phát hành cũ sau khi thay xong
+- [ ] Phase sau (XK-0001 còn lại): nhóm B `NEON_API_KEY`, nhóm C (OAuth GitHub/Google, Telegram), `VERSIONS_RAISE_TOKEN` (CI app dùng chung)
 
 ## Phase TM11 - `tsudev.com` ⇒ `tsumind.com` 301 toàn site (chủ dự án uỷ quyền 05/12/2026)
 
