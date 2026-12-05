@@ -23,7 +23,10 @@ Chủ dự án uỷ quyền 05/12: agent tự chọn phương án xoay khoá/b�
 - [ ] Kiểm kê nơi gọi tên cũ: OAuth callback (Google/GitHub), passkey rpID + Related Origin Requests, OIDC issuer/redirect của app
       (sounddb, qulythuchi...), JWKS/bản kê app ghim, `install.*`, Turnstile, Access - chuyển sang tên mới + đo 200 TRƯỚC - [x] 05/12: đo 24h lưu lượng nhóm miễn (Analytics) + quét mã các repo; `tsumind.com` đã phục vụ đủ, khác duy nhất `issuer` OIDC
 - [x] Phiếu `HD-0027` (05/12) cho qulythuchi, sound-db, tsucwico, tsuswico, tsusync, tsutramon - chờ họ phát hành bản gọi tên mới
-- [ ] Bỏ `LEGACY_EXEMPT` dần theo nhóm khi bên gọi đã chuyển; cuối cùng 301 giữ đường dẫn cho mọi đường
+- [ ] Bỏ `LEGACY_EXEMPT` dần theo nhóm khi bên gọi đã chuyển; cuối cùng 301 giữ đường dẫn cho mọi đường TRỪ
+      `/.well-known/webauthn` (05/12: passkey rpID `tsudev.com` chỉ dùng được trên tên mới nhờ Related Origin Requests - trình duyệt tải
+      tệp này tại CHÍNH rpID cũ; giữ 200 tới khi mọi passkey cũ đã đăng ký lại, đo bằng truy vấn đếm passkey theo rpID)
+- [ ] 👤 OAuth GitHub/Google: callback `https://tsumind.com/api/auth/callback/{github,google}` đã đăng ký ở OAuth App chưa (nhóm C, XK-0001)
 - [ ] KHÔNG chuyển hướng `pkg.tsudev.com` (apt/dnf đã cài - WEB-0005); giữ đăng ký tên miền `tsudev.com` vĩnh viễn
 - [ ] Hết `TMNC-EXCEPTION` tạm tới TM11 ⇒ `check-naming` full giảm tương ứng (TM7 B7)
 
