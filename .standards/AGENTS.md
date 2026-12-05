@@ -118,6 +118,9 @@ chuyên đề. Bản đồ đầy đủ: [`docs/00-INDEX.md`](docs/00-INDEX.md).
 - **Tự duyệt và tự gộp mọi PR của máy** (chủ dự án 04/12/2026, từ `v13.35.0`, [ADR-0020](docs/adr/0020-agent-tu-duyet-gop-ca-lan-c.md)):
   kể cả cổng kiểm, cổng bản quyền, workflow, cấu hình ký (làn C, thêm rà độc lập bằng subagent opus), qua `duyet-pr.py --gop`. PR của tài
   khoản không đăng nhập trên máy ⇒ không duyệt, không gộp, báo chủ dự án ngay. Không `--admin`/bypass.
+  **Từ `v13.46.0`** ([ADR-0024](docs/adr/0024-toan-quyen-agent-giu-4-rao-chan.md), chủ dự án 05/12/2026): kể cả giấy phép/NOTICE/dòng bản
+  quyền/cổng bản quyền/kênh ủng hộ (làn C, hết "chờ chủ dự án") và PR Dependabot kể cả MAJOR. Chỉ giữ 4 rào chắn: bí mật, khoá ký/updater,
+  không vượt ruleset + CI xanh, cảnh báo bảo mật sửa rồi mới đóng (báo nhầm thì đóng kèm lý do).
 
 - **Bị chặn ⇒ phiếu** (chủ dự án 04/12/2026, từ `v13.34.0`): việc mình cần mà không tự làm được (repo, quyền, phiên khác) ⇒ ngay trong
   phiên tạo phiếu `XD` ở repo làm được + tin nhắn; ghi chú trong tệp của mình không thay được phiếu. Chi tiết: `docs/AGENT_PROTOCOL.md` mục 7.2 điểm 8.
