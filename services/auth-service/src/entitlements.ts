@@ -13,7 +13,7 @@ import type { AccountStatus, StatusReason, StatusResult } from './accountStatus'
  * PRO-B - máy chủ quyền lợi dùng chung (docs/adr/0002-may-chu-quyen-loi.md).
  *
  * Hợp đồng chung ở tsudev-standards `docs/PRODUCT_POLICY.md` mục 7.4: JWS ES256 ký bằng
- * khoá OIDC của tsudev.com, `exp` ≤ `iat` + 7 ngày, `badge` đã áp `badge_display`,
+ * khoá OIDC của tsumind.com, `exp` ≤ `iat` + 7 ngày, `badge` đã áp `badge_display`,
  * `devices_30d` là SỐ ĐẾM (không bao giờ là danh sách).
  *
  * Bất biến (test/entitlements.test.ts canh):

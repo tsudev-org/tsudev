@@ -43,7 +43,7 @@ const mkUser = (username: string, emailVerifiedAt: Date | null, createdAt: Date)
     create: {
       totp: { create: TOTP_ON },
       username,
-      email: `${username}@tsudev.local`,
+      email: `${username}@tsumind.local`,
       displayName: username,
       role: 'AUTHOR',
       emailVerifiedAt,

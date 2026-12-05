@@ -2,6 +2,7 @@ import '../styles/globals.css';
 import { SessionProvider } from 'next-auth/react';
 import NextApp from 'next/app';
 import type { AppContext, AppProps } from 'next/app';
+import { MAIN_URL, NavBaseProvider } from '@tsumind/ui';
 
 import { installSanitizer } from '../lib/sanitize';
 
@@ -11,7 +12,11 @@ installSanitizer();
 export default function App({ Component, pageProps }: AppProps) {
   return (
     <SessionProvider session={pageProps.session}>
-      <Component {...pageProps} />
+      {/* Header/footer dùng chung trỏ về site chính bằng URL tuyệt đối: `/` của cổng là trang vào cổng
+          (chuyển /settings/security), nên href tương đối làm "Trang chủ" kẹt lại đây (phiếu 20261203-LO1). */}
+      <NavBaseProvider base={MAIN_URL}>
+        <Component {...pageProps} />
+      </NavBaseProvider>
     </SessionProvider>
   );
 }

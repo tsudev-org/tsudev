@@ -149,9 +149,13 @@ export const recordEdge = (
 
 export const edgeKeys = (env: NodeJS.ProcessEnv = process.env): string[] =>
   // `_CONSOLE`: khoá biên RIÊNG của Worker console. (CP2) - lộ khoá của một Worker không giả được Worker kia ở nhật ký.
-  [env.EDGE_SIGNING_KEY, env.EDGE_SIGNING_KEY_PREV, env.EDGE_SIGNING_KEY_CONSOLE].filter(
-    (k): k is string => typeof k === 'string' && k.length > 0
-  );
+  // `_CONSOLE_PREV`: khoá console cũ trong lúc xoay (XK1), cùng vai trò `_PREV` của khoá chính.
+  [
+    env.EDGE_SIGNING_KEY,
+    env.EDGE_SIGNING_KEY_PREV,
+    env.EDGE_SIGNING_KEY_CONSOLE,
+    env.EDGE_SIGNING_KEY_CONSOLE_PREV,
+  ].filter((k): k is string => typeof k === 'string' && k.length > 0);
 
 /** Đọc cho `GET /api/admin/edge-stats` (ADMIN). Không trả khoá, chỉ trả việc có khoá hay không. */
 export const edgeStats = (): Record<string, unknown> => {
@@ -165,6 +169,7 @@ export const edgeStats = (): Record<string, unknown> => {
     hasKey: Boolean(process.env.EDGE_SIGNING_KEY),
     hasPrevKey: Boolean(process.env.EDGE_SIGNING_KEY_PREV),
     hasConsoleKey: Boolean(process.env.EDGE_SIGNING_KEY_CONSOLE),
+    hasConsolePrevKey: Boolean(process.env.EDGE_SIGNING_KEY_CONSOLE_PREV),
     active: edgeKeys().length > 0 && edgeMode() !== 'tat',
     since: since.toISOString(),
     totals: tong,

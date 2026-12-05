@@ -23,12 +23,16 @@ import { TableOfContents } from './components/TableOfContents';
 import { RecordFooter } from './components/RecordFooter';
 import { usePageSize, pageAfterResize } from './lib/usePageSize';
 import { CONSOLE_URL, ID_URL, LEGACY_MAIN_URLS, MAIN_URL } from './lib/siteUrls';
+import { NavBaseProvider, useNavBase, withBase } from './lib/navBase';
 import {
   ECOSYSTEM_APPS,
   ECO_GAMES,
   ECO_PLATFORM_LABEL,
   ECO_PAUSED_LABEL,
+  ADR0009_PAUSED,
+  ADR0009_CONTINUING,
   ECO_NA_LABEL,
+  ECO_SOON_LABEL,
   ECO_CATEGORY_LABEL,
   installCommands,
   installPlan,
@@ -36,9 +40,14 @@ import {
   INSTALL_TARGETS,
   PKG_REPO,
   ecoAuthorLine,
+  ecoAuthorship,
+  ecoContributorsLabel,
 } from './lib/ecosystem';
 
 export {
+  NavBaseProvider,
+  useNavBase,
+  withBase,
   CONSOLE_URL,
   ID_URL,
   LEGACY_MAIN_URLS,
@@ -47,7 +56,10 @@ export {
   ECO_GAMES,
   ECO_PLATFORM_LABEL,
   ECO_PAUSED_LABEL,
+  ADR0009_PAUSED,
+  ADR0009_CONTINUING,
   ECO_NA_LABEL,
+  ECO_SOON_LABEL,
   ECO_CATEGORY_LABEL,
   installCommands,
   installPlan,
@@ -55,6 +67,8 @@ export {
   INSTALL_TARGETS,
   PKG_REPO,
   ecoAuthorLine,
+  ecoAuthorship,
+  ecoContributorsLabel,
   SiteHeader,
   SiteFooter,
   Button,
@@ -117,6 +131,7 @@ export type { BadgeTone } from './components/Badge';
 export type { TsuBadgeValue } from './components/TsuBadge';
 export type {
   EcoApp,
+  EcoAuthorship,
   EcoGame,
   EcoPlatform,
   EcoOtherPlatform,

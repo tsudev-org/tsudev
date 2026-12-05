@@ -1,5 +1,5 @@
 /**
- * Nối BFF của console tới backend (CP2). Dùng lại địa chỉ + chữ ký biên của `tsudev.com` (một nguồn, `topology:check`
+ * Nối BFF của console tới backend (CP2). Dùng lại địa chỉ + chữ ký biên của `tsumind.com` (một nguồn, `topology:check`
  * canh) nhưng KÝ KHẲNG ĐỊNH DANH TÍNH Ở VÙNG `console` bằng bí mật riêng `INTERNAL_IDENTITY_SECRET_CONSOLE`.
  *
  * Worker này đặt `EDGE_SIGNING_KEY` = khoá biên RIÊNG của console (backend nhận nó qua `EDGE_SIGNING_KEY_CONSOLE`).
@@ -23,7 +23,7 @@ export { catchAllSegments, queryStringOf, upstreamPath } from '../../frontend-ma
 export { CONTENT } from '../../frontend-main/lib/services';
 
 /**
- * Lượt GHI phải đến từ chính trang console. Cookie phiên mang `Domain=.tsudev.com` và `SameSite=Lax`, nên một trang
+ * Lượt GHI phải đến từ chính trang console. Cookie phiên mang `Domain=.tsumind.com` và `SameSite=Lax`, nên một trang
  * ở tên miền con khác vẫn là "same-site" - chặn ở đây, không dựa vào cookie. Không có cả `Sec-Fetch-Site` lẫn
  * `Origin` ⇒ từ chối (trình duyệt luôn gửi `Origin` cho POST/PUT/PATCH/DELETE).
  */

@@ -1,4 +1,4 @@
-// CP4: vùng ký `id` của cổng id.tsudev.com. Worker cổng ký bằng INTERNAL_IDENTITY_SECRET_ID (không giữ khoá vùng main):
+// CP4: vùng ký `id` của cổng id.tsumind.com. Worker cổng ký bằng INTERNAL_IDENTITY_SECRET_ID (không giữ khoá vùng main):
 //  1. khẳng định vùng id được nhận với quyền ngang main (route tài khoản thường);
 //  2. KHÔNG qua route điều hành (useradmin chỉ nhận vùng console);
 //  3. backend thiếu khoá vùng id ⇒ khẳng định vùng id bị từ chối (401), không rơi về khoá khác;
@@ -8,7 +8,7 @@ process.env.NODE_ENV = 'test'
 process.env.INTERNAL_IDENTITY_SECRET = 'khoa-test-du-dai-cho-hmac-256-bit!!'
 process.env.INTERNAL_IDENTITY_SECRET_CONSOLE = 'k'.repeat(40) // khoá giả của test
 process.env.INTERNAL_IDENTITY_SECRET_ID = 'i'.repeat(40) // khoá giả của test
-process.env.NEXT_PUBLIC_MAIN_URL ||= 'https://tsudev.test'
+process.env.NEXT_PUBLIC_MAIN_URL ||= 'https://tsumind.test'
 delete process.env.INTERNAL_API_TOKEN
 
 const request = require('supertest')
@@ -27,7 +27,7 @@ const bearer = async (secret: string, zone: 'main' | 'console' | 'id') => ({
 beforeAll(async () => {
   await prisma.user.deleteMany({ where: { username: MEMBER } })
   await prisma.user.create({
-    data: { username: MEMBER, email: `${MEMBER}@tsudev.test`, role: 'MEMBER' },
+    data: { username: MEMBER, email: `${MEMBER}@tsumind.test`, role: 'MEMBER' },
   })
 })
 afterAll(async () => {

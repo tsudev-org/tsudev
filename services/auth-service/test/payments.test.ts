@@ -9,7 +9,7 @@
 export {}
 process.env.NODE_ENV = 'test'
 process.env.INTERNAL_IDENTITY_SECRET = 'khoa-test-du-dai-cho-hmac-256-bit!!'
-process.env.NEXT_PUBLIC_MAIN_URL ||= 'https://tsudev.test'
+process.env.NEXT_PUBLIC_MAIN_URL ||= 'https://tsumind.test'
 delete process.env.INTERNAL_API_TOKEN
 // Giới hạn 30/phút/tài khoản đếm trong RAM, test gọi nhiều hơn thế.
 process.env.RATE_LIMIT_PAYMENT_MAX = '100000'
@@ -61,7 +61,7 @@ beforeEach(async () => {
     await prisma.user.create({
       data: {
         username,
-        email: `${username}@tsudev.local`,
+        email: `${username}@tsumind.local`,
         displayName: username,
         role,
         ...(totp ? { totp: { create: { secretEnc: 'test', confirmedAt: new Date() } } } : {}),

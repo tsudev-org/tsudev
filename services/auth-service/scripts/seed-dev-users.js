@@ -122,7 +122,7 @@ async function main() {
       },
       create: {
         username: u.username,
-        email: `${u.username}@tsudev.local`,
+        email: `${u.username}@tsumind.local`,
         displayName: u.username,
         role: u.role,
         passwordHash,

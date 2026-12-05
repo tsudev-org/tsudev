@@ -16,7 +16,7 @@ import type { AccessResult } from '@tsumind/identity-token';
  * Gắn SAU `createAuthMiddleware()` cho route điều hành. Hai lớp độc lập:
  *
  * - **L5 vùng ký**: khẳng định danh tính phải do Worker `console.` ký (`zone === 'console'`, bí mật
- *   `INTERNAL_IDENTITY_SECRET_CONSOLE`, `aud` riêng). Worker công khai `tsudev.com` bị chiếm không có khoá đó.
+ *   `INTERNAL_IDENTITY_SECRET_CONSOLE`, `aud` riêng). Worker công khai `tsumind.com` bị chiếm không có khoá đó.
  *   Chuyển tiếp: backend CHƯA có khoá console ⇒ cho qua + một dòng log (để deploy mã trước, đặt biến Render sau mà
  *   không gãy trang). Có khoá ⇒ chặn ngay, không cần công tắc thứ hai: khoá chỉ được đặt khi Worker console đã ký.
  * - **L2 JWT Access ở backend**: Worker console chuyển tiếp `Cf-Access-Jwt-Assertion` qua `X-Tsu-Access-Jwt`; kiểm
@@ -26,7 +26,7 @@ import type { AccessResult } from '@tsumind/identity-token';
 
 export const CONSOLE_REQUIRED = 'console_required';
 export const CONSOLE_REQUIRED_MESSAGE =
-  'Thao tác điều hành chỉ làm được ở trạm điều hành console.tsudev.com.';
+  'Thao tác điều hành chỉ làm được ở trạm điều hành console.tsumind.com.';
 
 let warnedNoKey = false;
 const accessSeen = new Set<string>();

@@ -32,7 +32,8 @@ const search = readFileSync(SEARCH, 'utf8');
 
 describe('ô tìm kiếm ở header dẫn vào bộ tìm kiếm của /search', () => {
   test('là một <form method="get"> trỏ vào /search, không phải input trơ', () => {
-    expect(header).toMatch(/<form[^>]*action="\/search"/s);
+    // LO1 (03/12/2026): header dùng chung ghép gốc site qua `to()` cho cổng id ⇒ chấp nhận `action={to('/search')}`.
+    expect(header).toMatch(/<form[^>]*action=(?:"\/search"|\{to\('\/search'\)\})/s);
     expect(header).toMatch(/method="get"/);
     // `name="q"` là thứ biến ô nhập thành tham số URL. Thiếu nó thì biểu mẫu vẫn
     // gửi, vẫn tới /search, và vẫn KHÔNG mang theo từ khoá - hỏng im lặng.
@@ -40,7 +41,7 @@ describe('ô tìm kiếm ở header dẫn vào bộ tìm kiếm của /search', 
   });
 
   test('không còn <input> tìm kiếm nào đứng ngoài form', () => {
-    const formStart = header.indexOf('action="/search"');
+    const formStart = header.search(/action=(?:"\/search"|\{to\('\/search'\)\})/);
     expect(formStart).toBeGreaterThan(-1);
     const beforeForm = header.slice(0, formStart);
     expect(beforeForm).not.toMatch(/placeholder="Tìm kiếm/);
@@ -51,7 +52,7 @@ describe('ô tìm kiếm ở header dẫn vào bộ tìm kiếm của /search', 
     // động thì máy điện thoại mất hẳn đường tới tìm kiếm - và đợt này vừa gỡ
     // thanh thẻ khỏi /blog, tức gỡ luôn đường duyệt thay thế.
     const mobileNav = header.slice(header.indexOf('aria-label="Di động"'));
-    expect(mobileNav).toMatch(/href="\/search(\?[^"]*)?"/);
+    expect(mobileNav).toMatch(/href=(?:"\/search(\?[^"]*)?"|\{to\('\/search(\?[^']*)?'\)\})/);
   });
 
   test('người dùng submit được bằng bàn phím', () => {

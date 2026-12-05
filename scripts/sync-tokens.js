@@ -54,7 +54,7 @@ const usage = ext.$usage;
  *  - khối mở rộng của một chế độ không được trùng khoá với bảng chuẩn hay với
  *    `tsudev.json` (hai nguồn cho một biến - bên nạp sau thắng, im lặng);
  *  - `tsudev.json` đang `locked` = bảng xanh 4.2: màu của nó phải khớp bảng chuẩn.
- *    Lệch nghĩa là bộ quy ước đổi màu tsudev.com - phải chạy lại contrast.test.ts
+ *    Lệch nghĩa là bộ quy ước đổi màu tsumind.com - phải chạy lại contrast.test.ts
  *    với giá trị mới trước khi nhận, nên ở đây dừng lại ồn ào.
  */
 const PRODUCT_PATH = path.join(STD_DIR, 'products', 'tsudev.json');
@@ -69,7 +69,7 @@ const colorFor = (mode) => {
   for (const [k, v] of Object.entries(product.colors?.[mode] || {})) {
     if (product.locked && norm(tokens.color[mode][k]) !== norm(v)) {
       throw new Error(
-        `products/tsudev.json ${mode}.${k} = ${v} khác bảng chuẩn ${tokens.color[mode][k]} - bộ quy ước đổi màu tsudev.com?`
+        `products/tsudev.json ${mode}.${k} = ${v} khác bảng chuẩn ${tokens.color[mode][k]} - bộ quy ước đổi màu tsumind.com?`
       );
     }
   }

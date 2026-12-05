@@ -18,7 +18,7 @@
  * `'unsafe-inline'` chỉ cho phép `<style>` nội tuyến và thuộc tính `style=`. Nó
  * KHÔNG cho phép stylesheet từ host ngoài. Và `font-src` không có
  * `fonts.gstatic.com`. Nghĩa là **Inter và JetBrains Mono chưa bao giờ nạp được
- * trên production**: mọi người xem tsudev.com bằng font dự phòng của máy họ -
+ * trên production**: mọi người xem tsumind.com bằng font dự phòng của máy họ -
  * Windows ra Segoe UI, Android ra Roboto, macOS ra SF Pro, Linux ra thứ khác
  * nữa. Mỗi thiết bị một font, đúng phản đề của yêu cầu "hiển thị tối ưu trên
  * mọi loại thiết bị".
@@ -99,7 +99,7 @@ const HO_FONT = [
 ];
 
 /**
- * Chỉ giữ ba subset này. `cyrillic`, `cyrillic-ext` và `greek` bị BỎ: tsudev.com
+ * Chỉ giữ ba subset này. `cyrillic`, `cyrillic-ext` và `greek` bị BỎ: tsumind.com
  * là site tiếng Việt, và mỗi subset giữ lại là một file nữa phải tải, phải lưu
  * trong git, phải đi qua CDN. Mười hai file bị bỏ ở đây.
  *
@@ -163,14 +163,11 @@ function tenTep(ho, net, subset) {
   return `${ho.slug}-${net}-${subset}.woff2`;
 }
 
-async function main() {
-  const css = await (async () => {
-    const res = await fetch(urlCss(), { headers: { 'user-agent': UA } });
-    if (!res.ok) throw new Error(`Google Fonts trả ${res.status}`);
-    return res.text();
-  })();
-
-  const khoi = khoiTuCss(css);
+/** Tải CSS của Google một lần và bóc đủ khối cần giữ; thiếu khối nào thì NÉM. */
+async function layKhoiDu() {
+  const res = await fetch(urlCss(), { headers: { 'user-agent': UA } });
+  if (!res.ok) throw new Error(`Google Fonts trả ${res.status}`);
+  const khoi = khoiTuCss(await res.text());
   if (khoi.length === 0)
     throw new Error('không bóc được khối @font-face nào - hình dạng CSS đã đổi?');
 
@@ -191,6 +188,28 @@ async function main() {
       }
     }
   }
+  return tho;
+}
+
+// Máy chủ biên của Google thỉnh thoảng trả CSS THIẾU khối (Chivo Mono 400, đo trên CI
+// 03/12 và 04/12/2026; chạy lại thì đủ) ⇒ thử lại có giãn cách trước khi kết luận đỏ.
+// Lỗi thật (hình dạng CSS đổi, font bị gỡ) vẫn đỏ sau lần thử cuối, kèm thông điệp gốc.
+const SO_LAN_THU = 4;
+async function layKhoiCoThuLai() {
+  for (let lan = 1; ; lan++) {
+    try {
+      return await layKhoiDu();
+    } catch (e) {
+      if (lan >= SO_LAN_THU) throw e;
+      const cho = 2000 * 2 ** (lan - 1);
+      console.warn(`fonts: lần ${lan}/${SO_LAN_THU} lỗi (${e.message}) - thử lại sau ${cho}ms`);
+      await new Promise((r) => setTimeout(r, cho));
+    }
+  }
+}
+
+async function main() {
+  const tho = await layKhoiCoThuLai();
   // Font BIẾN THIÊN (vd. Inter): Google trả CÙNG một tệp cho mọi nét của một subset.
   // Tải riêng từng nét là lưu N bản giống hệt nhau từng byte và trình duyệt tải lại
   // N lần (khác URL). Gộp theo URL nguồn: một tệp, một @font-face với dải độ đậm.

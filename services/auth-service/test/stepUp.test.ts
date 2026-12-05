@@ -32,7 +32,7 @@ const stepUp = async (code: string) =>
 beforeEach(async () => {
   await prisma.user.deleteMany({ where: { username: USER } })
   const u = await prisma.user.create({
-    data: { username: USER, email: `${USER}@tsudev.local`, displayName: USER, role: 'ADMIN' },
+    data: { username: USER, email: `${USER}@tsumind.local`, displayName: USER, role: 'ADMIN' },
   })
   userId = u.id
 })

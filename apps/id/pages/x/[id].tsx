@@ -128,7 +128,7 @@ export default function QrLanding() {
       setBusy(false);
       return setMsg('Không đăng nhập được bằng mã QR. Thử lại.');
     }
-    // Trang nằm ở cổng `id.` (không có trang `/`): đăng nhập xong về trang chủ tsudev.com, phiên dùng chung cookie.
+    // Trang nằm ở cổng `id.` (không có trang `/`): đăng nhập xong về trang chủ tsumind.com, phiên dùng chung cookie.
     window.location.assign(`${MAIN_URL}/`);
   };
 

@@ -7,6 +7,8 @@ import {
   guessInstallTarget,
   INSTALL_TARGETS,
   ecoAuthorLine,
+  ecoAuthorship,
+  ecoContributorsLabel,
   ADR0009_PAUSED,
   ADR0009_CONTINUING,
 } from '../src/lib/ecosystem';
@@ -17,7 +19,7 @@ const CONTRIBUTORS: {
   visibility: Record<string, string>;
 } = CONTRIBUTORS_JSON;
 
-describe('lệnh cài từ kho APT/RPM pkg.tsudev.com', () => {
+describe('lệnh cài từ kho APT/RPM pkg.tsumind.com', () => {
   const lotus = ECOSYSTEM_APPS.find((a) => a.id === 'lotus');
 
   it('vân tay khóa là 40 ký tự hex, khớp keys/ của tsumind-org/linux-packages', () => {
@@ -29,7 +31,7 @@ describe('lệnh cài từ kho APT/RPM pkg.tsudev.com', () => {
   it('APT dùng signed-by, không dùng apt-key', () => {
     const apt = installCommands(lotus!).find((c) => c.channel === 'APT');
     expect(apt?.cmd).toContain(
-      '[signed-by=/usr/share/keyrings/tsudev.gpg] https://pkg.tsudev.com/apt stable main'
+      '[signed-by=/usr/share/keyrings/tsumind.gpg] https://pkg.tsumind.com/apt stable main'
     );
     expect(apt?.cmd).not.toContain('apt-key');
     expect(apt?.cmd).toMatch(/sudo apt install lotus-share$/);
@@ -38,7 +40,7 @@ describe('lệnh cài từ kho APT/RPM pkg.tsudev.com', () => {
   it('DNF lấy tệp .repo của kho rồi cài', () => {
     const dnf = installCommands(lotus!).find((c) => c.channel === 'DNF');
     expect(dnf?.cmd).toBe(
-      'sudo curl -fsSLo /etc/yum.repos.d/tsudev.repo https://pkg.tsudev.com/rpm/tsudev.repo && sudo dnf install lotus-share'
+      'sudo curl -fsSLo /etc/yum.repos.d/tsumind.repo https://pkg.tsumind.com/rpm/tsumind.repo && sudo dnf install lotus-share'
     );
   });
 
@@ -50,10 +52,14 @@ describe('lệnh cài từ kho APT/RPM pkg.tsudev.com', () => {
 });
 
 describe('mục Trò chơi (phiếu 20261112-02)', () => {
-  it('sáu game, id duy nhất, website https://<id>.tsudev.com', () => {
+  it('sáu game, id duy nhất, website https://<id>.tsumind.com (tên cũ giữ ở oldWebsites để ghép gói)', () => {
     expect(ECO_GAMES).toHaveLength(6);
     expect(new Set(ECO_GAMES.map((g) => g.id)).size).toBe(ECO_GAMES.length);
-    for (const g of ECO_GAMES) expect(g.website).toBe(`https://${g.id}.tsudev.com`);
+    // Núi Cấm 3D còn khai canonical tên cũ (đo 04/12/2026) ⇒ chưa đổi.
+    for (const g of ECO_GAMES.filter((x) => x.id !== 'nuicam3d')) {
+      expect(g.website).toBe(`https://${g.id}.tsumind.com`);
+      expect(g.oldWebsites).toEqual([`https://${g.id}.tsudev.com`]); // TMNC-EXCEPTION: tên miền cũ còn sống
+    }
   });
 
   it('repo private: không lộ link GitHub, không link studio sau Cloudflare Access', () => {
@@ -132,9 +138,10 @@ describe('biểu tượng phân biệt được từng sản phẩm (13/11/2026)
     const tm = ECOSYSTEM_APPS.find((a) => a.id === 'trafficmonitor');
     // TsuTramon từ 24/11/2026 (phiếu 20261124-TM1); repo/website cũ chỉ còn sống nhờ chuyển hướng.
     expect(tm?.name).toBe('TsuTramon');
-    // Tên miền tsumind.com từ TM10 (đo 03/12/2026: tên cũ 301); tên cũ giữ ở oldWebsites để ghép gói ở kho.
+    // Tên miền tsumind.com từ TM10 (đo 03/12/2026: tên cũ 301).
     expect(tm?.website).toBe('https://tramon.tsumind.com');
-    expect(tm?.oldWebsites).toContain('https://trafficmonitor.tsudev.com');
+    // Gói Scoop `tsutramon` khai homepage tên mới (WEB-0004) ⇒ không cần tên cũ để ghép.
+    expect(tm?.scoop).toBe('tsutramon');
     expect(tm?.releases).toMatch(/^https:\/\/github\.com\/tsumind-org\/tsutramon\//);
     expect(JSON.stringify(ECOSYSTEM_APPS)).not.toMatch(/TrafficMonitor-VN/i);
   });
@@ -160,15 +167,19 @@ describe('gói APT/RPM suy từ catalog.json của kho, không gõ tay (phiếu 
     }
   });
 
-  it('kênh Scoop/Homebrew khớp thực tế đã đo (tsudev-trafficmonitor, TsuSwico, files, Lotus Share)', () => {
+  it('kênh Scoop/Homebrew khớp thực tế đã đo (tsutramon, TsuSwico, tsufiles, Lotus Share - WEB-0004/LO-0011)', () => {
     const by = (id: string) => ECOSYSTEM_APPS.find((a) => a.id === id);
-    expect(by('trafficmonitor')?.scoop).toBe('tsudev-trafficmonitor');
+    expect(by('trafficmonitor')?.scoop).toBe('tsutramon');
+    // Kho Scoop/Homebrew đổi tên 04/12/2026, tên cũ đã xoá khỏi catalog (không còn cầu nối).
+    for (const old of ['tsudev-trafficmonitor', 'tsudev-files', 'tsudev-sound-db'])
+      expect([...PKG_CATALOG.scoop, ...PKG_CATALOG.brew].map((p) => p.name)).not.toContain(old);
     // TsuSwico (16/11/2026): gói mới `tsuswico`; `tsudev-swico` là gói chuyển tiếp, KHÔNG hiện.
     expect(by('swico')?.scoop).toBe('tsuswico');
     expect((PKG_CATALOG.scoop as { name: string }[]).map((p) => p.name)).not.toContain(
       'tsudev-swico'
     );
-    expect(by('files')?.brew).toBe('tsudev-files');
+    expect(by('files')?.brew).toBe('tsufiles');
+    expect(by('files')?.scoop).toBe('tsufiles');
     expect(by('lotus')?.brew).toBe('lotus-share');
     // Gói chuyển tiếp `tsudev-lotus` (replacedBy) KHÔNG được hiện.
     expect(JSON.stringify(PKG_CATALOG)).not.toContain('tsudev-lotus');
@@ -221,7 +232,7 @@ describe('lệnh cài GỘP theo hệ điều hành (khay chọn nhiều ở /ap
 
   it('Fedora: tệp .repo một lần, dnf install mọi gói', () => {
     expect(installPlan([a, b], 'fedora').cmd).toBe(
-      `sudo curl -fsSLo /etc/yum.repos.d/tsudev.repo ${PKG_REPO.url}/rpm/tsudev.repo && sudo dnf install -y tsudev-a tsudev-b`
+      `sudo curl -fsSLo /etc/yum.repos.d/tsumind.repo ${PKG_REPO.url}/rpm/tsumind.repo && sudo dnf install -y tsudev-a tsudev-b`
     );
   });
 
@@ -254,8 +265,16 @@ describe('Author/Contributors trên thẻ app (ECO1-a)', () => {
     'swico',
   ];
 
-  it('mọi `repo` là tsumind-org/* hoặc tsudev-tsudev/*, không mang tên cũ đã chuyển', () => {
-    for (const app of ECOSYSTEM_APPS.filter((a) => a.repo)) {
+  it('mọi `repo` là tsumind-org/* hoặc tsudev-tsudev/* (hoặc đúng repo trong EXTRA_REPOS), không mang tên cũ đã chuyển', () => {
+    // Repo ở tổ chức riêng của hệ, liệt kê từng repo - khớp EXTRA_REPOS của scripts/eco-contributors.js.
+    const EXTRA_REPOS = ['TsuTmyLINK/tsutmylink'];
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const fs = require('node:fs');
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { join: noi } = require('node:path');
+    const src = fs.readFileSync(noi(__dirname, '../../../scripts/eco-contributors.js'), 'utf8');
+    for (const r of EXTRA_REPOS) expect(src).toContain(`'${r}'`);
+    for (const app of ECOSYSTEM_APPS.filter((a) => a.repo && !EXTRA_REPOS.includes(a.repo))) {
       expect({ id: app.id, repo: app.repo }).toEqual({
         id: app.id,
         repo: expect.stringMatching(/^(tsumind-org|tsudev-tsudev)\/[A-Za-z0-9._-]+$/),
@@ -314,11 +333,28 @@ describe('Author/Contributors trên thẻ app (ECO1-a)', () => {
     }
   });
 
-  it('dòng tác giả: không contributor / số ít / số nhiều', () => {
-    expect(ecoAuthorLine({ contributors: 0 })).toBe('Author: TsuMIND');
-    expect(ecoAuthorLine({})).toBe('Author: TsuMIND');
-    expect(ecoAuthorLine({ contributors: 1 })).toBe('Author: TsuMIND + 1 Contributor');
-    expect(ecoAuthorLine({ contributors: 3 })).toBe('Author: TsuMIND + 3 Contributors');
+  it('tác giả có cấu trúc (UX3-m): 0 người đóng góp ngoài ⇒ "Tự phát triển"', () => {
+    expect(ecoAuthorship({ contributors: 0 })).toEqual({
+      author: 'TsuMIND',
+      contributors: 0,
+      selfDeveloped: true,
+    });
+    expect(ecoAuthorship({})).toEqual({ author: 'TsuMIND', contributors: 0, selfDeveloped: true });
+    expect(ecoAuthorship({ contributors: 3 })).toEqual({
+      author: 'TsuMIND',
+      contributors: 3,
+      selfDeveloped: false,
+    });
+  });
+
+  it('nhãn tiếng Việt, không chia số nhiều kiểu tiếng Anh (phiếu LO1 mục 2C)', () => {
+    expect(ecoContributorsLabel(1)).toBe('1 người đóng góp');
+    expect(ecoContributorsLabel(3)).toBe('3 người đóng góp');
+    expect(ecoAuthorLine({ contributors: 0 })).toBe('Tác giả: TsuMIND - Tự phát triển');
+    expect(ecoAuthorLine({})).toBe('Tác giả: TsuMIND - Tự phát triển');
+    expect(ecoAuthorLine({ contributors: 1 })).toBe('Tác giả: TsuMIND + 1 người đóng góp');
+    expect(ecoAuthorLine({ contributors: 3 })).toBe('Tác giả: TsuMIND + 3 người đóng góp');
+    for (const app of ECOSYSTEM_APPS) expect(ecoAuthorLine(app)).not.toMatch(/Author|Contributor/);
   });
 });
 
@@ -368,6 +404,18 @@ describe('ADR-0009: Linux, macOS, iOS tạm dừng phát triển (phiếu 202612
             expect(ADR0009_PAUSED).toContain(p);
             expect(keep).not.toContain(p);
           }
+        } else if (o.status === 'soon') {
+          // "Sắp có" không được che một nền tảng ADR-0009 đang dừng (trừ ngoại lệ mục 4).
+          for (const p of o.icons)
+            expect({
+              id: app.id,
+              p,
+              dung: ADR0009_PAUSED.includes(p) && !keep.includes(p),
+            }).toEqual({
+              id: app.id,
+              p,
+              dung: false,
+            });
         } else {
           expect(o.reason).toBeTruthy();
         }
@@ -382,6 +430,19 @@ describe('ADR-0009: Linux, macOS, iOS tạm dừng phát triển (phiếu 202612
     expect(disk.otherPlatforms?.map((o) => [o.label, o.status])).toEqual([
       ['Linux, macOS', 'paused'],
       ['Android, iOS', 'na'],
+    ]);
+  });
+
+  it('Tsu Tmy LINK (WEB-0002): Windows có bản tải (trang Release + Scoop từ catalog), Android sắp có', () => {
+    const t = ECOSYSTEM_APPS.find((a) => a.id === 'tmylink')!;
+    expect(t.website).toBe('https://tmylink.tsumind.com');
+    expect(t.platforms).toEqual(['windows']);
+    expect(t.releases).toBe('https://github.com/TsuTmyLINK/tsutmylink/releases/latest');
+    expect(t.scoop).toBe('tsutmylink');
+    expect(t.winget ?? t.brew ?? t.pkg).toBeUndefined();
+    expect(t.otherPlatforms?.map((o) => [o.label, o.status])).toEqual([
+      ['Android', 'soon'],
+      ['Linux, macOS, iOS', 'paused'],
     ]);
   });
 

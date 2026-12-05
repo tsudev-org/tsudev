@@ -1,16 +1,16 @@
 ﻿# Cài ứng dụng TsuMIND bằng một lệnh (Windows 10/11, PowerShell 5.1+).
 #
-#   & ([scriptblock]::Create((irm https://tsudev.com/install.ps1))) <tên-gói> [tên-gói ...]
-#   & ([scriptblock]::Create((irm https://tsudev.com/install.ps1))) -List
+#   & ([scriptblock]::Create((irm https://tsumind.com/install.ps1))) <tên-gói> [tên-gói ...]
+#   & ([scriptblock]::Create((irm https://tsumind.com/install.ps1))) -List
 #
 # Nhiều gói: MỌI tên được kiểm trước (đúng dạng + có ở winget hoặc Scoop) rồi mới cài cái đầu
 # tiên - một tên sai không để lại máy cài dở một nửa.
 #
-# Kiểm trước khi chạy: https://tsudev.com/install.ps1.sha256 (SHA-256 của chính tệp này).
+# Kiểm trước khi chạy: https://tsumind.com/install.ps1.sha256 (SHA-256 của chính tệp này).
 #
-# Script CHỈ chuyển sang trình quản lý gói (tsudev-standards PACKAGING.md mục 6):
+# Script CHỈ chuyển sang trình quản lý gói (tsumind-standards PACKAGING.md mục 6):
 #   1. winget (có sẵn trong Windows) nếu gói có mã winget - `winget` tự kiểm SHA-256 của bản cài;
-#   2. nếu không: Scoop, CHỈ khi máy đã có Scoop và gói có trong catalog.json của bucket tsudev
+#   2. nếu không: Scoop, CHỈ khi máy đã có Scoop và gói có trong catalog.json của bucket tsumind
 #      (script KHÔNG tự cài Scoop - như vậy là chạy mã tải về khác);
 #   3. còn lại: chỉ đường tải tay từ trang phát hành GitHub của tsumind-org (kiểm SHA-256).
 #
@@ -25,17 +25,18 @@ Set-StrictMode -Version Latest
 # Mã winget ĐÃ có trong microsoft/winget-pkgs (đối chiếu packaging/package.json của từng repo; chỉ thêm
 # khi gói đã được Microsoft duyệt - mã "dự kiến" không được đưa vào đây).
 $Winget = [ordered]@{
-  'tsudev-cwico' = 'tsudev.cwico'
-  'tsudev-swico' = 'tsudev.SWICO'
+  # Tên gói theo tên sản phẩm (WEB-0004); MÃ winget giữ `tsudev.*` tới khi kho winget đổi (B10).
+  'tsucwico' = 'tsudev.cwico'
+  'tsuswico' = 'tsudev.SWICO'
 }
 $ScoopCatalog = 'https://raw.githubusercontent.com/tsumind-org/scoop-bucket/main/catalog.json'
 $ScoopBucket = 'https://github.com/tsumind-org/scoop-bucket'
 
-function Say([string]$m) { Write-Host "tsudev: $m" }
+function Say([string]$m) { Write-Host "tsumind: $m" }
 # KHÔNG dùng `exit`: script chạy bằng `irm | iex` / `& ([scriptblock]...)` NGAY TRONG cửa sổ
 # PowerShell của người dùng, và `exit` ở đó đóng luôn cửa sổ. Lỗi thì `throw` (dừng script, giữ
 # cửa sổ), xong thì `return`.
-function Fail([string]$m) { throw "tsudev: LỖI - $m" }
+function Fail([string]$m) { throw "tsumind: LỖI - $m" }
 
 function Get-ScoopNames {
   try {
@@ -55,8 +56,8 @@ if ($List) {
 }
 $Package = @($Package | Where-Object { $_ })
 if ($Package.Count -eq 0) {
-  Write-Host 'Cài ứng dụng tsudev:  & ([scriptblock]::Create((irm https://tsudev.com/install.ps1))) <tên-gói> [tên-gói ...]'
-  Write-Host 'Liệt kê gói:          & ([scriptblock]::Create((irm https://tsudev.com/install.ps1))) -List'
+  Write-Host 'Cài ứng dụng TsuMIND:  & ([scriptblock]::Create((irm https://tsumind.com/install.ps1))) <tên-gói> [tên-gói ...]'
+  Write-Host 'Liệt kê gói:          & ([scriptblock]::Create((irm https://tsumind.com/install.ps1))) -List'
   return
 }
 # Trần 20 gói: đủ cho cả danh bạ, chặn một dòng lệnh dán nhầm thành hàng trăm tham số.
@@ -77,12 +78,12 @@ $plan = foreach ($p in $Package) {
   if ($null -eq $scoopNames) { $scoopNames = Get-ScoopNames }
   if ($scoopNames -contains $p) {
     if (-not (Get-Command scoop -ErrorAction SilentlyContinue)) {
-      Fail "gói '$p' cài được bằng Scoop nhưng máy chưa có Scoop. Cài Scoop theo https://scoop.sh rồi chạy lại, hoặc tải bản cài tại https://tsudev.com/apps"
+      Fail "gói '$p' cài được bằng Scoop nhưng máy chưa có Scoop. Cài Scoop theo https://scoop.sh rồi chạy lại, hoặc tải bản cài tại https://tsumind.com/apps"
     }
     [pscustomobject]@{ Name = $p; Via = 'scoop' }
     continue
   }
-  Fail "gói '$p' chưa có ở winget hay Scoop - xem -List, hoặc tải bản cài tại https://tsudev.com/apps"
+  Fail "gói '$p' chưa có ở winget hay Scoop - xem -List, hoặc tải bản cài tại https://tsumind.com/apps"
 }
 
 foreach ($item in $plan) {

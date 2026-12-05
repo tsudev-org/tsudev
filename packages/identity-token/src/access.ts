@@ -4,7 +4,7 @@ import type { JWTVerifyGetKey } from 'jose';
 /**
  * KIỂM JWT CLOUDFLARE ACCESS (CP2, `.standards` CONTROL_PLANE.md mục 3 L2, ADR-0005 mục 3).
  *
- * Cloudflare Access đứng trước `console.tsudev.com` (L1) và gắn `Cf-Access-Jwt-Assertion` (RS256) vào MỌI request đã
+ * Cloudflare Access đứng trước `console.tsumind.com` (L1) và gắn `Cf-Access-Jwt-Assertion` (RS256) vào MỌI request đã
  * qua cổng. Kiểm lại ở Worker và ở backend là lớp THỨ HAI: nếu ai đó gọi thẳng Worker qua `*.workers.dev`, hoặc một
  * route quên nằm trong ứng dụng Access, header này vắng/sai và lượt đó bị đếm (`ghi`) hay chặn (`chan`).
  *

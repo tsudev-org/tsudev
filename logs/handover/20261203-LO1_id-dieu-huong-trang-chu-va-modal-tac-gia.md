@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-LO1 (`LO` lỗi ở repo khác + yêu cầu trực tiếp của chủ dự án)
 - **Từ**: `TsuTmyLINK/tsutmylink` (phiên `agent-tsutmylink`) - **Đến**: `tsumind-org/tsumind` (`~/projects/tsudev`, phiên `tsudev-f4`)
 - **Thời điểm**: 17:55 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: HOÀN THÀNH (03/12/2026: 2A + 2B #473, 2C #477; deploy `deploy-2026.12.03.3`, đo production đạt cả 3 tiêu chí)
 - **Ưu tiên / hạn**: vừa - lỗi điều hướng làm trước; phần giao diện modal đưa vào `docs/PLAN.md` của repo website chính
 - **AKB**: không
 
@@ -95,3 +95,18 @@ Liên kết header đọc trên trang `/login` của cổng: `"" -> /`, `Trang c
 - **Đã làm**: 2C đưa vào `docs/PLAN.md` thành Phase `UX3-m`; 2A + 2B thành Phase `LO1` (làm ở ngữ cảnh kế, PR riêng) - PR #472
 - **Ngày**: 03/12/2026
 - **Ghi chú cho phiên gửi**: cảm ơn bằng chứng Playwright; phiếu giữ MỞ tới khi Phase LO1 gộp + đo production
+- **LO1 (03/12/2026, nhánh `fix/lo1-id-dieu-huong`)**: 2A theo đúng đề xuất (`navBase` + `NavBaseProvider` ở `_app` của cổng, phủ cả
+  `AuthShell`); `/terms`/`/privacy` dùng `MAIN_URL`; 2B: bỏ `interest-cohort` (id + console - `tsumind.com` vốn không có), `CDN_SRC` →
+  `cdn.tsumind.com` (đo: cả hai tên CDN chưa có DNS); console dùng `ConsoleLayout` riêng nên không cùng lớp lỗi. Test đơn vị + E2E
+  `id-nav.spec.js`. Chờ CI + deploy `id` để đo mục 6.
+- **Gộp + đo production (03/12/2026)**: PR #473 gộp `2574dc5` (E2E `id-nav.spec.js` 10/10 trên CI, job E2E 46/46); deploy Worker
+  `tsudev-id` `8e9b9fa1`, `tsudev-console` `aae26720`. Đo: `id.tsumind.com/login` - logo, Trang chủ/Ứng dụng/Blog/Tài liệu là
+  `https://tsumind.com/...`, đích trả 200 thẳng (không 3xx); `/terms`, `/privacy` ⇒ `https://tsumind.com/...`; `Permissions-Policy` của
+  `id` và `console` không còn `interest-cohort`; CSP `img-src` ⇒ `cdn.tsumind.com`; `/api/auth/providers` chỉ Mật khẩu + Passkey.
+  ⇒ Tiêu chí 1 + 2 ĐẠT. Phiếu giữ ĐANG XỬ LÝ tới khi Phase UX3-m (tiêu chí 3) xong.
+- **UX3-m (03/12/2026, nhánh `feat/ux3-m-the-tac-gia`)**: "Author" ⇒ "Tác giả" + ẢNH chữ TSUMIND (cắt từ master, bỏ cú + đường mạch gạch
+  chân; Tối chữ sáng, Sáng màu gốc; `alt="TsuMIND"`), nhãn "Tự phát triển" khi 0 người đóng góp ngoài, nhãn "N người đóng góp" có icon
+  (cặp `--info-ink/--info-tint`, AA hai chế độ). Dữ liệu có cấu trúc `ecoAuthorship()`. Ảnh sáng/tối trước-sau:
+  `docs/thiet-ke/anh/ux3-m-the-ung-dung-truoc-sau.webp`. Còn: rà `DownloadModal` + `HomeShowcase`; tiêu chí 3 đo sau deploy.
+- **Đóng (03/12/2026)**: #477 gộp `98f07cc`, deploy `deploy-2026.12.03.3`. Tiêu chí 3 đo trên `https://tsumind.com` (trang chủ + `/apps`, hai
+  chế độ, 1280/390): 11/11 "Tác giả" + ảnh chữ TSUMIND, nhãn "Tự phát triển" (8) / "N người đóng góp" (3), axe 0 critical/serious.

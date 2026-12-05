@@ -13,7 +13,7 @@ import { createRequire } from 'node:module';
 process.env.NODE_ENV = 'test';
 process.env.INTERNAL_IDENTITY_SECRET = 'khoa-test-du-dai-cho-hmac-256-bit!!';
 // CP4: cổng `id.` suy từ main (siteUrls.ts) - CI không có .env nên đặt rõ.
-process.env.NEXT_PUBLIC_MAIN_URL = 'https://tsudev.test';
+process.env.NEXT_PUBLIC_MAIN_URL = 'https://tsumind.test';
 delete process.env.ID_URL;
 delete process.env.NEXT_PUBLIC_ID_URL;
 delete process.env.INTERNAL_API_TOKEN;
@@ -53,7 +53,7 @@ before(async () => {
 
   userId = (
     await prisma.user.create({
-      data: { username: USER, email: `${USER}@tsudev.local`, emailVerifiedAt: new Date() },
+      data: { username: USER, email: `${USER}@tsumind.local`, emailVerifiedAt: new Date() },
     })
   ).id;
   await prisma.oAuthClient.create({

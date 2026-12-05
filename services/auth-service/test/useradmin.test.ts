@@ -20,7 +20,7 @@ process.env.NODE_ENV = 'test'
 process.env.INTERNAL_IDENTITY_SECRET = 'khoa-test-du-dai-cho-hmac-256-bit!!'
 // Hai biến dưới chỉ cần cho khối "ép 2FA" (bật TOTP + đăng ký passkey).
 process.env.TOTP_ENCRYPTION_KEY = 'khoa-ma-hoa-totp-du-dai-cho-test-0123456789'
-process.env.NEXT_PUBLIC_MAIN_URL ||= 'https://tsudev.test'
+process.env.NEXT_PUBLIC_MAIN_URL ||= 'https://tsumind.test'
 delete process.env.INTERNAL_API_TOKEN
 
 const request = require('supertest')
@@ -79,7 +79,7 @@ beforeEach(async () => {
       prisma.user.create({
         data: {
           username,
-          email: `${username}@tsudev.local`,
+          email: `${username}@tsumind.local`,
           displayName: username,
           role,
           // Ép 2FA (G6): requireOwner đòi TOTP đã xác nhận (passkey không tính).
@@ -163,7 +163,7 @@ describe('liệt kê & tạo', () => {
   test('OWNER tạo tài khoản AUTHOR, email đặt sẵn xác minh, không lộ passwordHash', async () => {
     const res = await post('create', OWNER, {
       username: 'test-ua-new',
-      email: 'test-ua-new@tsudev.com',
+      email: 'test-ua-new@tsumind.com',
       displayName: 'Tác giả mới',
       password: PW,
       role: 'AUTHOR',
@@ -179,7 +179,7 @@ describe('liệt kê & tạo', () => {
   test('KHÔNG tạo được tài khoản OWNER dù thân request khai role=OWNER', async () => {
     const res = await post('create', OWNER, {
       username: 'test-ua-evil',
-      email: 'test-ua-evil@tsudev.com',
+      email: 'test-ua-evil@tsumind.com',
       password: PW,
       role: 'OWNER',
     })
@@ -193,7 +193,7 @@ describe('liệt kê & tạo', () => {
   test('VIP không còn cấp được - gỡ cùng Con dấu', async () => {
     const res = await post('create', OWNER, {
       username: 'test-ua-vip',
-      email: 'test-ua-vip@tsudev.com',
+      email: 'test-ua-vip@tsumind.com',
       password: PW,
       role: 'VIP',
     })
@@ -202,7 +202,7 @@ describe('liệt kê & tạo', () => {
   }, 20000)
 
   test('tên/email trùng bị 409', async () => {
-    const dup = { email: 'x@tsudev.com', password: PW, role: 'MEMBER' }
+    const dup = { email: 'x@tsumind.com', password: PW, role: 'MEMBER' }
     expect((await post('create', OWNER, { ...dup, username: OWNER })).body.error).toBe(
       'username_taken'
     )
@@ -211,7 +211,7 @@ describe('liệt kê & tạo', () => {
         await post('create', OWNER, {
           ...dup,
           username: 'test-ua-ok',
-          email: `${OWNER}@tsudev.local`,
+          email: `${OWNER}@tsumind.local`,
         })
       ).body.error
     ).toBe('email_taken')
@@ -254,7 +254,7 @@ describe('phân quyền, thu hồi, xoá', () => {
     const owner2 = await prisma.user.create({
       data: {
         username: 'test-ua-owner2',
-        email: 'test-ua-owner2@tsudev.local',
+        email: 'test-ua-owner2@tsumind.local',
         displayName: 'Owner 2',
         role: 'OWNER',
       },
@@ -329,7 +329,7 @@ describe('ép 2FA cho OWNER', () => {
 
   beforeEach(async () => {
     const u = await prisma.user.create({
-      data: { username: BARE, email: `${BARE}@tsudev.local`, displayName: BARE, role: 'OWNER' },
+      data: { username: BARE, email: `${BARE}@tsumind.local`, displayName: BARE, role: 'OWNER' },
     })
     bareId = u.id
   })
@@ -466,7 +466,7 @@ describe('tạm khoá tài khoản (useradmin/suspend)', () => {
     const self = await post('suspend', OWNER, { id: ownerId, suspended: true, reason: 'x' })
     expect(self.body.error).toBe('cannot_change_self')
     const owner2 = await prisma.user.create({
-      data: { username: 'test-ua-owner3', email: 'test-ua-owner3@tsudev.local', role: 'OWNER' },
+      data: { username: 'test-ua-owner3', email: 'test-ua-owner3@tsumind.local', role: 'OWNER' },
     })
     const other = await post('suspend', OWNER, { id: owner2.id, suspended: true, reason: 'x' })
     expect(other.body.error).toBe('cannot_target_owner')

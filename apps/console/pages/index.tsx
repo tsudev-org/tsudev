@@ -24,7 +24,7 @@ export default function ConsoleHome() {
         {!viewer && (
           <p className="text-fg-secondary">
             <a href="/login" className="text-link hover:underline">
-              Đăng nhập ở tsudev.com
+              Đăng nhập ở tsumind.com
             </a>{' '}
             rồi quay lại đây.
           </p>

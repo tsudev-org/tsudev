@@ -60,7 +60,7 @@ const server = (id) => ({
   command: `npm --workspace ${node(topo, id).workspace} run dev`,
   url: useProxy ? internalUrl(topo, id) : publicUrl(topo, id),
   cwd: ROOT,
-  // CP4: cổng `id.` giữ provider mật khẩu/passkey/QR (NEXTAUTH_ZONE=id); tsudev.com/login chuyển 308 sang đó.
+  // CP4: cổng `id.` giữ provider mật khẩu/passkey/QR (NEXTAUTH_ZONE=id); tsumind.com/login chuyển 308 sang đó.
   env: {
     ...webServerEnv,
     NEXTAUTH_URL: publicUrl(topo, id),
@@ -128,7 +128,7 @@ module.exports = defineConfig({
       // bốn service, không cần MinIO.
       name: 'app',
       testMatch:
-        /(smoke|invite|release-security|react-hooks-7|cms|vi-ime|qr-login|studio|eco-cards)\.spec\.js/,
+        /(smoke|invite|release-security|react-hooks-7|cms|vi-ime|qr-login|studio|eco-cards|id-nav)\.spec\.js/,
     },
     {
       // Cần MinIO + storage-service ⇒ chỉ chạy khi có full stack
