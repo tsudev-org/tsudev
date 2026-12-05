@@ -1,5 +1,5 @@
 /**
- * Danh sách nhà cung cấp đăng nhập bên ngoài mà IdP tsudev.com ĐANG BẬT - nguồn cho
+ * Danh sách nhà cung cấp đăng nhập bên ngoài mà IdP tsumind.com ĐANG BẬT - nguồn cho
  * `GET /api/v1/auth/providers` (bộ quy ước v4.3.0, AUTH_AND_ACCOUNT mục 3.2 + 15).
  *
  * RP (qulythuchi, sound-db...) dựng nút "Tiếp tục với ..." từ đây rồi gửi `idp_hint=<id>`

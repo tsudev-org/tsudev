@@ -16,7 +16,7 @@ import {
   EmptyState,
   Icon,
   ECOSYSTEM_APPS,
-} from '@tsudev/ui';
+} from '@tsumind/ui';
 import { api } from '../lib/api';
 import { KIND_LABEL, STATUS_LABEL, copyrightMeta } from '../lib/projectLabels';
 import type { Post, Project, ProjectWithReleases } from '../lib/types';
@@ -57,7 +57,7 @@ export default function Home({
     <Layout active="/" bare>
       <Seo
         path="/"
-        description="Hệ sinh thái phần mềm TsuDEV: tìm, tải và cài ứng dụng cho Windows, Android, macOS, Linux - website riêng từng sản phẩm, winget, SHA-256 và chữ ký Ed25519."
+        description="Hệ sinh thái phần mềm TsuMIND: tìm, tải và cài ứng dụng cho Windows, Android, macOS, Linux - website riêng từng sản phẩm, winget, SHA-256 và chữ ký Ed25519."
       />
 
       {/* ---------- HERO NGẮN ----------
@@ -71,7 +71,7 @@ export default function Home({
         <div className="tsu-quang-sang" aria-hidden="true" data-motif="quang-sang" />
         <div className="relative max-w-4xl mx-auto px-4 pt-12 pb-8 md:pt-16 md:pb-10 text-center">
           <h1 className="text-4xl md:text-6xl font-semibold tracking-tight text-fg text-balance leading-[1.08] md:leading-(--text-6xl--line-height)">
-            Phần mềm TsuDEV
+            Phần mềm TsuMIND
             {/* Câu phụ nhỏ hơn tiêu đề, luôn MỘT dòng (chủ dự án yêu cầu 19/11/2026): cỡ chữ co
                 theo bề ngang màn hình để vừa cả máy 320 px mà không phải xuống dòng. */}
             <span className="tsu-text-gradient mt-3 block whitespace-nowrap text-[clamp(1.0625rem,5vw,2.25rem)] leading-tight">
@@ -93,7 +93,7 @@ export default function Home({
             <input
               type="search"
               name="q"
-              aria-label="Tìm ứng dụng trong hệ sinh thái TsuDEV"
+              aria-label="Tìm ứng dụng trong hệ sinh thái TsuMIND"
               placeholder="Bạn cần app gì? Ví dụ: chuyển đổi tệp"
               className="h-9 min-w-0 flex-1 bg-transparent text-sm text-fg outline-hidden placeholder:text-fg-muted"
             />
@@ -124,7 +124,7 @@ export default function Home({
             rồi tới thẳng sản phẩm. */}
         <section className="pt-4 pb-6 reveal" id="he-sinh-thai">
           <SectionHeading
-            title="Sản phẩm của TsuDEV"
+            title="Sản phẩm của TsuMIND"
             action={
               <Button as="a" href="/apps" variant="ghost" size="sm">
                 Xem tất cả →
@@ -147,7 +147,7 @@ export default function Home({
         </section>
 
         {/* ---------- TẢI VỀ ----------
-            Đặt TRƯỚC khu "Dự án": thứ người lạ vào TsuDEV.com muốn làm được
+            Đặt TRƯỚC khu "Dự án": thứ người lạ vào tsumind.com muốn làm được
             ngay là TẢI một thứ về dùng, không phải đọc mô tả dự án. Khu này tự
             ẩn khi chưa có bản phát hành nào - xem DownloadSection. */}
         <DownloadSection items={downloads} failed={downloadsFailed} />
@@ -160,7 +160,7 @@ export default function Home({
           <section className="py-10 reveal">
             <SectionHeading
               eyebrow="Sản phẩm"
-              title="Dự án của TsuDEV"
+              title="Dự án của TsuMIND"
               action={
                 <Button as="a" href="/projects" variant="ghost" size="sm">
                   Xem tất cả →
@@ -263,8 +263,8 @@ export default function Home({
                   </h3>
                   <p className="mt-2 text-sm text-fg-muted flex-1">{p.excerpt}</p>
                   <div className="mt-4 flex items-center gap-2 text-xs text-fg-muted">
-                    <Avatar name={p.author?.displayName || 'TsuDEV'} size={22} />
-                    <span>{p.author?.displayName || 'TsuDEV'}</span>
+                    <Avatar name={p.author?.displayName || 'TsuMIND'} size={22} />
+                    <span>{p.author?.displayName || 'TsuMIND'}</span>
                     <span>·</span>
                     <span>{shownDate(p.createdAt)}</span>
                   </div>

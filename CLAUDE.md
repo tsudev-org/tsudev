@@ -4,7 +4,7 @@ Website cá nhân để **phát hành file cài đặt của các app tự phát
 do máy chủ tính + chữ ký Ed25519), kèm dự án & bản quyền, blog, tài liệu, xác
 thực. Monorepo npm workspaces. Toà soạn Agent AI (gỡ 29/10/2026) và Con dấu tín
 nhiệm (gỡ 04/11/2026, dữ liệu DROP 05/11/2026) KHÔNG còn tồn tại - đừng dựng lại.
-Repo: Public (từ 21/08/2026), `github.com/tsudev-org/tsudev`.
+Repo: Public (từ 21/08/2026), `github.com/tsumind-org/tsumind`.
 
 > File này là NGỮ CẢNH TĨNH được nạp + cache ở đầu MỌI phiên. Đọc kỹ một lần,
 > tuân thủ suốt phiên. **Đừng sửa file này giữa phiên** - sửa là bust cache toàn
@@ -57,12 +57,12 @@ gộp thành MỘT tiến trình `services/backend-bundle` (cổng 4000, `npm ru
 dev:merged`). Render free chỉ cho 750 giờ instance/tháng cho cả tài khoản; nhiều
 tiến trình chạy liên tục thì không giữ ấm được cái nào. Dev vẫn bốn cổng cho dễ lặp.
 
-`packages/`: `@tsudev/db` (Prisma) · `@tsudev/auth` (kiểm danh tính + phân quyền
-dùng chung) · `@tsudev/identity-token` (hợp đồng khẳng định danh tính BFF→service,
-dùng chung giữa Workers và Node) · `@tsudev/trust-crypto` (Ed25519 bằng Rust→WASM,
-nay ký BẢN PHÁT HÀNH - tên package giữ từ thời Con dấu) · `@tsudev/ui` (design system) ·
-`@tsudev/types` · `brand/` (ảnh nguồn) · `observability/`
-(thư mục thuần, không phải workspace). `@tsudev/utils` **đã bị gỡ 20/08/2026** -
+`packages/`: `@tsumind/db` (Prisma) · `@tsumind/auth` (kiểm danh tính + phân quyền
+dùng chung) · `@tsumind/identity-token` (hợp đồng khẳng định danh tính BFF→service,
+dùng chung giữa Workers và Node) · `@tsumind/trust-crypto` (Ed25519 bằng Rust→WASM,
+nay ký BẢN PHÁT HÀNH - tên package giữ từ thời Con dấu) · `@tsumind/ui` (design system) ·
+`@tsumind/types` · `brand/` (ảnh nguồn) · `observability/`
+(thư mục thuần, không phải workspace). `@tsumind/utils` **đã bị gỡ 20/08/2026** -
 nó chứa đúng một hàm và không nơi nào dùng; đừng dựng lại chỉ để có chỗ đặt.
 
 ## Chạy local
@@ -129,7 +129,7 @@ nguồn là hiện trạng; TSD là đích đến.
 - **Backend dựng bằng `tsconfig.services.json`**, không phải `tsconfig.json`
   gốc: image Docker không COPY `apps/`, nên không có `@types/react` để dựng
   `packages/ui`.
-- **DB**: chỉ qua `@tsudev/db`. Một database, một schema, bốn service dùng chung.
+- **DB**: chỉ qua `@tsumind/db`. Một database, một schema, bốn service dùng chung.
 - **Trình duyệt KHÔNG gọi thẳng cổng service.** Mọi lời gọi qua route proxy
   `apps/*/pages/api/<domain>/[...path].js` (kể cả storage: `/api/storage/*`).
   Thêm endpoint ⇒ phải mở rộng proxy, nếu không CORS chặn.
@@ -137,7 +137,7 @@ nguồn là hiện trạng; TSD là đích đến.
   `process.env.X_SERVICE_URL || 'http://…'` trong file mới - `topology:check`
   sẽ bắt.
 - **Điều hướng trong site dùng href tương đối** - tsudev chỉ còn MỘT origin.
-  `MAIN_URL` của `@tsudev/ui` chỉ cho URL tuyệt đối thật sự cần (canonical, OG,
+  `MAIN_URL` của `@tsumind/ui` chỉ cho URL tuyệt đối thật sự cần (canonical, OG,
   mã nhúng huy hiệu).
 - **Token giao diện: sửa `tokens/extensions.tsudev-web.json`, KHÔNG sửa
   `packages/ui/src/tokens.css`.** File CSS đó là ARTIFACT sinh ra bởi
@@ -191,7 +191,7 @@ nguồn là hiện trạng; TSD là đích đến.
   Tạo migration mới.
 - **Đổi `schema.prisma` ⇒ bắt buộc `npm run db:generate`.** Quên là job "Build
   frontends" của CI đỏ dù không ai đụng frontend - nguyên nhân hay bị chẩn nhầm.
-- **`requireRole()` (từ `@tsudev/auth`) đọc `User.role` trong DB và FAIL CLOSED.**
+- **`requireRole()` (từ `@tsumind/auth`) đọc `User.role` trong DB và FAIL CLOSED.**
   Không còn biến môi trường nào tắt được nó. `role` là union `Role` nên gõ sai là
   lỗi biên dịch, không phải một cổng lặng lẽ cho qua.
 - **Bản phát hành: chữ ký và sha256 của tệp R2 chỉ do MÁY CHỦ tạo.** Client gửi
@@ -218,7 +218,7 @@ nguồn là hiện trạng; TSD là đích đến.
   mở toang; bật lên thì chúng 403 vĩnh viễn (một trong bốn là `GET /api/posts`,
   đường đọc blog công khai). `.env.production.example` từng khuyến nghị đúng giá
   trị nguy hiểm đó.
-  Phân quyền nay chỉ có MỘT nguồn: cột `User.role` trong DB, qua `@tsudev/auth`.
+  Phân quyền nay chỉ có MỘT nguồn: cột `User.role` trong DB, qua `@tsumind/auth`.
   Claim `role` trong khẳng định danh tính CHỈ ĐỂ THAM KHẢO và không nâng được
   quyền - có test canh. Đừng dựng lại hệ thứ hai chạy song song.
 - **`INTERNAL_API_TOKEN` gác `/api` của content/storage/identity** khi được đặt
@@ -240,7 +240,7 @@ nguồn là hiện trạng; TSD là đích đến.
   `tsudev-cwico`, `tsudev-swico`/`swico`, `tsudev-contact`, `tsudev-standards`, `tsudev-files`,
   `tsudev-trafficmonitor`) - kể cả fork hay đổi tên. Repo đã chuyển sang `tsudev-org` (09/11/2026);
   GitHub bỏ chuyển hướng ngay khi tên cũ bị chiếm lại ⇒ updater của bản app đã cài, winget, `git remote`,
-  raw/codeload của bộ quy ước gãy IM LẶNG. Repo mới tạo trong `tsudev-org`. Trong `tsudev-org` cũng KHÔNG tạo lại
+  raw/codeload của bộ quy ước gãy IM LẶNG. Repo mới tạo trong `tsumind-org` (đổi tên từ `tsudev-org` 30/11/2026). Trong `tsumind-org` cũng KHÔNG tạo lại
   `tsudev-files`, `tsudev-contact`, `tsudev-swico`, `tsudev-cwico`, `tsudev-trafficmonitor` (đã đổi thành `tsufiles`,
   `tsucontact`, `tsuswico`, `tsucwico` 13-16/11/2026 và `tsutramon` 24/11/2026 - updater, Scoop, winget, link Release cũ
   sống nhờ chuyển hướng của các tên đó). Chuyển thêm repo: việc chuyển
@@ -357,6 +357,12 @@ nguồn là hiện trạng; TSD là đích đến.
   `rounded-*`/`shadow-*` mất giá trị (biến `@theme` cùng tên token tự tham chiếu),
   không lỗi nào báo. Cấu hình token ↔ class nay ở khối `@theme`, không còn
   `tailwind.config.js`.
+- **Trước khi đẩy: `npm run test:cham`** (cũng chạy trong `.husky/pre-push`) - test của workspace bị chạm + workspace phụ
+  thuộc + test đọc `.standards/`. Chọn test theo tên từng bỏ sót `trustData.test.ts` (#455). **Chờ CI: `npm run ci:cho -- <PR>`
+  trong tiến trình nền**, KHÔNG `gh pr checks --watch`: khi GitHub suy giảm webhook nó báo `no checks reported` và thoát dù
+  workflow đang chạy (03/12/2026). Chi tiết `docs/testing.md`.
+- **Phiếu `WEB` của toàn hệ nhận ở đây** (`AGENTS.md` B.1c): đối chiếu website sản phẩm thật rồi sửa
+  `packages/ui/src/lib/ecosystem.ts`; trạng thái nền tảng ADR-0009 SUY RA (`ADR0009_PAUSED`), không gõ tay.
 - `.prettierignore` cố ý bỏ qua `documents-tsudev.md` và `CLAUDE.md` - prettier
   đánh số lại danh sách và escape ký tự trong hai file này. Đừng gỡ ra.
 

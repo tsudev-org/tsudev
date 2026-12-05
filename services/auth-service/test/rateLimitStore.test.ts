@@ -5,11 +5,15 @@ process.env.NODE_ENV = 'test'
 process.env.INTERNAL_API_TOKEN = 'token-noi-bo-chi-de-test-khong-phai-bi-mat'
 process.env.RATE_LIMIT_SENSITIVE_MAX = '5'
 process.env.RATE_LIMIT_IDENTITY_MAX = '1000'
+// Prisma được gọi ở beforeAll TRƯỚC khi nạp src (nơi duy nhất nạp `.env`) ⇒ ở máy dev test chỉ đạt khi
+// một tệp khác đã chạy trước trong cùng worker (chập chờn ở pre-push). CI đặt DATABASE_URL sẵn; dotenv không ghi đè.
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+require('dotenv').config({ quiet: true, path: require('path').join(__dirname, '../../../.env') })
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const request = require('supertest')
 // eslint-disable-next-line @typescript-eslint/no-var-requires
-const { prisma } = require('@tsudev/db')
+const { prisma } = require('@tsumind/db')
 
 const TOKEN = process.env.INTERNAL_API_TOKEN as string
 
@@ -69,7 +73,7 @@ test('khởi động lại (nạp lại module) KHÔNG trả lại lượt', asy
 })
 
 test('kho hỏng ⇒ cho qua (fail-open), không làm sập đường nhạy cảm', async () => {
-  const { createRateLimit } = await import('@tsudev/ratelimit')
+  const { createRateLimit } = await import('@tsumind/ratelimit')
   const mw = createRateLimit({
     name: 'thu-kho-hong',
     windowMs: 60_000,

@@ -1,14 +1,14 @@
 import React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { Container, Logo, ThemeToggle } from '@tsudev/ui';
+import { Container, Logo, ThemeToggle } from '@tsumind/ui';
 
 import { areasFor } from '../lib/areas';
 import { useViewer } from '../lib/session';
 
 /**
- * Khung trang của trạm điều hành (CP2). CỐ Ý không dùng `Layout`/`SiteHeader` của `@tsudev/ui`: hai thành phần đó
- * gọi `useSession()` (NextAuth chạy ở tsudev.com, không ở đây) và mang menu công khai. Một nền liền mạch, đen tuyền
+ * Khung trang của trạm điều hành (CP2). CỐ Ý không dùng `Layout`/`SiteHeader` của `@tsumind/ui`: hai thành phần đó
+ * gọi `useSession()` (NextAuth chạy ở tsumind.com, không ở đây) và mang menu công khai. Một nền liền mạch, đen tuyền
  * mặc định, bộ chọn chế độ ở chân trang cạnh `© tsudev` như toàn hệ (CLAUDE.md "Giao diện").
  */
 export function ConsoleLayout({ children }: { children: React.ReactNode }) {
@@ -21,9 +21,9 @@ export function ConsoleLayout({ children }: { children: React.ReactNode }) {
       <header className="border-b border-line">
         <Container className="flex flex-wrap items-center gap-x-6 gap-y-2 py-3">
           <Link href="/" className="flex items-center gap-2 font-semibold text-fg">
-            <Logo size={28} />
+            <Logo variant="mark" size={28} />
             <span>
-              tsudev <span className="text-fg-muted">console</span>
+              TsuMIND <span className="text-fg-muted">console</span>
             </span>
           </Link>
           <nav aria-label="Điều hành" className="flex flex-wrap gap-4 text-sm">
@@ -47,7 +47,7 @@ export function ConsoleLayout({ children }: { children: React.ReactNode }) {
               </span>
             ) : (
               <a href="/login" className="hover:text-fg">
-                Đăng nhập ở tsudev.com
+                Đăng nhập ở tsumind.com
               </a>
             )}
           </div>

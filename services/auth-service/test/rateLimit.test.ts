@@ -16,7 +16,7 @@ const TOKEN = process.env.INTERNAL_API_TOKEN as string
 // Tầng nhạy cảm nay đếm trong Postgres (G9) - xô của lượt chạy trước còn đó nếu
 // chạy lại trong cùng phút. Dọn để test không phụ thuộc lượt trước.
 // eslint-disable-next-line @typescript-eslint/no-var-requires
-const { prisma } = require('@tsudev/db')
+const { prisma } = require('@tsumind/db')
 beforeAll(() => prisma.rateLimitBucket.deleteMany({}))
 afterAll(() => prisma.$disconnect())
 

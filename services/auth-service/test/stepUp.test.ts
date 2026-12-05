@@ -9,9 +9,9 @@ process.env.TOTP_ENCRYPTION_KEY = 'khoa-ma-hoa-totp-du-dai-cho-test-0123456789'
 delete process.env.INTERNAL_API_TOKEN
 
 const request = require('supertest')
-const { prisma } = require('@tsudev/db')
-const { signIdentity } = require('@tsudev/identity-token')
-const { verifyStepUp, STEP_UP_TTL_SECONDS } = require('@tsudev/auth')
+const { prisma } = require('@tsumind/db')
+const { signIdentity } = require('@tsumind/identity-token')
+const { verifyStepUp, STEP_UP_TTL_SECONDS } = require('@tsumind/auth')
 const { app } = require('../src/index')
 const { encryptSecret, generateSecret, totpCode } = require('../src/totp')
 
@@ -32,7 +32,7 @@ const stepUp = async (code: string) =>
 beforeEach(async () => {
   await prisma.user.deleteMany({ where: { username: USER } })
   const u = await prisma.user.create({
-    data: { username: USER, email: `${USER}@tsudev.local`, displayName: USER, role: 'ADMIN' },
+    data: { username: USER, email: `${USER}@tsumind.local`, displayName: USER, role: 'ADMIN' },
   })
   userId = u.id
 })

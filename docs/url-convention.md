@@ -1,4 +1,4 @@
-# Quy ước URL của TsuDEV
+# Quy ước URL của TsuMIND
 
 > Một câu hỏi, một câu trả lời: **địa chỉ nào là chính tắc?** File này là nơi
 > duy nhất trả lời. Cổng và tên miền vẫn lấy từ `config/topology.json` - ở đây
@@ -29,8 +29,16 @@ lần cập nhật Node. Số cổng ở dev là cái giá đã cân nhắc, kh�
 
 ## 2. Bí danh gộp về một chỗ, không phục vụ song song
 
-`www.tsudev.com` **chuyển hướng 308** về `tsudev.com`
+**Tên chính tắc là `tsumind.com`** từ TM5b (03/12/2026, ADR-0006, B9; nguồn: `prod.domain` của
+`config/topology.json`). `www.tsumind.com` **chuyển hướng 308** về `tsumind.com`
 (`apps/frontend-main/proxy.ts`, hàm `canonicalHost`).
+
+**Tên cũ `tsudev.com` (+ `www.`) chỉ còn lớp mỏng** (`prod.legacyDomains`/`legacyExempt`, gỡ ở TM11): đường miễn
+trừ `/api/`, `/oidc/`, `/.well-known/`, `/install.sh`, `/install.ps1` PHỤC VỤ tại chỗ (app đã cài ghim issuer
+`tsudev.com/oidc`, JWKS, `/api/me/entitlements`, bản kê phiên bản, lệnh cài một dòng; kèm `noindex`), mọi đường khác
+**301** (GET/HEAD) hoặc 308 sang `tsumind.com` giữ path + query. `id.tsudev.com` và `console.tsudev.com` 301 sang tên
+mới. Issuer OIDC theo host: `tsumind.com/oidc` chính tắc, `tsudev.com/oidc` cho app cũ (`lib/issuerHost.ts`).
+Test canh: `apps/frontend-main/test/legacyHost.test.ts`.
 
 Thẻ `<link rel="canonical">` là chưa đủ: nó là gợi ý cho công cụ tìm kiếm, không
 phải quy tắc cho trình duyệt. Khi hai host cùng trả 200 thì người dùng ở lại
@@ -57,8 +65,8 @@ triệu chứng là _thành công giả_ - đăng nhập trả 200 mà phiên kh
   cho biến thể có dấu).
 - **Danh từ số nhiều cho khu vực, slug cho từng mục**: `/projects/<slug>`,
   `/blog/<slug>`, `/docs/<slug>`.
-- **Điều hướng trong site dùng href TƯƠNG ĐỐI.** TsuDEV chỉ còn một origin;
-  `MAIN_URL` của `@tsudev/ui` chỉ dành cho URL tuyệt đối thật sự cần: thẻ
+- **Điều hướng trong site dùng href TƯƠNG ĐỐI.** TsuMIND chỉ còn một origin;
+  `MAIN_URL` của `@tsumind/ui` chỉ dành cho URL tuyệt đối thật sự cần: thẻ
   canonical, ảnh OG, `sitemap.xml`, `robots.txt`.
 - **`/api/*` là bề mặt máy gọi máy**, không phải trang. `robots.txt` chặn nó;
   khu vực riêng tư (`/settings`; trang điều hành đã sang `console.tsudev.com` từ CP3) thì dùng thẻ `noindex` chứ

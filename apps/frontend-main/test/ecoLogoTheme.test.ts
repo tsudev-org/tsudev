@@ -5,7 +5,7 @@ import { readFileSync } from 'fs';
 import { join } from 'path';
 
 /**
- * Logo vector nền trong suốt (Tsu Swico, Disk, SoundDB, Contact) có HAI bản: `logo` nét trắng cho
+ * Logo vector nền trong suốt (TsuSwico, Disk, SoundDB, Contact) có HAI bản: `logo` nét trắng cho
  * nền Tối và `logoLight` nét tối cho nền Sáng. Nơi nào vẽ logo app mà chỉ dùng `logo` thì ở chế độ
  * Sáng logo trắng chìm vào nền - không cổng nào đỏ, chỉ người xem thấy (chủ dự án báo 26/11/2026 ở
  * khối "Danh sách ứng dụng" trang chủ). Canh bằng quét NGUỒN: mọi tệp tham chiếu `.logo` của app

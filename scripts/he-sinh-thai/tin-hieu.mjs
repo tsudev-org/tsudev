@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Đo TÍN HIỆU CỘNG ĐỒNG của mọi repo công khai trong tsudev-org - thứ các chương trình như
+ * Đo TÍN HIỆU CỘNG ĐỒNG của mọi repo công khai trong tsumind-org - thứ các chương trình như
  * SignPath Foundation dùng để đánh giá một dự án mã nguồn mở (sao, fork, người đóng góp ngoài,
  * phát hành đều đặn, tệp cộng đồng, điểm bảo mật OpenSSF Scorecard).
  *
@@ -16,7 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ORG = 'tsudev-org';
+const ORG = 'tsumind-org';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SNAP_DIR = path.join(ROOT, 'logs', 'tin-hieu');
 const JSON_ONLY = process.argv.includes('--json');

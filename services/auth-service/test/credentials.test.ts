@@ -10,13 +10,13 @@ process.env.NODE_ENV = 'test'
 delete process.env.INTERNAL_API_TOKEN
 
 const request = require('supertest')
-const { prisma } = require('@tsudev/db')
+const { prisma } = require('@tsumind/db')
 const { app } = require('../src/index')
 const { hashPassword } = require('../src/password')
 const { ACCOUNT_MAX_FAILURES } = require('../src/throttle')
 
 const USER = 'test-auth-creds'
-const EMAIL = `${USER}@tsudev.local`
+const EMAIL = `${USER}@tsumind.local`
 const PASSWORD = 'mot-mat-khau-du-dai-2026'
 
 const login = (identifier: string, password: string, ip = '203.0.113.9') =>

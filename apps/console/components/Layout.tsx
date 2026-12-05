@@ -1,5 +1,5 @@
 import React from 'react';
-import { Container } from '@tsudev/ui';
+import { Container } from '@tsumind/ui';
 
 import { ConsoleLayout } from './ConsoleLayout';
 

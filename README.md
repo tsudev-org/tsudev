@@ -1,40 +1,40 @@
-<img src="apps/frontend-main/public/brand/logo-tsudev-256.png" alt="Logo TsuDEV" width="128" />
+<img src="apps/frontend-main/public/brand/tsumind-lockup-160h.png" alt="Logo TsuMIND" height="80" />
 
-# TsuDEV
+# TsuMIND
 
-[![CI](https://github.com/tsudev-org/tsudev/actions/workflows/ci.yml/badge.svg)](https://github.com/tsudev-org/tsudev/actions/workflows/ci.yml)
+[![CI](https://github.com/tsumind-org/tsumind/actions/workflows/ci.yml/badge.svg)](https://github.com/tsumind-org/tsumind/actions/workflows/ci.yml)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16731/badge)](https://www.bestpractices.dev/projects/16731)
-[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/tsudev-org/tsudev/badge)](https://scorecard.dev/viewer/?uri=github.com/tsudev-org/tsudev)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/tsumind-org/tsumind/badge)](https://scorecard.dev/viewer/?uri=github.com/tsumind-org/tsumind)
 
-Website cá nhân của TsuDEV để **phát hành file cài đặt của các app tự phát
+Website cá nhân của TsuMIND để **phát hành file cài đặt của các app tự phát
 triển**: mỗi bản có SHA-256 do máy chủ tính và chữ ký Ed25519 người tải tự kiểm
 được. Kèm **dự án & bản quyền** (giấy phép, trạng thái đăng ký quyền tác giả),
 blog, kho tài liệu và **xác thực**.
 
-Một sản phẩm của [TsuDEV](https://tsudev.com).
+Một sản phẩm của [TsuMIND](https://tsumind.com).
 
-Miễn phí, mã nguồn mở (Apache-2.0); TsuDEV Pro là tuỳ chọn để ủng hộ tác giả
-([tsudev.com/pro](https://tsudev.com/pro)).
+Miễn phí, mã nguồn mở (Apache-2.0); TsuMIND Pro là tuỳ chọn để ủng hộ tác giả
+([tsumind.com/pro](https://tsumind.com/pro)).
 
 **Hạng sản phẩm: A - Web có tài khoản** (`.standards/docs/AUTH_AND_ACCOUNT.md`
 mục 1). Hạng A `MUST NOT` tự dựng kho người dùng riêng: danh tính của hệ sinh
-thái là một, ở `tsudev.com`.
+thái là một, ở `tsumind.com`.
 
 Monorepo npm workspaces. Đặc tả gốc: [`documents-tsudev.md`](documents-tsudev.md).
 
 ## English summary
 
-tsudev is the source of [tsudev.com](https://tsudev.com), the home of the tsudev open-source ecosystem: an app
+tsudev is the source of [tsumind.com](https://tsumind.com), the home of the tsudev open-source ecosystem: an app
 directory with one-command installers (winget, Scoop, Homebrew, APT/DNF), signed downloads (server-computed SHA-256 +
 Ed25519 signatures), a blog, documentation and the shared account system (passwords hashed with Argon2id, TOTP and
 passkey 2FA, OpenID Connect sign-in for ecosystem apps). Licensed under [Apache-2.0](LICENSE).
 
 - Contributing, tests and versioning: [`CONTRIBUTING.md`](CONTRIBUTING.md) - issues in English are welcome.
 - Security reports: privately, see [`.github/SECURITY.md`](.github/SECURITY.md).
-- Architecture: [`docs/architecture.md`](docs/architecture.md); security design and threat model:
+- Architecture: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md); security design and threat model:
   [`docs/security-plan.md`](docs/security-plan.md); OpenSSF Best Practices answers:
   [`docs/best-practices.md`](docs/best-practices.md) (project [16731](https://www.bestpractices.dev/projects/16731), passing).
-- Every production deployment is tagged `vYYYY.MM.DD.N`: <https://github.com/tsudev-org/tsudev/tags>.
+- Every production deployment is tagged `vYYYY.MM.DD.N`: <https://github.com/tsumind-org/tsumind/tags>.
 
 ## Bắt đầu
 
@@ -96,7 +96,7 @@ Không có lệnh `test` ở gốc - test chạy theo từng service.
 
 | Chủ đề                             | File                                               |
 | ---------------------------------- | -------------------------------------------------- |
-| Bản đồ hệ thống, luồng request     | [docs/architecture.md](docs/architecture.md)       |
+| Bản đồ hệ thống, luồng request     | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)       |
 | Chạy local, biến môi trường        | [docs/development.md](docs/development.md)         |
 | SSO, JWT, RBAC                     | [docs/auth.md](docs/auth.md)                       |
 | Unit test, E2E, chẩn đoán CI       | [docs/testing.md](docs/testing.md)                 |
@@ -109,7 +109,7 @@ Không có lệnh `test` ở gốc - test chạy theo từng service.
 
 | Phase | Nội dung                                                                          | Trạng thái                          |
 | ----- | --------------------------------------------------------------------------------- | ----------------------------------- |
-| 0     | Postgres + Prisma + migration/seed, `@tsudev/db`, `@tsudev/types`                 | ✅                                  |
+| 0     | Postgres + Prisma + migration/seed, `@tsumind/db`, `@tsumind/types`               | ✅                                  |
 | 1     | Backend dùng dữ liệu thật (users/blog/docs/files) + RBAC                          | ✅                                  |
 | 2     | Design system + trang chủ SSR                                                     | ✅                                  |
 | 3     | Hạ tầng & giám sát: alerting Telegram/email, CI, Docker                           | ✅ cần credential để kích hoạt thật |
@@ -124,7 +124,7 @@ Không có lệnh `test` ở gốc - test chạy theo từng service.
 
 `main` có branch protection: mọi thay đổi đi qua PR, cập nhật theo `main` và qua đủ check bắt buộc (gồm `Bảo vệ bản
 quyền` - xem [`docs/ban-quyen.md`](docs/ban-quyen.md)). Hook `.husky/pre-push` (tự cài khi `npm install`) chặn sớm
-hơn ở máy. Quy tắc đóng góp chung của tổ chức: [tsudev-org/.github](https://github.com/tsudev-org/.github).
+hơn ở máy. Quy tắc đóng góp chung của tổ chức: [tsumind-org/.github](https://github.com/tsumind-org/.github).
 
 Trước khi commit:
 
@@ -138,5 +138,5 @@ Commit theo [Conventional Commits](https://www.conventionalcommits.org/).
 ## Giấy phép và nhãn hiệu
 
 Mã nguồn: [Apache License 2.0](LICENSE) - bản sao và bản sửa đổi phải giữ nguyên [`NOTICE`](NOTICE) và mọi thông báo
-bản quyền. Tên **TsuDEV**, logo và tên sản phẩm là nhãn hiệu, không nằm trong giấy phép:
-[`TRADEMARKS.md`](TRADEMARKS.md). Copyright 2026 TsuDEV.
+bản quyền. Tên **TsuMIND** (tên cũ **TsuDEV**), logo và tên sản phẩm là nhãn hiệu, không nằm trong giấy phép:
+[`TRADEMARKS.md`](TRADEMARKS.md). Copyright 2026 TsuMIND (trước 30/11/2026: TsuDEV).

@@ -1,10 +1,10 @@
-// CP4 (ADR-0005, chuẩn "một cổng đăng nhập" AUTH_AND_ACCOUNT mục 2.1): tsudev.com KHÔNG còn trang hay provider nhận
+// CP4 (ADR-0005, chuẩn "một cổng đăng nhập" AUTH_AND_ACCOUNT mục 2.1): tsumind.com KHÔNG còn trang hay provider nhận
 // thông tin đăng nhập; mọi trang tài khoản chuyển 308 sang cổng `id.`; đích quay về chỉ ba origin của hệ.
 import { existsSync, readFileSync } from 'fs';
 import { join } from 'path';
 
-// `@tsudev/ui` gốc kéo JSX của SiteHeader; ở đây chỉ cần ba URL của hệ.
-jest.mock('@tsudev/ui', () => jest.requireActual('../../../packages/ui/src/lib/siteUrls'));
+// `@tsumind/ui` gốc kéo JSX của SiteHeader; ở đây chỉ cần ba URL của hệ.
+jest.mock('@tsumind/ui', () => jest.requireActual('../../../packages/ui/src/lib/siteUrls'));
 
 /* eslint-disable @typescript-eslint/no-require-imports */
 const config = require('../next.config.js');
@@ -40,7 +40,7 @@ test('không trang đăng nhập/tài khoản nào còn trong bundle công khai;
   const oidc = redirects.find((x) => x.source.startsWith('/oidc/interaction/'))!;
   const m = getPathMatch(oidc.source, { removeUnnamedParams: true, strict: true });
   expect(m('/oidc/interaction/AbC_123-x')).toBeTruthy();
-  // `/confirm` KHÔNG bị chuyển: nó cần cookie `_interaction` của host tsudev.com.
+  // `/confirm` KHÔNG bị chuyển: nó cần cookie `_interaction` của host tsumind.com.
   expect(m('/oidc/interaction/AbC_123-x/confirm')).toBeFalsy();
   // QR: trang ở cổng; tsudev.com/x/<id> (tiền tố ghim trong app, T9) chuyển 308.
   expect(existsSync(join(__dirname, '../pages/x/[id].tsx'))).toBe(false);
@@ -55,7 +55,7 @@ test('không trang đăng nhập/tài khoản nào còn trong bundle công khai;
     );
 });
 
-test('NextAuth của tsudev.com không có provider mật khẩu/passkey/QR', () => {
+test('NextAuth của tsumind.com không có provider mật khẩu/passkey/QR', () => {
   delete process.env.NEXTAUTH_ZONE;
   jest.isolateModules(() => {
     // eslint-disable-next-line @typescript-eslint/no-require-imports

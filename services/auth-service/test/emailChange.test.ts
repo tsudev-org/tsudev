@@ -16,8 +16,8 @@ delete process.env.INTERNAL_API_TOKEN
 export {}
 
 const request = require('supertest')
-const { prisma } = require('@tsudev/db')
-const { signIdentity } = require('@tsudev/identity-token')
+const { prisma } = require('@tsumind/db')
+const { signIdentity } = require('@tsumind/identity-token')
 const { app } = require('../src/index')
 const { hashPassword } = require('../src/password')
 const { issueToken } = require('../src/tokens')
@@ -54,7 +54,7 @@ beforeAll(async () => {
     prisma.user.create({
       data: {
         username: U_VERIFIED,
-        email: `${U_VERIFIED}@tsudev.local`,
+        email: `${U_VERIFIED}@tsumind.local`,
         role: 'AUTHOR',
         passwordHash: pwHash,
         emailVerifiedAt: new Date(),
@@ -63,7 +63,7 @@ beforeAll(async () => {
     prisma.user.create({
       data: {
         username: U_UNVERIFIED,
-        email: `${U_UNVERIFIED}@tsudev.local`,
+        email: `${U_UNVERIFIED}@tsumind.local`,
         role: 'AUTHOR',
         passwordHash: pwHash,
       },
@@ -71,7 +71,7 @@ beforeAll(async () => {
     prisma.user.create({
       data: {
         username: U_EXPIRED,
-        email: `${U_EXPIRED}@tsudev.local`,
+        email: `${U_EXPIRED}@tsumind.local`,
         role: 'MEMBER',
         passwordHash: pwHash,
         createdAt: EIGHT_DAYS_AGO,
@@ -80,7 +80,7 @@ beforeAll(async () => {
     prisma.user.create({
       data: {
         username: U_OTHER,
-        email: `${U_OTHER}@tsudev.local`,
+        email: `${U_OTHER}@tsumind.local`,
         role: 'MEMBER',
         passwordHash: pwHash,
       },
@@ -120,7 +120,7 @@ describe('gửi lại email xác minh', () => {
 describe('đổi email: yêu cầu', () => {
   test('sai mật khẩu ⇒ 401', async () => {
     const res = await authPost('email/change', U_VERIFIED, {
-      newEmail: `moi-${stamp}@tsudev.local`,
+      newEmail: `moi-${stamp}@tsumind.local`,
       password: WRONG_PW,
     })
     expect(res.status).toBe(401)
@@ -138,7 +138,7 @@ describe('đổi email: yêu cầu', () => {
 
   test('trùng email hiện tại ⇒ 400', async () => {
     const res = await authPost('email/change', U_VERIFIED, {
-      newEmail: `${U_VERIFIED}@tsudev.local`,
+      newEmail: `${U_VERIFIED}@tsumind.local`,
       password: PW,
     })
     expect(res.status).toBe(400)
@@ -146,7 +146,7 @@ describe('đổi email: yêu cầu', () => {
   })
 
   test('hợp lệ ⇒ phát token EMAIL_CHANGE mang địa chỉ mới, email CHƯA đổi', async () => {
-    const newEmail = `doi-thanh-${stamp}@tsudev.local`
+    const newEmail = `doi-thanh-${stamp}@tsumind.local`
     const res = await authPost('email/change', U_VERIFIED, { newEmail, password: PW })
     expect(res.status).toBe(200)
     const token = await prisma.authToken.findFirst({
@@ -154,7 +154,7 @@ describe('đổi email: yêu cầu', () => {
     })
     expect(token?.newEmail).toBe(newEmail)
     const still = await prisma.user.findUnique({ where: { id: verifiedId } })
-    expect(still.email).toBe(`${U_VERIFIED}@tsudev.local`) // chưa đổi
+    expect(still.email).toBe(`${U_VERIFIED}@tsumind.local`) // chưa đổi
   })
 
   test('địa chỉ đã có chủ ⇒ ok (chống dò), KHÔNG phát token', async () => {
@@ -172,7 +172,7 @@ describe('đổi email: yêu cầu', () => {
 
 describe('đổi email: xác nhận', () => {
   test('token hợp lệ ⇒ đổi email + xác minh + tăng sessionVersion', async () => {
-    const newEmail = `xac-nhan-${stamp}@tsudev.local`
+    const newEmail = `xac-nhan-${stamp}@tsumind.local`
     const { raw } = await issueToken(unverifiedId, 'EMAIL_CHANGE', newEmail)
     const before = await prisma.user.findUnique({ where: { id: unverifiedId } })
 

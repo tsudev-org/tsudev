@@ -1,6 +1,6 @@
 import React from 'react';
 import Head from 'next/head';
-import { MAIN_URL } from '@tsudev/ui';
+import { MAIN_URL } from '@tsumind/ui';
 import { SITE_NAME, tieuDeDayDu } from '../lib/seoTitle';
 
 // Thẻ meta dùng chung cho mọi trang công khai. Gom về một chỗ vì ba lý do:
@@ -15,7 +15,7 @@ import { SITE_NAME, tieuDeDayDu } from '../lib/seoTitle';
 //    link bỏ qua trong im lặng, và không có cách nào biết ngoài việc đi thử.
 
 const DEFAULT_DESCRIPTION =
-  'Tải ứng dụng do TsuDEV tự phát triển cho Windows, Android, macOS, Linux - kèm SHA-256, chữ ký Ed25519, tài liệu cài đặt và blog kỹ thuật.';
+  'Tải ứng dụng do TsuMIND tự phát triển cho Windows, Android, macOS, Linux - kèm SHA-256, chữ ký Ed25519, tài liệu cài đặt và blog kỹ thuật.';
 const DEFAULT_IMAGE = '/og-image.png';
 
 type SeoProps = {
@@ -47,6 +47,9 @@ export default function Seo({
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={canonical} />
+      {/* Website một ngôn ngữ (vi): hreflang tự trỏ + x-default cùng canonical (phiếu LO-0003, TM6). */}
+      <link rel="alternate" hrefLang="vi" href={canonical} />
+      <link rel="alternate" hrefLang="x-default" href={canonical} />
       {noindex && <meta name="robots" content="noindex, nofollow" />}
 
       <meta property="og:site_name" content={SITE_NAME} />
@@ -70,7 +73,7 @@ export default function Seo({
       <link
         rel="alternate"
         type="application/rss+xml"
-        title="Blog TsuDEV"
+        title="Blog TsuMIND"
         href={`${MAIN_URL}/feed.xml`}
       />
     </Head>

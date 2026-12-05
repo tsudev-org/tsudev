@@ -14,7 +14,7 @@ import { appVersionGate } from './appVersionGate'
 import express from 'express'
 import type { ErrorRequestHandler, Request, RequestHandler, Response } from 'express'
 
-import { prisma } from '@tsudev/db'
+import { prisma } from '@tsumind/db'
 import type { Prisma } from '@prisma/client'
 import {
   createAuthMiddleware,
@@ -28,11 +28,11 @@ import {
   requireConsole,
   requireStepUp,
   stepUpSecret,
-} from '@tsudev/auth'
-import { hasAtLeastRole, parsePaging, pageMeta, ROLES } from '@tsudev/types'
+} from '@tsumind/auth'
+import { hasAtLeastRole, parsePaging, pageMeta, ROLES } from '@tsumind/types'
 import { findEmailOwnerId } from './emailCanon'
-import type { Role } from '@tsudev/types'
-import { createRateLimit, identityKey, largePageRateLimit } from '@tsudev/ratelimit'
+import type { Role } from '@tsumind/types'
+import { createRateLimit, identityKey, largePageRateLimit } from '@tsumind/ratelimit'
 import { postgresRateLimitStore } from './rateLimitStore'
 import { idUrl } from './siteUrls'
 import {
@@ -70,7 +70,7 @@ import {
   MAX_CODE_ATTEMPTS,
 } from './tokens'
 import * as cfMail from './cloudflareEmail'
-import { loginOptions, loginVerify, registerOptions, registerVerify } from './passkey'
+import { loginOptions, loginVerify, registerOptions, registerVerify, rp } from './passkey'
 import * as xd from './crossDevice'
 import {
   decryptSecret,
@@ -107,7 +107,7 @@ import {
 } from './throttle'
 
 export const app = express()
-// CP1: khoá origin `X-Tsu-Edge` - ĐẦU TIÊN, trước cổng phiên bản và OIDC (xem @tsudev/auth edge.ts).
+// CP1: khoá origin `X-Tsu-Edge` - ĐẦU TIÊN, trước cổng phiên bản và OIDC (xem @tsumind/auth edge.ts).
 app.use(edgeGuard())
 // P4 OIDC: gắn TRƯỚC bộ parse body - provider (Koa) tự đọc thân request ở token
 // endpoint; express.json đọc trước là provider nhận luồng rỗng. Ngoài `/api` nên
@@ -164,7 +164,7 @@ app.use('/api', (req, res, next) => {
 // Khoá: request CÓ danh tính ⇒ theo tài khoản (`sub` của khẳng định, identityKey);
 // không có ⇒ theo IP mà BFF đặt vào X-Forwarded-For (lấy từ CF-Connecting-IP,
 // tin được vì đã qua cổng token). Bộ đếm trong bộ nhớ - một tiến trình, xem
-// @tsudev/ratelimit.
+// @tsumind/ratelimit.
 // ---------------------------------------------------------------------------
 const identityKeyOrIp = (req: Request): string =>
   typeof req.headers.authorization === 'string'
@@ -317,7 +317,7 @@ app.post(
       await sendMail(
         email,
         'Có người thử đăng ký bằng email của bạn',
-        `<p>Địa chỉ này đã có tài khoản TsuDEV. Nếu bạn vừa thử đăng ký, hãy <a href="${link}">đăng nhập</a> hoặc dùng chức năng quên mật khẩu.</p>`,
+        `<p>Địa chỉ này đã có tài khoản TsuMIND. Nếu bạn vừa thử đăng ký, hãy <a href="${link}">đăng nhập</a> hoặc dùng chức năng quên mật khẩu.</p>`,
         'register_duplicate_email'
       )
       return res.status(201).json({ ok: true })
@@ -338,7 +338,7 @@ app.post(
     const token = await issueToken(user.id, 'EMAIL_VERIFY')
     await sendMail(
       email,
-      'Xác minh email cho tài khoản TsuDEV',
+      'Xác minh email cho tài khoản TsuMIND',
       verifyEmailHtml(user.displayName || username, `${idUrl()}/verify-email?token=${token.raw}`),
       'verify_email'
     )
@@ -719,7 +719,7 @@ app.post(
     const token = await issueToken(user.id, 'PASSWORD_RESET')
     await sendMail(
       email,
-      'Đặt lại mật khẩu TsuDEV',
+      'Đặt lại mật khẩu TsuMIND',
       resetPasswordHtml(
         user.displayName || user.username,
         `${idUrl()}/reset-password?token=${token.raw}`
@@ -830,7 +830,7 @@ app.post(
     // cũ và biết đường lấy lại.
     await sendMail(
       before.email,
-      'Email tài khoản TsuDEV vừa được đổi',
+      'Email tài khoản TsuMIND vừa được đổi',
       emailChangedNoticeHtml(before.displayName || before.username, newEmail),
       'email_changed_notice'
     )
@@ -979,7 +979,7 @@ app.post(
     const token = await issueToken(user.id, 'EMAIL_VERIFY')
     await sendMail(
       user.email,
-      'Xác minh email cho tài khoản TsuDEV',
+      'Xác minh email cho tài khoản TsuMIND',
       verifyEmailHtml(
         user.displayName || user.username,
         `${idUrl()}/verify-email?token=${token.raw}`
@@ -1058,7 +1058,7 @@ app.post(
     const code = await issueVerifyCode(user.id)
     await sendMail(
       user.email,
-      'Mã xác minh tài khoản TsuDEV',
+      'Mã xác minh tài khoản TsuMIND',
       verifyCodeHtml(user.displayName || user.username, code.raw, VERIFY_CODE_TTL_MIN),
       'verify_code'
     )
@@ -1137,7 +1137,7 @@ app.post(
       await sendMail(
         newEmail,
         'Có người thử dùng email của bạn',
-        `<p>Một tài khoản TsuDEV vừa thử đổi email sang địa chỉ này, nhưng nó đã gắn với một tài khoản khác. Nếu là bạn, hãy đăng nhập bằng tài khoản sẵn có hoặc dùng chức năng quên mật khẩu.</p>`
+        `<p>Một tài khoản TsuMIND vừa thử đổi email sang địa chỉ này, nhưng nó đã gắn với một tài khoản khác. Nếu là bạn, hãy đăng nhập bằng tài khoản sẵn có hoặc dùng chức năng quên mật khẩu.</p>`
       )
       return res.json({ ok: true })
     }
@@ -1146,7 +1146,7 @@ app.post(
     logSecurity(user.id, 'email_change_request', req, { note: `→ ${newEmail}` })
     await sendMail(
       newEmail,
-      'Xác nhận đổi email tài khoản TsuDEV',
+      'Xác nhận đổi email tài khoản TsuMIND',
       changeEmailHtml(
         user.displayName || user.username,
         newEmail,
@@ -1159,7 +1159,7 @@ app.post(
 )
 
 // ---------------------------------------------------------------------------
-// P4 OIDC - trang đồng ý ở tsudev.com gọi qua BFF. BFF chuyển cookie `_interaction`
+// P4 OIDC - trang đồng ý ở tsumind.com gọi qua BFF. BFF chuyển cookie `_interaction`
 // của trình duyệt trong `x-oidc-cookie` (provider ký nó - không giả được) và khẳng
 // định danh tính người đang đăng nhập; service tra lại User từ DB.
 // ---------------------------------------------------------------------------
@@ -1191,7 +1191,7 @@ app.post(
   })
 )
 
-// CP4: trang đồng ý ở cổng `id.` đọc tóm tắt THEO UID (cookie `_interaction` ở host tsudev.com không tới được
+// CP4: trang đồng ý ở cổng `id.` đọc tóm tắt THEO UID (cookie `_interaction` ở host tsumind.com không tới được
 // `id.`). Không cần đăng nhập - trang gọi cả lúc chưa có phiên để biết gợi ý lối đăng nhập. Nằm ngoài tiền tố
 // `/api/identity/oidc` (gác `auth`). Hoàn tất vẫn đi `finish` bên dưới, có cookie + phiên.
 app.get(
@@ -1374,7 +1374,8 @@ app.post(
 /** Công khai: xin thử thách để đăng nhập bằng passkey. */
 app.post(
   '/api/identity/passkey/login-options',
-  asyncHandler(async (req, res) => res.json(await loginOptions()))
+  // `rp`: trang hỏi rõ rpID cũ cho passkey tạo trước TM5 (chỉ nhận tên trong danh sách, passkey.ts).
+  asyncHandler(async (req, res) => res.json(await loginOptions(req.body?.rp)))
 )
 
 /** Công khai: nộp chữ ký. Trả về danh tính giống hệt verify-credentials. */
@@ -1619,10 +1620,13 @@ app.post(
       where: { userId: user.id },
       // KHÔNG trả publicKey ra ngoài: nó không bí mật, nhưng cũng không có lý do
       // gì để nó rời khỏi máy chủ.
-      select: { id: true, label: true, createdAt: true, lastUsedAt: true },
+      select: { id: true, label: true, createdAt: true, lastUsedAt: true, rpId: true },
       orderBy: { createdAt: 'desc' },
     })
-    return res.json(keys)
+    // TM5 (ADR-0006): khoá buộc vào tên miền cũ vẫn dùng được (Related Origin Requests) nhưng nên tạo lại - trang
+    // Bảo mật hiện nhãn mời, KHÔNG tự bật hộp thoại. Thêm trường, không đổi hình mảng (client cũ vẫn đọc được).
+    const canonical = rp().id
+    return res.json(keys.map((k) => ({ ...k, legacyRp: !!k.rpId && k.rpId !== canonical })))
   })
 )
 
@@ -1810,7 +1814,7 @@ app.post(
       hasPassword: Boolean(user.passwordHash),
       emailVerified: Boolean(user.emailVerifiedAt),
       // createdAt để giao diện đếm ngược ân hạn xác minh (emailUsable ở
-      // @tsudev/types). Không nhạy cảm - chính chủ đọc hồ sơ của mình.
+      // @tsumind/types). Không nhạy cảm - chính chủ đọc hồ sơ của mình.
       createdAt: user.createdAt.toISOString(),
     })
   })
@@ -2749,7 +2753,7 @@ const SUSPEND_REASON_MAX = 500
  * nhật ký kiểm toán phải trả lời được "vì sao".
  *
  * KHÔNG thu hồi phiên: tài khoản bị tạm khoá vẫn đăng nhập, xem nội dung và xuất dữ liệu được
- * (mục 10); cổng ở `@tsudev/auth` chặn mọi đường ghi bằng 403 `account_suspended`. App nhận
+ * (mục 10); cổng ở `@tsumind/auth` chặn mọi đường ghi bằng 403 `account_suspended`. App nhận
  * `status: suspended` từ userinfo/JWS quyền lợi.
  *
  * Nhật ký: TrustAuditLog (bất biến, chuỗi băm, không bị dọn ⇒ giữ quá 12 tháng) ghi ai, từ

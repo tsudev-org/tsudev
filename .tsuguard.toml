@@ -1,0 +1,145 @@
+# Cấu hình Tsu Guard (`tsuguard scan --history --all`, phiếu RQ1 03/12/2026).
+#
+# Mỗi mục ghim CẢ luật LẪN đường dẫn LẪN vân tay của đúng giá trị đã kiểm bằng mắt - không bỏ qua cả thư mục hay cả luật
+# (cùng nguyên tắc `.gitleaks.toml`). Cả 23 mục là dương tính giả; không mục nào là bí mật thật.
+# Vân tay là HMAC với khoá cục bộ của máy (`tsuguard --help`): chỉ khớp trên máy đã sinh - máy khác quét sẽ thấy lại các
+# phát hiện này và phải kiểm lại bằng mắt trước khi thêm vân tay của mình. Secret THẬT thì KHÔNG thêm vào đây: xoay khoá trước.
+
+[[allow]]
+rule = 'tsuguard-db-uri-password'
+path = '''^\.env\.example$'''
+fingerprint = 'ce4a53dd25204a19cedd32c2773c05d1'
+reason = 'giá trị dev cục bộ (Postgres localhost của docker dev), không dùng ở production'
+
+[[allow]]
+rule = 'tsuguard-env-password'
+path = '''^\.env\.example$'''
+fingerprint = '90678fa376873f2cfcca109d4ff47e70'
+reason = 'giá trị dev cục bộ (Postgres localhost của docker dev), không dùng ở production'
+
+[[allow]]
+rule = 'tsuguard-env-password'
+path = '''^\.env\.example$'''
+fingerprint = 'bdd960d1f8bcd001e773bb0a36246d9c'
+reason = 'giá trị dev cục bộ (Postgres localhost của docker dev), không dùng ở production'
+
+[[allow]]
+rule = 'tsuguard-env-password'
+path = '''^\.env\.production\.example$'''
+fingerprint = '016ac0b016a56950a71bacb1adf06c82'
+reason = 'mẫu production chỉ có giá trị giữ chỗ'
+
+[[allow]]
+rule = 'tsuguard-db-uri-password'
+path = '''^\.github/workflows/ci\.yml$'''
+fingerprint = 'ce4a53dd25204a19cedd32c2773c05d1'
+reason = 'Postgres dịch vụ tạm của job CI (localhost, trùng giá trị dev .env.example)'
+
+[[allow]]
+rule = 'tsuguard-db-uri-password'
+path = '''^logs/handover/20261117\-04_phien\-58\-luot\-xem\-the\-deploy\.md$'''
+fingerprint = '9cf3f1bfb65b9834dc4b49b4a9bc6f86'
+reason = 'chuỗi giữ chỗ MẬT-KHẨU trong ví dụ URI, không phải mật khẩu'
+
+[[allow]]
+rule = 'private-key'
+path = '''^packages/trust\-crypto/src/lib\.rs$'''
+fingerprint = '3a9efab20f42995293d762df3f8d69b3'
+reason = 'khoá dev công khai có chủ đích (DEV_SEED) và DER toàn số 0 trong test Rust'
+
+[[allow]]
+rule = 'private-key'
+path = '''^packages/trust\-crypto/src/lib\.rs$'''
+fingerprint = '56ad15494e8cefed6915f083ef231c75'
+reason = 'khoá dev công khai có chủ đích (DEV_SEED) và DER toàn số 0 trong test Rust'
+
+[[allow]]
+rule = 'generic-api-key'
+path = '''^services/auth\-service/test/accountSecurityP1\.test\.ts$'''
+fingerprint = '3ff9d5f970f9f10fce67e286c936b90f'
+reason = 'fixture test auth-service (khoá/mật khẩu giả, vector RFC 6238) - cùng danh sách với .gitleaks.toml'
+
+[[allow]]
+rule = 'tsuguard-generic-password'
+path = '''^services/auth\-service/test/accountSecurityP1\.test\.ts$'''
+fingerprint = '35bdfd518e3c682665fcb4c3ab830186'
+reason = 'fixture test auth-service (khoá/mật khẩu giả, vector RFC 6238) - cùng danh sách với .gitleaks.toml'
+
+[[allow]]
+rule = 'tsuguard-generic-password'
+path = '''^services/auth\-service/test/credentials\.test\.ts$'''
+fingerprint = '1ebfe7ac704e6fa05516765234cfa109'
+reason = 'fixture test auth-service (khoá/mật khẩu giả, vector RFC 6238) - cùng danh sách với .gitleaks.toml'
+
+[[allow]]
+rule = 'generic-api-key'
+path = '''^services/auth\-service/test/entitlementPlay\.test\.ts$'''
+fingerprint = 'bba812d1525e1e54885a6f024ec54322'
+reason = 'fixture test auth-service (khoá/mật khẩu giả, vector RFC 6238) - cùng danh sách với .gitleaks.toml'
+
+[[allow]]
+rule = 'generic-api-key'
+path = '''^services/auth\-service/test/ownerMfaGate\.test\.ts$'''
+fingerprint = '3ff9d5f970f9f10fce67e286c936b90f'
+reason = 'fixture test auth-service (khoá/mật khẩu giả, vector RFC 6238) - cùng danh sách với .gitleaks.toml'
+
+[[allow]]
+rule = 'tsuguard-generic-password'
+path = '''^services/auth\-service/test/ownerMfaGate\.test\.ts$'''
+fingerprint = '6f41bd6c059e82e58b6a8b556d07e07a'
+reason = 'fixture test auth-service (khoá/mật khẩu giả, vector RFC 6238) - cùng danh sách với .gitleaks.toml'
+
+[[allow]]
+rule = 'tsuguard-generic-password'
+path = '''^services/auth\-service/test/profile\.test\.ts$'''
+fingerprint = '1de9b7466d9354eb17c5f243a4ebb2c3'
+reason = 'fixture test auth-service (khoá/mật khẩu giả, vector RFC 6238) - cùng danh sách với .gitleaks.toml'
+
+[[allow]]
+rule = 'tsuguard-generic-password'
+path = '''^services/auth\-service/test/profile\.test\.ts$'''
+fingerprint = '6d47afe3663957cb86892b90be055dc1'
+reason = 'fixture test auth-service (khoá/mật khẩu giả, vector RFC 6238) - cùng danh sách với .gitleaks.toml'
+
+[[allow]]
+rule = 'generic-api-key'
+path = '''^services/auth\-service/test/stepUp\.test\.ts$'''
+fingerprint = '3ff9d5f970f9f10fce67e286c936b90f'
+reason = 'fixture test auth-service (khoá/mật khẩu giả, vector RFC 6238) - cùng danh sách với .gitleaks.toml'
+
+[[allow]]
+rule = 'generic-api-key'
+path = '''^services/auth\-service/test/totp\.test\.ts$'''
+fingerprint = '3ff9d5f970f9f10fce67e286c936b90f'
+reason = 'fixture test auth-service (khoá/mật khẩu giả, vector RFC 6238) - cùng danh sách với .gitleaks.toml'
+
+[[allow]]
+rule = 'generic-api-key'
+path = '''^services/auth\-service/test/totp\.test\.ts$'''
+fingerprint = '7d9d3744081a0cad8f177b0586308064'
+reason = 'fixture test auth-service (khoá/mật khẩu giả, vector RFC 6238) - cùng danh sách với .gitleaks.toml'
+
+[[allow]]
+rule = 'generic-api-key'
+path = '''^services/auth\-service/test/totp\.test\.ts$'''
+fingerprint = '9c5dcdae6bde8213dd7ce82b6adc1792'
+reason = 'fixture test auth-service (khoá/mật khẩu giả, vector RFC 6238) - cùng danh sách với .gitleaks.toml'
+
+[[allow]]
+rule = 'generic-api-key'
+path = '''^services/auth\-service/test/twoFactor\.test\.ts$'''
+fingerprint = '3ff9d5f970f9f10fce67e286c936b90f'
+reason = 'fixture test auth-service (khoá/mật khẩu giả, vector RFC 6238) - cùng danh sách với .gitleaks.toml'
+
+[[allow]]
+rule = 'tsuguard-generic-password'
+path = '''^services/auth\-service/test/twoFactor\.test\.ts$'''
+fingerprint = '1ebfe7ac704e6fa05516765234cfa109'
+reason = 'fixture test auth-service (khoá/mật khẩu giả, vector RFC 6238) - cùng danh sách với .gitleaks.toml'
+
+[[allow]]
+rule = 'generic-api-key'
+path = '''^services/auth\-service/test/useradmin\.test\.ts$'''
+fingerprint = '3ff9d5f970f9f10fce67e286c936b90f'
+reason = 'fixture test auth-service (khoá/mật khẩu giả, vector RFC 6238) - cùng danh sách với .gitleaks.toml'
+

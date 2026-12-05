@@ -14,7 +14,7 @@
 // hành). Nếu sau này đăng ký hộ kinh doanh/doanh nghiệp thì cập nhật ở đây, các
 // trang tự đổi theo.
 export const OPERATOR = {
-  name: 'TsuDEV',
+  name: 'TsuMIND',
   legalName: 'Nguyễn Trang Tình Sử',
   taxCode: '8536310833',
   address: 'An Giang, Việt Nam',
@@ -35,7 +35,7 @@ export const DOC_DATES = {
   updated: '05/11/2026',
 };
 
-/** Ngày của /terms - tách riêng từ PRO3 (25/11/2026: thêm mục Gói TsuDEV Pro). */
+/** Ngày của /terms - tách riêng từ PRO3 (25/11/2026: thêm mục Gói TsuMIND Pro). */
 export const TERMS_DOC_DATES = {
   effective: '05/11/2026',
   updated: '26/11/2026',

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { Button } from '@tsudev/ui';
+import { Button } from '@tsumind/ui';
 
 /**
  * Thiết bị XÁC NHẬN (CROSS_DEVICE_LOGIN mục 6.3): xem thiết bị mới ⇒ Từ chối (mặc định) / Cho phép ⇒ hiện mã khớp.
@@ -67,7 +67,7 @@ export function QrCodeShow({ code }: { code: string }) {
         {code}
       </p>
       <p className="text-xs text-fg-muted">
-        Nhập mã này trên thiết bị mới. tsudev không bao giờ hỏi mã này qua điện thoại, tin nhắn hay
+        Nhập mã này trên thiết bị mới. TsuMIND không bao giờ hỏi mã này qua điện thoại, tin nhắn hay
         trang web khác.
       </p>
     </div>

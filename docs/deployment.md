@@ -18,10 +18,17 @@ npm --workspace apps/frontend-main run deploy    # build + deploy
 npm --workspace apps/frontend-main run cf-typegen  # sinh lại cloudflare-env.d.ts
 ```
 
-### Tài khoản Cloudflare: dùng cấu hình wrangler RIÊNG
+### Tài khoản Cloudflare: token tầng 1, dự phòng cấu hình wrangler RIÊNG
+
+Từ Phase TK2 (ADR-0003): `scripts/deploy-frontend.js` dùng token theo thứ tự `CLOUDFLARE_API_TOKEN` trong môi trường
+(tầng 0, CI) → `~/.config/tsumind/cloudflare-tsumind-workers.env` (tầng 1) → OAuth `wrangler-tsudev` (dưới đây), sau khi
+kiểm CHỈ ĐỌC token sống, đúng account ghim, đủ quyền cho Worker đó (`scripts/cloudflare-token.js`). Kiểm trước mỗi lần
+deploy: `npm --workspace apps/<frontend-main|id|console> run deploy -- --kiem` (không dựng, không ghi).
+Worker `tsudev` cần thêm R2 (`tsudev-next-cache`) + D1 (`tsudev-luot-xem`); token `workers` hiện chưa có hai quyền đó
+(đo 03/12/2026) nên Worker này vẫn đi đường OAuth dưới đây tới khi 👤 chủ dự án thêm quyền.
 
 `~/.config/.wrangler` (đăng nhập OAuth của wrangler) dùng CHUNG cho mọi phiên trên máy dev, và phiên của dự án
-khác có thể đăng nhập nó sang tài khoản khác bất cứ lúc nào (đã xảy ra 12/11/2026). Hệ TsuDEV dùng cấu hình riêng,
+khác có thể đăng nhập nó sang tài khoản khác bất cứ lúc nào (đã xảy ra 12/11/2026). Hệ TsuMIND dùng cấu hình riêng,
 trỏ tới tài khoản `9541f44e…`:
 
 ```bash
@@ -137,7 +144,7 @@ Hai service dùng **chung một image** (`docker/backend-service.Dockerfile`);
 Render chọn service bằng cách override `dockerCommand`. Vì vậy:
 
 - **Build context phải là gốc repo.** Các service phụ thuộc package nội bộ
-  `@tsudev/db`, `@tsudev/types` - không có trên npm registry, `npm install` cô
+  `@tsumind/db`, `@tsumind/types` - không có trên npm registry, `npm install` cô
   lập trong `services/<tên>` sẽ 404.
 - Image cài cả devDependencies vì cần prisma CLI để `prisma generate`.
 - `--ignore-scripts` để bỏ qua `prepare` (husky) - image production không có
@@ -336,7 +343,7 @@ Backend trên `tsudev-backend.onrender.com` gọi thẳng được từ Internet
 Worker của hệ gửi: `X-Tsu-Edge: <ts>.<base64url HMAC-SHA256(EDGE_SIGNING_KEY, "<ts>.<METHOD>.<pathname>")>`, `ts`
 lệch ≤ 300 giây (path + method trong chữ ký ⇒ không phát lại sang đường khác).
 
-- **Bên kiểm**: `edgeGuard()` của `@tsudev/auth` (`packages/auth/src/edge.ts`), gắn ĐẦU TIÊN trong app của cả ba
+- **Bên kiểm**: `edgeGuard()` của `@tsumind/auth` (`packages/auth/src/edge.ts`), gắn ĐẦU TIÊN trong app của cả ba
   service (chế độ gộp gọi đúng một app con cho mỗi request ⇒ mỗi lượt xét một lần). Miễn `/health`.
 - **Bên ký**: `internalHeaders(method, url)` / `edgeHeaders(method, url)` ở `apps/frontend-main/lib/services.ts`
   (node:crypto) - mọi BFF, `lib/api.ts`, proxy OIDC/quyền lợi/JWKS/bản kê; `fetchCoKy` ở

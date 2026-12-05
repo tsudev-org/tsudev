@@ -1,5 +1,5 @@
 /**
- * Worker canh site: giữ ấm Render + đo nội dung thật của tsudev.com hai lần/ngày.
+ * Worker canh site: giữ ấm Render + đo nội dung thật của tsumind.com hai lần/ngày.
  *
  * (Thư mục từng tên `newsroom-cron` - nhịp đập của Toà soạn Agent AI, gỡ
  * 29/10/2026. Đổi tên thư mục 05/11/2026; tên Worker trên Cloudflare giữ nguyên,
@@ -77,7 +77,7 @@ const CRON_DEM_NOI_DUNG = '23 1,13 * * *';
 export interface Env {
   /** URL gốc của backend trên Render, ví dụ https://tsudev-backend.onrender.com */
   BACKEND_URL: string;
-  /** Địa chỉ công khai của site, ví dụ https://tsudev.com */
+  /** Địa chỉ công khai của site, ví dụ https://tsumind.com */
   SITE_URL: string;
   /** Bot Telegram để báo động. Đặt bằng `wrangler secret put`. Thiếu = chỉ log. */
   TELEGRAM_BOT_TOKEN?: string;
@@ -147,7 +147,7 @@ async function keepWarm(env: Env): Promise<void> {
  * chạy - đúng điều đợt này ra đời để chấm dứt.
  */
 async function baoDong(env: Env, tieuDe: string, than: string): Promise<void> {
-  const text = `🚨 *TsuDEV* - ${tieuDe}\n\n${than}`;
+  const text = `🚨 *TsuMIND* - ${tieuDe}\n\n${than}`;
   if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) {
     console.error('[cron] CHƯA cấu hình Telegram - báo động chỉ nằm ở log này:\n' + text);
     return;

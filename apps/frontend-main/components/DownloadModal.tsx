@@ -1,8 +1,9 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { Modal, Button, Badge, Icon } from '@tsudev/ui';
-import type { IconName } from '@tsudev/ui';
+import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { Modal, Button, Badge, Icon, ECO_PAUSED_LABEL } from '@tsumind/ui';
+import type { IconName } from '@tsumind/ui';
 
 import type { Project, ProjectRelease, ReleasePlatform } from '../lib/types';
+import { isPausedRelease, nextTab } from '../lib/releasePlatform';
 
 /**
  * Hộp thoại tải về của một dự án.
@@ -20,7 +21,7 @@ import type { Project, ProjectRelease, ReleasePlatform } from '../lib/types';
  * và nó chỉ có giá trị nếu người ta THẤY nó ngay lúc đang do dự bấm nút, chứ
  * không phải nếu nó nằm trong một trang tài liệu nào đó.
  *
- * Hạ tầng: `@tsudev/trust-crypto` ký Ed25519 (thừa kế từ Con dấu tín nhiệm đã
+ * Hạ tầng: `@tsumind/trust-crypto` ký Ed25519 (thừa kế từ Con dấu tín nhiệm đã
  * gỡ), khoá công khai ở `/.well-known/tsudev-release-jwks.json`.
  */
 
@@ -145,10 +146,10 @@ function OChecksum({ r }: { r: ProjectRelease }) {
             {r.signingKid && <code className="font-mono text-fg-muted">kid={r.signingKid}</code>}
           </span>
           <p className="mt-1.5 text-xs text-fg-muted">
-            Máy chủ TsuDEV tự đọc lại tệp trong kho, tính SHA-256 ở trên rồi ký nó cùng phiên bản,
+            Máy chủ TsuMIND tự đọc lại tệp trong kho, tính SHA-256 ở trên rồi ký nó cùng phiên bản,
             nền tảng và tên tệp. Chữ ký là một JWS (EdDSA); khoá công khai để kiểm nằm ở{' '}
             <a href="/.well-known/tsudev-release-jwks.json" className="text-link hover:underline">
-              JWKS của TsuDEV
+              JWKS của TsuMIND
             </a>
             .
           </p>
@@ -212,6 +213,19 @@ export default function DownloadModal({ open, onClose, project, releases }: Down
   }
 
   const dsHienTai = dangChon ? theoNenTang.get(dangChon) || [] : [];
+  const tamDung = dangChon ? isPausedRelease(dangChon, project.slug) : false;
+
+  // ←/→/Home/End trên thanh tab (UX3-m): chọn VÀ dời focus sang tab mới - tab không chọn có tabIndex -1
+  // nên Tab của bàn phím đi thẳng vào nội dung, đúng mẫu WAI-ARIA Tabs.
+  const tabRefs = useRef(new Map<ReleasePlatform, HTMLButtonElement>());
+  const idGoc = useId();
+  const onTabKey = (e: React.KeyboardEvent, p: ReleasePlatform) => {
+    const toi = nextTab(coSan, p, e.key);
+    if (!toi) return;
+    e.preventDefault();
+    setDangChon(toi);
+    tabRefs.current.get(toi)?.focus();
+  };
 
   return (
     <Modal open={open} onClose={onClose} title={`Tải ${project.name}`}>
@@ -235,10 +249,18 @@ export default function DownloadModal({ open, onClose, project, releases }: Down
               return (
                 <button
                   key={p}
+                  ref={(el) => {
+                    if (el) tabRefs.current.set(p, el);
+                    else tabRefs.current.delete(p);
+                  }}
+                  id={`${idGoc}-tab-${p}`}
                   role="tab"
                   type="button"
                   aria-selected={chon}
+                  aria-controls={`${idGoc}-panel`}
+                  tabIndex={chon ? 0 : -1}
                   onClick={() => setDangChon(p)}
+                  onKeyDown={(e) => onTabKey(e, p)}
                   className={`inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm transition-colors ${
                     chon
                       ? 'border-primary bg-subtle text-fg font-medium'
@@ -247,12 +269,36 @@ export default function DownloadModal({ open, onClose, project, releases }: Down
                 >
                   <Icon name={NEN_TANG[p].icon} size={15} />
                   {NEN_TANG[p].nhan}
+                  {isPausedRelease(p, project.slug) && (
+                    <span className="text-xs text-fg-muted">
+                      <span aria-hidden="true">·</span> Tạm dừng
+                    </span>
+                  )}
                 </button>
               );
             })}
           </div>
 
-          <div className="mt-4 space-y-5">
+          <div
+            id={`${idGoc}-panel`}
+            role="tabpanel"
+            aria-labelledby={dangChon ? `${idGoc}-tab-${dangChon}` : undefined}
+            className="mt-4 space-y-5"
+          >
+            {/* ADR-0009: bản đã phát hành vẫn tải được, nhưng nói rõ nền tảng không nhận bản mới. */}
+            {tamDung && (
+              <p
+                className="flex items-start gap-2 rounded-md border border-line bg-subtle p-3 text-xs text-fg-secondary"
+                data-paused-note=""
+              >
+                <Icon name="pause" size={14} className="mt-0.5 shrink-0" />
+                <span>
+                  <strong className="font-semibold text-fg">{ECO_PAUSED_LABEL}</strong> trên nền
+                  tảng này - bản dưới đây là bản cuối, vẫn tải và dùng được nhưng không nhận bản
+                  mới.
+                </span>
+              </p>
+            )}
             {dsHienTai.map((r) => (
               <div key={r.id}>
                 <div className="flex flex-wrap items-center gap-2">
@@ -324,9 +370,9 @@ export default function DownloadModal({ open, onClose, project, releases }: Down
           </div>
 
           <p className="mt-5 border-t border-line pt-4 text-xs text-fg-muted">
-            Tệp phát hành của TsuDEV không có chứng chỉ ký mã thương mại, nên Windows SmartScreen và
-            Android có thể cảnh báo &quot;nguồn không xác định&quot;. Checksum ở trên là cách kiểm
-            tệp bạn vừa tải đúng là tệp đã công bố.
+            Tệp phát hành của TsuMIND không có chứng chỉ ký mã thương mại, nên Windows SmartScreen
+            và Android có thể cảnh báo &quot;nguồn không xác định&quot;. Checksum ở trên là cách
+            kiểm tệp bạn vừa tải đúng là tệp đã công bố.
           </p>
         </>
       )}

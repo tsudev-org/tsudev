@@ -12,7 +12,7 @@
  * dạng JSON dưới đây phải khớp script đó (test `authHint.test.ts` canh).
  *
  * ⚠️ Chỉ để VẼ giao diện. Không phải bằng chứng đăng nhập, không chứa token, không
- * cổng quyền nào được đọc nó - phân quyền thật ở máy chủ (`@tsudev/auth`).
+ * cổng quyền nào được đọc nó - phân quyền thật ở máy chủ (`@tsumind/auth`).
  */
 export const AUTH_HINT_KEY = 'tsu-auth';
 

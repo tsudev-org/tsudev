@@ -6,8 +6,8 @@ import {
 } from '@simplewebauthn/server'
 import type { AuthenticationResponseJSON, RegistrationResponseJSON } from '@simplewebauthn/server'
 
-import { prisma } from '@tsudev/db'
-import { idUrl, mainUrl } from './siteUrls'
+import { prisma } from '@tsumind/db'
+import { allMainUrls, idUrlFor, mainUrl } from './siteUrls'
 
 /**
  * Passkey (WebAuthn).
@@ -29,14 +29,27 @@ import { idUrl, mainUrl } from './siteUrls'
  * `id.tsudev.com` vì đó là tên miền con của rpID. Chỉ danh sách ORIGIN được mở thêm cổng; đổi rpID thành
  * `id.tsudev.com` là mọi passkey cũ thành vô dụng (có test canh).
  */
-export function rp(): { id: string; name: string; origins: string[] } {
+export function rp(): { id: string; name: string; origins: string[]; legacyIds: string[] } {
   const raw = mainUrl()
   if (!raw) throw new Error('[auth] NEXT_PUBLIC_MAIN_URL bắt buộc để dùng passkey')
   const url = new URL(raw)
-  const origins = [url.origin]
-  const gate = idUrl()
-  if (gate && gate !== url.origin) origins.push(gate)
-  return { id: url.hostname, name: 'tsudev', origins }
+  // TM5 (ADR-0006): mọi tên miền được phục vụ (`OIDC_ALT_MAIN_URLS`) cùng cổng `id.` của chúng. Passkey MỚI buộc vào
+  // tên CHÍNH tắc; passkey đã đăng ký giữ rpID cũ (`legacyIds`) - trình duyệt dùng được nó trên tên mới nhờ Related
+  // Origin Requests (`https://<rpID cũ>/.well-known/webauthn`).
+  const origins: string[] = []
+  for (const m of allMainUrls()) {
+    for (const o of [new URL(m).origin, idUrlFor(m)]) if (o && !origins.includes(o)) origins.push(o)
+  }
+  const legacyIds = allMainUrls()
+    .map((m) => new URL(m).hostname)
+    .filter((h) => h !== url.hostname)
+  return { id: url.hostname, name: 'TsuMIND', origins, legacyIds }
+}
+
+/** rpID cho lượt đăng nhập: chính tắc, hoặc rpID cũ khi trang hỏi rõ (`rp=<host>` trong danh sách). */
+export function loginRpId(hint?: unknown): string {
+  const { id, legacyIds } = rp()
+  return typeof hint === 'string' && legacyIds.includes(hint) ? hint : id
 }
 
 /** Challenge sống ngắn: nó chỉ cần tồn tại đủ cho một lần bấm. */
@@ -134,15 +147,15 @@ export async function registerVerify(
       counter: credential.counter,
       transports: credential.transports ?? [],
       label: label?.slice(0, 60) || null,
+      rpId: id,
     },
   })
   return true
 }
 
-export async function loginOptions() {
-  const { id } = rp()
+export async function loginOptions(rpHint?: unknown) {
   const options = await generateAuthenticationOptions({
-    rpID: id,
+    rpID: loginRpId(rpHint),
     userVerification: 'preferred',
   })
   const challengeId = await storeChallenge(options.challenge, 'login')
@@ -165,12 +178,13 @@ export async function loginVerify(
   })
   if (!cred) return null
 
-  const { id, origins } = rp()
+  const { id, origins, legacyIds } = rp()
+  // rpID nào cũng là tên miền của hệ, và chữ ký buộc cả rpID (rpIdHash) lẫn origin - nhận mọi tên đang phục vụ.
   const result = await verifyAuthenticationResponse({
     response,
     expectedChallenge: stored.challenge,
     expectedOrigin: origins,
-    expectedRPID: id,
+    expectedRPID: [id, ...legacyIds],
     credential: {
       id: cred.credentialId,
       publicKey: new Uint8Array(Buffer.from(cred.publicKey, 'base64url')),
@@ -189,7 +203,8 @@ export async function loginVerify(
 
   await prisma.webAuthnCredential.update({
     where: { id: cred.id },
-    data: { counter: next, lastUsedAt: new Date() },
+    // Ghi lại rpID thật của khoá (bản ghi dev có trước TM5 được migration ghi `tsudev.com`) - trang Bảo mật dựa vào đó để mời tạo lại.
+    data: { counter: next, lastUsedAt: new Date(), rpId: result.authenticationInfo.rpID },
   })
   return cred.userId
 }

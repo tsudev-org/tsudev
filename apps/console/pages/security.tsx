@@ -1,9 +1,9 @@
 import React, { useCallback, useState } from 'react';
 import Seo from '../components/Seo';
 import { useSession, signIn } from '../lib/session';
-import { Card, Button, SectionHeading, RecordFooter } from '@tsudev/ui';
+import { Card, Button, SectionHeading, RecordFooter } from '@tsumind/ui';
 import { Layout } from '../components/Layout';
-import type { PageMeta } from '@tsudev/types';
+import type { PageMeta } from '@tsumind/types';
 
 import { useUrlPaging, useUrlPagingSync } from '../../frontend-main/lib/useUrlPaging';
 
@@ -110,7 +110,7 @@ export default function AdminSecurity() {
         <Seo title="Nhật ký bảo mật" path="/security" noindex />
         <Card className="mx-auto max-w-md p-8 text-center">
           <h1 className="mb-2 text-lg font-semibold text-fg">Không có quyền</h1>
-          <p className="text-fg-secondary">Trang này chỉ dành cho tài khoản chủ sở hữu (tsudev).</p>
+          <p className="text-fg-secondary">Trang này chỉ dành cho tài khoản chủ sở hữu (OWNER).</p>
         </Card>
       </Layout>
     );

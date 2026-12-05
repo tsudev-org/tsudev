@@ -14,7 +14,7 @@ delete process.env.INTERNAL_API_TOKEN
 export {}
 
 const request = require('supertest')
-const { prisma } = require('@tsudev/db')
+const { prisma } = require('@tsumind/db')
 const oidc = require('../src/oidc')
 const { app } = require('../src/index')
 
@@ -43,10 +43,10 @@ const idPost = (path: string, body: object) =>
 beforeAll(async () => {
   await prisma.user.deleteMany({ where: { username: { in: [A, B] } } })
   aId = (
-    await prisma.user.create({ data: { username: A, email: `${A}@tsudev.local`, role: 'MEMBER' } })
+    await prisma.user.create({ data: { username: A, email: `${A}@tsumind.local`, role: 'MEMBER' } })
   ).id
   bId = (
-    await prisma.user.create({ data: { username: B, email: `${B}@tsudev.local`, role: 'MEMBER' } })
+    await prisma.user.create({ data: { username: B, email: `${B}@tsumind.local`, role: 'MEMBER' } })
   ).id
 })
 
@@ -58,9 +58,11 @@ afterAll(async () => {
   await prisma.$disconnect()
 })
 
-test('scope tsudev.xd có trong cấu hình OIDC (discovery công bố)', () => {
+test('scope tsumind.xd + tsudev.xd có trong cấu hình OIDC (discovery công bố)', () => {
   const src = require('fs').readFileSync(require('path').join(__dirname, '../src/oidc.ts'), 'utf8')
-  expect(src).toMatch(/scopes: \[[^\]]*'tsudev\.xd'/)
+  expect(src).toMatch(/scopes: \[[^\]]*\.\.\.CUSTOM_SCOPES\]/)
+  const { CUSTOM_SCOPES } = require('../src/scopes')
+  expect(CUSTOM_SCOPES).toEqual(expect.arrayContaining(['tsumind.xd', 'tsudev.xd']))
 })
 
 test('không token / token lạ ⇒ 401, không chạm phiên', async () => {
@@ -79,6 +81,16 @@ test('token thiếu scope tsudev.xd ⇒ 403 insufficient_scope', async () => {
   const r = await appPost('scan', { id: c.body.id, k: c.body.k })
   expect(r.status).toBe(403)
   expect(r.body).toEqual({ error: 'insufficient_scope', scope: 'tsudev.xd' })
+  expect(r.headers['www-authenticate']).toBe(
+    'Bearer error="insufficient_scope", scope="tsumind.xd tsudev.xd"'
+  )
+})
+
+test('UIF1: token mang tên mới tsumind.xd được nhận như tsudev.xd', async () => {
+  tokenFor(aId, ['openid', 'tsumind.xd'])
+  const c = await idPost('create-pull', {})
+  const s = await appPost('scan', { id: c.body.id, k: c.body.k })
+  expect(s.status).toBe(200)
 })
 
 test('Đ2 từ app: quét ⇒ cho phép ⇒ mã gõ được ở thiết bị mới ⇒ vé', async () => {

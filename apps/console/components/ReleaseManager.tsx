@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Button, Badge, Input, Icon } from '@tsudev/ui';
+import { Button, Badge, Input, Icon } from '@tsumind/ui';
 
 import { formatDateTimeVN } from '../../frontend-main/lib/format';
 import { useLoader } from '../../frontend-main/lib/useLoader';

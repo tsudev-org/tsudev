@@ -14,8 +14,8 @@ import React from 'react';
 export type TsuBadgeValue = 'pro' | 'donor' | 'both' | 'none';
 
 const LABELS = {
-  vi: { pro: 'Tài khoản Pro', donor: 'Đã ủng hộ TsuDEV', donorText: 'Ủng hộ' },
-  en: { pro: 'Pro account', donor: 'Supported TsuDEV', donorText: 'Supporter' },
+  vi: { pro: 'Tài khoản Pro', donor: 'Đã ủng hộ TsuMIND', donorText: 'Ủng hộ' },
+  en: { pro: 'Pro account', donor: 'Supported TsuMIND', donorText: 'Supporter' },
 } as const;
 
 type TsuBadgeProps = {

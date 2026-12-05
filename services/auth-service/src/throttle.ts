@@ -1,4 +1,4 @@
-import { prisma } from '@tsudev/db'
+import { prisma } from '@tsumind/db'
 
 /**
  * Giới hạn tần suất và khoá tài khoản.

@@ -1,7 +1,7 @@
 import React from 'react';
 import { useRecoverBuildPlaceholder } from '../../lib/useRecoverBuildPlaceholder';
 import Seo from '../../components/Seo';
-import { Layout, Card, EmptyState, Icon, Button } from '@tsudev/ui';
+import { Layout, Card, EmptyState, Icon, Button } from '@tsumind/ui';
 import PageHeader from '../../components/PageHeader';
 import { docCategory } from '../../lib/docCategories';
 import { formatDateVN } from '../../lib/format';
@@ -20,12 +20,12 @@ export default function DocsIndex({ groups, failed }: DocsIndexProps) {
       <Seo
         title="Tài liệu"
         path="/docs"
-        description="Hướng dẫn cài đặt, nhật ký thay đổi và cách xử lý sự cố cho các ứng dụng của TsuDEV."
+        description="Hướng dẫn cài đặt, nhật ký thay đổi và cách xử lý sự cố cho các ứng dụng của TsuMIND."
       />
       <PageHeader
         eyebrow="Tài liệu"
         title="Hướng dẫn & tài liệu"
-        description="Cài đặt, cập nhật và xử lý sự cố cho từng ứng dụng TsuDEV phát hành - kèm cách tự kiểm SHA-256 và chữ ký trước khi cài."
+        description="Cài đặt, cập nhật và xử lý sự cố cho từng ứng dụng TsuMIND phát hành - kèm cách tự kiểm SHA-256 và chữ ký trước khi cài."
         meta={
           total > 0 ? (
             <span className="text-sm text-fg-muted">

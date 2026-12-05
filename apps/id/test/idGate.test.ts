@@ -46,15 +46,18 @@ describe('bảng đường của cổng', () => {
 });
 
 describe('CSP', () => {
-  const csp = buildIdCsp('abc', false, 'https://tsudev.com');
+  const csp = buildIdCsp('abc', false, 'https://tsumind.com', ['https://tsudev.com']);
   test('nonce + strict-dynamic; ngoại lệ bên thứ ba DUY NHẤT là Turnstile', () => {
     const script = csp.split('; ').find((d) => d.startsWith('script-src ')) as string;
     expect(script).toBe("script-src 'self' 'nonce-abc' 'strict-dynamic'");
     const external = new Set(csp.match(/https?:[^ ;]*/g));
     for (const u of external) {
-      expect(u).toMatch(/^https:\/\/(challenges\.cloudflare\.com|cdn\.tsudev\.com|tsudev\.com)$/);
+      expect(u).toMatch(
+        /^https:\/\/(challenges\.cloudflare\.com|cdn\.tsumind\.com|tsumind\.com|tsudev\.com)$/
+      );
     }
-    expect(csp).toContain("form-action 'self' https://tsudev.com");
+    // TM5b: tên cũ trong form-action vì `/api/oidc-consent-legacy` 303 sang issuer cũ (form-action áp cả chuyển hướng).
+    expect(csp).toContain("form-action 'self' https://tsumind.com https://tsudev.com");
   });
   test('Trusted Types bắt buộc + khung bị cấm', () => {
     expect(csp).toContain("require-trusted-types-for 'script'");
@@ -84,7 +87,8 @@ describe('nonce tới được mọi trang', () => {
 
 describe('cấu hình phát hành', () => {
   const w = read('wrangler.jsonc').replace(/^\s*\/\/.*$/gm, '');
-  test('chỉ id.tsudev.com; workers.dev và preview tắt', () => {
+  test('id.tsumind.com chính tắc + id.tsudev.com (chỉ 301); workers.dev và preview tắt', () => {
+    expect(w).toContain('"id.tsumind.com"');
     expect(w).toContain('"id.tsudev.com"');
     expect(w).toContain('"workers_dev": false');
     expect(w).toContain('"preview_urls": false');
@@ -92,7 +96,8 @@ describe('cấu hình phát hành', () => {
   });
   test('NextAuth chạy vùng id, URL là cổng; không bí mật trong vars', () => {
     expect(w).toContain('"NEXTAUTH_ZONE": "id"');
-    expect(w).toContain('"NEXTAUTH_URL": "https://id.tsudev.com"');
+    expect(w).toContain('"NEXTAUTH_URL": "https://id.tsumind.com"');
+    expect(w).toContain('"NEXTAUTH_COOKIE_DOMAIN": ".tsumind.com"');
     expect(w).not.toMatch(/"[A-Z_]*(SECRET|KEY|TOKEN)[A-Z_]*"\s*:/);
   });
   test('noindex mọi trang trừ /login; không cache', () => {
@@ -105,13 +110,28 @@ describe('cấu hình phát hành', () => {
 
 describe('trang đồng ý OIDC', () => {
   const src = read('pages/oidc/interaction/[uid].tsx');
-  test('Cho phép/Từ chối là FORM POST về tsudev.com/.../confirm (cookie _interaction), không fetch', () => {
+  test('Cho phép/Từ chối là FORM POST về issuer/.../confirm (cookie _interaction), không fetch', () => {
     expect(src).toContain('<form method="post" action={action}');
     expect(src).toContain('/oidc/interaction/${encodeURIComponent(props.uid)}/confirm');
     expect(src).not.toMatch(/fetch\([^)]*confirm/);
   });
+  test('TM5b: issuer cũ ⇒ form POST cùng origin tới /api/oidc-consent-legacy (kèm uid)', () => {
+    expect(src).toContain("? '/api/oidc-consent-legacy'");
+    expect(src).toContain('name="uid"');
+    expect(isGatePath('/api/oidc-consent-legacy')).toBe(true);
+  });
+  // TM5C (03/12/2026): `no-referrer` từng làm MỌI lần bấm Cho phép trả 403 `origin` từ CP4 - form POST mang
+  // `Origin: null` theo referrer policy, và Jest/E2E không chạy chính sách đó của trình duyệt. Canh bằng quét nguồn.
+  test('meta referrer = strict-origin để form POST mang Origin thật (oidc-consent.ts, oidc-consent-legacy.ts kiểm Origin)', () => {
+    const doc = read('pages/_document.tsx');
+    expect(doc).toContain('<meta name="referrer" content="strict-origin" />');
+    expect(doc).not.toMatch(/content="(no-referrer|same-origin)"/);
+    expect(read('next.config.js')).toContain(
+      "{ key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' }"
+    );
+  });
   test('đọc tóm tắt theo uid qua auth-service, chưa đăng nhập ⇒ /login', () => {
-    expect(src).toContain('/api/identity/oidc-summary/');
+    expect(read('lib/oidcSummary.ts')).toContain('/api/identity/oidc-summary/');
     expect(src).toContain('destination: `/login?${q}`');
   });
 });

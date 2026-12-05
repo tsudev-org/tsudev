@@ -2,11 +2,11 @@
 //
 // Chạy tay khi chỉ mục lệch CSDL: bài cũ có `search*Norm` NULL (tạo trước Pha 1),
 // tài liệu cũ có NULL (tạo trước DOCS-SEARCH), hoặc sau khi đổi logic chuẩn hoá
-// trong @tsudev/search. An toàn chạy lại nhiều lần (idempotent).
+// trong @tsumind/search. An toàn chạy lại nhiều lần (idempotent).
 // `npm --workspace services/content-service run search:reindex`.
 //
 // ⚠️ Dữ liệu seed KHÔNG được lập chỉ mục lúc seed (seed.js không phụ thuộc
-// @tsudev/search - nó chạy TRƯỚC `build:services` trong `dev:full`). Bài và tài
+// @tsumind/search - nó chạy TRƯỚC `build:services` trong `dev:full`). Bài và tài
 // liệu seed chỉ tìm thấy SAU khi chạy script này.
 require('dotenv').config({ quiet: true })
 if (!process.env.DATABASE_URL) {
@@ -15,8 +15,8 @@ if (!process.env.DATABASE_URL) {
     path: require('path').join(__dirname, '../../../../.env'),
   })
 }
-import { prisma } from '@tsudev/db'
-import { buildDocSearch, buildPostSearch } from '@tsudev/search'
+import { prisma } from '@tsumind/db'
+import { buildDocSearch, buildPostSearch } from '@tsumind/search'
 
 const BATCH = 200
 

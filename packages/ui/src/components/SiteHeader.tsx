@@ -2,15 +2,16 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useSession, signOut } from 'next-auth/react';
 import { Logo } from './Logo';
 import { Avatar } from './Avatar';
-import { hasAtLeastRole } from '@tsudev/types';
+import { hasAtLeastRole } from '@tsumind/types';
 import { saveAuthHint } from '../lib/authHint';
 import { TsuBadge } from './TsuBadge';
 import type { TsuBadgeValue } from './TsuBadge';
 import { fetchOwnStatus, readBadgeCache, writeBadgeCache } from '../lib/badgeCache';
 import { setProEntitled } from '../lib/proTheme';
 import { CONSOLE_URL, ID_URL } from '../lib/siteUrls';
-// tsudev là MỘT site nên href tương đối. Trước đây có hai origin (trang chính và
-// diễn đàn) nên mọi link điều hướng buộc phải là URL tuyệt đối.
+import { useNavBase, withBase } from '../lib/navBase';
+// Site chính dùng href tương đối. App ở origin khác (cổng `id.`) đặt `navBase` (prop hoặc `NavBaseProvider`)
+// ⇒ mọi đường của site chính thành URL tuyệt đối (phiếu 20261203-LO1, lib/navBase.tsx).
 type NavItem = {
   key: string;
   path: string;
@@ -32,9 +33,15 @@ const NAV: NavItem[] = [
 // Trang truyền `active` theo đường dẫn ('/blog') hoặc theo khoá ('home').
 const isActive = (n: NavItem, active: string) => active === n.key || active === n.path;
 
-type SiteHeaderProps = { active?: string };
+type SiteHeaderProps = {
+  active?: string;
+  /** Gốc URL của site chính khi header vẽ ở origin khác; bỏ trống = theo `NavBaseProvider` (mặc định tương đối). */
+  navBase?: string;
+};
 
-export const SiteHeader = ({ active = '/' }: SiteHeaderProps) => {
+export const SiteHeader = ({ active = '/', navBase }: SiteHeaderProps) => {
+  const base = useNavBase(navBase);
+  const to = (path: string) => withBase(base, path);
   const { data: session, status } = useSession();
   // ⚠️ Vai trò lấy từ PHIÊN (token.role chỉ ghi ở lần đăng nhập đầu). Chỉ để dọn
   // giao diện, không phải cổng quyền.
@@ -95,14 +102,14 @@ export const SiteHeader = ({ active = '/' }: SiteHeaderProps) => {
       </a>
       <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
         <div className="flex items-center gap-8">
-          <a href="/" className="shrink-0" aria-label="TsuDEV trang chủ">
+          <a href={to('/')} className="shrink-0" aria-label="TsuMIND trang chủ">
             <Logo />
           </a>
           <nav className="hidden md:flex items-center gap-1" role="navigation" aria-label="Chính">
             {NAV.map((n) => (
               <a
                 key={n.key}
-                href={n.path}
+                href={to(n.path)}
                 aria-current={isActive(n, active) ? 'page' : undefined}
                 className={`px-3 py-2 rounded-md text-sm font-medium whitespace-nowrap transition-colors duration-fast ${
                   isActive(n, active) ? 'text-fg' : 'text-fg-secondary hover:text-fg'
@@ -132,7 +139,7 @@ export const SiteHeader = ({ active = '/' }: SiteHeaderProps) => {
             "Đăng nhập" ngay bên dưới.
           */}
           <form
-            action="/search"
+            action={to('/search')}
             method="get"
             role="search"
             className="hidden xl:flex items-center gap-2 h-8 px-3 rounded-md border border-line bg-surface text-fg-muted transition-colors hover:border-line-strong focus-within:border-primary"
@@ -168,6 +175,7 @@ export const SiteHeader = ({ active = '/' }: SiteHeaderProps) => {
               badge={session ? badge : null}
               canAuthor={canAuthor}
               onLogout={logout}
+              base={base}
             />
           )}
           {(!session || pending) && (
@@ -181,7 +189,7 @@ export const SiteHeader = ({ active = '/' }: SiteHeaderProps) => {
                 Đăng nhập
               </a>
               <a
-                href="/apps"
+                href={to('/apps')}
                 className="hidden sm:inline-flex items-center h-8 px-3 rounded-md border border-primary-hover bg-primary text-sm font-medium text-on-primary transition-colors hover:bg-primary-hover"
               >
                 Tải ứng dụng
@@ -210,7 +218,7 @@ export const SiteHeader = ({ active = '/' }: SiteHeaderProps) => {
           {NAV.map((n) => (
             <a
               key={n.key}
-              href={n.path}
+              href={to(n.path)}
               className="block px-2 py-2.5 rounded-md text-sm text-fg-secondary hover:bg-subtle"
             >
               {n.label}
@@ -223,7 +231,7 @@ export const SiteHeader = ({ active = '/' }: SiteHeaderProps) => {
             luôn đường duyệt theo thẻ mà người dùng hẹp màn hình đang dùng.
           */}
           <a
-            href="/search"
+            href={to('/search')}
             className="block px-2 py-2.5 rounded-md text-sm text-fg-secondary hover:bg-subtle"
           >
             Tìm kiếm
@@ -262,13 +270,13 @@ export const SiteHeader = ({ active = '/' }: SiteHeaderProps) => {
                 Bảo mật tài khoản
               </a>
               <a
-                href="/settings/appearance"
+                href={to('/settings/appearance')}
                 className="block px-2 py-2.5 rounded-md text-sm text-fg-secondary hover:bg-subtle"
               >
                 Giao diện
               </a>
               <a
-                href="/settings/badge"
+                href={to('/settings/badge')}
                 className="block px-2 py-2.5 rounded-md text-sm text-fg-secondary hover:bg-subtle"
               >
                 Huy hiệu &amp; Pro
@@ -289,6 +297,7 @@ type UserMenuProps = {
   badge?: TsuBadgeValue | null;
   canAuthor?: boolean;
   onLogout: () => void;
+  base: string;
 };
 
 /**
@@ -305,7 +314,17 @@ type UserMenuProps = {
  * (`.tsu-user-name`) - không biết tên thật thì không chọn được biến thể avatar, và
  * vẽ sai một biến thể rồi đổi là đúng kiểu nháy mà authHint đi xoá.
  */
-const UserMenu = ({ pending, name, email, image, badge, canAuthor, onLogout }: UserMenuProps) => {
+const UserMenu = ({
+  pending,
+  name,
+  email,
+  image,
+  badge,
+  canAuthor,
+  onLogout,
+  base,
+}: UserMenuProps) => {
+  const to = (path: string) => withBase(base, path);
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const btn = useRef<HTMLButtonElement>(null);
@@ -410,7 +429,7 @@ const UserMenu = ({ pending, name, email, image, badge, canAuthor, onLogout }: U
             </svg>
             Hồ sơ tài khoản
           </a>
-          <a href="/settings/appearance" className={item}>
+          <a href={to('/settings/appearance')} className={item}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path
                 d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5C21 6.4 17 3 12 3Z"
@@ -424,7 +443,7 @@ const UserMenu = ({ pending, name, email, image, badge, canAuthor, onLogout }: U
             </svg>
             Giao diện
           </a>
-          <a href="/settings/badge" className={item}>
+          <a href={to('/settings/badge')} className={item}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path
                 d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"

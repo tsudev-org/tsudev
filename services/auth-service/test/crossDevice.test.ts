@@ -11,8 +11,8 @@ delete process.env.INTERNAL_API_TOKEN
 export {}
 
 const request = require('supertest')
-const { prisma } = require('@tsudev/db')
-const { signIdentity } = require('@tsudev/identity-token')
+const { prisma } = require('@tsumind/db')
+const { signIdentity } = require('@tsumind/identity-token')
 const { app } = require('../src/index')
 
 const stamp = Date.now()
@@ -36,7 +36,7 @@ const post = (path: string, body: object, headers: object = VN) =>
 beforeAll(async () => {
   await prisma.user.deleteMany({ where: { username: U } })
   const u = await prisma.user.create({
-    data: { username: U, email: `${U}@tsudev.local`, role: 'MEMBER', displayName: 'Người thử' },
+    data: { username: U, email: `${U}@tsumind.local`, role: 'MEMBER', displayName: 'Người thử' },
   })
   uId = u.id
 })
@@ -92,7 +92,7 @@ test('Đ1 trọn vẹn: tạo ⇒ claim ⇒ cho phép ⇒ thiết bị mới th�
   const a = await post('approve', { id: c.body.id }, { ...VN, ...auth })
   const st = await post('status', { id: c.body.id, poll: cl.body.poll })
   expect(st.body.state).toBe('awaiting_code')
-  expect(st.body.account.email).toMatch(/^te\*\*\*@tsudev\.local$/)
+  expect(st.body.account.email).toMatch(/^te\*\*\*@tsumind\.local$/)
   const v = await post('verify', { id: c.body.id, poll: cl.body.poll, code: a.body.code })
   expect(v.status).toBe(200)
 })
@@ -141,7 +141,7 @@ test('thiết bị xác nhận phải đăng nhập; người khác không cho p
   const auth = await asUser()
   await post('scan', { id: c.body.id, k: c.body.k }, { ...VN, ...auth })
   const other = await prisma.user.create({
-    data: { username: `${U}-b`, email: `${U}-b@tsudev.local`, role: 'MEMBER' },
+    data: { username: `${U}-b`, email: `${U}-b@tsumind.local`, role: 'MEMBER' },
   })
   const otherAuth = {
     Authorization: `Bearer ${await signIdentity({ sub: other.username, sv: 0 }, process.env.INTERNAL_IDENTITY_SECRET)}`,

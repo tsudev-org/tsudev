@@ -1,6 +1,6 @@
 # Dockerfile dùng chung cho các backend service (content/storage/auth/bundle).
 # Build context PHẢI là gốc repo (không phải services/<tên>) vì các service
-# phụ thuộc package nội bộ npm-workspace @tsudev/db, @tsudev/types - không có
+# phụ thuộc package nội bộ npm-workspace @tsumind/db, @tsumind/types - không có
 # trên npm registry công khai, npm install cô lập trong services/<tên> sẽ
 # 404. Image dùng CHUNG cho cả 4 service - Render blueprint chọn service
 # bằng cách override dockerCommand mỗi service, không dùng build arg (Render
@@ -16,7 +16,7 @@
 # tự nhận phiên bản; thiếu nó `prisma generate` chọn sai engine hoặc client chết
 # lúc nạp. Job "Image backend" của ci.yml dựng CHÍNH tệp này rồi khởi động nó
 # với Postgres thật - đổi base image mà job đó đỏ thì đừng merge.
-FROM node:22-bookworm-slim@sha256:e9f565d32859f0cbfb52125eafe8be39390f24dac302dc3cdf566e8ba3ab21ee
+FROM node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb
 RUN apt-get update \
   && apt-get install -y --no-install-recommends openssl ca-certificates \
   && rm -rf /var/lib/apt/lists/*
@@ -43,7 +43,7 @@ COPY services ./services
 RUN npm ci --no-audit --no-fund --ignore-scripts
 RUN npm exec --workspace packages/db -- prisma generate
 
-# Biên dịch các workspace TypeScript ra dist/. PHẢI có bước này: @tsudev/types
+# Biên dịch các workspace TypeScript ra dist/. PHẢI có bước này: @tsumind/types
 # và ba service đều trỏ "main" vào dist/index.js, nên thiếu nó là tiến trình
 # chết ngay lúc require() với MODULE_NOT_FOUND.
 #

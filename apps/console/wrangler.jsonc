@@ -8,7 +8,12 @@
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   // CHỈ tên miền nằm sau Cloudflare Access. Tắt hẳn *.workers.dev và URL xem trước: đó là đường đi vòng qua Access
   // (L1) - proxy.ts vẫn kiểm JWT (L2) nhưng cửa không cần mở thì đừng mở.
-  "routes": [{ "pattern": "console.tsudev.com", "custom_domain": true }],
+  // TMD1 (01/12/2026): console.tsumind.com gắn SONG SONG, CHỈ sau khi phiên điều phối thêm hostname vào ứng dụng Access
+  // "TsuDEV console". wrangler deploy GỠ custom domain không khai ở đây - giữ đủ cả hai tên.
+  "routes": [
+    { "pattern": "console.tsudev.com", "custom_domain": true },
+    { "pattern": "console.tsumind.com", "custom_domain": true },
+  ],
   "workers_dev": false,
   "preview_urls": false,
   "observability": { "enabled": true },

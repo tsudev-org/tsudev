@@ -2,7 +2,7 @@
  * CP1 (ADR-0005 mục 5): chữ ký biên `X-Tsu-Edge` cho lượt Worker cron → backend Render.
  *
  * `X-Tsu-Edge: <ts>.<base64url HMAC-SHA256(EDGE_SIGNING_KEY, "<ts>.<METHOD>.<pathname>")>` - PHẢI khớp
- * `edgeSigningInput` của `@tsudev/auth` (packages/auth/src/edge.ts) từng byte; cả hai có chung vectơ thử.
+ * `edgeSigningInput` của `@tsumind/auth` (packages/auth/src/edge.ts) từng byte; cả hai có chung vectơ thử.
  * WebCrypto (không node:crypto) để Worker này không phụ thuộc gói nào của monorepo.
  * Không có khoá ⇒ gửi như cũ (backend ở chế độ `ghi` chỉ đếm; ở `chan` sẽ 403 - đặt secret trước khi chuyển).
  */

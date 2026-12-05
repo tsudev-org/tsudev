@@ -1,9 +1,9 @@
 import React, { useCallback, useState } from 'react';
-import { Card, Button, Input, Badge, Icon, RecordFooter } from '@tsudev/ui';
-import { viWordCount } from '@tsudev/search';
+import { Card, Button, Input, Badge, Icon, RecordFooter } from '@tsumind/ui';
+import { viWordCount } from '@tsumind/search';
 import { formatDateTimeVN } from '../../frontend-main/lib/format';
 import { renderMarkdown } from '../../frontend-main/lib/md';
-import type { PageMeta } from '@tsudev/types';
+import type { PageMeta } from '@tsumind/types';
 import type { UrlPaging } from '../../frontend-main/lib/useUrlPaging';
 import { useLoader } from '../../frontend-main/lib/useLoader';
 

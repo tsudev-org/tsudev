@@ -3,7 +3,7 @@ import { useRouter } from 'next/router';
 import { signIn, useSession } from 'next-auth/react';
 import type { GetServerSideProps } from 'next';
 import { startAuthentication } from '@simplewebauthn/browser';
-import { Button, Input, Icon } from '@tsudev/ui';
+import { Button, Input, Icon } from '@tsumind/ui';
 
 import { AuthShell, Notice } from '../../frontend-main/components/AuthShell';
 import { QrLogin } from '../../frontend-main/components/QrLogin';
@@ -11,7 +11,7 @@ import { Turnstile } from '../../frontend-main/components/Turnstile';
 import { safeReturn } from '../../frontend-main/lib/safeNext';
 import { BRIDGE_NAMES, OAUTH_VIA_MAIN, startOAuth } from '../../frontend-main/lib/oauthBridge';
 import { authOptions } from '../../frontend-main/pages/api/auth/[...nextauth]';
-import { CONSOLE_URL, ID_URL, MAIN_URL } from '@tsudev/ui';
+import { CONSOLE_URL, ID_URL, LEGACY_MAIN_URLS, MAIN_URL } from '@tsumind/ui';
 
 /**
  * Đăng nhập.
@@ -77,6 +77,9 @@ const GOOGLE_ICON = (
 
 const ICONS: Record<string, React.ReactNode> = { github: GITHUB_ICON, google: GOOGLE_ICON };
 
+/** rpID cũ (TM5b): passkey đăng ký trước khi đổi tên vẫn buộc vào tên này - lối phụ dưới nút passkey chính. */
+const LEGACY_RP_IDS = LEGACY_MAIN_URLS.map((u) => new URL(u).hostname);
+
 export default function LoginPage({ oauth }: LoginProps) {
   const router = useRouter();
   const { status } = useSession();
@@ -106,10 +109,10 @@ export default function LoginPage({ oauth }: LoginProps) {
     if (needTotp) totpRef.current?.focus();
   }, [needTotp]);
 
-  // CHỈ chấp nhận đường dẫn trong cổng hoặc URL tuyệt đối của ba origin của hệ (CP4: tsudev.com, console.,
+  // CHỈ chấp nhận đường dẫn trong cổng hoặc URL tuyệt đối của ba origin của hệ (CP4: tsumind.com, console.,
   // id.). `callbackUrl` đến từ URL, nên một giá trị như `https://ke-tan-cong.example` (hay
   // `/\ke-tan-cong.example`) biến trang đăng nhập thành bàn đạp chuyển hướng mở. Xem lib/safeNext.ts.
-  // Không có đích ⇒ về trang chủ tsudev.com (người dùng bấm "Đăng nhập" từ đó).
+  // Không có đích ⇒ về trang chủ tsumind.com (người dùng bấm "Đăng nhập" từ đó).
   const next = safeReturn(
     router.query.callbackUrl,
     [MAIN_URL, CONSOLE_URL, ID_URL],
@@ -152,11 +155,21 @@ export default function LoginPage({ oauth }: LoginProps) {
    * trình duyệt tự chọn danh tính. Một bước bấm, không có gì để gõ, và không có
    * gì để gõ nhầm vào trang giả mạo.
    */
-  const onPasskey = async () => {
+  const onPasskey = async (rpHint?: string) => {
     setBusy(true);
     setError('');
     try {
-      const optRes = await fetch('/api/identity/passkey/login-options', { method: 'POST' });
+      // TM5b (ADR-0006): `rp` hỏi rõ rpID cũ cho passkey tạo trước khi đổi tên - trình duyệt dùng được nhờ Related
+      // Origin Requests (`https://<tên cũ>/.well-known/webauthn`). auth-service chỉ nhận tên trong danh sách của nó.
+      const optRes = await fetch('/api/identity/passkey/login-options', {
+        method: 'POST',
+        ...(rpHint
+          ? {
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ rp: rpHint }),
+            }
+          : {}),
+      });
       if (!optRes.ok) throw new Error('options');
       const { options, challengeId } = await optRes.json();
       const assertion = await startAuthentication({ optionsJSON: options });
@@ -226,7 +239,7 @@ export default function LoginPage({ oauth }: LoginProps) {
   return (
     <AuthShell
       title="Đăng nhập"
-      description="Dùng tài khoản TsuDEV của bạn."
+      description="Dùng tài khoản TsuMIND của bạn."
       footer={
         <>
           Chưa có tài khoản?{' '}
@@ -319,11 +332,21 @@ export default function LoginPage({ oauth }: LoginProps) {
         />
         <span>
           Tôi đã đọc và chấp nhận{' '}
-          <a className="text-link hover:underline" href="/terms" target="_blank" rel="noopener">
+          <a
+            className="text-link hover:underline"
+            href={`${MAIN_URL}/terms`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Điều khoản dịch vụ
           </a>{' '}
           và{' '}
-          <a className="text-link hover:underline" href="/privacy" target="_blank" rel="noopener">
+          <a
+            className="text-link hover:underline"
+            href={`${MAIN_URL}/privacy`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Chính sách quyền riêng tư
           </a>
           .
@@ -341,7 +364,7 @@ export default function LoginPage({ oauth }: LoginProps) {
             Đồng ý Điều khoản để tiếp tục
           </p>
           <p className="mt-1 text-sm text-fg-muted">
-            TsuDEV chỉ dùng tài khoản của bạn để đăng nhập các sản phẩm của hệ sinh thái, không bán
+            TsuMIND chỉ dùng tài khoản của bạn để đăng nhập các sản phẩm của hệ sinh thái, không bán
             dữ liệu, không quảng cáo.
           </p>
           <div className="mt-3 grid grid-cols-2 gap-2">
@@ -375,11 +398,23 @@ export default function LoginPage({ oauth }: LoginProps) {
           onClick={() => guard(() => void onPasskey())}
           disabled={busy}
         >
-          {/* Icon passkey nằm TRONG hệ thống (`@tsudev/ui`); logo GitHub/Google ở trên CỐ Ý inline vì là nhãn hiệu
+          {/* Icon passkey nằm TRONG hệ thống (`@tsumind/ui`); logo GitHub/Google ở trên CỐ Ý inline vì là nhãn hiệu
               bên thứ ba và logo Google nhiều màu. */}
           <Icon name="passkey" size={16} />
           Tiếp tục với khoá truy cập (passkey)
         </Button>
+        {LEGACY_RP_IDS.map((rpId) => (
+          <Button
+            key={rpId}
+            variant="ghost"
+            size="sm"
+            className="w-full"
+            onClick={() => guard(() => void onPasskey(rpId))}
+            disabled={busy}
+          >
+            Passkey tạo trên {rpId}
+          </Button>
+        ))}
         <Button
           variant="ghost"
           className="w-full"
@@ -403,7 +438,7 @@ export default function LoginPage({ oauth }: LoginProps) {
  */
 export const getServerSideProps: GetServerSideProps<LoginProps> = async () => {
   // CP4: đọc thẳng mảng provider của NextAuth ở chính Worker này (không tự gọi HTTP vào mình), cộng provider đi qua
-  // cầu OAuth ở tsudev.com (lib/oauthBridge.ts) tới khi callback của Google/GitHub trỏ về cổng.
+  // cầu OAuth ở tsumind.com (lib/oauthBridge.ts) tới khi callback của Google/GitHub trỏ về cổng.
   const own = authOptions.providers.map((p) => ({ id: p.id, name: p.name, type: p.type }));
   const bridged = OAUTH_VIA_MAIN.filter((id) => !own.some((p) => p.id === id)).map((id) => ({
     id,

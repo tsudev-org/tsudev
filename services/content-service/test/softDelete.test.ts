@@ -11,7 +11,7 @@ process.env.INTERNAL_API_TOKEN = 'test-token'
 process.env.INTERNAL_IDENTITY_SECRET = 'khoa-test-du-dai-cho-hmac-256-bit!!'
 const request = require('supertest')
 const { app } = require('../src/index')
-const { prisma } = require('@tsudev/db')
+const { prisma } = require('@tsumind/db')
 
 const withToken = (path: string) => request(app).get(path).set('x-internal-token', 'test-token')
 

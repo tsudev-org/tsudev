@@ -33,8 +33,8 @@ process.env.S3_ACCESS_KEY = 'test-access-key'
 process.env.S3_SECRET_KEY = 'test-secret-key'
 
 const request = require('supertest')
-const { prisma } = require('@tsudev/db')
-const { signIdentity } = require('@tsudev/identity-token')
+const { prisma } = require('@tsumind/db')
+const { signIdentity } = require('@tsumind/identity-token')
 const { app } = require('../src/index')
 const { store } = require('../src/objectStore')
 const releaseSigning = require('../src/releaseSigning')
@@ -68,7 +68,7 @@ beforeAll(async () => {
     await prisma.user.upsert({
       where: { username: u },
       update: { role },
-      create: { username: u, email: `${u}@tsudev.local`, displayName: u, role },
+      create: { username: u, email: `${u}@tsumind.local`, displayName: u, role },
     })
   }
   // Ép 2FA (G6): requireAdmin đòi TOTP đã xác nhận hoặc passkey.

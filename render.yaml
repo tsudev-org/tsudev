@@ -68,9 +68,9 @@ services:
       # Console. Thiếu ⇒ kênh trả 503 play_unavailable (RP thử lại; không ai mất tiền).
       - key: PLAY_SERVICE_ACCOUNT_JSON
         sync: false
-      # client_id=gói Android[,gói];client_id=gói - client RP nào được chuyển biên nhận gói nào.
+      # client_id=gói Android[,gói];client_id=gói (com.tsumind.<x> nhận cả com.tsudev.<x> tới TM11) - client RP nào được chuyển biên nhận gói nào.
       - key: PLAY_PACKAGES
-        value: qulythuchi=com.tsudev.qulythuchi
+        value: qulythuchi=com.tsumind.qulythuchi
       # --- nhánh identity (auth-service) ---
       # Mã hoá bí mật TOTP khi lưu. Đổi giá trị này = mọi thiết bị 2FA hỏng.
       - key: TOTP_ENCRYPTION_KEY
@@ -80,12 +80,25 @@ services:
       # nơi không mở được socket TCP tuỳ ý.
       - key: RESEND_API_KEY
         sync: false
+      # TM10M (01/12/2026): Resend chỉ xác minh tsumind.com và khoá `tsumind-sending` chỉ gửi được từ đó - đặt lại
+      # tên cũ ở đây là blueprint sync làm HỎNG mọi thư.
       - key: MAIL_FROM
-        value: tsudev <no-reply@tsudev.com>
+        value: TsuMIND <no-reply@tsumind.com>
+      - key: MAIL_REPLY_TO
+        value: contact@tsumind.com
       # Liên kết trong thư dựng từ biến này. Thiếu ở production ⇒ nhánh identity
       # từ chối khởi động: một liên kết hỏng chỉ lộ ra ở hộp thư người dùng, nơi
       # không log nào bắt được.
       - key: NEXT_PUBLIC_MAIN_URL
+        value: https://tsumind.com
+      # TM5b: URL gốc chính tắc của issuer OIDC + kênh quyền lợi + link thư Pro (siteUrls.ts `siteUrl()`). Khai tường
+      # minh để giá trị cũ đặt tay trên dashboard (nếu có) không giữ issuer ở tsudev.com sau khi cắt.
+      - key: SITE_URL
+        value: https://tsumind.com
+      # TM5 (ADR-0006): tên miền phục vụ SONG SONG (CSV) - mỗi tên một issuer `/oidc`, cùng khoá ký và kho trạng
+      # thái; host chọn theo X-Forwarded-Host trong danh sách này. TM5b (B9) đã đảo: MAIN = tsumind.com, ALT =
+      # tsudev.com (app đã cài ghim issuer cũ). TM11 gỡ ALT - báo trước cho app.
+      - key: OIDC_ALT_MAIN_URLS
         value: https://tsudev.com
       # Khoá ký BẢN PHÁT HÀNH (content-service/src/releaseSigning.ts). Thiếu ở
       # production ⇒ nhánh content từ chối khởi động, và vì đã gộp nên CẢ tiến

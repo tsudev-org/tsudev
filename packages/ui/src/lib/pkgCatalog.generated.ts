@@ -1,5 +1,5 @@
 // SINH TỰ ĐỘNG bởi scripts/pkg-catalog-sync.js - ĐỪNG SỬA TAY. Cập nhật: `npm run pkg:catalog`.
-// Nguồn: https://pkg.tsudev.com/catalog.json · https://raw.githubusercontent.com/tsudev-org/scoop-bucket/main/catalog.json · https://raw.githubusercontent.com/tsudev-org/homebrew-tap/main/catalog.json
+// Nguồn: https://pkg.tsumind.com/catalog.json · https://raw.githubusercontent.com/tsumind-org/scoop-bucket/main/catalog.json · https://raw.githubusercontent.com/tsumind-org/homebrew-tap/main/catalog.json
 // Chỉ gồm gói ĐÃ cài thử được trong từng kho (PACKAGING.md mục 8); bỏ gói có replacedBy.
 /* eslint-disable */
 export const PKG_CATALOG = {
@@ -10,13 +10,13 @@ export const PKG_CATALOG = {
       name: 'lotus-share',
       version: '26.11.1901-1',
       arch: ['arm64', 'x64'],
-      homepage: 'https://lotus.tsudev.com',
+      homepage: 'https://lotus.tsumind.com',
     },
     {
       name: 'tsudev-files',
       version: '2.4.1-vn.1',
       arch: ['arm64', 'x64'],
-      homepage: 'https://files.tsudev.com',
+      homepage: 'https://files.tsumind.com',
     },
     {
       name: 'tsudev-luyen-go-phim',
@@ -28,7 +28,7 @@ export const PKG_CATALOG = {
       name: 'tsudev-sound-db',
       version: '26.11.1705-1',
       arch: ['x64'],
-      homepage: 'https://sounddb.tsudev.com',
+      homepage: 'https://sound.tsudev.com',
     },
   ],
   scoop: [
@@ -36,7 +36,13 @@ export const PKG_CATALOG = {
       name: 'lotus-share',
       version: '26.11.1901',
       arch: ['any'],
-      homepage: 'https://lotus.tsudev.com',
+      homepage: 'https://lotus.tsumind.com',
+    },
+    {
+      name: 'sound-db',
+      version: '26.12.0101',
+      arch: ['64bit'],
+      homepage: 'https://sound.tsudev.com',
     },
     {
       name: 'tsucontact',
@@ -48,37 +54,37 @@ export const PKG_CATALOG = {
       name: 'tsucwico',
       version: '26.11.1002',
       arch: ['64bit'],
-      homepage: 'https://cwico.tsudev.com',
-    },
-    {
-      name: 'tsudev-files',
-      version: '2.4.1-vn.1',
-      arch: ['any'],
-      homepage: 'https://files.tsudev.com',
-    },
-    {
-      name: 'tsudev-sound-db',
-      version: '26.11.1705',
-      arch: ['64bit'],
-      homepage: 'https://sound.tsudev.com',
-    },
-    {
-      name: 'tsudev-trafficmonitor',
-      version: '26.11.1202',
-      arch: ['32bit', '64bit', 'arm64'],
-      homepage: 'https://trafficmonitor.tsudev.com',
+      homepage: 'https://cwico.tsumind.com',
     },
     {
       name: 'tsudisk',
-      version: '26.11.2401',
+      version: '26.11.2702',
       arch: ['64bit'],
-      homepage: 'https://disk.tsudev.com',
+      homepage: 'https://disk.tsumind.com',
+    },
+    {
+      name: 'tsufiles',
+      version: '2.4.1-vn.1',
+      arch: ['any'],
+      homepage: 'https://files.tsumind.com',
     },
     {
       name: 'tsuswico',
       version: '26.11.2201',
       arch: ['any'],
-      homepage: 'https://swico.tsudev.com',
+      homepage: 'https://swico.tsumind.com',
+    },
+    {
+      name: 'tsutmylink',
+      version: '26.12.0401',
+      arch: ['64bit'],
+      homepage: 'https://tmylink.tsumind.com',
+    },
+    {
+      name: 'tsutramon',
+      version: '26.12.0101',
+      arch: ['32bit', '64bit', 'arm64'],
+      homepage: 'https://tramon.tsumind.com',
     },
   ],
   brew: [
@@ -86,19 +92,19 @@ export const PKG_CATALOG = {
       name: 'lotus-share',
       version: '26.11.1901',
       arch: ['any'],
-      homepage: 'https://lotus.tsudev.com',
+      homepage: 'https://lotus.tsumind.com',
     },
     {
-      name: 'tsudev-files',
-      version: '2.4.1-vn.1',
-      arch: ['arm64', 'x64'],
-      homepage: 'https://files.tsudev.com',
-    },
-    {
-      name: 'tsudev-sound-db',
-      version: '26.11.2302',
+      name: 'sound-db',
+      version: '26.12.0101',
       arch: ['any'],
       homepage: 'https://sound.tsudev.com',
+    },
+    {
+      name: 'tsufiles',
+      version: '2.4.1-vn.1',
+      arch: ['arm64', 'x64'],
+      homepage: 'https://files.tsumind.com',
     },
   ],
 } as const;

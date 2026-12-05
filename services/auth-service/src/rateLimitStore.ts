@@ -1,5 +1,5 @@
-import { prisma } from '@tsudev/db'
-import type { RateLimitStore } from '@tsudev/ratelimit'
+import { prisma } from '@tsumind/db'
+import type { RateLimitStore } from '@tsumind/ratelimit'
 
 /**
  * Kho đếm tần suất trên Postgres (G9, quyết định D8 - bảng `RateLimitBucket`).

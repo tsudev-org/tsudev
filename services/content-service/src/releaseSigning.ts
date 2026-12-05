@@ -37,7 +37,7 @@ import {
   publicKeyFromPublicPem,
   signWithPrivatePem,
   verifyWithPublicKey,
-} from '@tsudev/trust-crypto'
+} from '@tsumind/trust-crypto'
 
 export type VerifyResult =
   { valid: true; payload: unknown; keyId: string } | { valid: false; reason: string }

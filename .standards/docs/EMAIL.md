@@ -1,10 +1,14 @@
 # THƯ ĐIỆN TỬ `*@tsudev.com` - nhận, gửi, DNS, danh mục địa chỉ (v1.1.0)
 
-> **Bất khả xâm phạm cho mọi project/tool/phần mềm TsuDEV.** Mọi địa chỉ `*@tsudev.com` xuất hiện trong mã, tài liệu,
+> **Bất khả xâm phạm cho mọi project/tool/phần mềm TsuMIND.** Mọi địa chỉ `*@tsudev.com` xuất hiện trong mã, tài liệu,
 > website, ứng dụng, hồ sơ cửa hàng, manifest gói `MUST` có trong danh mục mục 3 và `MUST` nhận được thư. Mọi thư gửi
 > đi với `From: *@tsudev.com` `MUST` qua DMARC (`p=reject`). Ký hiệu `MUST`/`SHOULD`/`MAY` theo RFC 2119.
 >
-> Nguồn gốc: phiếu điều phối `tsudev` `logs/handover/20261123-EM1_ra-soat-email-toan-he.md` (đo đạc 23-25/11/2026).
+> Nguồn gốc: phiếu điều phối `tsumind` `logs/handover/20261123-EM1_ra-soat-email-toan-he.md` (đo đạc 23-25/11/2026).
+
+> **Từ 04/12/2026 (`NAMING_CONVENTION.md` mục 21)**: nội dung mới dùng `@tsumind.com`. Địa chỉ nhận thư đã có: `contact`, `hello`, `support`,
+> `security`, `admin`, `abuse`, `postmaster`, `tls-rpt`. Địa chỉ khác (`privacy`, `conduct`, `no-reply`...) giữ `@tsudev.com` tới khi phiên điều phối
+> tạo xong bản `@tsumind.com`. `MUST NOT` công bố địa chỉ chưa nhận được thư.
 
 ## 1. Tóm tắt cho agent (đọc trước khi đụng tới email)
 
@@ -47,7 +51,7 @@ Mọi địa chỉ dưới đây có luật `tsudev: <địa chỉ> - <mục đ�
 | --------------------------- | ---------- | --------------------------------------------------------------------------------- |
 | `security@tsudev.com`       | chuyển tiếp | Báo cáo lỗ hổng: `SECURITY.md`, `/.well-known/security.txt`, liên hệ antivirus    |
 | `contact@tsudev.com`        | chuyển tiếp | Liên hệ chung: website, hồ sơ cửa hàng, README                                    |
-| `privacy@tsudev.com`        | chuyển tiếp | Quyền riêng tư, yêu cầu xoá dữ liệu (Nghị định 13/2023, GDPR): `PRIVACY.md`, cửa hàng |
+| `privacy@tsudev.com`        | chuyển tiếp | Quyền riêng tư, yêu cầu xoá dữ liệu (Luật 91/2025 + NĐ 356/2025, GDPR; thời hạn phản hồi: `LEGAL_COMPLIANCE.md`): `PRIVACY.md`, cửa hàng |
 | `abuse@tsudev.com`          | chuyển tiếp | RFC 2142 - báo cáo lạm dụng                                                        |
 | `postmaster@tsudev.com`     | chuyển tiếp | RFC 5321 - bắt buộc với mọi tên miền nhận thư                                      |
 | `hostmaster@tsudev.com`     | chuyển tiếp | RFC 2142 - DNS                                                                    |
@@ -122,10 +126,10 @@ làm Gmail trả `421 4.7.28 ... unusual rate of unsolicited mail ... temporaril
 | ------------------------------------------ | ---------------------------------------- | ----------------------- |
 | Giao dịch (xác minh, OTP, quên mật khẩu)   | `<Tên sản phẩm> <no-reply@tsudev.com>`   | `contact@tsudev.com`    |
 | Thông báo (nhắc gia hạn Pro, cảnh báo)     | `<Tên sản phẩm> <notifications@tsudev.com>` | `contact@tsudev.com` |
-| An ninh, báo nhầm antivirus (gửi tay)      | `TsuDEV Security <security@tsudev.com>`  | (chính nó)              |
+| An ninh, báo nhầm antivirus (gửi tay)      | `TsuMIND Security <security@tsudev.com>`  | (chính nó)              |
 
 - Mã nguồn: API Resend (`POST https://api.resend.com/emails`) với khoá ở biến môi trường `RESEND_API_KEY`, `MUST NOT`
-  commit khoá; khoá cục bộ của chủ dự án ở `~/.config/tsudev/resend*.env` (chmod 600). Tên hiển thị dùng `TsuDEV`
+  commit khoá; khoá cục bộ của chủ dự án ở `~/.config/tsudev/resend*.env` (chmod 600). Tên hiển thị dùng `TsuMIND`
   hoặc tên sản phẩm theo `ECOSYSTEM_IDENTITY.md`.
 - Thư giao dịch `SHOULD` có cả bản `text` lẫn `html`; thư hàng loạt (bản tin) `MUST` có `List-Unsubscribe` +
   `List-Unsubscribe-Post: List-Unsubscribe=One-Click` (yêu cầu của Gmail/Yahoo từ 2024) và tôn trọng huỷ đăng ký.
@@ -141,7 +145,7 @@ làm Gmail trả `421 4.7.28 ... unusual rate of unsolicited mail ... temporaril
   "Cũng áp dụng bộ lọc cho các cuộc hội thoại phù hợp"). Kết quả: không thư `*@tsudev.com` nào vào Spam; nhãn
   `TsuDEV/An ninh`, `/Quyền riêng tư`, `/Liên hệ`, `/Hệ thống`, `/Thư trả lời`, `/Báo cáo TLS` (bỏ qua hộp thư đến).
 - Thêm địa chỉ mới vào mục 3 ⇒ thêm vào nhóm phù hợp trong tệp XML cùng PR, rồi chủ dự án nhập lại.
-- Thư `security@`/`privacy@` `SHOULD` được phản hồi trong 3 ngày làm việc (`SECURITY.md`, Nghị định 13/2023).
+- Thư `security@`/`privacy@` `SHOULD` được phản hồi trong 3 ngày làm việc (`SECURITY.md`; riêng yêu cầu của chủ thể dữ liệu: phản hồi trong 2 ngày làm việc theo NĐ 356/2025 Điều 5, xem `LEGAL_COMPLIANCE.md`).
 
 ## 7. Website, ứng dụng, cửa hàng
 

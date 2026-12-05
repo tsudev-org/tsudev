@@ -12,7 +12,7 @@
       "id": "E2",
       "name": "OpenSSF Scorecard",
       "status": "7.9 / 10",
-      "url": "https://scorecard.dev/viewer/?uri=github.com/tsudev-org/tsudev",
+      "url": "https://scorecard.dev/viewer/?uri=github.com/tsumind-org/tsumind",
       "measured": "2026-11-25"
     },
     {
@@ -54,7 +54,7 @@
       "id": "E10",
       "name": "Báo lỗ hổng riêng tư trên GitHub",
       "status": "đã bật",
-      "url": "https://github.com/tsudev-org/tsudev/security",
+      "url": "https://github.com/tsumind-org/tsumind/security",
       "measured": "2026-11-25"
     }
   ],
@@ -71,9 +71,16 @@
     }
   ],
   "products": {
-    "trafficmonitor": "https://tramon.tsudev.com/security/",
+    "trafficmonitor": "https://tramon.tsumind.com/security/",
     "sounddb": "https://sound.tsudev.com/security/",
-    "qulythuchi": "https://qulythuchi.tsudev.com/security/"
+    "qulythuchi": "https://qulythuchi.tsumind.com/security/"
   },
-  "productsChecked": "2026-11-25"
+  "productsChecked": "2026-12-03",
+  "releaseKey": {
+    "kid": "tsu-2026-08-efdb94",
+    "alg": "EdDSA (Ed25519)",
+    "x": "isvbOlZHyjs-tULuF_QjaZLDkSx_Re-UGj-ezVqrzuo",
+    "measured": "2026-12-04",
+    "note": "Đo 04/12/2026: JWKS phát hành ở tsumind.com và tsudev.com trả CÙNG khoá này."
+  }
 }

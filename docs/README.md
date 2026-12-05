@@ -1,11 +1,11 @@
-# Tài liệu TsuDEV - mục lục định tuyến
+# Tài liệu TsuMIND - mục lục định tuyến
 
 Đọc **chọn lọc** theo vùng công việc. Không nạp cả thư mục: mỗi file thừa là
 token trả tiền mà không dùng đến.
 
 | Đang làm việc ở đâu                                         | Đọc file nào                                                                       |
 | ----------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| Mới vào repo, cần bản đồ tổng thể                           | [architecture.md](architecture.md)                                                 |
+| Mới vào repo, cần bản đồ tổng thể                           | [ARCHITECTURE.md](ARCHITECTURE.md)                                                 |
 | Dựng môi trường, chạy local, gỡ lỗi khởi động               | [development.md](development.md)                                                   |
 | Địa chỉ nào là chính tắc, hình dạng đường dẫn               | [url-convention.md](url-convention.md)                                             |
 | Đăng nhập, mật khẩu, 2FA, passkey, RBAC                     | [auth.md](auth.md)                                                                 |
@@ -19,8 +19,10 @@ token trả tiền mà không dùng đến.
 | Trạm điều hành `console.`: lớp khoá, dựng, đo, sự cố        | [console-access.md](console-access.md)                                             |
 | Hạn mức gói miễn phí, van chi phí                           | [free-tier.md](free-tier.md)                                                       |
 | Nhận báo động khi site hỏng (Telegram)                      | [alerting.md](alerting.md)                                                         |
+| Token API Cloudflare: tạo, sửa, lưu tệp, kiểm               | [cloudflare-tokens.md](cloudflare-tokens.md)                                       |
 | Phát hành app: tải lên R2, niêm phong, ký Ed25519           | [release-signing.md](release-signing.md)                                           |
 | Kế hoạch an toàn thông tin + Trung tâm an ninh phát hành    | [security-plan.md](security-plan.md)                                               |
+| Mô hình mối đe doạ + rủi ro chấp nhận (khung, RQ1)          | [THREAT_MODEL.md](THREAT_MODEL.md)                                                 |
 | Hồ sơ OpenSSF Best Practices (tự chứng nhận, có bằng chứng) | [best-practices.md](best-practices.md) · [`.json`](best-practices.json)            |
 | Vì sao repo mất Diễn đàn/Chợ/Tin nhắn                       | [refactor-personal-site.md](refactor-personal-site.md)                             |
 | Vì sao chỉ còn một cổng vào ở dev                           | [refactor-network-topology.md](refactor-network-topology.md)                       |

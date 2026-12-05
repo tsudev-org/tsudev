@@ -42,16 +42,40 @@ describe('data/trust.json - bằng chứng tự kiểm chứng được', () => 
   });
 
   it('trang An toàn của sản phẩm trỏ đúng sản phẩm có trong danh bạ, bằng https', () => {
-    const ids = new Set(ECOSYSTEM_APPS.map((a) => a.id));
+    // Trang An toàn nằm dưới CHÍNH website của sản phẩm trong danh bạ - đổi tên miền (tsudev.com → tsumind.com, TM10)
+    // thì danh bạ và trust.json phải đổi cùng nhau, không ghim tên miền cứng ở đây.
     for (const [id, url] of Object.entries(trust.products)) {
-      expect(ids.has(id)).toBe(true);
-      expect(url).toMatch(/^https:\/\/[a-z0-9-]+\.tsudev\.com\//);
+      const app = ECOSYSTEM_APPS.find((a) => a.id === id);
+      expect(app).toBeDefined();
+      expect(app!.website).toMatch(/^https:\/\//);
+      // So tiền tố bằng chuỗi, không dựng RegExp từ dữ liệu (CodeQL js/incomplete-sanitization).
+      expect({ id, underWebsite: url.startsWith(`${app!.website}/`) }).toEqual({
+        id,
+        underWebsite: true,
+      });
     }
+  });
+
+  it('tuyên bố liên tục khoá ký: khoá Ed25519 công khai hợp lệ + ngày kiểm (LO-0003)', () => {
+    const k = trust.releaseKey;
+    expect(k.kid).toMatch(/^tsu-\d{4}-\d{2}-[0-9a-f]{6}$/);
+    // Ed25519: 32 byte ⇒ 43 ký tự base64url không đệm.
+    expect(k.x).toMatch(/^[A-Za-z0-9_-]{43}$/);
+    expect(k.measured).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    const page = readFileSync(join(__dirname, '../pages/security.tsx'), 'utf8');
+    expect(page).toContain('id="lien-tuc-khoa"');
+    expect(page).toContain('RELEASE_KEY.x');
+  });
+
+  it('Seo khai hreflang vi + x-default trỏ canonical (LO-0003)', () => {
+    const seo = readFileSync(join(__dirname, '../components/Seo.tsx'), 'utf8');
+    expect(seo).toContain('hrefLang="vi" href={canonical}');
+    expect(seo).toContain('hrefLang="x-default" href={canonical}');
   });
 
   it('security.txt trỏ Policy về trang /security, và chân trang có liên kết', () => {
     const txt = readFileSync(join(__dirname, '../public/.well-known/security.txt'), 'utf8');
-    expect(txt).toMatch(/^Policy: https:\/\/tsudev\.com\/security$/m);
+    expect(txt).toMatch(/^Policy: https:\/\/tsumind\.com\/security$/m);
     const footer = readFileSync(
       join(__dirname, '../../../packages/ui/src/components/SiteFooter.tsx'),
       'utf8'

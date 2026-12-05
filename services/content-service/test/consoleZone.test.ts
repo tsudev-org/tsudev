@@ -8,9 +8,9 @@ delete process.env.INTERNAL_API_TOKEN
 delete process.env.CF_ACCESS_MODE
 
 const request = require('supertest')
-const { prisma } = require('@tsudev/db')
-const { signIdentity } = require('@tsudev/identity-token')
-const { __resetConsoleGate } = require('@tsudev/auth')
+const { prisma } = require('@tsumind/db')
+const { signIdentity } = require('@tsumind/identity-token')
+const { __resetConsoleGate } = require('@tsumind/auth')
 const { app } = require('../src/index')
 
 const MAIN = process.env.INTERNAL_IDENTITY_SECRET as string
@@ -36,7 +36,7 @@ const concrete = (p: string) => p.replace(/:([A-Za-z_]+)/g, 'cz-khong-ton-tai')
 beforeAll(async () => {
   await prisma.user.deleteMany({ where: { username: ADMIN } })
   await prisma.user.create({
-    data: { username: ADMIN, email: `${ADMIN}@tsudev.test`, role: 'ADMIN' },
+    data: { username: ADMIN, email: `${ADMIN}@tsumind.test`, role: 'ADMIN' },
   })
 })
 afterAll(async () => {

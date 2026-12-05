@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useRouter } from 'next/router';
-import { viNormalizeText } from '@tsudev/search';
+import { viNormalizeText } from '@tsumind/search';
 import {
   Layout,
   Icon,
@@ -10,8 +10,8 @@ import {
   ECO_PLATFORM_LABEL,
   ECO_CATEGORY_LABEL,
   PKG_REPO,
-} from '@tsudev/ui';
-import type { EcoPlatform, EcoCategory, IconName } from '@tsudev/ui';
+} from '@tsumind/ui';
+import type { EcoPlatform, EcoCategory, IconName } from '@tsumind/ui';
 import Seo from '../components/Seo';
 import PageHeader from '../components/PageHeader';
 import EcoAppCard from '../components/EcoAppCard';
@@ -20,14 +20,14 @@ import EcoGameCard from '../components/EcoGameCard';
 import InstallTray from '../components/InstallTray';
 
 /**
- * Danh sách ứng dụng của hệ sinh thái TsuDEV - học theo winstall.app:
+ * Danh sách ứng dụng của hệ sinh thái TsuMIND - học theo winstall.app:
  *   - tìm nhanh (bỏ dấu tiếng Việt, khớp tên + mô tả) và lọc theo nền tảng/nhóm;
  *   - chọn NHIỀU app/game (ô tròn hoặc bấm vùng trống của thẻ) rồi lấy MỘT lệnh cài
  *     gộp cho từng hệ điều hành (InstallTray) - winget không bao giờ chung dòng với apt/brew;
  *   - mỗi thẻ có nút mở website riêng của sản phẩm / trang tải ở TAB MỚI.
  *
  * Trang TĨNH (không getStaticProps/ISR): dữ liệu là danh mục `ECOSYSTEM_APPS`
- * trong @tsudev/ui, không gọi backend, nên không có nhánh "máy chủ chết".
+ * trong @tsumind/ui, không gọi backend, nên không có nhánh "máy chủ chết".
  * Mục "Cài bằng lệnh" (#cai-bang-lenh) gom cách thêm nguồn của mọi kênh gói.
  *
  * Tham số `?q=` (ô tìm ở trang chủ gửi tới) được đọc từ router SAU hydrat; ô
@@ -48,29 +48,30 @@ const CHANNELS: { name: string; os: string; icon: IconName; setup: string; note:
     name: 'Scoop',
     os: 'Windows',
     icon: 'windows',
-    setup: 'scoop bucket add tsudev https://github.com/tsudev-org/scoop-bucket',
+    setup: 'scoop bucket add tsumind https://github.com/tsumind-org/scoop-bucket',
     note: 'Cài không cần quyền quản trị; cập nhật: scoop update *.',
   },
   {
     name: 'Homebrew',
     os: 'macOS / Linux',
     icon: 'apple',
-    setup: 'brew tap tsudev-org/tap',
-    note: 'Cập nhật cùng mọi gói khác: brew upgrade.',
+    setup: 'brew tap tsumind-org/tap',
+    // ADR-0009: macOS/Linux tạm dừng phát triển (trừ Lotus Share trên Linux) - gói cũ vẫn cài được.
+    note: 'Cập nhật cùng mọi gói khác: brew upgrade. macOS đang tạm dừng phát triển: gói hiện có là bản cuối.',
   },
   {
     name: 'APT / DNF',
     os: 'Ubuntu, Debian, Fedora',
     icon: 'linux',
     setup: `curl -fsSL ${PKG_REPO.keyring} | sudo tee /usr/share/keyrings/tsudev.gpg >/dev/null`,
-    note: 'Kho pkg.tsudev.com ký GPG; apt/dnf tự kiểm chữ ký. Lệnh đầy đủ trên thẻ từng app.',
+    note: 'Kho pkg.tsumind.com ký GPG; apt/dnf tự kiểm chữ ký. Linux tạm dừng phát triển (trừ Lotus Share) - thẻ từng app ghi rõ.',
   },
 ];
 
 const SOURCES: [string, string][] = [
-  ['tsudev-org/scoop-bucket', 'https://github.com/tsudev-org/scoop-bucket'],
-  ['tsudev-org/homebrew-tap', 'https://github.com/tsudev-org/homebrew-tap'],
-  ['tsudev-org/linux-packages', PKG_REPO.source],
+  ['tsumind-org/scoop-bucket', 'https://github.com/tsumind-org/scoop-bucket'],
+  ['tsumind-org/homebrew-tap', 'https://github.com/tsumind-org/homebrew-tap'],
+  ['tsumind-org/linux-packages', PKG_REPO.source],
 ];
 
 const PLATFORMS: EcoPlatform[] = ['windows', 'android', 'apple', 'linux'];
@@ -129,7 +130,7 @@ export default function AppsPage() {
       <Seo
         title="Danh sách ứng dụng"
         path="/apps"
-        description="Mọi ứng dụng và trò chơi của hệ sinh thái TsuDEV ở một chỗ: tìm, lọc theo nền tảng, mở website sản phẩm, tải bản mới nhất hoặc cài nhiều app một lượt bằng một lệnh cho Windows, macOS hay Linux."
+        description="Mọi ứng dụng và trò chơi của hệ sinh thái TsuMIND ở một chỗ: tìm, lọc theo nền tảng, mở website sản phẩm, tải bản mới nhất hoặc cài nhiều app một lượt bằng một lệnh cho Windows, macOS hay Linux."
       />
       <PageHeader
         title={
@@ -279,7 +280,7 @@ export default function AppsPage() {
           </h2>
           <p className="mt-1.5 max-w-2xl text-sm text-fg-secondary">
             Mọi gói dựng từ đúng tệp đã phát hành trên GitHub, kèm SHA-256; trình quản lý gói tự
-            kiểm trước khi cài. Thêm nguồn TsuDEV một lần, sau đó cài và cập nhật như mọi phần mềm
+            kiểm trước khi cài. Thêm nguồn TsuMIND một lần, sau đó cài và cập nhật như mọi phần mềm
             khác.
           </p>
           {/* Lệnh cài một dòng (PACKAGING.md mục 6): script chỉ chuyển sang trình quản lý gói,

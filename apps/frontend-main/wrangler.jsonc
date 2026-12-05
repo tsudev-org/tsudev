@@ -15,6 +15,11 @@
   "routes": [
     { "pattern": "tsudev.com", "custom_domain": true },
     { "pattern": "www.tsudev.com", "custom_domain": true },
+    // TM5b (ADR-0006, B9): tsumind.com CHÍNH tắc. tsudev.com + www. GIỮ route: proxy.ts phục vụ đường miễn trừ
+    // (`/api/`, `/oidc/`, `/.well-known/`, `/install.*`) cho app đã cài, còn lại 301. wrangler deploy GỠ custom domain
+    // không khai ở đây - đừng xoá hai dòng tsudev.com tới TM11.
+    { "pattern": "tsumind.com", "custom_domain": true },
+    { "pattern": "www.tsumind.com", "custom_domain": true },
   ],
   // Bucket R2 của incremental cache (open-next.config.ts). Tên binding CỐ ĐỊNH -
   // OpenNext đọc đúng NEXT_INC_CACHE_R2_BUCKET. Thiếu binding thì mọi trang ISR
@@ -65,7 +70,7 @@
     "CONTENT_SERVICE_URL": "https://tsudev-backend.onrender.com",
     "STORAGE_SERVICE_URL": "https://tsudev-backend.onrender.com",
     "AUTH_SERVICE_URL": "https://tsudev-backend.onrender.com",
-    "NEXTAUTH_URL": "https://tsudev.com",
-    "NEXTAUTH_COOKIE_DOMAIN": ".tsudev.com",
+    "NEXTAUTH_URL": "https://tsumind.com",
+    "NEXTAUTH_COOKIE_DOMAIN": ".tsumind.com",
   },
 }

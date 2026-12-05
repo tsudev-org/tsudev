@@ -37,7 +37,11 @@ export default class IdDocument extends Document<Props> {
         <Head nonce={nonce}>
           <script nonce={nonce} dangerouslySetInnerHTML={{ __html: TT_SCRIPT }} />
           <script nonce={nonce} dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
-          <meta name="referrer" content="no-referrer" />
+          {/* `strict-origin`, KHÔNG `no-referrer`/`same-origin`: form POST (Cho phép/Từ chối ở trang đồng ý OIDC) mang header
+              `Origin` tuần tự hoá THEO referrer policy - hai giá trị kia biến nó thành `Origin: null` và cả
+              `oidc-consent.ts` (host chính) lẫn `oidc-consent-legacy.ts` trả 403 `origin` (TM5C, 03/12/2026). `strict-origin`
+              chỉ gửi origin, không bao giờ gửi đường dẫn/query (token trong URL đặt lại mật khẩu vẫn không lộ). */}
+          <meta name="referrer" content="strict-origin" />
           <link rel="icon" href="/favicon.ico" />
         </Head>
         <body data-platform="web">

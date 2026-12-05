@@ -1,6 +1,6 @@
 import React, { useCallback, useState } from 'react';
 import { useSession } from 'next-auth/react';
-import { ID_URL, Layout, MAIN_URL, ProThemePicker, ThemeToggle, setProEntitled } from '@tsudev/ui';
+import { ID_URL, Layout, MAIN_URL, ProThemePicker, ThemeToggle, setProEntitled } from '@tsumind/ui';
 import Seo from '../../components/Seo';
 import { Notice } from '../../components/AuthShell';
 import { useLoader } from '../../lib/useLoader';
@@ -12,7 +12,7 @@ import type { PayStatus } from '../../lib/pay';
  *
  * - Chế độ Sáng / Tối / Hệ thống: MIỄN PHÍ cho mọi người, cùng bộ chọn với chân trang.
  * - Chủ đề màu (Q2): tài khoản có Pro chọn được mọi chủ đề chuẩn; chưa có Pro thì thấy mẫu, chỉ
- *   "Mặc định" chọn được, kèm một liên kết "Tìm hiểu TsuDEV Pro" - không khoá mờ cả màn.
+ *   "Mặc định" chọn được, kèm một liên kết "Tìm hiểu TsuMIND Pro" - không khoá mờ cả màn.
  *
  * Trạng thái Pro lấy từ `pay/status` (máy chủ quyền lợi) và đồng bộ ngay vào cờ áp chủ đề
  * (`setProEntitled`) - không chờ bộ đệm 10 phút của header.
@@ -85,7 +85,7 @@ export default function AppearanceSettings() {
                 >
                   Đăng nhập
                 </a>{' '}
-                để dùng chủ đề màu của tài khoản có TsuDEV Pro.
+                để dùng chủ đề màu của tài khoản có TsuMIND Pro.
               </p>
             </>
           ) : (

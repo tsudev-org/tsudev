@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Badge, Button } from '@tsudev/ui';
+import { Badge, Button } from '@tsumind/ui';
 import { hienIp } from '../../frontend-main/lib/ip';
 
 /**

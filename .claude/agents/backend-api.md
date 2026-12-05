@@ -14,7 +14,7 @@ Bạn phụ trách `services/content-service`, `services/storage-service` và
 
 1. `README.md` của đúng service đang sửa - luôn đọc, ngắn.
 2. `docs/auth.md` - chỉ khi đụng vào xác thực/phân quyền.
-3. `docs/architecture.md` - chỉ khi thêm endpoint mới hoặc đổi luồng request.
+3. `docs/ARCHITECTURE.md` - chỉ khi thêm endpoint mới hoặc đổi luồng request.
 
 Đừng đọc cả `index.js` (content-service hơn 1000 dòng). `grep -n` để định vị
 route, rồi `sed -n 'X,Yp'` đúng đoạn.
@@ -23,7 +23,7 @@ route, rồi `sed -n 'X,Yp'` đúng đoạn.
 
 - CommonJS, **không dấu chấm phẩy** (`.prettierrc.json` ghi đè `semi: false` cho
   `services/**`). Viết có chấm phẩy là prettier đỏ ở CI.
-- Truy cập DB **chỉ** qua `@tsudev/db`. Không mở kết nối riêng.
+- Truy cập DB **chỉ** qua `@tsumind/db`. Không mở kết nối riêng.
 - `app.use('/api', auth)` bảo vệ toàn bộ `/api` ở ba service này. Route công khai
   mới phải đăng ký **trước** dòng đó.
 - Giữ nguyên `app` và `startServer` được export riêng - test phụ thuộc vào việc
@@ -31,7 +31,7 @@ route, rồi `sed -n 'X,Yp'` đúng đoạn.
 - Thêm endpoint mà trình duyệt cần gọi ⇒ phải mở rộng route proxy tương ứng
   trong `apps/*/pages/api/`, nếu không trình duyệt chặn CORS. Không tự sửa file
   frontend nếu agent khác đang giữ - báo lại thay vì đụng vào.
-- `requireRole(role)` (từ `@tsudev/auth`) đọc `User.role` trong DB và **fail
+- `requireRole(role)` (từ `@tsumind/auth`) đọc `User.role` trong DB và **fail
   closed** - không còn biến môi trường nào tắt được. `role` là union `Role`, gõ
   sai là lỗi biên dịch.
 - Xác thực nay nằm ở **một chỗ duy nhất**: `packages/auth`. Ba bản

@@ -15,16 +15,16 @@ delete process.env.INTERNAL_API_TOKEN
 delete process.env.VERSIONS_SIGNING_KEY
 
 const request = require('supertest')
-const { prisma } = require('@tsudev/db')
-const { signIdentity } = require('@tsudev/identity-token')
+const { prisma } = require('@tsumind/db')
+const { signIdentity } = require('@tsumind/identity-token')
 const { app } = require('../src/index')
 const v = require('../src/versionsManifest')
 
 const P = 'test-vm-app'
 const MEMBER = 'test-vm-member'
 const TOKEN = { 'x-versions-token': process.env.VERSIONS_RAISE_TOKEN as string }
-const TAG = 'https://github.com/tsudev-org/test-vm-app/releases/tag/v26.11.2601'
-const LATEST = 'https://github.com/tsudev-org/test-vm-app/releases/latest'
+const TAG = 'https://github.com/tsumind-org/test-vm-app/releases/tag/v26.11.2601'
+const LATEST = 'https://github.com/tsumind-org/test-vm-app/releases/latest'
 
 type FakeRes = { status: number; headers: { get: (k: string) => string | null }; body: null }
 const res = (status: number, location?: string): FakeRes => ({
@@ -42,6 +42,7 @@ const clean = async () => {
     prisma.trustAuditLog.deleteMany({ where: { targetType: 'AppVersionChannel' } }),
   ])
   await prisma.appVersionChannel.deleteMany({ where: { product: { startsWith: 'test-vm-' } } })
+  await prisma.appVersionHistory.deleteMany({ where: { product: { startsWith: 'test-vm-' } } })
   await prisma.user.deleteMany({ where: { username: MEMBER } })
   v.invalidate()
 }
@@ -78,7 +79,7 @@ describe('chữ ký tách + JWKS', () => {
     expect(m.v).toBe(1)
     expect(m.expires_at - m.issued_at).toBe(7 * 24 * 3600)
     expect(Object.keys(m.products)).toEqual(['a', 'b'])
-    expect(m.products.b.channels.play).toEqual({ latest: '1.1.1' })
+    expect(m.products.b.channels.play).toEqual({ latest: '1.1.1', recent: ['1.1.1'] })
   })
 })
 
@@ -103,7 +104,7 @@ describe('verifyDownload (chốt chặn theo kênh)', () => {
     expect(r.ok).toBe(false)
   })
   test('kênh cửa hàng: 200 là đủ', async () => {
-    const play = 'https://play.google.com/store/apps/details?id=com.tsudev.x'
+    const play = 'https://play.google.com/store/apps/details?id=com.tsumind.x'
     expect(
       (await v.verifyDownload(play, '26.11.2601', 'play', fakeFetch({ [play]: res(200) }))).ok
     ).toBe(true)
@@ -140,6 +141,68 @@ describe('verifyDownload (chốt chặn theo kênh)', () => {
   })
 })
 
+describe('recent (APP_INTEGRITY 2.6, phiếu HD9B)', () => {
+  const row = { product: 'a', channel: 'github', latest: '26.12.1501', url: TAG }
+  const h = (...vs: string[]) => vs.map((version) => ({ product: 'a', channel: 'github', version }))
+
+  test('giảm dần, không trùng, recent[0] == latest, bỏ bản > latest và kênh khác, tối đa 10', () => {
+    const m = JSON.parse(
+      v.buildBody([row], 1, [
+        ...h('26.11.2501', '26.12.1501', '26.12.0101', '26.12.0101', '27.1.101'),
+        { product: 'a', channel: 'play', version: '26.12.0501' },
+      ])
+    )
+    expect(m.products.a.channels.github.recent).toEqual(['26.12.1501', '26.12.0101', '26.11.2501'])
+    const many = Array.from({ length: 15 }, (_, i) => `26.10.${i + 1}01`)
+    expect(v.recentOf('26.12.1501', many)).toHaveLength(10)
+    expect(v.recentOf('26.12.1501', many)[0]).toBe('26.12.1501')
+  })
+
+  test('lịch sử thiếu latest ⇒ latest vẫn đứng đầu; bằng nhau về số chỉ giữ chuỗi latest', () => {
+    expect(v.recentOf('26.12.1501', ['26.12.0101'])).toEqual(['26.12.1501', '26.12.0101'])
+    expect(v.recentOf('26.12.0101', ['26.12.101', '26.11.2501'])).toEqual([
+      '26.12.0101',
+      '26.11.2501',
+    ])
+  })
+
+  test('kiemBanKe: bản kê dựng ra luôn đạt; vi phạm từng ràng buộc ⇒ có lỗi', () => {
+    expect(v.kiemBanKe(JSON.parse(v.buildBody([row], 1, h('26.12.0101'))))).toEqual([])
+    const ch = (c: Record<string, unknown>) => ({ products: { a: { channels: { github: c } } } })
+    const L = '26.12.1501'
+    expect(v.kiemBanKe(ch({ latest: L }))).toEqual([]) // thiếu recent: hợp lệ (app coi như vàng)
+    expect(v.kiemBanKe(ch({ latest: L, recent: ['26.12.0101'] }))).not.toEqual([])
+    expect(v.kiemBanKe(ch({ latest: L, recent: [L, L] }))).not.toEqual([])
+    expect(v.kiemBanKe(ch({ latest: L, recent: [L, '26.12.0101', '26.12.0501'] }))).not.toEqual([])
+    expect(v.kiemBanKe(ch({ latest: L, recent: [] }))).not.toEqual([])
+    expect(v.kiemBanKe(ch({ latest: L, recent: [L, '26.12'] }))).not.toEqual([])
+    const eleven = [L, ...Array.from({ length: 10 }, (_, i) => `26.10.${10 - i}01`)]
+    expect(v.kiemBanKe(ch({ latest: L, recent: eleven }))).not.toEqual([])
+  })
+
+  test('kiemBanKe với platforms: latest kênh = nhỏ nhất; recent kênh ≤ latest kênh; recent nền tảng hợp lệ', () => {
+    const ok = {
+      latest: '26.11.2501',
+      recent: ['26.11.2501'],
+      platforms: {
+        windows: { latest: '26.12.1501', recent: ['26.12.1501', '26.11.2501'] },
+        macos: { latest: '26.11.2501', paused: true },
+      },
+    }
+    const ch = (c: Record<string, unknown>) => ({ products: { a: { channels: { github: c } } } })
+    expect(v.kiemBanKe(ch(ok))).toEqual([])
+    expect(v.kiemBanKe(ch({ ...ok, latest: '26.12.1501', recent: ['26.12.1501'] }))).not.toEqual([])
+    expect(
+      v.kiemBanKe(
+        ch({
+          ...ok,
+          platforms: { ...ok.platforms, windows: { latest: '26.12.1501', recent: ['26.11.2501'] } },
+        })
+      )
+    ).not.toEqual([])
+  })
+})
+
 describe('POST /api/admin/versions/:product/:channel + GET bản kê', () => {
   // Có `x-versions-token` ⇒ đường pipeline (/api/pipeline - CP4 gỡ /api/internal/versions); không có ⇒ đường ADMIN (/api/admin).
   const raise = (body: Record<string, unknown>, headers: Record<string, string> = TOKEN) =>
@@ -160,11 +223,26 @@ describe('POST /api/admin/versions/:product/:channel + GET bản kê', () => {
     expect(body.headers['cache-control']).toBe('public, max-age=300')
     expect(v.verifyDetached(body.text, sig.text)).toBe(true)
     const m = JSON.parse(body.text)
-    expect(m.products[P].channels.github).toEqual({ latest: '26.11.2601', url: LATEST })
+    expect(m.products[P].channels.github).toEqual({
+      latest: '26.11.2601',
+      recent: ['26.11.2601'],
+      url: LATEST,
+    })
     expect(m.expires_at - m.issued_at).toBe(7 * 24 * 3600)
 
     const log = await prisma.trustAuditLog.findFirst({ where: { targetId: `${P}/github` } })
     expect(log?.note).toMatch(/^chưa có -> 26\.11\.2601 \| url: .+ \| ip: /)
+  })
+
+  test('nâng hai lần ⇒ recent hai mục giảm dần (đếm số bản chậm cho huy hiệu đỏ)', async () => {
+    const TAG2 = TAG.replace('2601', '2701')
+    global.fetch = fakeFetch({ [TAG]: res(200), [TAG2]: res(200) }) as never
+    expect((await raise({ latest: '26.11.2601', url: TAG })).status).toBe(200)
+    expect((await raise({ latest: '26.11.2701', url: TAG2 })).status).toBe(200)
+    const body = await request(app).get('/.well-known/tsudev/versions.json')
+    const g = JSON.parse(body.text).products[P].channels.github
+    expect(g).toEqual({ latest: '26.11.2701', recent: ['26.11.2701', '26.11.2601'], url: TAG2 })
+    expect(await prisma.appVersionHistory.count({ where: { product: P } })).toBe(2)
   })
 
   test('URL tải 404 ⇒ 409 download_unverified, KHÔNG nâng', async () => {
@@ -173,6 +251,7 @@ describe('POST /api/admin/versions/:product/:channel + GET bản kê', () => {
     expect(r.status).toBe(409)
     expect(r.body.error).toBe('download_unverified')
     expect(await prisma.appVersionChannel.count({ where: { product: P } })).toBe(0)
+    expect(await prisma.appVersionHistory.count({ where: { product: P } })).toBe(0)
   })
 
   test('không hạ phiên bản ⇒ 409 version_not_newer', async () => {
@@ -197,7 +276,7 @@ describe('POST /api/admin/versions/:product/:channel + GET bản kê', () => {
     ).toBe(401)
     expect((await raise({ latest: '26.11.2601', url: TAG }, {})).status).toBe(401)
     await prisma.user.create({
-      data: { username: MEMBER, email: `${MEMBER}@tsudev.local`, role: 'MEMBER' },
+      data: { username: MEMBER, email: `${MEMBER}@tsumind.local`, role: 'MEMBER' },
     })
     const bearer = `Bearer ${await signIdentity({ sub: MEMBER }, process.env.INTERNAL_IDENTITY_SECRET)}`
     expect(
@@ -208,11 +287,11 @@ describe('POST /api/admin/versions/:product/:channel + GET bản kê', () => {
     )
   })
 
-  test('LG3: tài khoản bị tạm khoá gọi đường ghi ⇒ 403 account_suspended (cổng chung @tsudev/auth)', async () => {
+  test('LG3: tài khoản bị tạm khoá gọi đường ghi ⇒ 403 account_suspended (cổng chung @tsumind/auth)', async () => {
     await prisma.user.create({
       data: {
         username: MEMBER,
-        email: `${MEMBER}@tsudev.local`,
+        email: `${MEMBER}@tsumind.local`,
         role: 'MEMBER',
         suspendedAt: new Date(),
       },

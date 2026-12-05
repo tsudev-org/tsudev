@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 /**
- * Chụp `catalog.json` của BA kho gói (APT/RPM `pkg.tsudev.com`, Scoop bucket, Homebrew tap)
+ * Chụp `catalog.json` của BA kho gói (APT/RPM `pkg.tsumind.com`, Scoop bucket, Homebrew tap)
  * thành `packages/ui/src/lib/pkgCatalog.generated.ts`.
  *
  *   npm run pkg:catalog            # tải + kiểm + ghi bản chụp
@@ -26,12 +26,12 @@ const path = require('path');
 // version, arch, homepage, install, replacedBy). Mỗi kho có CI từ chối catalog cũ và chỉ
 // sinh lại catalog SAU bước cài thử thật - catalog = gói đã cài được.
 const SOURCES = {
-  pkg: 'https://pkg.tsudev.com/catalog.json',
-  scoop: 'https://raw.githubusercontent.com/tsudev-org/scoop-bucket/main/catalog.json',
-  brew: 'https://raw.githubusercontent.com/tsudev-org/homebrew-tap/main/catalog.json',
+  pkg: 'https://pkg.tsumind.com/catalog.json',
+  scoop: 'https://raw.githubusercontent.com/tsumind-org/scoop-bucket/main/catalog.json',
+  brew: 'https://raw.githubusercontent.com/tsumind-org/homebrew-tap/main/catalog.json',
 };
 // PHẢI khớp PKG_REPO.fingerprint ở packages/ui/src/lib/ecosystem.ts và keys/ của
-// tsudev-org/linux-packages (test ecosystem.test.ts canh cả hai).
+// tsumind-org/linux-packages (test ecosystem.test.ts canh cả hai).
 const FINGERPRINT = '388310F47FA8224D76C0A9C79745B6AF3EA33C74';
 const OUT = path.join(__dirname, '..', 'packages', 'ui', 'src', 'lib', 'pkgCatalog.generated.ts');
 
@@ -50,8 +50,9 @@ async function load(kind, url) {
   if (!Array.isArray(cat.packages)) fail(`${kind}: thiếu mảng packages`);
   for (const p of cat.packages) {
     if (!/^[a-z][a-z0-9-]+$/.test(p.name || '')) fail(`${kind}: tên gói không hợp lệ: ${p.name}`);
-    if (!/^https:\/\/[a-z0-9-]+\.tsudev\.com\/?$/.test(p.homepage || ''))
-      fail(`${kind}/${p.name}: homepage ${p.homepage} không phải https://*.tsudev.com`);
+    // Tên miền mới `*.tsumind.com`; `*.tsudev.com` còn hợp lệ cho gói chưa phát hành lại (TMNC-EXCEPTION: tên cũ tới TM11).
+    if (!/^https:\/\/[a-z0-9-]+\.(tsumind|tsudev)\.com\/?$/.test(p.homepage || ''))
+      fail(`${kind}/${p.name}: homepage ${p.homepage} không phải https://*.tsumind.com`);
     if (!Array.isArray(p.arch) || p.arch.length === 0) fail(`${kind}/${p.name}: thiếu arch`);
   }
   // Gói đã đổi tên (`replacedBy`) chỉ là gói chuyển tiếp - website hiện gói MỚI, không tên cũ.

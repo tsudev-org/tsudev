@@ -700,6 +700,21 @@ Canh bằng `services/newsroom-service/test/costLedger.test.ts`: bốn test hàn
 dự phòng · gọi ngoài lượt chạy không nổ) và ba test quét nguồn khoá hình dạng
 `withRun()`.
 
+### Thẻ `<meta name="referrer">` quyết định header `Origin` của form POST (TM5C, 03/12/2026)
+
+Trang đồng ý OIDC ở cổng `id.` POST form sang host chính; route kiểm `Origin` (lớp thứ hai sau SameSite) chỉ nhận
+`MAIN_URL`/`ID_URL`. Cổng có `<meta name="referrer" content="no-referrer">` (CP4, 27/11) - ghi đè header HTTP
+`strict-origin-when-cross-origin`. Theo chuẩn Fetch, request không-CORS (form, POST cùng origin) tuần tự hoá `Origin` THEO
+referrer policy: `no-referrer` (và `same-origin` khi khác origin) ⇒ `Origin: null` ⇒ 403 `origin` ở MỌI lần bấm Cho phép, cả
+đường issuer cũ. Sống 6 ngày không ai biết: curl gửi Origin tuỳ ý, Jest/E2E không chạy chính sách referrer của trình duyệt.
+Cách dùng lại: chặn rò URL bằng `strict-origin` (chỉ gửi origin), không bằng `no-referrer`, ở mọi trang có form POST tới route
+kiểm `Origin`; canh bằng test quét nguồn (`apps/id/test/idGate.test.ts`). Đo đúng: thử chính `Origin: null` bằng curl.
+
+Lỗi thứ hai ngay sau, cùng luồng: CSP `form-action` của cổng áp cho CẢ chuỗi chuyển hướng sau lượt gửi form - tới tận
+`redirect_uri` của app (loopback cổng bất kỳ) - và chặn IM LẶNG: trang đứng yên, người dùng bấm lần hai, interaction đã dùng
+⇒ "hết hạn". Lần ra bằng `wrangler tail` hai Worker (thấy hai POST confirm cách 4 giây, callback không tới). Sửa: host chính trả
+trang chuyển tiếp 200 (meta refresh, `lib/oidcResume.ts`) để kết thúc lượt gửi form - giữ `form-action` chặt.
+
 ---
 
 ---

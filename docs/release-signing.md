@@ -134,7 +134,7 @@ curl -s -o /dev/null -w '%{http_code}\n' -X OPTIONS \
 ## Khoá ký và xoay khoá
 
 Vòng khoá: `services/content-service/src/releaseSigning.ts`, Ed25519 qua
-`@tsudev/trust-crypto` (Rust→WASM). Khoá công khai:
+`@tsumind/trust-crypto` (Rust→WASM). Khoá công khai:
 `https://tsudev.com/.well-known/tsudev-release-jwks.json`.
 
 | biến                           | nội dung                                           |
@@ -190,7 +190,7 @@ proxy `apps/frontend-main/pages/api/versions/[...path].ts`, bảng `AppVersionCh
 - trên byte TẢI VỀ, không parse rồi serialize lại. `expires_at` = `issued_at` + 7 ngày; bản kê dựng lại khi có lượt
   nâng hoặc sau 1 ngày, nên bản đang phát còn ≥ 6 ngày và `issued_at` chỉ tăng.
 
-**Nâng `latest`** (body `{"latest":"26.11.2601","url":"https://github.com/tsudev-org/<repo>/releases/latest"}`):
+**Nâng `latest`** (body `{"latest":"26.11.2601","url":"https://github.com/tsumind-org/<repo>/releases/latest"}`):
 
 1. `latest` phải là bản chính thức `YY.M.DDNN`; không hạ phiên bản (409 `version_not_newer`).
 2. Chốt chặn theo kênh: máy chủ GET thật `url` (chỉ https, chỉ host phát hành: GitHub, Play, Microsoft Store, App
@@ -205,14 +205,21 @@ Ví dụ bước cuối của workflow phát hành (secret `TSU_VERSIONS_TOKEN` 
 ```bash
 curl -fsS -X POST "https://tsudev.com/api/versions/raise/<ma-san-pham>/github" \
   -H "x-versions-token: $TSU_VERSIONS_TOKEN" -H 'content-type: application/json' \
-  -d "{\"latest\":\"$VERSION\",\"url\":\"https://github.com/tsudev-org/<repo>/releases/tag/v$VERSION\"}"
+  -d "{\"latest\":\"$VERSION\",\"url\":\"https://github.com/tsumind-org/<repo>/releases/tag/v$VERSION\"}"
 ```
 
 **Khoá**: `VERSIONS_SIGNING_KEY` (PEM PKCS#8 base64) + `VERSIONS_SIGNING_KEY_ID` + `VERSIONS_SIGNING_KEYS_RETIRED`, KHÔNG
 dùng chung `RELEASE_SIGNING_KEY` (lộ một khoá không được cho phép giả cả bản cài lẫn lệnh khoá app). Thiếu ở production
 ⇒ ba đường bản kê trả 503 nhưng backend VẪN khởi động (khác khoá bản phát hành: thiếu bản kê thì app giữ bản đệm,
 không ai bị chặn). Bản gốc: `~/.config/tsudev/keys/tsu-versions-2026.env` (quyền 600) - sao lưu cùng chỗ với
-`RELEASE_SIGNING_KEY`. Xoay khoá: phát bản app ghim CẢ khoá mới, chuyển khoá cũ vào `..._RETIRED`, rồi mới thay.
+`RELEASE_SIGNING_KEY`. Xoay khoá (XK1, 05/12/2026): đặt khoá CÔNG KHAI kế tiếp vào `VERSIONS_SIGNING_KEYS_NEXT` (`kid:<base64 PEM>`) ⇒ JWKS công bố
+cả hai, máy chủ vẫn ký bằng khoá hiện hành; phát bản app ghim CẢ khoá mới; rồi đổi `VERSIONS_SIGNING_KEY(_ID)` sang khoá mới,
+chuyển khoá cũ vào `..._RETIRED`, bỏ `..._NEXT`.
+
+**Bí mật nội bộ dùng chung Worker ↔ Render** (`INTERNAL_IDENTITY_SECRET(_ID|_CONSOLE)`, `INTERNAL_API_TOKEN`,
+`EDGE_SIGNING_KEY`, `POST_VIEWS_TOKEN`, `RELEASE_INTEGRITY_TOKEN`): bên kiểm (Render) nhận thêm `<TÊN>_PREV`. Thứ tự xoay:
+Render đặt `<TÊN>_PREV` = cũ + `<TÊN>` = mới ⇒ Worker đặt `<TÊN>` = mới ⇒ đo ⇒ xoá `_PREV` ở Render. `_PREV` một mình không
+bật được xác thực (test `services/content-service/test/xoayPrev.test.ts`).
 
 ## Cổng `X-Tsu-App` và nhật ký an ninh (INT1-b, 26/11/2026)
 

@@ -1,10 +1,11 @@
 import { createHash, createHmac, createPrivateKey, generateKeyPairSync } from 'crypto'
 import type { JsonWebKey, KeyObject } from 'crypto'
 import type { Request, Response, RequestHandler } from 'express'
-import { prisma } from '@tsudev/db'
+import { prisma } from '@tsumind/db'
 import type { Prisma } from '@prisma/client'
 import { accountStatus } from './accountStatus'
-import { idUrl } from './siteUrls'
+import { altMainUrls, idUrl, siteUrl } from './siteUrls'
+import { CUSTOM_SCOPES, expandClientScopes } from './scopes'
 
 /**
  * P4 - tsudev.com làm nhà cung cấp OpenID Connect cho các site `*.tsudev.com`
@@ -63,16 +64,43 @@ type Interaction = {
   params: Record<string, unknown>
   session?: { accountId?: string }
   grantId?: string
+  returnTo?: string
 }
 
+/** Provider CHÍNH tắc (issuer `oidcIssuer()`). */
 let provider: OidcProvider | null = null
+/**
+ * TM5 - issuer theo host: mỗi issuer một instance, khoá bằng host của issuer. CÙNG adapter, khoá ký, khoá cookie và
+ * cấu hình, nên token/grant/interaction của issuer này tra được ở instance kia; chỉ URL công bố (discovery, `iss`)
+ * khác nhau. Host ngoài bảng ⇒ instance chính tắc.
+ */
+const providers = new Map<string, OidcProvider>()
 let disabledReason = 'chưa khởi tạo'
 
 export const oidcIssuer = (): string =>
-  (
-    process.env.OIDC_ISSUER ||
-    `${(process.env.SITE_URL || 'https://tsudev.com').replace(/\/$/, '')}/oidc`
-  ).replace(/\/$/, '')
+  (process.env.OIDC_ISSUER || `${siteUrl()}/oidc`).replace(/\/$/, '')
+
+/** Mọi issuer được phục vụ: chính tắc đứng đầu, rồi `OIDC_ALT_MAIN_URLS` + `/oidc`. */
+export const oidcIssuers = (): string[] => [
+  ...new Set([oidcIssuer(), ...altMainUrls().map((u) => `${u}/oidc`)]),
+]
+
+const hostOf = (u: string): string => new URL(u).host.toLowerCase()
+
+/** Issuer ứng với host (`X-Forwarded-Host` do BFF đặt); host lạ/thiếu ⇒ issuer chính tắc. */
+export function oidcIssuerForHost(host: unknown): string {
+  const h = typeof host === 'string' ? (host.split(',')[0] ?? '').trim().toLowerCase() : ''
+  return oidcIssuers().find((i) => h && hostOf(i) === h) || oidcIssuer()
+}
+
+const providerForHost = (host: unknown): OidcProvider | null =>
+  providers.get(hostOf(oidcIssuerForHost(host))) || provider
+
+/** Issuer đã mở interaction - suy từ `returnTo` (`<issuer>/auth/<uid>`) mà chính provider ghi. */
+function issuerOfInteraction(i: Interaction): string {
+  const to = String(i.returnTo || '')
+  return oidcIssuers().find((iss) => to.startsWith(`${iss}/`)) || oidcIssuer()
+}
 
 /** Khoá cookie của provider - suy từ INTERNAL_IDENTITY_SECRET (đã có), không thêm secret mới. */
 const cookieKey = (): string | null => {
@@ -134,7 +162,7 @@ export async function findAccessToken(
 }
 
 /**
- * Client native loopback (RFC 8252 mục 7.3, phiếu 20261120-CW1 - Tsu Cwico): CÓ redirect và MỌI
+ * Client native loopback (RFC 8252 mục 7.3, phiếu 20261120-CW1 - TsuCwico): CÓ redirect và MỌI
  * redirect là `http://127.0.0.1` hoặc `http://[::1]`, KHÔNG ghi cổng, không query/fragment.
  * Không ghi cổng là cách đăng ký nói "cổng bất kỳ" một cách tường minh; client web giữ quy tắc
  * khớp tuyệt đối. `localhost` cố ý không được tính (nó phân giải được ra ngoài loopback).
@@ -175,7 +203,7 @@ async function clientMetadata(id: string): Promise<Record<string, unknown> | und
     token_endpoint_auth_method: 'none',
     grant_types: ['authorization_code', 'refresh_token'],
     response_types: ['code'],
-    scope: ['openid', 'offline_access', ...c.scopes].join(' '),
+    scope: ['openid', 'offline_access', ...expandClientScopes(c.scopes)].join(' '),
   }
 }
 
@@ -274,65 +302,71 @@ export async function initOidc(): Promise<void> {
   const mod = (await import('oidc-provider')) as unknown as {
     default: new (issuer: string, config: Record<string, unknown>) => OidcProvider
   }
-  const p = new mod.default(oidcIssuer(), {
-    adapter: PrismaAdapter,
-    findAccount,
-    jwks: { keys: [jwk] },
-    cookies: { keys: [key] },
-    responseTypes: ['code'],
-    // Khoá duy nhất là ES256 ⇒ mặc định client và thuật toán công bố cũng chỉ ES256.
-    clientDefaults: { id_token_signed_response_alg: 'ES256' },
-    enabledJWA: { idTokenSigningAlgValues: ['ES256'] },
-    pkce: { required: () => true },
-    // Gợi ý lối đăng nhập từ RP (phiếu 20261119-QT4): chỉ đọc qua `interactionHint`, giá trị
-    // ngoài danh sách bị bỏ qua - không bao giờ đi thẳng vào URL chuyển hướng.
-    extraParams: ['idp_hint'],
-    // `tsudev.entitlements` (PRO-B): access token đọc được `/api/me/entitlements`.
-    // `tsudev.xd` (QR2b): app đã đăng nhập làm thiết bị xác nhận đăng nhập QR (`/ent/xd/*`).
-    // Client chỉ xin được khi bảng OAuthClient.scopes có nó.
-    scopes: ['openid', 'offline_access', 'profile', 'email', 'tsudev.entitlements', 'tsudev.xd'],
-    claims: {
-      openid: ['sub', 'status', 'status_reason'],
-      profile: ['preferred_username', 'name', 'picture'],
-      email: ['email', 'email_verified'],
-    },
-    features: {
-      devInteractions: { enabled: false },
-      registration: { enabled: false },
-      revocation: { enabled: true },
-      introspection: { enabled: false },
-      rpInitiatedLogout: { enabled: true },
-    },
-    // CP4: giao diện tương tác nằm ở cổng `id.tsudev.com` (ADR-0005 mục 2) - issuer vẫn là tsudev.com/oidc.
-    // Cổng đọc tóm tắt theo uid (`interactionSummary`), còn nút Cho phép/Từ chối POST về
-    // `tsudev.com/oidc/interaction/<uid>/confirm` để cookie `_interaction` (host tsudev.com) đi kèm - ràng buộc
-    // luồng vào ĐÚNG trình duyệt đã mở nó. Không suy được cổng ⇒ đường tương đối như trước.
-    interactions: {
-      url: (_ctx: unknown, i: { uid: string }) => `${idUrl()}/oidc/interaction/${i.uid}`,
-    },
-    rotateRefreshToken: true,
-    ttl: {
-      AccessToken: 15 * 60,
-      AuthorizationCode: 60,
-      IdToken: 15 * 60,
-      Interaction: 10 * 60,
-      Grant: 30 * 24 * 60 * 60,
-      Session: 14 * 24 * 60 * 60,
-      RefreshToken: 30 * 24 * 60 * 60,
-    },
-    clientBasedCORS: () => false,
-    // Trang lỗi của chính tsudev: mặc định của thư viện nạp font từ Google (ngoài CSP)
-    // và nói tiếng Anh. Mã lỗi OAuth giữ nguyên văn để site con chẩn đoán được.
-    renderError: async (ctx: { type: string; body: string }, out: Record<string, string>) => {
-      const esc = (v: unknown) =>
-        String(v ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
-      ctx.type = 'html'
-      ctx.body = `<!doctype html><html lang="vi"><meta charset="utf-8"><title>Không đăng nhập được - TsuDEV</title><body style="font-family:system-ui;max-width:32rem;margin:4rem auto;padding:0 1rem"><h1>Không đăng nhập được</h1><p>Yêu cầu đăng nhập từ ứng dụng này không hợp lệ.</p><p><code>${esc(out.error)}</code>: ${esc(out.error_description)}</p><p><a href="/">Về tsudev.com</a></p></body></html>`
-    },
-  })
-  // Sau proxy (Cloudflare Worker → Render): tin X-Forwarded-Proto để cookie `secure` đúng.
-  p.proxy = true
-  provider = p
+  const build = (issuer: string): OidcProvider => {
+    const p = new mod.default(issuer, {
+      adapter: PrismaAdapter,
+      findAccount,
+      jwks: { keys: [jwk] },
+      cookies: { keys: [key] },
+      responseTypes: ['code'],
+      // Khoá duy nhất là ES256 ⇒ mặc định client và thuật toán công bố cũng chỉ ES256.
+      clientDefaults: { id_token_signed_response_alg: 'ES256' },
+      enabledJWA: { idTokenSigningAlgValues: ['ES256'] },
+      pkce: { required: () => true },
+      // Gợi ý lối đăng nhập từ RP (phiếu 20261119-QT4): chỉ đọc qua `interactionHint`, giá trị
+      // ngoài danh sách bị bỏ qua - không bao giờ đi thẳng vào URL chuyển hướng.
+      extraParams: ['idp_hint'],
+      // `tsumind.entitlements` (PRO-B): access token đọc được `/api/me/entitlements`.
+      // `tsumind.xd` (QR2b): app đã đăng nhập làm thiết bị xác nhận đăng nhập QR (`/ent/xd/*`).
+      // Tên cũ `tsudev.*` công bố song song tới TM11 (scopes.ts, phiếu UIF1).
+      // Client chỉ xin được khi bảng OAuthClient.scopes có nó (hoặc tên song sinh của nó).
+      scopes: ['openid', 'offline_access', 'profile', 'email', ...CUSTOM_SCOPES],
+      claims: {
+        openid: ['sub', 'status', 'status_reason'],
+        profile: ['preferred_username', 'name', 'picture'],
+        email: ['email', 'email_verified'],
+      },
+      features: {
+        devInteractions: { enabled: false },
+        registration: { enabled: false },
+        revocation: { enabled: true },
+        introspection: { enabled: false },
+        rpInitiatedLogout: { enabled: true },
+      },
+      // CP4: giao diện tương tác nằm ở cổng `id.tsudev.com` (ADR-0005 mục 2) - issuer vẫn là tsudev.com/oidc.
+      // Cổng đọc tóm tắt theo uid (`interactionSummary`), còn nút Cho phép/Từ chối POST về
+      // `tsudev.com/oidc/interaction/<uid>/confirm` để cookie `_interaction` (host tsudev.com) đi kèm - ràng buộc
+      // luồng vào ĐÚNG trình duyệt đã mở nó. Không suy được cổng ⇒ đường tương đối như trước.
+      interactions: {
+        url: (_ctx: unknown, i: { uid: string }) => `${idUrl()}/oidc/interaction/${i.uid}`,
+      },
+      rotateRefreshToken: true,
+      ttl: {
+        AccessToken: 15 * 60,
+        AuthorizationCode: 60,
+        IdToken: 15 * 60,
+        Interaction: 10 * 60,
+        Grant: 30 * 24 * 60 * 60,
+        Session: 14 * 24 * 60 * 60,
+        RefreshToken: 30 * 24 * 60 * 60,
+      },
+      clientBasedCORS: () => false,
+      // Trang lỗi của chính tsudev: mặc định của thư viện nạp font từ Google (ngoài CSP)
+      // và nói tiếng Anh. Mã lỗi OAuth giữ nguyên văn để site con chẩn đoán được.
+      renderError: async (ctx: { type: string; body: string }, out: Record<string, string>) => {
+        const esc = (v: unknown) =>
+          String(v ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
+        ctx.type = 'html'
+        ctx.body = `<!doctype html><html lang="vi"><meta charset="utf-8"><title>Không đăng nhập được - TsuMIND</title><body style="font-family:system-ui;max-width:32rem;margin:4rem auto;padding:0 1rem"><h1>Không đăng nhập được</h1><p>Yêu cầu đăng nhập từ ứng dụng này không hợp lệ.</p><p><code>${esc(out.error)}</code>: ${esc(out.error_description)}</p><p><a href="/">Về tsudev.com</a></p></body></html>`
+      },
+    })
+    // Sau proxy (Cloudflare Worker → Render): tin X-Forwarded-Proto để cookie `secure` đúng.
+    p.proxy = true
+    return p
+  }
+  providers.clear()
+  for (const iss of oidcIssuers()) providers.set(hostOf(iss), build(iss))
+  provider = providers.get(hostOf(oidcIssuer())) || null
   activeSigning = {
     key: createPrivateKey({ key: jwk as JsonWebKey, format: 'jwk' }),
     kid: jwkKid(jwk),
@@ -342,11 +376,12 @@ export async function initOidc(): Promise<void> {
 
 /** Middleware Express gắn ở `/oidc`. OIDC tắt ⇒ 503 nói rõ lý do. */
 export const oidcHandler: RequestHandler = (req, res) => {
-  if (!provider) {
+  const p = providerForHost(req.get('x-forwarded-host'))
+  if (!p) {
     res.status(503).json({ error: 'oidc_disabled', detail: disabledReason })
     return
   }
-  provider.callback()(req, res)
+  p.callback()(req, res)
 }
 
 /**
@@ -396,6 +431,7 @@ export async function interactionSummary(uid: string): Promise<{
   clientName: string
   scopes: string[]
   hint: IdpHint | null
+  issuer: string
 } | null> {
   if (!provider || !UID_RE.test(uid)) return null
   const i = await provider.Interaction.find(uid)
@@ -411,6 +447,8 @@ export async function interactionSummary(uid: string): Promise<{
       .split(' ')
       .filter(Boolean),
     hint: (IDP_HINTS as readonly string[]).includes(hint) ? (hint as IdpHint) : null,
+    // TM5: cổng chọn đường đồng ý theo issuer (cùng site hay khác site với cổng).
+    issuer: issuerOfInteraction(i),
   }
 }
 
@@ -441,17 +479,21 @@ export async function interactionFinish(
   userId: string,
   allow: boolean
 ): Promise<string | null> {
-  if (!provider) return null
+  const base = providerForHost(req.get('x-forwarded-host'))
+  if (!base) return null
   const r = withOidcCookie(req)
-  const i = await provider.interactionDetails(r, res)
+  const i = await base.interactionDetails(r, res)
+  // Hoàn tất bằng ĐÚNG instance đã mở interaction (kho dùng chung nên instance nào cũng đọc được, nhưng kết quả
+  // thuộc về issuer của luồng).
+  const p = providers.get(hostOf(issuerOfInteraction(i))) || base
   if (!allow) {
-    return provider.interactionResult(r, res, {
+    return p.interactionResult(r, res, {
       error: 'access_denied',
       error_description: 'Người dùng từ chối',
     })
   }
   const clientId = String(i.params.client_id || '')
-  const grant = new provider.Grant({ accountId: userId, clientId })
+  const grant = new p.Grant({ accountId: userId, clientId })
   const requested = String(i.params.scope || '')
     .split(' ')
     .filter(Boolean)
@@ -459,7 +501,7 @@ export async function interactionFinish(
   const allowed = new Set(String(meta?.scope || 'openid').split(' '))
   grant.addOIDCScope(requested.filter((s) => allowed.has(s)).join(' '))
   const grantId = await grant.save()
-  return provider.interactionResult(
+  return p.interactionResult(
     r,
     res,
     { login: { accountId: userId }, consent: { grantId } },

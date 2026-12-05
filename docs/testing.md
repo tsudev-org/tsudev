@@ -87,6 +87,26 @@ docker compose run --rm -e E2E_FORCE_FALLBACK=0 e2e-runner
 Mã liên quan: `e2e/tests/upload.spec.js` (project `full-stack`), và
 `services/storage-service/src/index.js` (`/api/presign`, `/api/upload`).
 
+## Trước khi đẩy và khi chờ CI (sự cố PR #455, 03/12/2026)
+
+**Chạy đủ test theo đồ thị phụ thuộc, không theo tên.** `npm run test:cham` (cũng chạy trong `.husky/pre-push`) lấy mọi
+workspace có tệp đổi so với `origin/main`, cộng workspace phụ thuộc vào nó (lan truyền), cộng workspace có test đọc
+`.standards/` khi bộ quy ước đổi. Workspace cần Postgres mà cổng 5433 không mở bị BỎ QUA kèm cảnh báo - đó chưa phải xanh,
+CI mới là nơi kết luận. Bài học gốc: đổi `ecosystem.ts` (packages/ui), chỉ chạy test theo tên ⇒ `trustData.test.ts` của
+frontend đọc danh bạ qua `@tsumind/ui` đỏ trên CI.
+Nó đọc CÂY LÀM VIỆC (`HEAD`), nên `.husky/pre-push` CHẶN khi đẩy một nhánh khác nhánh đang mở - 03/12/2026 đẩy `fix/lo1-id-dieu-huong`
+khi đang mở nhánh tài liệu thì nó báo "không workspace có test nào bị chạm" và không chạy test nào. `git switch` sang nhánh rồi đẩy.
+
+**Chờ CI bằng `npm run ci:cho -- <PR|SHA>` trong tiến trình nền**, không bằng `gh pr checks --watch`:
+
+| Triệu chứng                                                                    | Nguyên nhân thật                                                                                                                     | Cách xử lý                                                                               |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| `gh pr checks` báo `no checks reported` ngay sau khi đẩy, `--watch` thoát mã 1 | Bảng check của PR (statusCheckRollup) đến qua webhook; GitHub suy giảm "Webhooks/Pull Requests" thì bảng trống dù workflow ĐANG chạy | `scripts/cho-ci.sh` hỏi Actions API theo SHA (`commits/<sha>/check-runs`)                |
+| Không có run nào sau 10 phút                                                   | Sự cố GitHub Actions (02-03/12/2026: `Actions major_outage`, run trễ) hoặc `on:`/`paths-ignore` không khớp                           | Script tự tra githubstatus.com; có sự cố ⇒ chờ tới trần rồi thoát 3, không sửa workflow  |
+| Check đỏ                                                                       | Test hỏng thật                                                                                                                       | Script in tên job + dòng `FAIL`/`●` từ `--log-failed`; sửa, `npm run test:cham`, đẩy lại |
+
+Mã thoát `cho-ci.sh`: 0 xanh · 1 đỏ · 2 hết trần · 3 không có run và GitHub đang sự cố.
+
 ## Cổng CI
 
 `.github/workflows/ci.yml` chạy ba job trên mọi PR và trên push vào
@@ -132,7 +152,7 @@ không ai gọi, export không ai dùng, phụ thuộc thừa hoặc chưa khai 
 - **Móc chỉ cho test** (`_resetJti`, `_setPlayFetch`, `verifyKeyIds`...) được test gọi
   qua `require('../src/x')` nên knip không thấy: gắn thẻ `@testonly` trong JSDoc
   (`"tags": ["-testonly"]`). Đừng dùng thẻ đó cho export của mã chạy thật.
-- **`ignoreDependencies`**: `@prisma/client` (đến qua `@tsudev/db`, một phiên bản duy
+- **`ignoreDependencies`**: `@prisma/client` (đến qua `@tsumind/db`, một phiên bản duy
   nhất), `next-auth` ở gốc (dedup có chủ đích - một bản cho cả app và Storybook),
   `dotenv`/`nodemon`/`sharp`/`@aws-sdk/client-s3` (script gốc và `packages/brand`
   mượn bản đã hoisted của workspace), `@storybook/react` (peer của `react-vite`).

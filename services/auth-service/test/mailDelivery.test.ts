@@ -32,9 +32,9 @@ describe('bản chữ thuần của thư', () => {
     // Đây là bất biến quan trọng nhất: thư xác minh tồn tại để mang một đường
     // link. Bản chữ mất link là bản chữ vô dụng.
     const text = htmlToText(
-      '<p><a href="https://tsudev.com/verify?token=abc">Xác minh email</a></p>'
+      '<p><a href="https://tsumind.com/verify?token=abc">Xác minh email</a></p>'
     )
-    expect(text).toContain('https://tsudev.com/verify?token=abc')
+    expect(text).toContain('https://tsumind.com/verify?token=abc')
     expect(text).toContain('Xác minh email')
   })
 

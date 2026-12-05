@@ -2,7 +2,7 @@
 > Đặc tả kỹ thuật gốc do chủ dự án ban hành, giữ nguyên làm đích đến và căn cứ
 > nghiệm thu. Khi tài liệu này và mã nguồn mâu thuẫn: **mã nguồn là hiện trạng,
 > tài liệu này là đích đến**. Muốn biết hệ thống đang thực sự chạy ra sao, đọc
-> [`docs/architecture.md`](docs/architecture.md) và [`README.md`](README.md).
+> [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) và [`README.md`](README.md).
 >
 > Chênh lệch đã biết tính đến 11/08/2026:
 > - `services/api-gateway` (§5) **chưa tồn tại** - vai trò gateway hiện do route
@@ -24,7 +24,7 @@
 
 **Chủ sở hữu dự án:** Nguyễn Trang Tình Sử
 
-**Repo:** https://github.com/tsudev-org/tsudev (private)
+**Repo:** https://github.com/tsumind-org/tsumind (private)
 
 **Tài liệu tham chiếu thiết kế nội bộ:** `documents-tsudev.html`
 
@@ -90,9 +90,9 @@ _(Tech stack đề xuất đảm bảo sự tương thích tối đa với quy t
 - **Infrastructure & DevOps:**
   - **Containerization:** Toàn bộ service phải được đóng gói bằng **Docker** (có sẵn `docker-compose.yml` và Dockerfile ở thư mục gốc repo).
   - **CI/CD:** Tích hợp **GitHub Actions** cho quy trình tự động kiểm tra code (Linting), quét bảo mật (Secret scanning), build image và deploy.
-    - **HTTPS** https://github.com/tsudev-org/tsudev.git
-    - **SSH** git@github.com:tsudev-org/tsudev.git
-    - **GitHub CLI** gh repo clone tsudev-org/tsudev
+    - **HTTPS** https://github.com/tsumind-org/tsumind.git
+    - **SSH** git@github.com:tsumind-org/tsumind.git
+    - **GitHub CLI** gh repo clone tsumind-org/tsumind
   - **Security:** Quản lý truy cập nội bộ (Admin dashboard, Database port) thông qua Cloudflare Zero Trust (Tunnels).
 
 ## ---

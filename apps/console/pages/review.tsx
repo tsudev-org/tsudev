@@ -1,8 +1,8 @@
 import React, { useCallback, useState } from 'react';
 import { useSession } from '../lib/session';
-import { Badge, Button, RecordFooter } from '@tsudev/ui';
+import { Badge, Button, RecordFooter } from '@tsumind/ui';
 import { Layout } from '../components/Layout';
-import type { PageMeta } from '@tsudev/types';
+import type { PageMeta } from '@tsumind/types';
 
 import Seo from '../components/Seo';
 import { Notice } from '../../frontend-main/components/AuthShell';

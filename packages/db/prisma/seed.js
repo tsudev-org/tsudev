@@ -35,7 +35,7 @@ async function main() {
       displayName: 'Nguyễn Trang Tình Sử',
       role: 'OWNER',
       emailVerifiedAt: new Date(),
-      bio: 'Founder của TsuDEV - Decoding the Future, One Commit at a Time.',
+      bio: 'Founder của TsuMIND - Decoding the Future, One Commit at a Time.',
     },
   })
   await prisma.user.upsert({
@@ -43,7 +43,7 @@ async function main() {
     update: {},
     create: {
       username: 'alice',
-      email: 'alice@tsudev.com',
+      email: 'alice@tsumind.com',
       displayName: 'Alice',
       role: 'MEMBER',
     },
@@ -53,7 +53,7 @@ async function main() {
     update: {},
     create: {
       username: 'bob',
-      email: 'bob@tsudev.com',
+      email: 'bob@tsumind.com',
       displayName: 'Bob',
       role: 'VIP',
     },
@@ -63,7 +63,7 @@ async function main() {
   const posts = [
     {
       slug: 'welcome-to-tsudev',
-      title: 'Chào mừng đến với TsuDEV',
+      title: 'Chào mừng đến với TsuMIND',
       excerpt: 'Nơi phát hành ứng dụng tự phát triển, kèm tài liệu cài đặt và blog kỹ thuật.',
       tags: ['thông báo', 'giới thiệu'],
       contentMd:
@@ -109,7 +109,7 @@ async function main() {
       category: 'reference',
       position: 2,
       contentMd:
-        '## Endpoint công khai\n\nĐường công khai duy nhất của TsuDEV cho bên thứ ba là khoá ký bản phát hành:\n\n- `GET /.well-known/tsudev-release-jwks.json` - khoá công khai Ed25519, dùng để tự xác minh chữ ký của tệp cài đặt mà không cần tin máy chủ TsuDEV\n\nCác đường dẫn nội dung (`/api/posts`, `/api/docs`, `/api/projects`) **không** mở ra ngoài: chúng chỉ phục vụ lớp render của chính site và nằm sau cổng chặn `INTERNAL_API_TOKEN`.',
+        '## Endpoint công khai\n\nĐường công khai duy nhất của TsuMIND cho bên thứ ba là khoá ký bản phát hành:\n\n- `GET /.well-known/tsudev-release-jwks.json` - khoá công khai Ed25519, dùng để tự xác minh chữ ký của tệp cài đặt mà không cần tin máy chủ TsuMIND\n\nCác đường dẫn nội dung (`/api/posts`, `/api/docs`, `/api/projects`) **không** mở ra ngoài: chúng chỉ phục vụ lớp render của chính site và nằm sau cổng chặn `INTERNAL_API_TOKEN`.',
     },
   ]
   for (const d of docs) {
@@ -122,7 +122,7 @@ async function main() {
   const projects = [
     {
       slug: 'tsudev-platform',
-      name: 'TsuDEV Platform',
+      name: 'TsuMIND Platform',
       summary:
         'Nền tảng web monorepo: phát hành ứng dụng, blog, tài liệu, đăng nhập và object storage.',
       descriptionMd:
@@ -131,7 +131,7 @@ async function main() {
       status: 'BETA',
       version: '0.1.0',
       license: 'MIT',
-      repoUrl: 'https://github.com/tsudev-org/tsudev',
+      repoUrl: 'https://github.com/tsumind-org/tsumind',
       copyrightStatus: 'PENDING',
       copyrightOwner: 'Nguyễn Trang Tình Sử',
       featured: true,
@@ -139,11 +139,11 @@ async function main() {
     },
     {
       slug: 'tsudev-trust-crypto',
-      name: 'Ký bản phát hành TsuDEV',
+      name: 'Ký bản phát hành TsuMIND',
       summary:
-        'Thư viện ký Ed25519 viết bằng Rust biên dịch sang WASM - ký checksum của mọi tệp cài đặt phát hành trên tsudev.com.',
+        'Thư viện ký Ed25519 viết bằng Rust biên dịch sang WASM - ký checksum của mọi tệp cài đặt phát hành trên tsumind.com.',
       descriptionMd:
-        '## Ký bản phát hành\n\nDự án cá nhân không có chứng chỉ ký mã thương mại. Mỗi bản phát hành trên tsudev.com vì thế kèm SHA-256 và một chữ ký Ed25519 xác minh được độc lập qua JWKS công khai - không cần tin máy chủ TsuDEV.\n',
+        '## Ký bản phát hành\n\nDự án cá nhân không có chứng chỉ ký mã thương mại. Mỗi bản phát hành trên tsumind.com vì thế kèm SHA-256 và một chữ ký Ed25519 xác minh được độc lập qua JWKS công khai - không cần tin máy chủ TsuMIND.\n',
       kind: 'LIBRARY',
       status: 'BETA',
       version: '0.1.0',
@@ -157,7 +157,7 @@ async function main() {
     },
     {
       slug: 'tsudev-ui',
-      name: '@tsudev/ui',
+      name: '@tsumind/ui',
       summary:
         'Hệ thống thiết kế ba chế độ Sáng · Ấm · Tối: token màu, component dùng chung, Storybook.',
       descriptionMd:
@@ -209,7 +209,7 @@ async function main() {
       slug: 'tsudev-ui',
       version: '0.1.0',
       platform: 'SOURCE',
-      externalUrl: 'https://github.com/tsudev-org/tsudev',
+      externalUrl: 'https://github.com/tsumind-org/tsumind',
       releaseNotesMd: '- Bộ token ba chế độ Sáng/Ấm/Tối\n- 78 icon theo vai trò màu\n',
     },
     {
@@ -239,7 +239,7 @@ async function main() {
       slug: 'tsudev-trust-crypto',
       version: '0.1.0',
       platform: 'SOURCE',
-      externalUrl: 'https://github.com/tsudev-org/tsudev/tree/main/packages/trust-crypto',
+      externalUrl: 'https://github.com/tsumind-org/tsumind/tree/main/packages/trust-crypto',
       releaseNotesMd: '- Ed25519 bằng Rust → WASM\n- Tương thích từng byte với node:crypto\n',
     },
   ]

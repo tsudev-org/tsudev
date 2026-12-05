@@ -41,12 +41,12 @@ describe('renderMarkdown: ranh giới XSS', () => {
   });
 
   test('link hợp lệ vẫn giữ nguyên - vá không được làm hỏng nội dung thật', () => {
-    expect(renderMarkdown('[a](https://tsudev.com/x?y=1)')).toContain(
-      'href="https://tsudev.com/x?y=1"'
+    expect(renderMarkdown('[a](https://tsumind.com/x?y=1)')).toContain(
+      'href="https://tsumind.com/x?y=1"'
     );
     expect(renderMarkdown('[a](/blog/bai-viet)')).toContain('href="/blog/bai-viet"');
     expect(renderMarkdown('[a](#muc-2)')).toContain('href="#muc-2"');
-    expect(renderMarkdown('[a](mailto:x@tsudev.com)')).toContain('href="mailto:x@tsudev.com"');
+    expect(renderMarkdown('[a](mailto:x@tsumind.com)')).toContain('href="mailto:x@tsumind.com"');
   });
 
   test('markdown cơ bản vẫn hoạt động', () => {
@@ -79,6 +79,8 @@ describe('neo tiêu đề và mục lục', () => {
   test('bỏ dấu tiếng Việt thay vì xoá chữ có dấu', () => {
     expect(slugifyHeading('Cài đặt nhanh')).toBe('cai-dat-nhanh');
     expect(slugifyHeading('Đường dẫn & tham số')).toBe('duong-dan-tham-so');
+    // Ký tự thứ 80 là gạch nối ⇒ không được để gạch ở cuối (fast-check bắt 05/12/2026).
+    expect(slugifyHeading(`${'a'.repeat(79)} b`)).toBe('a'.repeat(79));
   });
 
   // Hai mục trùng tên phải ra hai neo khác nhau, nếu không neo thứ hai không bao

@@ -19,7 +19,7 @@ nhật ký kiểm toán chuỗi băm. Chọn lọc những phần hợp với ts
 ## Quyết định
 
 1. **Ba Worker, ba bản dựng** trong monorepo: `apps/frontend-main` (`tsudev.com`, công khai, chỉ đọc), `apps/console`
-   (`console.tsudev.com`), `apps/id` (`id.tsudev.com`). Dùng chung `@tsudev/ui`, `@tsudev/auth`, `@tsudev/identity-token`.
+   (`console.tsudev.com`), `apps/id` (`id.tsudev.com`). Dùng chung `@tsumind/ui`, `@tsumind/auth`, `@tsumind/identity-token`.
    Mã điều hành không có trong bundle công khai (test quét bundle).
 2. **Issuer OIDC giữ `https://tsudev.com/oidc`** (app đã cài ghim). `id.` chỉ phục vụ giao diện tương tác OIDC
    (`interactions.url` của provider trỏ sang `id.`, form gửi về `/oidc/interaction/<uid>/*` - cùng site nên cookie
@@ -28,7 +28,7 @@ nhật ký kiểm toán chuỗi băm. Chọn lọc những phần hợp với ts
    backend kiểm `Cf-Access-Jwt-Assertion` (RS256, `aud`, `iss`, JWKS đệm 1 giờ; `CF_ACCESS_MODE=ghi|chan`, `chan` mà
    không tải được JWKS ⇒ 503). Chuyển từ `ubnd` `kiemCloudflareAccess.ts`, viết lại bằng `node:crypto` (không thêm
    `jsonwebtoken`).
-4. **Khẳng định danh tính tách theo vùng**: `@tsudev/identity-token` thêm `aud` (`main` | `console` | `id`) và bí mật
+4. **Khẳng định danh tính tách theo vùng**: `@tsumind/identity-token` thêm `aud` (`main` | `console` | `id`) và bí mật
    riêng mỗi vùng (`INTERNAL_IDENTITY_SECRET_CONSOLE`...). Route `/api/admin/*`, `/api/identity/useradmin/*` chỉ nhận
    `aud=console`. Worker công khai bị chiếm không ký được khẳng định cho vùng điều hành.
 5. **Khoá origin `X-Tsu-Edge`** thay `INTERNAL_API_TOKEN` tĩnh: HMAC-SHA256 trên `<ts>.<METHOD>.<path>`, `ts` ≤ 300 s,
@@ -38,7 +38,7 @@ nhật ký kiểm toán chuỗi băm. Chọn lọc những phần hợp với ts
 7. **Website sản phẩm** đăng ký vào bảng `EcosystemSite` và nhận lệnh điều hành ký Ed25519 (khoá của `console.`,
    JWKS công khai) với danh mục lệnh cố định - không có trang quản trị riêng.
 8. **Ngôn ngữ**: TypeScript cho Workers/Next/Express như hiện trạng (`LANGUAGE_SELECTION.md`); mật mã dùng
-   `node:crypto`/WebCrypto, Ed25519 nặng dùng `@tsudev/trust-crypto` (Rust→WASM) sẵn có. Không thêm runtime mới.
+   `node:crypto`/WebCrypto, Ed25519 nặng dùng `@tsumind/trust-crypto` (Rust→WASM) sẵn có. Không thêm runtime mới.
 
 ## Phương án đã bác
 

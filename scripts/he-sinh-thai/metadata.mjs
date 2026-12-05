@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Metadata GitHub của tsudev-org dưới dạng MÃ - một tệp (`metadata.json`) quyết định mô tả, trang
+ * Metadata GitHub của tsumind-org dưới dạng MÃ - một tệp (`metadata.json`) quyết định mô tả, trang
  * chủ, topics của mọi repo công khai, hồ sơ tổ chức, Discussions và báo cáo lỗ hổng riêng tư.
  *
  *   npm run he-sinh-thai:metadata              # --check: liệt kê chỗ lệch, exit 1 nếu có
@@ -19,7 +19,7 @@ const CFG = JSON.parse(
   fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), 'metadata.json'), 'utf8')
 );
 const APPLY = process.argv.includes('--apply');
-const ORG = 'tsudev-org';
+const ORG = 'tsumind-org';
 
 const api = (args, input) =>
   execFileSync('gh', ['api', ...args], {

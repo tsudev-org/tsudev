@@ -13,8 +13,8 @@ process.env.INTERNAL_IDENTITY_SECRET = 'khoa-test-du-dai-cho-hmac-256-bit!!'
 delete process.env.INTERNAL_API_TOKEN
 
 const request = require('supertest')
-const { prisma } = require('@tsudev/db')
-const { signIdentity } = require('@tsudev/identity-token')
+const { prisma } = require('@tsumind/db')
+const { signIdentity } = require('@tsumind/identity-token')
 const { app } = require('../src/index')
 
 const MEMBER = 'test-member-content'
@@ -33,7 +33,7 @@ beforeAll(async () => {
     update: { role: 'MEMBER' },
     create: {
       username: MEMBER,
-      email: `${MEMBER}@tsudev.local`,
+      email: `${MEMBER}@tsumind.local`,
       displayName: MEMBER,
       role: 'MEMBER',
     },
@@ -107,7 +107,7 @@ describe('content-service: ép 2FA cho ADMIN', () => {
   beforeEach(async () => {
     await prisma.user.deleteMany({ where: { username: ADMIN } })
     const u = await prisma.user.create({
-      data: { username: ADMIN, email: `${ADMIN}@tsudev.local`, displayName: ADMIN, role: 'ADMIN' },
+      data: { username: ADMIN, email: `${ADMIN}@tsumind.local`, displayName: ADMIN, role: 'ADMIN' },
     })
     adminId = u.id
   })

@@ -7,8 +7,8 @@ import {
   Icon,
   EmptyState,
   platformChipClass,
-} from '@tsudev/ui';
-import type { IconName } from '@tsudev/ui';
+} from '@tsumind/ui';
+import type { IconName } from '@tsumind/ui';
 
 import DownloadModal from './DownloadModal';
 import type { ProjectWithReleases, ReleasePlatform } from '../lib/types';

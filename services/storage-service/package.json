@@ -13,12 +13,12 @@
     "node": ">=22"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.1168.0",
-    "@aws-sdk/s3-request-presigner": "^3.1168.0",
-    "@tsudev/auth": "*",
-    "@tsudev/db": "*",
-    "@tsudev/ratelimit": "*",
-    "@tsudev/types": "*",
+    "@aws-sdk/client-s3": "^3.1180.0",
+    "@aws-sdk/s3-request-presigner": "^3.1180.0",
+    "@tsumind/auth": "*",
+    "@tsumind/db": "*",
+    "@tsumind/ratelimit": "*",
+    "@tsumind/types": "*",
     "cors": "^2.8.5",
     "dotenv": "^18.0.10",
     "express": "^5.2.1",

@@ -10,11 +10,11 @@
  * Mọi đường link dưới đây ĐÃ ĐO ngày 10/11/2026 (tên + logo đo lại 13/11/2026) (curl: website 200 kèm <title>
  * đúng sản phẩm; `releases/latest` có bản phát hành; gói winget có thư mục phiên
  * bản trong microsoft/winget-pkgs; gói Scoop / Homebrew được CI của bucket và tap
- * cài thử thật - đo 11/11/2026; gói `pkg` trong kho APT/RPM pkg.tsudev.com được CI
- * của tsudev-org/linux-packages cài thật trên Ubuntu, Debian, Fedora - đo 11/11/2026). Thêm mục mới thì đo lại như vậy - một nút
+ * cài thử thật - đo 11/11/2026; gói `pkg` trong kho APT/RPM pkg.tsumind.com được CI
+ * của tsumind-org/linux-packages cài thật trên Ubuntu, Debian, Fedora - đo 11/11/2026). Thêm mục mới thì đo lại như vậy - một nút
  * "Tải về" trỏ vào trang 404 tệ hơn không có nút.
  *
- * Repo nằm ở `tsudev-org` - KHÔNG BAO GIỜ trỏ về tên cũ dưới `tsudev-tsudev`
+ * Repo nằm ở `tsumind-org` (tên cũ `tsudev-org` trước 30/11/2026) - KHÔNG BAO GIỜ trỏ về tên cũ dưới `tsudev-tsudev`
  * (xem CLAUDE.md: tên repo cũ là bất khả xâm phạm).
  */
 
@@ -39,6 +39,28 @@ export const ECO_CATEGORY_LABEL: Record<EcoCategory, string> = {
   utility: 'Tiện ích',
 };
 
+/** Một dòng trạng thái nền tảng chưa phát hành - xem `EcoApp.otherPlatforms`. */
+export type EcoOtherPlatform = {
+  /** Vd. "Linux, macOS". */
+  label: string;
+  /** Biểu tượng hiện trước nhãn, theo thứ tự. */
+  icons: readonly EcoPlatform[];
+  /**
+   * `paused` = tạm dừng phát triển (ADR-0009, chỉ nền tảng trong `ADR0009_PAUSED`); `na` = không áp dụng (kèm
+   * `reason`); `soon` = đang phát triển, chưa có bản tải (phiếu `20261203-WEB2` Tsu Tmy LINK) - chỉ cho nền tảng
+   * KHÔNG bị ADR-0009 dừng.
+   */
+  status: 'paused' | 'na' | 'soon';
+  /** Lý do (hiện ở `title`) - bắt buộc với `na`. */
+  reason?: string;
+};
+
+/** Nhãn của nền tảng không áp dụng (vd. app quản lý phân vùng trên điện thoại). */
+export const ECO_NA_LABEL = 'Không áp dụng';
+
+/** Nhãn của nền tảng đang phát triển, chưa có bản tải (`EcoOtherPlatform.status = 'soon'`). */
+export const ECO_SOON_LABEL = 'Sắp có';
+
 export type EcoApp = {
   /** Khoá ổn định - dùng cho React key và tham số chọn nhiều. */
   id: string;
@@ -47,6 +69,17 @@ export type EcoApp = {
   tagline: string;
   category: EcoCategory;
   platforms: EcoPlatform[];
+  /**
+   * Nền tảng trong `platforms` đang TẠM DỪNG PHÁT TRIỂN (ADR-0009 bộ quy ước v12.0.0): bản đã phát hành vẫn
+   * tải được, không nhận bản mới. KHÔNG gõ tay - suy từ `ADR0009_PAUSED` trừ `ADR0009_CONTINUING`.
+   */
+  pausedPlatforms: EcoPlatform[];
+  /**
+   * Nền tảng CHƯA từng phát hành mà website sản phẩm vẫn nêu trạng thái (phiếu `20261203-WEB2` TsuDisk) - hiện sau
+   * `platforms`. Nhãn tự viết vì `apple` gộp macOS với iOS mà hai bên có thể khác trạng thái. `paused` CHỈ hợp lệ
+   * cho nền tảng trong `ADR0009_PAUSED` (test canh); `na` = nền tảng không cho loại app này chạy, kèm `reason`.
+   */
+  otherPlatforms?: readonly EcoOtherPlatform[];
   /** Trang sản phẩm riêng - mở tab mới. */
   website?: string;
   /**
@@ -59,12 +92,12 @@ export type EcoApp = {
   releases?: string;
   /** Mã gói winget ĐÃ có trong microsoft/winget-pkgs. */
   winget?: string;
-  /** Gói Scoop (bucket tsudev-org/scoop-bucket) - suy từ catalog của bucket, không gõ tay. */
+  /** Gói Scoop (bucket tsumind-org/scoop-bucket) - suy từ catalog của bucket, không gõ tay. */
   scoop?: string;
-  /** Cask Homebrew (tap tsudev-org/homebrew-tap) - suy từ catalog của tap, không gõ tay. */
+  /** Cask Homebrew (tap tsumind-org/homebrew-tap) - suy từ catalog của tap, không gõ tay. */
   brew?: string;
   /**
-   * Gói trong kho APT/RPM `pkg.tsudev.com` - KHÔNG gõ tay: suy từ bản chụp
+   * Gói trong kho APT/RPM `pkg.tsumind.com` - KHÔNG gõ tay: suy từ bản chụp
    * `pkgCatalog.generated.ts` (catalog.json của kho) theo `website` = `homepage`.
    */
   pkg?: string;
@@ -77,13 +110,18 @@ export type EcoApp = {
    */
   openSource: boolean;
   /**
-   * Repo GitHub chứa mã nguồn `<owner>/<tên>` (`tsudev-org/*`, hoặc repo còn sống dưới `tsudev-tsudev` như
+   * Repo GitHub chứa mã nguồn `<owner>/<tên>` (`tsumind-org/*`, hoặc repo còn sống dưới `tsudev-tsudev` như
    * La bàn) - nguồn của nhãn OPEN/PRIVATE và số contributors (`scripts/eco-contributors.js` đọc trường
    * này). KHÔNG BAO GIỜ trỏ tên cũ đã chuyển/đổi tên (test canh).
    */
   repo?: string;
   /**
-   * Số người đóng góp KHÁC chủ dự án (đã lọc bot + tài khoản TsuDEV) - KHÔNG gõ tay: suy từ bản chụp
+   * Repo GỐC `<owner>/<tên>` của app fork (phiếu BQ1C, BQ1 mục 4: "đếm cả repo gốc") - số contributors cộng người
+   * KHÁC NHAU của cả `repo` và `upstream`. PHẢI đặt ngay dòng sau `repo:` (script đọc theo cặp).
+   */
+  upstream?: string;
+  /**
+   * Số người đóng góp KHÁC chủ dự án (đã lọc bot + tài khoản TsuMIND) - KHÔNG gõ tay: suy từ bản chụp
    * `contributors.json` theo `repo`. Không có `repo` ⇒ 0.
    */
   contributors?: number;
@@ -154,15 +192,43 @@ function withCatalog<
   };
 }
 
-/** Dữ liệu khai tay của một app - nhãn và số contributors KHÔNG nằm ở đây (suy từ GitHub). */
-type EcoAppInput = Omit<EcoApp, 'openSource' | 'contributors'>;
+/**
+ * Thứ tự nền tảng tuyệt đối Website → Windows → Android (ADR-0009, bộ quy ước v12.0.0, chủ dự án chốt 02/12/2026):
+ * Linux, macOS, iOS DỪNG cho mọi sản phẩm tới khi chủ dự án ấn định ngày. Website ghi "Tạm dừng phát triển"
+ * thay vì "Sắp có"; bản đã phát hành giữ nguyên (không gỡ gói khỏi kho).
+ */
+export const ADR0009_PAUSED: readonly EcoPlatform[] = ['apple', 'linux'];
+
+/**
+ * Ngoại lệ ADR-0009 mục 4 - nền tảng chủ dự án đã ấn định cho phát triển tiếp. Thêm dòng ở đây CHỈ khi bảng mục 4
+ * của ADR-0009 (`.standards/docs/adr/0009-*.md`) có dòng tương ứng; test `ecosystem.test.ts` đối chiếu.
+ */
+export const ADR0009_CONTINUING: Readonly<Record<string, readonly EcoPlatform[]>> = {
+  lotus: ['linux'], // Lotus Share làm Linux song song (ngoại lệ trong yêu cầu gốc).
+};
+
+/** Nhãn hiển thị của nền tảng tạm dừng (ADR-0009 mục 2.4 điểm 2). */
+export const ECO_PAUSED_LABEL = 'Tạm dừng phát triển';
+
+function withPlatformPolicy(app: EcoAppInput): EcoAppInput & Pick<EcoApp, 'pausedPlatforms'> {
+  const continuing = ADR0009_CONTINUING[app.id] ?? [];
+  return {
+    ...app,
+    pausedPlatforms: app.platforms.filter(
+      (p) => ADR0009_PAUSED.includes(p) && !continuing.includes(p)
+    ),
+  };
+}
+
+/** Dữ liệu khai tay của một app - nhãn, số contributors, nền tảng tạm dừng KHÔNG nằm ở đây (suy ra). */
+type EcoAppInput = Omit<EcoApp, 'openSource' | 'contributors' | 'pausedPlatforms'>;
 
 /**
  * Ghép từ bản chụp GitHub `contributors.json` (`npm run eco:contributors`) theo `repo`: nhãn OPEN khi và chỉ
  * khi repo `public` (PRODUCT_POLICY 3.7.7); repo không public thì 0 contributors và bỏ liên kết Releases
  * trỏ vào chính repo đó (repo private không được có nút/liên kết nguồn).
  */
-function withGithub(app: EcoAppInput): EcoApp {
+function withGithub(app: EcoAppInput & Pick<EcoApp, 'pausedPlatforms'>): EcoApp {
   const visibility: Record<string, string> = CONTRIBUTORS.visibility;
   const counts: Record<string, number> = CONTRIBUTORS.repos;
   const open = Boolean(app.repo && visibility[app.repo] === 'public');
@@ -177,50 +243,71 @@ function withGithub(app: EcoAppInput): EcoApp {
   };
 }
 
+/** Tác giả của một app, dạng có cấu trúc để giao diện tự trình bày (Phase UX3-m, phiếu 20261203-LO1 mục 2C). */
+export type EcoAuthorship = {
+  /** Luôn là TsuMIND - mọi app trong danh bạ do chủ dự án xây dựng, sở hữu. */
+  author: 'TsuMIND';
+  /** Người đóng góp NGOÀI tác giả, từ bản chụp `contributors.json` (repo PRIVATE luôn 0). */
+  contributors: number;
+  /** Không có người đóng góp ngoài ⇒ nhãn "Tự phát triển". */
+  selfDeveloped: boolean;
+};
+
+export function ecoAuthorship(app: Pick<EcoApp, 'contributors'>): EcoAuthorship {
+  const contributors = Math.max(0, app.contributors ?? 0);
+  return { author: 'TsuMIND', contributors, selfDeveloped: contributors === 0 };
+}
+
+/** "N người đóng góp" - tiếng Việt không chia số nhiều (thay "N Contributors" của ECO1-a). */
+export const ecoContributorsLabel = (n: number): string => `${n} người đóng góp`;
+
 /**
- * Dòng tác giả trên thẻ app (phiếu ECO1-a, chủ dự án chốt chữ 25/11/2026): "Author: TsuDEV" hoặc
- * "Author: TsuDEV + 3 Contributors" ("1 Contributor" số ít).
+ * Dòng tác giả dạng chữ trơn (đọc màn hình, mô tả, chỗ không vẽ được ảnh): "Tác giả: TsuMIND - Tự phát
+ * triển" hoặc "Tác giả: TsuMIND + 3 người đóng góp". Thẻ app vẽ bằng ảnh chữ TSUMIND + nhãn, không dùng chuỗi này.
  */
 export function ecoAuthorLine(app: Pick<EcoApp, 'contributors'>): string {
-  const n = app.contributors ?? 0;
-  return n > 0 ? `Author: TsuDEV + ${n} Contributor${n === 1 ? '' : 's'}` : 'Author: TsuDEV';
+  const a = ecoAuthorship(app);
+  return a.selfDeveloped
+    ? `Tác giả: ${a.author} - Tự phát triển`
+    : `Tác giả: ${a.author} + ${ecoContributorsLabel(a.contributors)}`;
 }
 
 export const ECOSYSTEM_APPS: EcoApp[] = (
   [
     {
       id: 'trafficmonitor',
-      // Tên sản phẩm Tsu Tramon từ 24/11/2026 (repo tsudev-org/tsutramon, phiếu 20261124-TM1).
-      // GIỮ: id `trafficmonitor` (data-product, logo), gói Scoop `tsudev-trafficmonitor`.
+      // Tên sản phẩm TsuTramon từ 24/11/2026 (repo tsumind-org/tsutramon, phiếu 20261124-TM1).
+      // GIỮ: id `trafficmonitor` (data-product, logo). Gói Scoop `tsutramon` từ 04/12/2026 (phiếu WEB-0004).
       // winget `tsudev.TrafficMonitor` CHƯA có (PR winget-pkgs #477193 chờ duyệt) - đừng
       // thêm trường `winget` trước khi gói vào kho.
-      name: 'Tsu Tramon',
+      name: 'TsuTramon',
       tagline:
         'Theo dõi tốc độ mạng, CPU, RAM trên thanh tác vụ Windows - bản Việt hoá, gia cố bảo mật của TrafficMonitor.',
       category: 'system',
       platforms: ['windows'],
-      website: 'https://tramon.tsudev.com',
-      // Gói Scoop vẫn khai homepage cũ (chuyển hướng sang tramon) - giữ để ghép catalog.
-      oldWebsites: ['https://trafficmonitor.tsudev.com'],
-      releases: 'https://github.com/tsudev-org/tsutramon/releases/latest',
-      repo: 'tsudev-org/tsutramon',
+      // Tên miền tsumind.com từ TM10 (đo 03/12/2026: tramon.tsudev.com 301 sang đây).
+      website: 'https://tramon.tsumind.com',
+      releases: 'https://github.com/tsumind-org/tsutramon/releases/latest',
+      repo: 'tsumind-org/tsutramon',
+      upstream: 'zhongyang219/TrafficMonitor',
       logo: '/eco/trafficmonitor.webp',
       tint: ['#4f46e5', '#312e81'],
       icon: 'M4.5 17a7.5 7.5 0 1 1 15 0M12 17l3.6-5.2M7.6 13.4h.01M12 9.6v.01M16.4 13.4h.01',
     },
     {
       id: 'cwico',
-      // Tên sản phẩm Tsu Cwico từ 16/11/2026 (repo tsudev-org/tsucwico, phiếu 20261116-90).
+      // Tên sản phẩm TsuCwico từ 16/11/2026 (repo tsumind-org/tsucwico, phiếu 20261116-90).
       // GIỮ: id `cwico`, winget `tsudev.cwico`, cwico.tsudev.com, logo.
-      name: 'Tsu Cwico',
+      name: 'TsuCwico',
       tagline:
         'Rà quét sâu và gỡ phần mềm thừa trên Windows - chặn cứng thành phần hệ thống, tạo điểm khôi phục trước mỗi lần chạy.',
       category: 'system',
       platforms: ['windows'],
-      website: 'https://cwico.tsudev.com',
-      releases: 'https://github.com/tsudev-org/tsucwico/releases/latest',
+      website: 'https://cwico.tsumind.com', // đo 03/12/2026: cwico.tsudev.com 301 sang đây
+      oldWebsites: ['https://cwico.tsudev.com'],
+      releases: 'https://github.com/tsumind-org/tsucwico/releases/latest',
       winget: 'tsudev.cwico',
-      repo: 'tsudev-org/tsucwico',
+      repo: 'tsumind-org/tsucwico',
       // Logo riêng do chủ dự án giao 13/11/2026 (packages/brand/source/eco/) - repo cwico
       // nhận phiếu 20261113-01 để dùng nó cho app + website.
       logo: '/eco/cwico.webp',
@@ -229,17 +316,18 @@ export const ECOSYSTEM_APPS: EcoApp[] = (
     },
     {
       id: 'swico',
-      // Tên sản phẩm Tsu Swico từ 16/11/2026 (ADR-0001 repo tsudev-org/tsuswico, phiếu 20261116-S1).
+      // Tên sản phẩm TsuSwico từ 16/11/2026 (ADR-0001 repo tsumind-org/tsuswico, phiếu 20261116-S1).
       // GIỮ: id `swico`, winget `tsudev.SWICO`, swico.tsudev.com, lệnh swico.exe.
-      name: 'Tsu Swico',
+      name: 'TsuSwico',
       tagline:
         'Kiểm tra bản quyền Windows, Office và thu thập cấu hình phần cứng bằng một tệp .exe - dữ liệu không rời khỏi máy.',
       category: 'system',
       platforms: ['windows'],
-      website: 'https://swico.tsudev.com',
-      releases: 'https://github.com/tsudev-org/tsuswico/releases/latest',
+      website: 'https://swico.tsumind.com', // đo 03/12/2026: swico.tsudev.com 301 sang đây
+      oldWebsites: ['https://swico.tsudev.com'],
+      releases: 'https://github.com/tsumind-org/tsuswico/releases/latest',
       winget: 'tsudev.SWICO',
-      repo: 'tsudev-org/tsuswico',
+      repo: 'tsumind-org/tsuswico',
       logo: '/eco/swico.svg',
       logoLight: '/eco/swico-light.svg',
       tint: ['#059669', '#064e3b'],
@@ -247,32 +335,69 @@ export const ECOSYSTEM_APPS: EcoApp[] = (
     },
     {
       id: 'disk',
-      // Sản phẩm mới 16/11/2026 (phiếu 20261116-D1, repo tsudev-org/tsudisk); logo riêng 17/11/2026 (phiếu
+      // Sản phẩm mới 16/11/2026 (phiếu 20261116-D1, repo tsumind-org/tsudisk); logo riêng 17/11/2026 (phiếu
       // 20261117-D2). Gói Scoop `tsudisk` từ 17/11/2026 (phiếu 20261117-D3) - tự lấy từ catalog, không khai tay.
       name: 'TsuDisk',
       tagline:
         'Quản lý phân vùng ổ cứng Windows an toàn: phân tích, lập kế hoạch, mở rộng ổ C: kể cả khi phân vùng Recovery chắn đường.',
       category: 'system',
       platforms: ['windows'],
-      website: 'https://disk.tsudev.com',
-      releases: 'https://github.com/tsudev-org/tsudisk/releases/latest',
-      repo: 'tsudev-org/tsudisk',
+      // Linux/macOS chưa từng phát hành - website sản phẩm ghi "tạm dừng" (ADR-0009), điện thoại không áp dụng
+      // (phiếu 20261203-WEB2, đo disk.tsumind.com 03/12/2026).
+      otherPlatforms: [
+        { label: 'Linux, macOS', icons: ['linux', 'apple'], status: 'paused' },
+        {
+          label: 'Android, iOS',
+          icons: ['android'],
+          status: 'na',
+          reason: 'Điện thoại không cho ứng dụng quản lý phân vùng ổ đĩa',
+        },
+      ],
+      website: 'https://disk.tsumind.com', // phiếu 20261203-WEB1; tên cũ vẫn 200
+      oldWebsites: ['https://disk.tsudev.com'],
+      releases: 'https://github.com/tsumind-org/tsudisk/releases/latest',
+      repo: 'tsumind-org/tsudisk',
       logo: '/eco/disk.svg',
       logoLight: '/eco/disk-light.svg',
       tint: ['#b45309', '#78350f'],
       icon: 'M4 13 6 5h12l2 8M4 13h16v6H4zM8 16h5M16.5 16h.01',
     },
     {
+      id: 'tmylink',
+      // Ra mắt website 03/12/2026 (phiếu 20261203-WEB1 dựng mới, 20261203-WEB2 ra mắt; đo tmylink.tsumind.com 200,
+      // /en/ 200). Repo ở tổ chức RIÊNG `TsuTmyLINK` (ngoài tsumind-org), công khai. Release đầu v26.12.0401 (03/12/2026)
+      // + gói Scoop `tsutmylink` (suy từ catalog) ⇒ Windows có bản tải (phiếu WEB-0002 3c/3d); winget chưa có; Android (P9) "Sắp có". Danh mục "văn phòng / công việc" của phiếu
+      // chưa có trong `EcoCategory` ⇒ xếp "Tiện ích". Chưa có logo riêng (dấu tạm 64px của website quá nhỏ để làm
+      // logo 128px; `tokens/products/tmylink` chờ bộ quy ước v13.13.0) ⇒ ô màu đồng thau trầm + glyph liên kết.
+      name: 'Tsu Tmy LINK',
+      tagline:
+        'Bàn làm việc số cho cán bộ xã, phường: mọi hệ thống, văn bản và hạn xử lý ở một chỗ; dữ liệu chỉ ở trên máy.',
+      category: 'utility',
+      platforms: ['windows'],
+      otherPlatforms: [
+        { label: 'Android', icons: ['android'], status: 'soon' },
+        { label: 'Linux, macOS, iOS', icons: ['linux', 'apple'], status: 'paused' },
+      ],
+      website: 'https://tmylink.tsumind.com',
+      // Trang Release, không link thẳng tệp có số phiên bản (WEB-0002 3c).
+      releases: 'https://github.com/TsuTmyLINK/tsutmylink/releases/latest',
+      repo: 'TsuTmyLINK/tsutmylink',
+      tint: ['#8a6a2b', '#4d3a14'],
+      icon: 'M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1',
+    },
+    {
       id: 'files',
-      // Tên sản phẩm TsuFiles từ 12/11/2026 (ADR-0003 repo tsudev-org/tsufiles). Tên gói Scoop/Homebrew/APT
-      // GIỮ `tsudev-files` (catalog pkg.tsudev.com) - đừng đổi theo tên hiển thị.
+      // Tên sản phẩm TsuFiles từ 12/11/2026 (ADR-0003 repo tsumind-org/tsufiles). Gói Scoop/Homebrew `tsufiles` từ
+      // 04/12/2026 (WEB-0004, LO-0011); gói APT/RPM vẫn `tsudev-files` - suy từ catalog, đừng gõ tay.
       name: 'TsuFiles',
       tagline:
         'Chuyển đổi tệp ngoại tuyến bằng kéo thả - hơn 260 định dạng, không tải tệp lên mạng.',
       category: 'files',
+      // Linux + macOS tạm dừng phát triển ở bản 2.4.1 (ADR-0009; phiếu 20261202-WEB1, tsufiles ADR-0008) - giữ trong
+      // `platforms` vì bản cuối vẫn tải được; nhãn "tạm dừng" suy từ ADR0009_PAUSED.
       platforms: ['windows', 'apple', 'linux'],
-      website: 'https://files.tsudev.com',
-      repo: 'tsudev-org/tsufiles',
+      website: 'https://files.tsumind.com', // phiếu 20261202-WEB1
+      repo: 'tsumind-org/tsufiles',
       logo: '/eco/files.webp',
       tint: ['#7c3aed', '#4c1d95'],
       icon: 'M6 3h7l5 5v4M6 3v18h6M13 3v5h5M14.5 17H21M18.5 14.5 21 17l-2.5 2.5',
@@ -281,22 +406,23 @@ export const ECOSYSTEM_APPS: EcoApp[] = (
       id: 'lotus',
       // Đổi tên thành Lotus Share 12/11/2026 (phiếu ~/projects/logs/handover/20261112-02_yeu-cau-dong-goi-
       // doi-ten-lotus-share.md): repo, gói APT/RPM, Scoop, Homebrew đều là `lotus-share`; gói cũ
-      // `tsudev-lotus` chỉ còn là gói chuyển tiếp. Website giữ lotus.tsudev.com. Đo 12/11/2026.
+      // `tsudev-lotus` chỉ còn là gói chuyển tiếp. Đo 12/11/2026. Đo 04/12/2026: lotus.tsumind.com 200 và cả hai tên
+      // khai canonical tên mới (tên cũ vẫn 200, là homepage gói ở kho).
       name: 'Lotus Share',
       tagline:
         'Gửi tệp và tin nhắn giữa điện thoại, máy tính trong cùng mạng Wi-Fi - không cần Internet, mã hoá đầu cuối.',
       category: 'network',
       platforms: ['windows', 'android', 'apple', 'linux'],
-      website: 'https://lotus.tsudev.com',
-      releases: 'https://github.com/tsudev-org/lotus-share/releases/latest',
-      repo: 'tsudev-org/lotus-share',
+      website: 'https://lotus.tsumind.com',
+      releases: 'https://github.com/tsumind-org/lotus-share/releases/latest',
+      repo: 'tsumind-org/lotus-share',
       logo: '/eco/lotus.webp',
       tint: ['#db2777', '#831843'],
       icon: 'M20.5 3.5 3.5 10l6.5 2.8L13 20zM10 12.8 20.5 3.5',
     },
     {
       id: 'sounddb',
-      // Sản phẩm mới 17/11/2026 (phiếu 20261117-SD1, repo tsudev-org/sound-db, Apache-2.0). Đăng nhập bằng tài khoản
+      // Sản phẩm mới 17/11/2026 (phiếu 20261117-SD1, repo tsumind-org/sound-db, Apache-2.0). Đăng nhập bằng tài khoản
       // tsudev qua OIDC (client `sounddb`). Logo riêng từ 20/11/2026 (phiếu LG1, lấy từ website app). Bản đầu v26.11.1704 (17/11/2026) vào cả ba kho gói ⇒ ngoại lệ C4 tạm đã gỡ.
       name: 'Sound Db',
       tagline: 'Máy đo âm thanh chính xác: dB, phổ FFT, octave, cao độ - có cả bản chạy trên web.',
@@ -305,8 +431,8 @@ export const ECOSYSTEM_APPS: EcoApp[] = (
       // Tên miền đổi 20/11/2026 (sound-db ADR-0007, phiếu SDB2); tên cũ giữ vĩnh viễn qua chuyển hướng.
       website: 'https://sound.tsudev.com',
       oldWebsites: ['https://sounddb.tsudev.com'],
-      releases: 'https://github.com/tsudev-org/sound-db/releases/latest',
-      repo: 'tsudev-org/sound-db',
+      releases: 'https://github.com/tsumind-org/sound-db/releases/latest',
+      repo: 'tsumind-org/sound-db',
       logo: '/eco/sounddb.svg',
       logoLight: '/eco/sounddb-light.svg',
       tint: ['#0f766e', '#134e4a'],
@@ -314,16 +440,18 @@ export const ECOSYSTEM_APPS: EcoApp[] = (
     },
     {
       id: 'qulythuchi',
-      // Sản phẩm mới 18/11/2026 (phiếu 20261118-QT3, repo tsudev-org/qulythuchi, AGPL-3.0). Đăng nhập bằng tài khoản
-      // tsudev qua OIDC (client `qulythuchi`, phiếu QT1). Logo riêng từ 20/11/2026 (phiếu LG1, lấy từ website app).
+      // Sản phẩm mới 18/11/2026 (phiếu 20261118-QT3, repo tsumind-org/qulythuchi, AGPL-3.0). Từ 05/12/2026 KHÔNG tài khoản,
+      // không máy chủ - dữ liệu mã hoá chỉ ở trên máy (ADR-0025 của repo đó, ADR-0008 bộ quy ước; phiếu WEB-0007).
+      // Logo riêng từ 20/11/2026 (phiếu LG1, lấy từ website app).
       // Bản web /app/ dùng được ngay; bản cài ra ở P10 của repo đó ⇒ ngoại lệ C4 tạm (test/installChannels).
       name: 'Quly Thu Chi',
       tagline:
-        'Quản lý thu chi cá nhân mã hóa đầu-cuối: ghi nhanh, ngân sách, báo cáo - dùng ngay trên web.',
+        'Quản lý thu chi cá nhân, dữ liệu mã hóa và chỉ ở trên máy: không tài khoản, không máy chủ.',
       category: 'utility',
       platforms: ['android', 'windows', 'linux'],
-      website: 'https://qulythuchi.tsudev.com',
-      repo: 'tsudev-org/qulythuchi',
+      website: 'https://qulythuchi.tsumind.com', // đo 03/12/2026: qulythuchi.tsudev.com 301 sang đây
+      oldWebsites: ['https://qulythuchi.tsudev.com'],
+      repo: 'tsumind-org/qulythuchi',
       logo: '/eco/qulythuchi.webp',
       tint: ['#0369a1', '#0c4a6e'],
       icon: 'M3 7h18v12H3zM3 7l3-3h12l3 3M16 13h2',
@@ -345,17 +473,17 @@ export const ECOSYSTEM_APPS: EcoApp[] = (
     },
     {
       id: 'contact',
-      // Tên sản phẩm Tsu Contact từ 16/11/2026 (repo tsudev-org/tsucontact, phiếu 20261116-C1).
+      // Tên sản phẩm TsuContact từ 16/11/2026 (repo tsumind-org/tsucontact, phiếu 20261116-C1).
       // GIỮ: id `contact`, contact.tsudev.com. Winget `tsudev.TsuContact` chưa phát hành ⇒ chưa khai.
-      name: 'Tsu Contact',
+      name: 'TsuContact',
       tagline:
         'Chuyển danh bạ CSV sang vCard (.vcf) để nạp vào điện thoại, có xem trước từng trang.',
       category: 'files',
       platforms: ['windows'],
       // Website lên 10/11/2026 (phiếu 20261110-04 của repo tsudev-contact; đo 200 + <title>).
       website: 'https://contact.tsudev.com',
-      releases: 'https://github.com/tsudev-org/tsucontact/releases/latest',
-      repo: 'tsudev-org/tsucontact',
+      releases: 'https://github.com/tsumind-org/tsucontact/releases/latest',
+      repo: 'tsumind-org/tsucontact',
       logo: '/eco/contact.svg',
       logoLight: '/eco/contact-light.svg',
       tint: ['#0284c7', '#0c4a6e'],
@@ -364,14 +492,16 @@ export const ECOSYSTEM_APPS: EcoApp[] = (
   ] as EcoAppInput[]
 )
   .map(withCatalog)
+  .map(withPlatformPolicy)
   .map(withGithub);
 
 /**
  * Trò chơi của hệ sinh thái (org GitHub `TsuGameLabs`) - chạy trên TRÌNH DUYỆT ở
- * `<id>.tsudev.com` (Cloudflare Pages): không bản cài, không GitHub Releases, repo
+ * `<id>.tsumind.com` (Cloudflare Pages; tên cũ `<id>.tsudev.com` vẫn 200 - đo 04/12/2026, trừ
+ * Núi Cấm 3D còn khai canonical tên cũ): không bản cài, không GitHub Releases, repo
  * private. Tách khỏi `ECOSYSTEM_APPS` vì không có lệnh cài, không lọc theo hệ điều hành.
  *
- * Nguồn sự thật: `danh-muc.json` của repo `TsuGameLabs/tsudev-game-kit` (phiếu
+ * Nguồn sự thật: `danh-muc.json` của repo `TsuGameLabs/tsumind-game-kit` (phiếu
  * 20261112-02). `tagline` chép NGUYÊN VĂN `mo_ta` của tệp đó. Đã đo 12/11/2026: trang
  * chủ 200 + `<title>` đúng tên, `og-image.png` 200.
  *
@@ -386,9 +516,11 @@ export type EcoGame = {
   genre: string;
   tagline: string;
   website: string;
+  /** Như `EcoApp.oldWebsites` - tên miền cũ còn sống, chỉ để ghép gói ở kho. */
+  oldWebsites?: readonly string[];
   openSource: false;
   /**
-   * Bản cài máy tính trong kho APT/RPM (Tauri, repo `TsuGameLabs/tsudev-<id>-releases`) -
+   * Bản cài máy tính trong kho APT/RPM (Tauri, repo `TsuGameLabs/tsumind-<id>-releases`) -
    * suy từ catalog của kho như `EcoApp.pkg`, KHÔNG gõ tay.
    */
   pkg?: string;
@@ -412,7 +544,8 @@ export const ECO_GAMES: EcoGame[] = (
       genre: 'Trò chơi khám phá',
       tagline:
         'Trò chơi khám phá vùng Núi Cấm (An Giang): ghép các ô cùng cấp trên lưới để nâng dần lên các biểu tượng của Núi Cấm. Phù hợp trẻ em, đồ hoạ tươi sáng, âm thanh nhẹ nhàng.',
-      website: 'https://xin-chao-nui-cam.tsudev.com',
+      website: 'https://xin-chao-nui-cam.tsumind.com',
+      oldWebsites: ['https://xin-chao-nui-cam.tsudev.com'],
       openSource: false,
       logo: '/eco/game-xin-chao-nui-cam.webp',
       tint: ['#16a34a', '#14532d'],
@@ -424,7 +557,8 @@ export const ECO_GAMES: EcoGame[] = (
       genre: 'Trò chơi hành động',
       tagline:
         'Điều khiển chú chim sáo vỗ cánh bay qua các vách đá Núi Cấm (An Giang), nhặt trái thốt nốt để thêm điểm. Sáu chặng từ Chân núi tới Vồ Bồ Hong, rèn tập trung và phản xạ.',
-      website: 'https://chu-chim-vo-canh.tsudev.com',
+      website: 'https://chu-chim-vo-canh.tsumind.com',
+      oldWebsites: ['https://chu-chim-vo-canh.tsudev.com'],
       openSource: false,
       logo: '/eco/game-chu-chim-vo-canh.webp',
       tint: ['#d97706', '#78350f'],
@@ -436,7 +570,8 @@ export const ECO_GAMES: EcoGame[] = (
       genre: 'Trò chơi giải đố',
       tagline:
         'Lật thẻ tìm cặp hình giống nhau qua nhiều cấp độ và chủ đề - rèn trí nhớ, sự tập trung và tư duy logic.',
-      website: 'https://lat-manh-ghep.tsudev.com',
+      website: 'https://lat-manh-ghep.tsumind.com',
+      oldWebsites: ['https://lat-manh-ghep.tsudev.com'],
       openSource: false,
       logo: '/eco/game-lat-manh-ghep.webp',
       tint: ['#c026d3', '#701a75'],
@@ -448,7 +583,8 @@ export const ECO_GAMES: EcoGame[] = (
       genre: 'Trò chơi trí tuệ',
       tagline:
         'Nối các cặp hình giống nhau bằng đường gấp khúc tối đa hai lần rẽ để xoá khỏi bảng; có điểm, combo và cấp độ tăng dần.',
-      website: 'https://noi-hinh-giong-nhau.tsudev.com',
+      website: 'https://noi-hinh-giong-nhau.tsumind.com',
+      oldWebsites: ['https://noi-hinh-giong-nhau.tsudev.com'],
       openSource: false,
       logo: '/eco/game-noi-hinh-giong-nhau.webp',
       tint: ['#0d9488', '#134e4a'],
@@ -462,7 +598,8 @@ export const ECO_GAMES: EcoGame[] = (
       // (PRODUCT_POLICY 3.7.7) - câu gốc nói về dự án thượng nguồn, dễ đọc thành chính trò chơi này.
       tagline:
         'Luyện gõ phím ngoại tuyến: đo WPM, độ chính xác, theo dõi tiến bộ cục bộ. Phát triển từ một dự án theo giấy phép MIT.',
-      website: 'https://luyen-go-phim.tsudev.com',
+      website: 'https://luyen-go-phim.tsumind.com',
+      oldWebsites: ['https://luyen-go-phim.tsudev.com'],
       openSource: false,
       logo: '/eco/game-luyen-go-phim.webp',
       tint: ['#4f46e5', '#1e1b4b'],
@@ -484,28 +621,28 @@ export const ECO_GAMES: EcoGame[] = (
 ).map(withCatalog);
 
 /**
- * Kho APT/RPM `pkg.tsudev.com` (tsudev-standards PACKAGING.md mục 5). Khóa chính RSA-4096 giữ ngoại tuyến;
- * CI chỉ có khóa con ký. Vân tay này PHẢI khớp `keys/` của tsudev-org/linux-packages.
+ * Kho APT/RPM `pkg.tsumind.com` (tsumind-standards PACKAGING.md mục 5; phiếu WEB-0005 - khoá trùng từng byte bản tên cũ). Khóa chính RSA-4096 giữ ngoại tuyến;
+ * CI chỉ có khóa con ký. Vân tay này PHẢI khớp `keys/` của tsumind-org/linux-packages.
  */
 export const PKG_REPO = {
-  url: 'https://pkg.tsudev.com',
-  source: 'https://github.com/tsudev-org/linux-packages',
-  keyring: 'https://pkg.tsudev.com/tsudev-archive-keyring.gpg',
+  url: 'https://pkg.tsumind.com',
+  source: 'https://github.com/tsumind-org/linux-packages',
+  keyring: 'https://pkg.tsumind.com/tsumind-archive-keyring.gpg',
   fingerprint: '3883 10F4 7FA8 224D 76C0  A9C7 9745 B6AF 3EA3 3C74',
 } as const;
 
 /** Lệnh thêm kho APT (dạng `signed-by`, không dùng `apt-key`) rồi cài gói. */
 export function aptCommand(pkg: string): string {
   return (
-    `curl -fsSL ${PKG_REPO.keyring} | sudo tee /usr/share/keyrings/tsudev.gpg >/dev/null && ` +
-    `echo "deb [signed-by=/usr/share/keyrings/tsudev.gpg] ${PKG_REPO.url}/apt stable main" | ` +
-    `sudo tee /etc/apt/sources.list.d/tsudev.list >/dev/null && sudo apt update && sudo apt install ${pkg}`
+    `curl -fsSL ${PKG_REPO.keyring} | sudo tee /usr/share/keyrings/tsumind.gpg >/dev/null && ` +
+    `echo "deb [signed-by=/usr/share/keyrings/tsumind.gpg] ${PKG_REPO.url}/apt stable main" | ` +
+    `sudo tee /etc/apt/sources.list.d/tsumind.list >/dev/null && sudo apt update && sudo apt install ${pkg}`
   );
 }
 
 /** Lệnh thêm kho RPM rồi cài gói (dnf kiểm chữ ký cả siêu dữ liệu lẫn gói). */
 export function dnfCommand(pkg: string): string {
-  return `sudo curl -fsSLo /etc/yum.repos.d/tsudev.repo ${PKG_REPO.url}/rpm/tsudev.repo && sudo dnf install ${pkg}`;
+  return `sudo curl -fsSLo /etc/yum.repos.d/tsumind.repo ${PKG_REPO.url}/rpm/tsumind.repo && sudo dnf install ${pkg}`;
 }
 
 /** Các kênh gói một sản phẩm có thể có - dùng chung cho app và trò chơi. */
@@ -518,10 +655,10 @@ export function installCommands(app: Installable): { channel: string; cmd: strin
   if (app.scoop)
     out.push({
       channel: 'Scoop',
-      cmd: `scoop bucket add tsudev https://github.com/tsudev-org/scoop-bucket; scoop install tsudev/${app.scoop}`,
+      cmd: `scoop bucket add tsumind https://github.com/tsumind-org/scoop-bucket; scoop install tsumind/${app.scoop}`,
     });
   if (app.brew)
-    out.push({ channel: 'Homebrew', cmd: `brew install --cask tsudev-org/tap/${app.brew}` });
+    out.push({ channel: 'Homebrew', cmd: `brew install --cask tsumind-org/tap/${app.brew}` });
   if (app.pkg) {
     out.push({ channel: 'APT', cmd: aptCommand(app.pkg) });
     out.push({ channel: 'DNF', cmd: dnfCommand(app.pkg) });
@@ -587,8 +724,8 @@ export function installPlan(items: Named[], target: InstallTarget): InstallPlan 
       covered.push({ name: i.name, channel: 'winget' });
     }
     if (scoop.length) {
-      steps.push('scoop bucket add tsudev https://github.com/tsudev-org/scoop-bucket');
-      steps.push(`scoop install ${scoop.map((i) => `tsudev/${i.scoop}`).join(' ')}`);
+      steps.push('scoop bucket add tsumind https://github.com/tsumind-org/scoop-bucket');
+      steps.push(`scoop install ${scoop.map((i) => `tsumind/${i.scoop}`).join(' ')}`);
       for (const i of scoop) covered.push({ name: i.name, channel: 'Scoop' });
     }
     for (const i of items) if (!i.winget && !i.scoop) missing.push(i.name);
@@ -598,7 +735,7 @@ export function installPlan(items: Named[], target: InstallTarget): InstallPlan 
   if (target === 'macos') {
     const brew = items.filter((i) => i.brew);
     if (brew.length) {
-      steps.push(`brew install --cask ${brew.map((i) => `tsudev-org/tap/${i.brew}`).join(' ')}`);
+      steps.push(`brew install --cask ${brew.map((i) => `tsumind-org/tap/${i.brew}`).join(' ')}`);
       for (const i of brew) covered.push({ name: i.name, channel: 'Homebrew' });
     }
     for (const i of items) if (!i.brew) missing.push(i.name);
@@ -611,14 +748,14 @@ export function installPlan(items: Named[], target: InstallTarget): InstallPlan 
     const names = pkgs.map((i) => i.pkg).join(' ');
     if (target === 'debian') {
       steps.push(
-        `curl -fsSL ${PKG_REPO.keyring} | sudo tee /usr/share/keyrings/tsudev.gpg >/dev/null`,
-        `echo "deb [signed-by=/usr/share/keyrings/tsudev.gpg] ${PKG_REPO.url}/apt stable main" | sudo tee /etc/apt/sources.list.d/tsudev.list >/dev/null`,
+        `curl -fsSL ${PKG_REPO.keyring} | sudo tee /usr/share/keyrings/tsumind.gpg >/dev/null`,
+        `echo "deb [signed-by=/usr/share/keyrings/tsumind.gpg] ${PKG_REPO.url}/apt stable main" | sudo tee /etc/apt/sources.list.d/tsumind.list >/dev/null`,
         'sudo apt update',
         `sudo apt install -y ${names}`
       );
     } else {
       steps.push(
-        `sudo curl -fsSLo /etc/yum.repos.d/tsudev.repo ${PKG_REPO.url}/rpm/tsudev.repo`,
+        `sudo curl -fsSLo /etc/yum.repos.d/tsumind.repo ${PKG_REPO.url}/rpm/tsumind.repo`,
         `sudo dnf install -y ${names}`
       );
     }

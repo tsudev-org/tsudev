@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { Icon, INSTALL_TARGETS, installPlan, guessInstallTarget } from '@tsudev/ui';
-import type { Installable, InstallTarget } from '@tsudev/ui';
+import { Icon, INSTALL_TARGETS, installPlan, guessInstallTarget } from '@tsumind/ui';
+import type { Installable, InstallTarget } from '@tsumind/ui';
 
 /**
  * Khay "Đã chọn N" ở đáy /apps - kiểu "pack" của winstall, mở rộng cho NHIỀU hệ điều hành.

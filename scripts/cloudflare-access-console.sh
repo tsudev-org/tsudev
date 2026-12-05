@@ -4,14 +4,16 @@
 # (CONTROL_PLANE.md lớp L1, ADR-0005, phiếu 20261126-CP1 phase CP2). Chạy lại nhiều lần vẫn an toàn:
 # thứ đã có thì giữ, danh sách email của policy thì đồng bộ theo tệp.
 #
-# Cần (KHÔNG commit, quyền 600):
-#   ~/.config/tsudev/cloudflare-access.env   CLOUDFLARE_ACCESS_TOKEN=<token API>
+# Cần (KHÔNG commit, quyền 600), trong <CFG> = ~/.config/tsumind nếu có tệp token ở đó, không thì ~/.config/tsudev
+# (TM-L chuyển thư mục; dự phòng tên cũ tới TM11):
+#   <CFG>/cloudflare-access.env   CLOUDFLARE_ACCESS_TOKEN=<token API>
 #       quyền token (Account): "Access: Organizations, Identity Providers, and Groups: Edit",
 #                              "Access: Apps and Policies: Edit"
-#   ~/.config/tsudev/cloudflare.env          CLOUDFLARE_ACCOUNT_ID=<id tài khoản tsudev>
-#   ~/.config/tsudev/console-access-emails.txt   mỗi dòng một email được vào console. (KHÔNG dùng đuôi tên miền)
+#   <CFG>/console-access-emails.txt   mỗi dòng một email được vào console. (KHÔNG dùng đuôi tên miền)
+# Account ID GHIM trong script (phiếu TK1 - không phải bí mật; trước đây đọc từ cloudflare.env, tệp token đã hết hạn).
+# Ghi đè bằng biến môi trường CLOUDFLARE_ACCOUNT_ID khi cần.
 #
-# Ghi ra: ~/.config/tsudev/keys/console-access.env (600)
+# Ghi ra: <CFG>/keys/console-access.env (600)
 #   CF_ACCESS_TEAM_DOMAIN=<team>.cloudflareaccess.com
 #   CF_ACCESS_AUD_CONSOLE=<AUD tag>
 #
@@ -34,13 +36,17 @@ while [ $# -gt 0 ]; do
   shift
 done
 
-CFG=~/.config/tsudev
+# Tài khoản Cloudflare của hệ (zone tsudev.com/tsumind.com, Worker tsudev*). Sai tài khoản thì API báo lỗi thay vì
+# ghi nhầm - đúng tinh thần "ghim định danh tài khoản trong repo".
+ACCOUNT_PINNED=9541f44e84433a32b013ec31bae14848
+CFG=~/.config/tsumind
+[ -f "$CFG/cloudflare-access.env" ] || CFG=~/.config/tsudev
 val() { grep -E "^$2=" "$1" 2>/dev/null | head -1 | cut -d= -f2- | tr -d ' \r\n"'; }
 TOKEN=$(val "$CFG/cloudflare-access.env" CLOUDFLARE_ACCESS_TOKEN)
-ACCOUNT=$(val "$CFG/cloudflare.env" CLOUDFLARE_ACCOUNT_ID)
+ACCOUNT=${CLOUDFLARE_ACCOUNT_ID:-$ACCOUNT_PINNED}
 EMAILS_FILE="$CFG/console-access-emails.txt"
 [ -n "$TOKEN" ] || { echo "Thiếu CLOUDFLARE_ACCESS_TOKEN trong $CFG/cloudflare-access.env" >&2; exit 1; }
-[ -n "$ACCOUNT" ] || { echo "Thiếu CLOUDFLARE_ACCOUNT_ID trong $CFG/cloudflare.env" >&2; exit 1; }
+[[ "$ACCOUNT" =~ ^[0-9a-f]{32}$ ]] || { echo "CLOUDFLARE_ACCOUNT_ID không hợp lệ" >&2; exit 1; }
 [ -s "$EMAILS_FILE" ] || { echo "Thiếu $EMAILS_FILE (mỗi dòng một email)" >&2; exit 1; }
 chmod 600 "$CFG/cloudflare-access.env" "$EMAILS_FILE"
 
@@ -62,7 +68,7 @@ else
   TEAM_DOMAIN="$TEAM.cloudflareaccess.com"
   echo "  chưa có ($(echo "$ORG" | err)) - sẽ tạo $TEAM_DOMAIN"
   if [ $APPLY = 1 ]; then
-    R=$(cf POST /organizations "{\"name\":\"TsuDEV\",\"auth_domain\":\"$TEAM_DOMAIN\",\"session_duration\":\"24h\"}")
+    R=$(cf POST /organizations "{\"name\":\"TsuMIND\",\"auth_domain\":\"$TEAM_DOMAIN\",\"session_duration\":\"24h\"}")
     echo "$R" | ok || { echo "  LỖI tạo tổ chức: $(echo "$R" | err)"; echo "  ⇒ chọn gói Free + team name trên dash.cloudflare.com → Zero Trust, rồi chạy lại." >&2; exit 1; }
   fi
 fi
@@ -84,7 +90,7 @@ BODY=$(python3 - "$DOMAIN" "$OTP" <<'EOF'
 import json, sys
 dom, otp = sys.argv[1], sys.argv[2]
 print(json.dumps({
-  "name": "TsuDEV console", "domain": dom, "type": "self_hosted", "session_duration": "24h",
+  "name": "TsuMIND console", "domain": dom, "type": "self_hosted", "session_duration": "24h",
   "allowed_idps": [otp] if otp else [], "auto_redirect_to_identity": bool(otp),
   "app_launcher_visible": False, "http_only_cookie_attribute": True,
   "same_site_cookie_attribute": "lax", "enable_binding_cookie": True,

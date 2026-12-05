@@ -9,7 +9,7 @@
 //  5. Chưa cấu hình tài khoản dịch vụ mà trả 4xx ⇒ app coi biên nhận là sai, không thử lại.
 process.env.NODE_ENV = 'test'
 process.env.INTERNAL_IDENTITY_SECRET = 'khoa-test-du-dai-cho-hmac-256-bit!!'
-process.env.SITE_URL = 'https://tsudev.test'
+process.env.SITE_URL = 'https://tsumind.test'
 process.env.RATE_LIMIT_ENTITLEMENT_MAX = '1000'
 process.env.RATE_LIMIT_ENTITLEMENT_PLAY_MAX = '1000'
 delete process.env.INTERNAL_API_TOKEN
@@ -18,7 +18,7 @@ export {}
 
 const request = require('supertest')
 const crypto = require('crypto')
-const { prisma } = require('@tsudev/db')
+const { prisma } = require('@tsumind/db')
 const ent = require('../src/entitlements')
 const routes = require('../src/entitlementRoutes')
 const pb = require('../src/playBilling')
@@ -28,8 +28,8 @@ const DAY = 24 * 60 * 60 * 1000
 const P = 'test-pl-'
 const CLIENT = `${P}rp`
 const OTHER = `${P}khac`
-const PKG = 'com.tsudev.testplay'
-const AUD = 'https://tsudev.test/api/rp/entitlements/play'
+const PKG = 'com.tsumind.testplay'
+const AUD = 'https://tsumind.test/api/rp/entitlements/play'
 const TOKEN = 'tok-abcdefghijklmnop.1234'
 
 type Keys = { privateKey: unknown; publicKey: { export: (o: object) => object } }
@@ -114,7 +114,7 @@ const fakeFetch = async (
 const mkUser = async (name: string) =>
   (
     await prisma.user.create({
-      data: { username: `${P}${name}`, email: `${P}${name}@tsudev.local`, role: 'MEMBER' },
+      data: { username: `${P}${name}`, email: `${P}${name}@tsumind.local`, role: 'MEMBER' },
     })
   ).id
 
@@ -174,7 +174,7 @@ beforeEach(async () => {
   ent._resetJti()
   routes._resetStatusLimit()
   process.env.PLAY_SERVICE_ACCOUNT_JSON = SA
-  process.env.PLAY_PACKAGES = `${CLIENT}=${PKG};${OTHER}=com.tsudev.khac`
+  process.env.PLAY_PACKAGES = `${CLIENT}=${PKG};${OTHER}=com.tsumind.khac`
   calls = []
   google = {}
   pb._setPlayFetch(fakeFetch)
@@ -209,11 +209,27 @@ describe('POST /ent/play - xác thực và phạm vi', () => {
   })
 
   test('gói Android không đăng ký cho client ⇒ 403 forbidden_package', async () => {
-    const r = await post(body({ packageName: 'com.tsudev.khac' }))
+    const r = await post(body({ packageName: 'com.tsumind.khac' }))
     expect(r.status).toBe(403)
     expect(r.body.error).toBe('forbidden_package')
     delete process.env.PLAY_PACKAGES
     expect((await post(body())).status).toBe(403)
+  })
+
+  test('TM7 B8: com.tsumind.<x> và com.tsudev.<x> là MỘT gói, không nới sang gói khác', () => {
+    process.env.PLAY_PACKAGES = `${CLIENT}=com.tsumind.testplay;${OTHER}=com.tsudev.cu`
+    // khai tên mới ⇒ bản app đã cài (tên cũ) vẫn qua
+    expect(pb.packageAllowed(CLIENT, 'com.tsumind.testplay')).toBe(true)
+    expect(pb.packageAllowed(CLIENT, 'com.tsudev.testplay')).toBe(true)
+    // khai tên cũ ⇒ tên mới cũng qua
+    expect(pb.packageAllowed(OTHER, 'com.tsudev.cu')).toBe(true)
+    expect(pb.packageAllowed(OTHER, 'com.tsumind.cu')).toBe(true)
+    // không nới: <x> khác, tiền tố gần giống, chéo client
+    expect(pb.packageAllowed(CLIENT, 'com.tsudev.testplay2')).toBe(false)
+    expect(pb.packageAllowed(CLIENT, 'com.tsumindx.testplay')).toBe(false)
+    expect(pb.packageAllowed(CLIENT, 'org.tsumind.testplay')).toBe(false)
+    expect(pb.packageAllowed(CLIENT, 'com.tsudev.cu')).toBe(false)
+    expect(pb.packageAllowed(OTHER, 'com.tsumind.testplay')).toBe(false)
   })
 
   test('sub chưa cấp quyền cho client ⇒ 404 unknown_subject', async () => {

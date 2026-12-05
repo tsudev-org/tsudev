@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button, Input } from '@tsudev/ui';
+import { Button, Input, MAIN_URL } from '@tsumind/ui';
 
 import { Turnstile } from '../../frontend-main/components/Turnstile';
 import { AuthShell, Notice } from '../../frontend-main/components/AuthShell';
@@ -157,11 +157,11 @@ export default function SignupPage() {
 
       <p className="mt-5 text-xs text-fg-muted">
         Tạo tài khoản nghĩa là bạn đồng ý với{' '}
-        <a className="text-link hover:underline" href="/terms">
+        <a className="text-link hover:underline" href={`${MAIN_URL}/terms`}>
           Điều khoản
         </a>{' '}
         và{' '}
-        <a className="text-link hover:underline" href="/privacy">
+        <a className="text-link hover:underline" href={`${MAIN_URL}/privacy`}>
           Chính sách riêng tư
         </a>
         .

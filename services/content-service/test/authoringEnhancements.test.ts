@@ -12,13 +12,13 @@ process.env.INTERNAL_IDENTITY_SECRET = 'khoa-test-du-dai-cho-hmac-256-bit!!'
 delete process.env.INTERNAL_API_TOKEN
 
 const request = require('supertest')
-const { prisma } = require('@tsudev/db')
+const { prisma } = require('@tsumind/db')
 
 // P1.2 (14/11/2026): đường GHI của tác giả đòi TOTP đã xác nhận - tài khoản test
 // mang sẵn một TOTP để test ở đây vẫn đo đúng thứ nó định đo.
 const TOTP_ON = { secretEnc: 'test', confirmedAt: new Date() }
-const { signIdentity } = require('@tsudev/identity-token')
-const search = require('@tsudev/search')
+const { signIdentity } = require('@tsumind/identity-token')
+const search = require('@tsumind/search')
 const { app } = require('../src/index')
 
 const stamp = Date.now()
@@ -42,7 +42,7 @@ beforeAll(async () => {
     create: {
       totp: { create: TOTP_ON },
       username: AUTHOR,
-      email: `${AUTHOR}@tsudev.local`,
+      email: `${AUTHOR}@tsumind.local`,
       displayName: AUTHOR,
       role: 'MODERATOR',
       emailVerifiedAt: new Date(),
@@ -58,7 +58,7 @@ afterAll(async () => {
 })
 
 // ---------------------------------------------------------------------------
-describe('@tsudev/search - chuẩn hoá tiếng Việt', () => {
+describe('@tsumind/search - chuẩn hoá tiếng Việt', () => {
   test('bỏ dấu + xử lý đ/Đ', () => {
     expect(search.viNormalizeText('Đường phố Hà Nội')).toBe('duong pho ha noi')
     expect(search.viNormalizeText('tương tác')).toBe('tuong tac')

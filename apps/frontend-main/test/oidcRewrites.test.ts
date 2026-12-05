@@ -57,13 +57,13 @@ test('không rewrite nào trỏ ra URL tuyệt đối', async () => {
   for (const rule of Object.values(r).flat()) expect(rule.destination).not.toMatch(/^https?:/);
 });
 
-test('proxy /oidc gửi X-Forwarded-Host cố định của tsudev.com (không lấy từ request)', () => {
+test('proxy /oidc gửi X-Forwarded-Host CHỌN trong danh sách (TM5b: chính tắc + tên cũ), không chép từ request', () => {
   // Thiếu header này, discovery công bố endpoint ở tên miền Render và trang đồng ý mở sai host (phiếu 20261117-SD1).
   const src = fs.readFileSync(
     path.join(__dirname, '..', 'pages', 'api', 'oidc', '[...path].ts'),
     'utf8'
   );
-  expect(src).toMatch(/'x-forwarded-host':\s*ISSUER_HOST/);
-  expect(src).toMatch(/const ISSUER_HOST = new URL\(MAIN_URL\)\.host/);
+  expect(src).toMatch(/const issuer = issuerHost\(req\.headers\.host\)/);
+  expect(src).toMatch(/'x-forwarded-host':\s*issuer/);
   expect(src).not.toMatch(/'x-forwarded-host'[^\n]*req\.headers/);
 });

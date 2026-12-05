@@ -93,7 +93,7 @@
 
   "vars": {
     "BACKEND_URL": "https://tsudev-backend.onrender.com",
-    "SITE_URL": "https://tsudev.com",
+    "SITE_URL": "https://tsumind.com",
   },
 
   "observability": {

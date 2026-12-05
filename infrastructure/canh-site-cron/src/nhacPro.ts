@@ -1,5 +1,5 @@
 /**
- * PRO2 2.4 - thư nhắc gia hạn TsuDEV Pro: gọi `POST {BACKEND_URL}/ent/reminders/run`
+ * PRO2 2.4 - thư nhắc gia hạn TsuMIND Pro: gọi `POST {BACKEND_URL}/ent/reminders/run`
  * (auth-service, proReminders.ts) MỘT lần mỗi ngày - lượt 01:23 UTC = 08:23 giờ Việt Nam.
  * Backend tự chống gửi trùng (mỗi mốc tối đa một thư), nên lỡ tay chạy thêm cũng vô hại;
  * giới hạn một lần/ngày chỉ để không đánh thức Neon thêm lần nữa.

@@ -104,7 +104,7 @@ và Render. Lệch nhau ⇒ mọi đường ghi đã xác thực trả 401.
 `AUTHOR` < `MODERATOR` < `ADMIN` < `OWNER`. `VIP` còn trong enum (Postgres không
 `DROP VALUE`) nhưng không cấp được nữa - nó là vé vào Con dấu tín nhiệm, đã gỡ.
 
-`requireRole(role)` từ `@tsudev/auth` **fail closed**, không có biến môi trường
+`requireRole(role)` từ `@tsumind/auth` **fail closed**, không có biến môi trường
 nào tắt được. Lỗi DB cho 503, không phải "cho qua". Claim `role` trong khẳng
 định KHÔNG nâng được quyền - có test canh.
 
@@ -157,7 +157,7 @@ quanh chính cơ chế đó.
 
 ### Khu quản trị bắt buộc TOTP (G6)
 
-Mọi route quản trị gọi `requireSecondFactor()` (`@tsudev/auth`) SAU khi kiểm vai
+Mọi route quản trị gọi `requireSecondFactor()` (`@tsumind/auth`) SAU khi kiểm vai
 trò: tài khoản chưa có TOTP **đã xác nhận** (`TotpCredential.confirmedAt`) ⇒ 403
 `{ code: 'MFA_REQUIRED' }`, lỗi DB ⇒ 503 (fail closed). Frontend bắt mã này và chỉ
 người dùng sang `/settings/security`.
@@ -175,7 +175,7 @@ ADMIN/OWNER chưa có 2FA tự khoá mình ngoài.
 ### Giới hạn tần suất theo tài khoản
 
 Ngoài hai trục chống dò mật khẩu ở bảng trên, mỗi service có bộ đếm trong bộ nhớ
-(`@tsudev/ratelimit`, cửa sổ 60 giây). Khoá là `sub` của khẳng định danh tính khi
+(`@tsumind/ratelimit`, cửa sổ 60 giây). Khoá là `sub` của khẳng định danh tính khi
 request có danh tính, không thì IP do BFF đặt (lấy từ `CF-Connecting-IP`). Cần vì
 BFF được miễn giới hạn theo IP (mọi người dùng chung IP egress của Worker) - trước
 đây một tài khoản đã đăng nhập gọi được đường ghi không giới hạn.
@@ -202,7 +202,7 @@ sánh miễn phí. Kiểm ở BFF sẽ tốn một truy vấn Workers → Neon c
 
 Tài khoản có từ trước khi mật khẩu được giữ trong DB thì không có `passwordHash`. Đường tự phục hồi là
 "quên mật khẩu", nhưng nó chỉ chạy khi tài khoản có email **thật** - mà
-`resolveUser()` tạo tài khoản với `<username>@tsudev.local`, tên miền không nhận
+`resolveUser()` tạo tài khoản với `<username>@tsumind.local`, tên miền không nhận
 được thư.
 
 Cho những tài khoản đó:
@@ -261,7 +261,7 @@ bằng **email**; site **không** thu số điện thoại hay số định danh
 
 Điểm e khoản 3 Điều 23 Nghị định 147/2024/NĐ-CP buộc xác thực bằng số điện thoại
 di động Việt Nam (hoặc số định danh) - nhưng đó là nghĩa vụ của bên **cung cấp
-dịch vụ mạng xã hội**. TsuDEV hiện không phải: người dùng không đăng hay trao đổi
+dịch vụ mạng xã hội**. TsuMIND hiện không phải: người dùng không đăng hay trao đổi
 thông tin với nhau, nội dung công khai chỉ do tài khoản AUTHOR đăng, và AUTHOR chỉ
 OWNER cấp được (§3). Thu số điện thoại khi không có nghĩa vụ thì ngược nguyên tắc
 tối thiểu hoá dữ liệu của Luật BVDLCN 91/2025, thêm dữ liệu D2 phải bảo vệ, và
@@ -343,12 +343,15 @@ production.
 
 ## Biến môi trường
 
-| Biến                       | Bắt buộc ở production | Ghi chú                                     |
-| -------------------------- | --------------------- | ------------------------------------------- |
-| `NEXTAUTH_SECRET`          | ✔                     |                                             |
-| `INTERNAL_IDENTITY_SECRET` | ✔ (≥32 ký tự)         | phải GIỐNG NHAU ở frontend và backend       |
-| `TOTP_ENCRYPTION_KEY`      | ✔ (≥32 ký tự)         | đổi = mọi thiết bị 2FA hỏng                 |
-| `RESEND_API_KEY`           | ✔                     | thiếu ⇒ không gửi được thư đặt lại mật khẩu |
-| `NEXT_PUBLIC_MAIN_URL`     | ✔                     | liên kết trong thư và RP ID của passkey     |
-| `GITHUB_*` / `GOOGLE_*`    | -                     | thiếu ⇒ provider không xuất hiện            |
-| `INTERNAL_API_TOKEN`       | -                     | cổng chặn `/api` của content/storage/auth   |
+| Biến                          | Bắt buộc ở production | Ghi chú                                                                                    |
+| ----------------------------- | --------------------- | ------------------------------------------------------------------------------------------ |
+| `NEXTAUTH_SECRET`             | ✔                     |                                                                                            |
+| `INTERNAL_IDENTITY_SECRET`    | ✔ (≥32 ký tự)         | phải GIỐNG NHAU ở frontend và backend                                                      |
+| `TOTP_ENCRYPTION_KEY`         | ✔ (≥32 ký tự)         | đổi = mọi thiết bị 2FA hỏng                                                                |
+| `RESEND_API_KEY`              | ✔                     | thiếu ⇒ không gửi được thư đặt lại mật khẩu                                                |
+| `NEXT_PUBLIC_MAIN_URL`        | ✔                     | liên kết trong thư và RP ID của passkey (`tsumind.com` từ TM5b)                            |
+| `SITE_URL`                    | - (render.yaml đặt)   | issuer OIDC + kênh quyền lợi; thiếu ⇒ `NEXT_PUBLIC_MAIN_URL`                               |
+| `OIDC_ALT_MAIN_URLS`          | -                     | issuer phụ theo host (TM5b: `https://tsudev.com`, gỡ ở TM11)                               |
+| `MAIL_FROM` / `MAIL_REPLY_TO` | -                     | `TsuMIND <no-reply@tsumind.com>` / `contact@tsumind.com` (Resend chỉ xác minh tsumind.com) |
+| `GITHUB_*` / `GOOGLE_*`       | -                     | thiếu ⇒ provider không xuất hiện                                                           |
+| `INTERNAL_API_TOKEN`          | -                     | cổng chặn `/api` của content/storage/auth                                                  |

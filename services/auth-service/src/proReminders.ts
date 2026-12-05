@@ -1,13 +1,14 @@
 import crypto from 'crypto'
 import express from 'express'
 import type { Request, Response } from 'express'
-import { prisma } from '@tsudev/db'
-import { createRateLimit } from '@tsudev/ratelimit'
+import { prisma } from '@tsumind/db'
+import { createRateLimit } from '@tsumind/ratelimit'
 import { esc, sendMail } from './mailer'
 import { callerIp } from './throttle'
+import { siteUrl } from './siteUrls'
 
 /**
- * PRO2 2.4 - thư nhắc gia hạn TsuDEV Pro (tsudev-standards PRODUCT_POLICY 7.2 + 7.6).
+ * PRO2 2.4 - thư nhắc gia hạn TsuMIND Pro (tsudev-standards PRODUCT_POLICY 7.2 + 7.6).
  *
  * Người đã xác minh email nhận tối đa MỘT thư ở mỗi mốc của mỗi `pro_until`:
  *   before7 - 7 ngày trước khi hết kỳ   [pro_until - 7d, pro_until)
@@ -63,16 +64,16 @@ const daysLeft = (target: number, now: number): number =>
 /** Nguyên văn PRODUCT_POLICY 7.6 (v2.0.0) - `test/proReminders.test.ts` đối chiếu `.standards`. */
 export const TEXT = {
   before7: {
-    title: 'Gia hạn TsuDEV Pro',
-    body: 'Gói TsuDEV Pro của bạn hết hạn sau {n} ngày (ngày {ngày}). Gia hạn để giữ huy hiệu và giao diện Pro. Nếu không gia hạn, tài khoản sẽ trở về bản miễn phí; mọi tính năng và dữ liệu trên thiết bị vẫn giữ nguyên.',
+    title: 'Gia hạn TsuMIND Pro',
+    body: 'Gói TsuMIND Pro của bạn hết hạn sau {n} ngày (ngày {ngày}). Gia hạn để giữ huy hiệu và giao diện Pro. Nếu không gia hạn, tài khoản sẽ trở về bản miễn phí; mọi tính năng và dữ liệu trên thiết bị vẫn giữ nguyên.',
   },
   expired: {
-    title: 'TsuDEV Pro đã hết hạn',
+    title: 'TsuMIND Pro đã hết hạn',
     body: 'Tài khoản đã trở về bản miễn phí: huy hiệu và giao diện Pro đã tắt. Mọi tính năng và dữ liệu trên thiết bị vẫn giữ nguyên.',
   },
 } as const
 
-const siteUrl = (): string => (process.env.SITE_URL || 'https://tsudev.com').replace(/\/$/, '')
+// URL gốc chính tắc: `siteUrl()` của siteUrls.ts (TM5b).
 
 /** Khoá HMAC cho link huỷ nhận - tách miền khỏi INTERNAL_IDENTITY_SECRET (không thêm bí mật mới). */
 function unsubKey(): Buffer | null {
@@ -129,7 +130,7 @@ export function buildMail(
   const html = `<p>Chào ${esc(displayName)},</p>
 <p>${esc(body)}</p>
 <p><a href="${esc(renew)}">Gia hạn</a></p>
-<p style="color:#666;font-size:13px">Bạn nhận thư này vì đã dùng TsuDEV Pro với địa chỉ email đã xác minh. <a href="${esc(
+<p style="color:#666;font-size:13px">Bạn nhận thư này vì đã dùng TsuMIND Pro với địa chỉ email đã xác minh. <a href="${esc(
     unsubLink
   )}">Huỷ nhận thư nhắc gia hạn</a> (thư bảo mật và giao dịch vẫn gửi bình thường).</p>`
   return { subject, html }

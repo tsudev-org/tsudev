@@ -1,5 +1,5 @@
 import { createHash, createHmac, hkdfSync, randomBytes, randomInt, timingSafeEqual } from 'crypto'
-import { prisma } from '@tsudev/db'
+import { prisma } from '@tsumind/db'
 import type { Prisma } from '@prisma/client'
 
 /**
@@ -7,12 +7,12 @@ import type { Prisma } from '@prisma/client'
  * (phiếu điều phối 20261124-QR1).
  *
  * Hai luồng, hai vai:
- *   - Đ2 KÉO (`pull`): thiết bị MỚI (trang đăng nhập tsudev.com) tạo phiên + hiện QR; thiết bị ĐÃ đăng nhập quét,
+ *   - Đ2 KÉO (`pull`): thiết bị MỚI (trang đăng nhập tsumind.com) tạo phiên + hiện QR; thiết bị ĐÃ đăng nhập quét,
  *     bấm Cho phép, hiện mã khớp; người dùng gõ mã trên thiết bị mới.
  *   - Đ1 ĐẨY (`push`): thiết bị ĐÃ đăng nhập tạo phiên + hiện QR; thiết bị MỚI quét (`claim`), thiết bị đã đăng nhập
  *     bấm Cho phép, hiện mã khớp; người dùng gõ mã trên thiết bị mới.
  * Mã khớp LUÔN hiện trên thiết bị đã đăng nhập và LUÔN gõ trên thiết bị mới. Kết quả là một VÉ dùng một lần (60 giây)
- * mà NextAuth (provider `qr`) đổi lấy phiên tsudev.com - từ đó mọi app đi tiếp luồng OIDC + PKCE như cũ (SSO).
+ * mà NextAuth (provider `qr`) đổi lấy phiên tsumind.com - từ đó mọi app đi tiếp luồng OIDC + PKCE như cũ (SSO).
  *
  * Bất biến (test/crossDevice.test.ts canh):
  *   - Chỉ lưu BĂM: bí mật QR `k`, `poll`, vé = SHA-256 (đều ≥ 256 bit ngẫu nhiên); mã khớp (~39 bit) = HMAC-SHA-256

@@ -7,7 +7,8 @@ import {
   accessMode,
   readAccessConfig,
   verifyAccessJwt,
-} from '@tsudev/identity-token';
+} from '@tsumind/identity-token';
+import { CONSOLE_URL, LEGACY_MAIN_URLS } from '../../packages/ui/src/lib/siteUrls';
 
 /**
  * Cổng của Worker `console.` (CP2, CONTROL_PLANE.md mục 3 L2 + "thêm cho vùng điều hành").
@@ -21,6 +22,8 @@ import {
  * Không có miễn trừ nào - kể cả `/api/healthz`: máy giám sát đi bằng Service Token của Access, vẫn mang JWT.
  */
 const DEV = process.env.NODE_ENV !== 'production';
+/** TM5b (ADR-0006): `console.<tên cũ>` ⇒ 301 sang tên chính tắc (cookie phiên nay `.tsumind.com`). */
+export const LEGACY_CONSOLE_HOSTS = LEGACY_MAIN_URLS.map((u) => `console.${new URL(u).hostname}`);
 const seen = new Set<string>();
 
 function newNonce(): string {
@@ -36,7 +39,9 @@ function newNonce(): string {
 const R2_HOST = '9541f44e84433a32b013ec31bae14848.r2.cloudflarestorage.com';
 const UPLOAD_SRC = `https://${R2_HOST} https://*.${R2_HOST}`;
 // Ảnh trong bản xem trước bài viết; và hai nguồn nhúng video mà `lib/md.ts` sinh ra.
-const CDN_SRC = 'https://cdn.tsudev.com';
+// Tên D-18 (`*.tsudev.com` → `*.tsumind.com`). Đo 03/12/2026: cả `cdn.tsudev.com` lẫn `cdn.tsumind.com` CHƯA có DNS
+// (miền R2 tuỳ chỉnh chưa gắn - xem UX3-e `media.tsumind.com`); đổi tên ở đây để khỏi treo tên cũ (phiếu LO1).
+const CDN_SRC = 'https://cdn.tsumind.com';
 const VIDEO_FRAMES = 'https://www.youtube-nocookie.com https://player.vimeo.com';
 
 export function buildConsoleCsp(nonce: string, dev = DEV): string {
@@ -88,6 +93,14 @@ export async function proxy(req: NextRequest) {
         }
       );
     }
+  }
+
+  // Sau L2 (không có miễn trừ nào trước Access): tên cũ chỉ còn chuyển hướng.
+  const host = (req.headers.get('x-forwarded-host') || req.headers.get('host') || '')
+    .split(':')[0]
+    ?.toLowerCase();
+  if (host && LEGACY_CONSOLE_HOSTS.includes(host)) {
+    return NextResponse.redirect(`${CONSOLE_URL}${req.nextUrl.pathname}${req.nextUrl.search}`, 301);
   }
 
   const nonce = newNonce();

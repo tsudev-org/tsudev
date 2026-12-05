@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Dọn nội dung LẠC ĐỀ khỏi tsudev.com - XOÁ MỀM (đặt `deletedAt`), đảo được.
+ * Dọn nội dung LẠC ĐỀ khỏi tsumind.com - XOÁ MỀM (đặt `deletedAt`), đảo được.
  *
  * Bối cảnh (đo 10/11/2026 trên production, từ bên ngoài):
  *  - `/projects` có 3 mục là thư viện/công cụ NỘI BỘ của chính repo này
@@ -27,7 +27,7 @@
  *   ... --apply --noi-dung                         # + đăng nội dung THẬT thay thế
  *
  * `--noi-dung` upsert (theo slug) các tài liệu/bài viết ở scripts/noi-dung-he-sinh-thai.js,
- * tác giả là tài khoản `tsudev`, cột tìm kiếm chuẩn hoá tính bằng @tsudev/search -
+ * tác giả là tài khoản `tsudev`, cột tìm kiếm chuẩn hoá tính bằng @tsumind/search -
  * đúng hàm content-service dùng, nên bài mới tìm được ngay. Không có nó thì site
  * rỗng và cron canh-site-cron báo động mỗi ngày.
  *
@@ -137,7 +137,7 @@ async function dangNoiDung() {
     where: { username: 'tsudev' },
     select: { id: true },
   });
-  if (!tacGia) throw new Error('Không có tài khoản TsuDEV - không đăng nội dung.');
+  if (!tacGia) throw new Error('Không có tài khoản TsuMIND - không đăng nội dung.');
   const now = new Date();
   for (const d of DOCS) {
     const data = { ...d, ...buildDocSearch(d), deletedAt: null };

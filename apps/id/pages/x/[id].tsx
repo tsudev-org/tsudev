@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/router';
 import { signIn, useSession } from 'next-auth/react';
-import { Button, Input, MAIN_URL } from '@tsudev/ui';
+import { Button, Input, MAIN_URL } from '@tsumind/ui';
 
 import { AuthShell, Notice } from '../../../frontend-main/components/AuthShell';
 import { QrApproveCard, QrCodeShow } from '../../../frontend-main/components/QrApprove';
@@ -56,12 +56,12 @@ export default function QrLanding() {
     window.history.replaceState(null, '', window.location.pathname + window.location.search);
     void (async () => {
       if (!secret.current || !id)
-        return setView({ kind: 'info', text: 'Mã QR này không phải của tsudev.' });
+        return setView({ kind: 'info', text: 'Mã QR này không phải của TsuMIND.' });
       if (flow === 'pull') {
         if (status !== 'authenticated') {
           return setView({
             kind: 'info',
-            text: 'Mở mã này bằng thiết bị ĐÃ đăng nhập TsuDEV (đăng nhập trên thiết bị này rồi quét lại).',
+            text: 'Mở mã này bằng thiết bị ĐÃ đăng nhập TsuMIND (đăng nhập trên thiết bị này rồi quét lại).',
           });
         }
         const r = await call('scan', { id, k: secret.current });
@@ -72,7 +72,7 @@ export default function QrLanding() {
       if (status === 'authenticated') {
         return setView({
           kind: 'info',
-          text: 'Thiết bị này đã đăng nhập TsuDEV - không cần quét mã.',
+          text: 'Thiết bị này đã đăng nhập TsuMIND - không cần quét mã.',
         });
       }
       const r = await call('claim', { id, k: secret.current });
@@ -128,7 +128,7 @@ export default function QrLanding() {
       setBusy(false);
       return setMsg('Không đăng nhập được bằng mã QR. Thử lại.');
     }
-    // Trang nằm ở cổng `id.` (không có trang `/`): đăng nhập xong về trang chủ tsudev.com, phiên dùng chung cookie.
+    // Trang nằm ở cổng `id.` (không có trang `/`): đăng nhập xong về trang chủ tsumind.com, phiên dùng chung cookie.
     window.location.assign(`${MAIN_URL}/`);
   };
 

@@ -26,8 +26,8 @@ delete process.env.INTERNAL_API_TOKEN
 export {}
 
 const request = require('supertest')
-const { prisma } = require('@tsudev/db')
-const { signIdentity } = require('@tsudev/identity-token')
+const { prisma } = require('@tsumind/db')
+const { signIdentity } = require('@tsumind/identity-token')
 const { app } = require('../src/index')
 const { issueVerifyCode, MAX_CODE_ATTEMPTS, generateNumericCode } = require('../src/tokens')
 
@@ -36,7 +36,7 @@ const U_A = `test-vc-a-${stamp}`
 const U_B = `test-vc-b-${stamp}`
 const USERS = [U_A, U_B]
 
-/// `sub` là USERNAME, không phải id - `lookupUser` của @tsudev/auth tra theo
+/// `sub` là USERNAME, không phải id - `lookupUser` của @tsumind/auth tra theo
 /// `preferred_username || sub` rồi `findUnique({ where: { username } })`. Ký
 /// bằng id thì mọi lời gọi trả 401 mà không nói vì sao; đã trả giá một lần.
 const asUser = async (sub: string) => ({
@@ -70,10 +70,10 @@ beforeAll(async () => {
   await prisma.user.deleteMany({ where: { username: { in: USERS } } })
   const [a, b] = await Promise.all([
     prisma.user.create({
-      data: { username: U_A, email: `${U_A}@tsudev.local`, role: 'MEMBER' },
+      data: { username: U_A, email: `${U_A}@tsumind.local`, role: 'MEMBER' },
     }),
     prisma.user.create({
-      data: { username: U_B, email: `${U_B}@tsudev.local`, role: 'MEMBER' },
+      data: { username: U_B, email: `${U_B}@tsumind.local`, role: 'MEMBER' },
     }),
   ])
   idA = a.id

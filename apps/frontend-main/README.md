@@ -1,6 +1,6 @@
 # frontend-main
 
-Next.js 15 + React 19, cổng **3000**. App **duy nhất** của TsuDEV: trang chủ,
+Next.js 15 + React 19, cổng **3000**. App **duy nhất** của TsuMIND: trang chủ,
 dự án & bản quyền, blog, docs, con dấu tín nhiệm và khu quản trị.
 
 ```bash
@@ -44,5 +44,5 @@ Thêm endpoint service mới mà quên mở rộng proxy ⇒ trình duyệt ch�
 - Đường deploy Cloudflare Workers qua `@opennextjs/cloudflare`
   (`wrangler.jsonc`, `open-next.config.ts`) - app duy nhất có. Xem
   [../../docs/deployment.md](../../docs/deployment.md).
-- `transpilePackages: ['@tsudev/ui', 'next-auth']`.
+- `transpilePackages: ['@tsumind/ui', 'next-auth']`.
 - `.env.local` được **sinh tự động**, đừng sửa tay.

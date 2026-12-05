@@ -7,7 +7,7 @@
  *   node packages/brand/build-vector-marks.js swico disk # chỉ vài id
  *   node packages/brand/build-vector-marks.js --check    # CI: tệp đã commit có khớp dây chuyền không
  *
- * Vì sao: bốn logo (Tsu Swico, TsuDisk, Sound Db, Tsu Contact) được giao dạng PNG 441-1024 px vẽ trên ô nền
+ * Vì sao: bốn logo (TsuSwico, TsuDisk, Sound Db, TsuContact) được giao dạng PNG 441-1024 px vẽ trên ô nền
  * navy/than chì. Đặt lên trang Sáng thì thành một khối tối, và phóng to thì mờ. Dây chuyền này:
  *
  *   1. Tải ẢNH GỐC từ repo sản phẩm (nguồn sự thật - BRAND_ASSETS mục 15), đối chiếu SHA-256 đã ghi.
@@ -36,7 +36,7 @@ const sharp = require('sharp');
 const { optimize } = require('svgo');
 
 const OUT = path.join(__dirname, '..', '..', 'apps', 'frontend-main', 'public', 'eco');
-const RAW = 'https://raw.githubusercontent.com/tsudev-org';
+const RAW = 'https://raw.githubusercontent.com/tsumind-org';
 const BG_DARK = [10, 10, 10]; // #0A0A0A - bg-base Tối (tokens v3.0.0)
 const BG_LIGHT = [255, 255, 255];
 const MIN_CONTRAST = 3;
@@ -211,7 +211,7 @@ function svgDoc(w, h, layers) {
 const minify = (svg) =>
   optimize(svg, { multipass: true, floatPrecision: 1, plugins: ['preset-default'] }).data;
 
-/** Hai biến thể trong một tệp, đổi theo prefers-color-scheme (mặc định Tối, như tsudev.com). */
+/** Hai biến thể trong một tệp, đổi theo prefers-color-scheme (mặc định Tối, như tsumind.com). */
 function adaptive(darkSvg, lightSvg) {
   const inner = (s) => s.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
   const open = /^<svg[^>]*>/.exec(darkSvg)[0];

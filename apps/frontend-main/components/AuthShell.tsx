@@ -1,6 +1,6 @@
 import React from 'react';
-import { Layout, Logo, Icon } from '@tsudev/ui';
-import type { IconName } from '@tsudev/ui';
+import { Layout, Logo, Icon } from '@tsumind/ui';
+import type { IconName } from '@tsumind/ui';
 
 import Seo from './Seo';
 
@@ -38,7 +38,7 @@ export const AuthShell = ({ title, description, children, footer, noindex }: Aut
         <div className="hidden lg:block">
           <Logo size={40} />
           <h2 className="mt-6 text-3xl font-semibold tracking-tight text-fg text-balance">
-            Một tài khoản cho mọi ứng dụng TsuDEV
+            Một tài khoản cho mọi ứng dụng TsuMIND
           </h2>
           <ul className="mt-8 space-y-5">
             {GUARANTEES.map(([icon, head, text]) => (

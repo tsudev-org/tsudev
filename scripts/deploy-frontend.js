@@ -27,7 +27,8 @@
 const { execFileSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
-const { loadTopology, prodUrl } = require('./topology/load');
+const { loadTopology, prodUrl, legacyProdUrls } = require('./topology/load');
+const { chonToken, kiemToken, TANG1 } = require('./cloudflare-token');
 
 const ROOT = path.resolve(__dirname, '..');
 // `--app console` (CP2): cùng một đường phát hành an toàn (dời .env.local, kiểm tài khoản) cho Worker thứ hai.
@@ -52,74 +53,45 @@ if (!['deploy', 'preview', 'upload'].includes(action)) {
   process.exit(1);
 }
 
-// Lần chạy trước bị giết cứng có thể để lại file dời dở. Trả lại TRƯỚC khi làm gì
-// khác, nếu không máy dev im lặng mất .env.local.
-if (fs.existsSync(STASHED) && !fs.existsSync(ENV_LOCAL)) {
-  fs.renameSync(STASHED, ENV_LOCAL);
-  console.log('↩ trả lại .env.local còn sót từ lần chạy trước');
-}
+// Chạy cả bước kiểm tài khoản rồi dừng, không dựng/không deploy: `npm --workspace apps/<app> run deploy -- --kiem`.
+const KIEM = process.argv.includes('--kiem');
 
-let stashed = false;
-function restore() {
-  if (stashed && fs.existsSync(STASHED)) {
-    fs.renameSync(STASHED, ENV_LOCAL);
-    stashed = false;
-    console.log('↩ đã trả lại .env.local');
+// Tài khoản + token Cloudflare TRƯỚC khi dựng (ADR-0003, scripts/cloudflare-token.js). Lịch sử: `~/.config/.wrangler`
+// dùng CHUNG cho mọi phiên trên máy và ngày 12/11/2026 bị đăng nhập sang tài khoản khác. Khi đó deploy không báo
+// "sai tài khoản": bước đẩy cache R2 thử lại VÔ HẠN với lỗi "Failed to send request to R2 worker ... timeout" (thật
+// ra là 403). Nay ưu tiên token (tầng 0 môi trường → tầng 1 `cloudflare-tsumind-workers.env`), kiểm CHỈ ĐỌC đủ quyền
+// cho đúng Worker; thiếu quyền ở tầng 1 thì quay về OAuth trong cấu hình RIÊNG `~/.config/wrangler-tsudev`.
+async function chuanBiTaiKhoan() {
+  let cf;
+  try {
+    cf = chonToken(CF_ACCOUNT);
+  } catch (e) {
+    console.error(`✘ ${e.message}`);
+    process.exit(1);
   }
-}
-process.on('exit', restore);
-['SIGINT', 'SIGTERM', 'SIGHUP'].forEach((s) => process.on(s, () => process.exit(130)));
-
-try {
-  if (fs.existsSync(ENV_LOCAL)) {
-    fs.renameSync(ENV_LOCAL, STASHED);
-    stashed = true;
-    console.log('⇢ tạm dời .env.local ra khỏi bản dựng production');
+  if (cf.token) {
+    const ten =
+      cf.nguon === 'env' ? 'CLOUDFLARE_API_TOKEN (môi trường, tầng 0)' : `${cf.tep} (tầng 1)`;
+    const k = await kiemToken({ token: cf.token, account: CF_ACCOUNT, app: APP_NAME });
+    if (k.ok) {
+      console.log(
+        `⇢ token ${ten}: hợp lệ, tài khoản ${CF_ACCOUNT.slice(0, 8)}…, đủ quyền cho ${APP_NAME}`
+      );
+      return { CLOUDFLARE_API_TOKEN: cf.token, CLOUDFLARE_ACCOUNT_ID: CF_ACCOUNT };
+    }
+    if (cf.nguon === 'env') {
+      console.error(`✘ ${ten}: ${k.lyDo}`);
+      process.exit(1);
+    }
+    console.warn(
+      `⚠ ${ten}: ${k.lyDo}.\n  👤 Thêm quyền cho token nhóm workers (docs/cloudflare-tokens.md mục 1). Tạm dùng OAuth wrangler-tsudev.`
+    );
   }
-
-  const mainUrl = prodUrl(loadTopology(), 'main');
-  console.log(`⇢ NEXT_PUBLIC_MAIN_URL=${mainUrl}`);
-
-  const env = {
-    ...process.env,
-    NEXT_PUBLIC_MAIN_URL: mainUrl,
-    // CP3: site công khai chuyển /admin, /studio sang đây và menu trỏ thẳng tới đây - cùng lý do phải đặt ở shell.
-    NEXT_PUBLIC_CONSOLE_URL: prodUrl(loadTopology(), 'console'),
-    // CP4: liên kết đăng nhập/tài khoản trỏ thẳng cổng `id.`; tsudev.com chuyển 308 các trang cũ.
-    NEXT_PUBLIC_ID_URL: prodUrl(loadTopology(), 'id'),
-    // Bản dựng KHÔNG được nói chuyện với backend nào. Không đặt thì getStaticProps
-    // rơi về địa chỉ mặc định (localhost) của lib/services.ts - và nếu máy dev
-    // đang chạy dev stack, dữ liệu DEV đi vào bản dựng + cache ISR đẩy lên R2, hoặc
-    // build đỏ ("`redirect` can not be returned from getStaticProps", /projects -
-    // ISS-20261125-0204, gặp 25/11/2026). Cổng 9 (discard) đóng ⇒ lỗi kết nối ngay,
-    // y như CI. Lúc CHẠY, Worker đọc ba biến này từ `vars` của wrangler.jsonc.
-    CONTENT_SERVICE_URL: 'http://127.0.0.1:9',
-    STORAGE_SERVICE_URL: 'http://127.0.0.1:9',
-    AUTH_SERVICE_URL: 'http://127.0.0.1:9',
-    // Hai cờ dev từng được xoá tường minh ở đây làm đai an toàn thứ hai. Cả hai
-    // nay đã bị GỠ KHỎI MÃ NGUỒN - không còn dòng nào đọc chúng - nên việc xoá
-    // ở đây là mã chết, và mã chết trong một tệp bảo mật đọc như một lớp phòng
-    // thủ đang hoạt động.
-    //
-    // Lớp phòng thủ THẬT vẫn là việc dời .env.local ra khỏi đường ở trên: nó bảo
-    // vệ mọi biến dev, kể cả những biến chưa tồn tại lúc viết dòng này.
-  };
-
-  // execFileSync, KHÔNG qua shell: `action` đã qua danh sách trắng ở đầu tệp,
-  // nhưng ghép nó vào một chuỗi shell là để lớp an toàn duy nhất nằm cách đó 40
-  // dòng. Truyền dạng mảng đối số thì không ký tự nào thành lệnh được.
-  const opts = { cwd: APP, stdio: 'inherit', env };
-
-  // Tài khoản Cloudflare TRƯỚC khi dựng. `~/.config/.wrangler` dùng CHUNG cho mọi
-  // phiên trên máy, và ngày 12/11/2026 nó đã bị đăng nhập sang tài khoản khác. Khi
-  // đó deploy không báo "sai tài khoản": bước đẩy cache R2 thử lại VÔ HẠN với lỗi
-  // "Failed to send request to R2 worker ... timeout" (thật ra là 403). Cấu hình
-  // RIÊNG của hệ tsudev: XDG_CONFIG_HOME=$HOME/.config/wrangler-tsudev.
   let accounts = [];
   try {
     const out = execFileSync('npx', ['wrangler', 'whoami', '--json'], {
       cwd: APP,
-      env,
+      env: process.env,
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'ignore'],
     });
@@ -129,46 +101,121 @@ try {
   }
   if (!accounts.includes(CF_ACCOUNT)) {
     console.error(
-      `✘ wrangler không thấy tài khoản Cloudflare của tsudev (${CF_ACCOUNT.slice(0, 8)}…); đang thấy: ${
+      `✘ Không có token tầng 1 đủ quyền, và wrangler OAuth không thấy tài khoản Cloudflare của tsumind (${CF_ACCOUNT.slice(0, 8)}…); đang thấy: ${
         accounts.map((a) => a.slice(0, 8)).join(', ') || '(chưa đăng nhập)'
-      }.\n  Chạy lại với cấu hình riêng: XDG_CONFIG_HOME=$HOME/.config/wrangler-tsudev npm --workspace apps/frontend-main run deploy\n  KHÔNG chạy \`wrangler login\` trên cấu hình chung - nó đổi tài khoản của mọi phiên khác.`
+      }.\n  Cách 1 (đích ADR-0003): token ${TANG1} đủ quyền.\n  Cách 2 (tạm): XDG_CONFIG_HOME=$HOME/.config/wrangler-tsudev npm --workspace apps/${APP_NAME} run deploy\n  KHÔNG chạy \`wrangler login\` trên cấu hình chung - nó đổi tài khoản của mọi phiên khác.`
     );
     process.exit(1);
   }
-  console.log(`⇢ tài khoản Cloudflare ${CF_ACCOUNT.slice(0, 8)}… - khớp`);
-
-  // Cổng chống tráo QR / số tài khoản của /ung-ho (phiếu 20261112-01 mục 3.4): ảnh QR
-  // phải khớp SHA-256 đã ghim và VietQR phải trỏ đúng tài khoản - lệch thì KHÔNG dựng.
-  const GATE_TEST = {
-    'frontend-main': 'test/ungHo.test.ts',
-    console: 'test/consoleGate.test.ts',
-    id: 'test/idGate.test.ts',
-  };
-  execFileSync('npx', ['jest', GATE_TEST[APP_NAME]], {
-    ...opts,
-    env: { ...env, NODE_ENV: 'test' },
-  });
-  // OpenNext gọi `npm run build` ⇒ `prebuild` của console tự chép phông/logo dùng chung.
-  execFileSync('npx', ['opennextjs-cloudflare', 'build'], opts);
-  execFileSync('npx', ['opennextjs-cloudflare', action], opts);
-} finally {
-  restore();
+  console.log(`⇢ OAuth wrangler-tsudev: tài khoản Cloudflare ${CF_ACCOUNT.slice(0, 8)}… - khớp`);
+  return {};
 }
 
-// Bản production vừa lên ⇒ gắn thẻ deploy `deploy-YYYY.MM.DD.N` cho commit đó
-// (scripts/release-tag.js). Chỉ khi deploy thật; điều kiện không đủ (HEAD không
-// trùng origin/main, cây bẩn) chỉ cảnh báo - Worker đã lên rồi, đừng báo thất bại.
-// Thẻ deploy-* đánh dấu bản của site công khai (CHANGELOG) - console không gắn thẻ riêng.
-if (action === 'deploy' && APP_NAME === 'frontend-main') {
-  // BỎ XDG_CONFIG_HOME: deploy chạy với cấu hình wrangler riêng
-  // (XDG_CONFIG_HOME=~/.config/wrangler-tsudev), và `gh` - trình cấp thông tin đăng
-  // nhập cho `git push` - cũng đọc cấu hình theo biến đó ⇒ không thấy phiên GitHub
-  // ⇒ "could not read Username" (thẻ v2026.11.16.1 và .2 đều phải đẩy tay vì thế).
-  const tagEnv = { ...process.env };
-  delete tagEnv.XDG_CONFIG_HOME;
-  execFileSync(process.execPath, [path.join(__dirname, 'release-tag.js'), '--from-deploy'], {
-    cwd: ROOT,
-    stdio: 'inherit',
-    env: tagEnv,
-  });
+function chayDeploy(cfEnv) {
+  // Lần chạy trước bị giết cứng có thể để lại file dời dở. Trả lại TRƯỚC khi làm gì
+  // khác, nếu không máy dev im lặng mất .env.local.
+  if (fs.existsSync(STASHED) && !fs.existsSync(ENV_LOCAL)) {
+    fs.renameSync(STASHED, ENV_LOCAL);
+    console.log('↩ trả lại .env.local còn sót từ lần chạy trước');
+  }
+
+  let stashed = false;
+  function restore() {
+    if (stashed && fs.existsSync(STASHED)) {
+      fs.renameSync(STASHED, ENV_LOCAL);
+      stashed = false;
+      console.log('↩ đã trả lại .env.local');
+    }
+  }
+  process.on('exit', restore);
+  ['SIGINT', 'SIGTERM', 'SIGHUP'].forEach((s) => process.on(s, () => process.exit(130)));
+
+  try {
+    if (fs.existsSync(ENV_LOCAL)) {
+      fs.renameSync(ENV_LOCAL, STASHED);
+      stashed = true;
+      console.log('⇢ tạm dời .env.local ra khỏi bản dựng production');
+    }
+
+    const mainUrl = prodUrl(loadTopology(), 'main');
+    console.log(`⇢ NEXT_PUBLIC_MAIN_URL=${mainUrl}`);
+
+    const env = {
+      ...process.env,
+      ...cfEnv,
+      NEXT_PUBLIC_MAIN_URL: mainUrl,
+      // CP3: site công khai chuyển /admin, /studio sang đây và menu trỏ thẳng tới đây - cùng lý do phải đặt ở shell.
+      NEXT_PUBLIC_CONSOLE_URL: prodUrl(loadTopology(), 'console'),
+      // CP4: liên kết đăng nhập/tài khoản trỏ thẳng cổng `id.`; tsudev.com chuyển 308 các trang cũ.
+      NEXT_PUBLIC_ID_URL: prodUrl(loadTopology(), 'id'),
+      // TM5b (ADR-0006): tên miền cũ - proxy.ts phục vụ lớp mỏng miễn trừ, 301 phần còn lại.
+      NEXT_PUBLIC_LEGACY_MAIN_URLS: legacyProdUrls(loadTopology()).join(','),
+      // Bản dựng KHÔNG được nói chuyện với backend nào. Không đặt thì getStaticProps
+      // rơi về địa chỉ mặc định (localhost) của lib/services.ts - và nếu máy dev
+      // đang chạy dev stack, dữ liệu DEV đi vào bản dựng + cache ISR đẩy lên R2, hoặc
+      // build đỏ ("`redirect` can not be returned from getStaticProps", /projects -
+      // ISS-20261125-0204, gặp 25/11/2026). Cổng 9 (discard) đóng ⇒ lỗi kết nối ngay,
+      // y như CI. Lúc CHẠY, Worker đọc ba biến này từ `vars` của wrangler.jsonc.
+      CONTENT_SERVICE_URL: 'http://127.0.0.1:9',
+      STORAGE_SERVICE_URL: 'http://127.0.0.1:9',
+      AUTH_SERVICE_URL: 'http://127.0.0.1:9',
+      // Hai cờ dev từng được xoá tường minh ở đây làm đai an toàn thứ hai. Cả hai
+      // nay đã bị GỠ KHỎI MÃ NGUỒN - không còn dòng nào đọc chúng - nên việc xoá
+      // ở đây là mã chết, và mã chết trong một tệp bảo mật đọc như một lớp phòng
+      // thủ đang hoạt động.
+      //
+      // Lớp phòng thủ THẬT vẫn là việc dời .env.local ra khỏi đường ở trên: nó bảo
+      // vệ mọi biến dev, kể cả những biến chưa tồn tại lúc viết dòng này.
+    };
+
+    // execFileSync, KHÔNG qua shell: `action` đã qua danh sách trắng ở đầu tệp,
+    // nhưng ghép nó vào một chuỗi shell là để lớp an toàn duy nhất nằm cách đó 40
+    // dòng. Truyền dạng mảng đối số thì không ký tự nào thành lệnh được.
+    const opts = { cwd: APP, stdio: 'inherit', env };
+
+    // Tài khoản Cloudflare đã kiểm ở chuanBiTaiKhoan() TRƯỚC khi dời .env.local.
+
+    // Cổng chống tráo QR / số tài khoản của /ung-ho (phiếu 20261112-01 mục 3.4): ảnh QR
+    // phải khớp SHA-256 đã ghim và VietQR phải trỏ đúng tài khoản - lệch thì KHÔNG dựng.
+    const GATE_TEST = {
+      'frontend-main': 'test/ungHo.test.ts',
+      console: 'test/consoleGate.test.ts',
+      id: 'test/idGate.test.ts',
+    };
+    execFileSync('npx', ['jest', GATE_TEST[APP_NAME]], {
+      ...opts,
+      env: { ...env, NODE_ENV: 'test' },
+    });
+    // OpenNext gọi `npm run build` ⇒ `prebuild` của console tự chép phông/logo dùng chung.
+    execFileSync('npx', ['opennextjs-cloudflare', 'build'], opts);
+    execFileSync('npx', ['opennextjs-cloudflare', action], opts);
+  } finally {
+    restore();
+  }
+
+  // Bản production vừa lên ⇒ gắn thẻ deploy `deploy-YYYY.MM.DD.N` cho commit đó
+  // (scripts/release-tag.js). Chỉ khi deploy thật; điều kiện không đủ (HEAD không
+  // trùng origin/main, cây bẩn) chỉ cảnh báo - Worker đã lên rồi, đừng báo thất bại.
+  // Thẻ deploy-* đánh dấu bản của site công khai (CHANGELOG) - console không gắn thẻ riêng.
+  if (action === 'deploy' && APP_NAME === 'frontend-main') {
+    // BỎ XDG_CONFIG_HOME: deploy chạy với cấu hình wrangler riêng
+    // (XDG_CONFIG_HOME=~/.config/wrangler-tsudev), và `gh` - trình cấp thông tin đăng
+    // nhập cho `git push` - cũng đọc cấu hình theo biến đó ⇒ không thấy phiên GitHub
+    // ⇒ "could not read Username" (thẻ v2026.11.16.1 và .2 đều phải đẩy tay vì thế).
+    const tagEnv = { ...process.env };
+    delete tagEnv.XDG_CONFIG_HOME;
+    execFileSync(process.execPath, [path.join(__dirname, 'release-tag.js'), '--from-deploy'], {
+      cwd: ROOT,
+      stdio: 'inherit',
+      env: tagEnv,
+    });
+  }
 }
+
+chuanBiTaiKhoan().then((cfEnv) => {
+  if (KIEM) {
+    console.log('✔ --kiem: chỉ đọc, không dựng, không deploy');
+    return;
+  }
+  chayDeploy(cfEnv);
+});

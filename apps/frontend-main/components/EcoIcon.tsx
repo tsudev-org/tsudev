@@ -6,8 +6,8 @@ import React from 'react';
  * - App có LOGO THẬT (`logo`, tự lưu ở /eco/): vẽ đúng logo đó, giữ tỉ lệ. Có `logoLight` (logo vector
  *   xoá nền, 24/11/2026) thì vẽ CẢ HAI bản, `globals.css` (`.tsu-eco-dark`/`.tsu-eco-light`) chỉ hiện bản
  *   hợp với `data-theme` - không đợi JavaScript, không nháy.
- * - App chưa có logo riêng: ô bo góc kiểu biểu tượng ứng dụng, dải chuyển sắc
- *   `tint` riêng của app + glyph trắng. Trước 13/11/2026 mọi thẻ dùng CÙNG một ô
+ * - App chưa có logo riêng: ô bo góc kiểu biểu tượng ứng dụng, nền PHẲNG `tint[0]` + hoạ tiết mạch in
+ *   vẽ bằng `tint[1]` (Phase UX3-n bỏ dải chuyển sắc) + glyph trắng. Trước 13/11/2026 mọi thẻ dùng CÙNG một ô
  *   tím nhạt với glyph mảnh, nên người dùng khó phân biệt app nào với app nào.
  *
  * Màu `tint` là dữ liệu sản phẩm (ecosystem.ts), không phải token giao diện: nó
@@ -87,11 +87,13 @@ export default function EcoIcon({
   const glyph = Math.round(size * 0.52);
   return (
     <span
-      className="inline-flex shrink-0 items-center justify-center rounded-xl text-white shadow-sm ring-1 ring-inset ring-white/15"
+      className="tsu-pt tsu-pt-circuit relative inline-flex shrink-0 items-center justify-center rounded-xl text-white shadow-sm ring-1 ring-inset ring-white/15"
       style={{
         width: size,
         height: size,
-        backgroundImage: `linear-gradient(140deg, ${tint[0]}, ${tint[1]})`,
+        backgroundColor: tint[0],
+        ['--pt-color' as string]: tint[1],
+        ['--pt-a' as string]: 0.5,
       }}
       aria-hidden="true"
     >

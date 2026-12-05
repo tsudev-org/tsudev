@@ -3,8 +3,8 @@
 _Tiếng Việt ở cuối trang._
 
 The source code of tsudev projects is open source (see each repository's `LICENSE`). **The brand is not.** The names
-**tsudev**, **Lotus Share**, **Tsu Cwico** (formerly **cwico**), **Tsu Swico** (formerly **tsudev SWICO**), **tsudev-files**, **Tsu Contact** (formerly **tsudev-contact**),
-**tsudev-trafficmonitor**, the tsudev owl logo and every product logo are trademarks of tsudev. Open-source licenses
+**TsuMIND** (formerly **tsudev**), **tsudev**, **Lotus Share**, **Tsu Cwico** (formerly **cwico**), **Tsu Swico** (formerly **tsudev SWICO**), **tsudev-files**, **Tsu Contact** (formerly **tsudev-contact**),
+**tsudev-trafficmonitor**, the tsudev and TsuMIND owl logos and every product logo are trademarks of tsudev. Open-source licenses
 cover copyright, not trademarks (Apache-2.0 section 6 says so explicitly).
 
 ## You may, without asking
@@ -22,7 +22,7 @@ cover copyright, not trademarks (Apache-2.0 section 6 says so explicitly).
 
 A fork must use its own name and logo and keep the original `LICENSE` and `NOTICE` files.
 
-Permission requests: open an issue in [tsudev-org/.github](https://github.com/tsudev-org/.github/issues).
+Permission requests: open an issue in [tsumind-org/.github](https://github.com/tsumind-org/.github/issues).
 
 ---
 

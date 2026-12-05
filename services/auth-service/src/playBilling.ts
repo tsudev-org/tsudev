@@ -44,12 +44,23 @@ export const obfuscatedAccountId = (sub: string): string =>
  * client RP nào chuyển biên nhận lên. Không khai ⇒ không client nào dùng được kênh.
  */
 export function packageAllowed(clientId: string, packageName: string): boolean {
+  const ten = goiTuongDuong(packageName)
   for (const entry of (process.env.PLAY_PACKAGES || '').split(';')) {
     const [cid, pkgs] = entry.split('=')
     if (cid?.trim() !== clientId || !pkgs) continue
-    if (pkgs.split(',').some((p) => p.trim() === packageName)) return true
+    if (pkgs.split(',').some((p) => ten.includes(p.trim()))) return true
   }
   return false
+}
+
+/**
+ * TM7 B8 (D-16): định danh reverse-DNS đổi `com.tsudev.<x>` → `com.tsumind.<x>`. Bản app đã cài
+ * vẫn gửi tên cũ, nên khai MỘT trong hai tên trong `PLAY_PACKAGES` là nhận cả hai - CHỈ đúng phần
+ * `<x>` sau tiền tố, không nới sang gói nào khác. TMNC-EXCEPTION: bỏ nhánh tên cũ ở TM11.
+ */
+export function goiTuongDuong(packageName: string): string[] {
+  const m = /^com\.(tsudev|tsumind)\.(.+)$/.exec(packageName)
+  return m ? [`com.tsumind.${m[2]}`, `com.tsudev.${m[2]}`] : [packageName]
 }
 
 type ServiceAccount = { email: string; key: string }

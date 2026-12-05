@@ -29,7 +29,7 @@ Bạn phụ trách `packages/ui` và `packages/brand`.
   chỉ-có-ở-React-19 vẫn làm **Storybook** hỏng, mà Storybook **không nằm trong
   CI** nên hỏng âm thầm. Dọn: chuyển `react`/`react-dom` xuống devDependencies
   của `packages/ui` rồi kiểm `build-storybook`.
-- `@tsudev/ui` **không build sẵn** (`main` trỏ thẳng `src/index.tsx`) ⇒ app phải
+- `@tsumind/ui` **không build sẵn** (`main` trỏ thẳng `src/index.tsx`) ⇒ app phải
   khai `transpilePackages`. Thêm app mới thì kiểm cả ba dòng: import
   `tokens.css`, `transpilePackages`, màu Tailwind.
 - Component mới ⇒ thêm story. Đó là nơi duy nhất xem được nó tách khỏi trang.

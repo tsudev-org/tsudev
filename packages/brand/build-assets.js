@@ -9,10 +9,10 @@
  * `npm i --no-save sharp`). Kết quả đã được commit sẵn nên chỉ cần chạy lại
  * script này khi thay ảnh gốc.
  *
- * Nguồn logo DUY NHẤT từ 13/11/2026: `source/logo-tsudev.png` (1254x1254, cú +
- * chữ "tsudev" trên nền đen) - chủ dự án chốt dùng NGUYÊN logo này cho mọi chỗ,
- * kể cả favicon, chỉ xoá nền. Không cắt, không kéo giãn: mọi cỡ đều `fit:
- * 'contain'` trên khung vuông, giữ đúng tỉ lệ gốc.
+ * Nguồn logo từ 01/12/2026 (TM7 B5): master TsuMIND `source/tsumind-{mark,lockup,lockup-light}.png`
+ * chép nguyên từ tsumind-standards v10.7.0 (BRAND_ASSETS.md mục 16). Logo tsudev cũ
+ * (`source/logo-tsudev.png`, xoá nền bằng thuật toán riêng) đã thôi dùng - còn trong lịch sử git.
+ * Không cắt, không kéo giãn: mọi cỡ `fit: 'contain'`, giữ đúng tỉ lệ gốc.
  *
  * Đầu ra được ghi vào `public/` của MỌI app trong APPS bên dưới.
  */
@@ -168,116 +168,6 @@ function emit(relPath, buf) {
   console.log(`  ${relPath.padEnd(34)} ${(buf.length / 1024).toFixed(1)} kB`);
 }
 
-/**
- * Xoá nền ĐEN của logo, giữ nguyên mọi mảng tối BÊN TRONG logo.
- *
- * Khó ở chỗ: logo vẽ trên nền đen và lòng logo cũng có nhiều mảng gần đen (mặt
- * cú, nền mạch điện). Flood fill trần từ mép ảnh LỌT qua các khe tối hẹp giữa tai
- * cú và vòng tròn, ăn thủng mặt cú - trên nền đen không ai thấy, trên nền Sáng
- * thì mặt cú thành lỗ trắng (đã đo 13/11/2026).
- *
- * Cách làm:
- *   1. Mặt nạ "nội dung" = pixel có độ sáng (max R,G,B) > `content`.
- *   2. Đóng hình thái học (giãn rồi co, cửa sổ vuông bán kính `seal`) để bịt các
- *      khe hẹp hơn 2*seal - mặt nạ đóng là RÀO CHẮN của flood fill.
- *   3. Flood fill từ mép qua pixel tối không thuộc rào. Vùng tới được là nền.
- *   4. Trong vùng nền, alpha tăng dần theo độ sáng (giữ quầng sáng xanh mềm), và
- *      màu được "khử nhân" với nền đen để quầng giữ đúng sắc khi đặt lên nền sáng.
- *
- * `seal=14` là kết quả dò trên ảnh 1254px: 6 còn lọt vào mặt cú, 14 kín mà không
- * lấp các khe rộng giữa tai và vòng tròn.
- */
-async function removeDarkBackground(
-  inputPath,
-  { inner = 14, outer = 34, content = 40, seal = 14 } = {}
-) {
-  const { data, info } = await sharp(inputPath)
-    .ensureAlpha()
-    .raw()
-    .toBuffer({ resolveWithObject: true });
-  const { width: W, height: H } = info;
-  const C = 4;
-  const N = W * H;
-  const lum = (p) => Math.max(data[p * C], data[p * C + 1], data[p * C + 2]);
-
-  const fg = new Uint8Array(N);
-  for (let p = 0; p < N; p++) fg[p] = lum(p) > content ? 1 : 0;
-
-  // Giãn/co cửa sổ vuông bằng tổng tiền tố 2 chiều - O(N), không phụ thuộc bán kính.
-  const morph = (m, r, dilate) => {
-    const ps = new Int32Array((W + 1) * (H + 1));
-    for (let y = 0; y < H; y++) {
-      let row = 0;
-      for (let x = 0; x < W; x++) {
-        row += m[y * W + x];
-        ps[(y + 1) * (W + 1) + x + 1] = ps[y * (W + 1) + x + 1] + row;
-      }
-    }
-    const o = new Uint8Array(N);
-    for (let y = 0; y < H; y++) {
-      const y0 = Math.max(0, y - r);
-      const y1 = Math.min(H - 1, y + r);
-      for (let x = 0; x < W; x++) {
-        const x0 = Math.max(0, x - r);
-        const x1 = Math.min(W - 1, x + r);
-        const s =
-          ps[(y1 + 1) * (W + 1) + x1 + 1] -
-          ps[y0 * (W + 1) + x1 + 1] -
-          ps[(y1 + 1) * (W + 1) + x0] +
-          ps[y0 * (W + 1) + x0];
-        o[y * W + x] = dilate ? (s > 0 ? 1 : 0) : s === (x1 - x0 + 1) * (y1 - y0 + 1) ? 1 : 0;
-      }
-    }
-    return o;
-  };
-  const sealed = morph(morph(fg, seal, true), seal, false);
-
-  const bg = new Uint8Array(N);
-  const stack = [];
-  const push = (x, y) => {
-    if (x < 0 || y < 0 || x >= W || y >= H) return;
-    const p = y * W + x;
-    if (bg[p] || lum(p) > outer || (sealed[p] && !fg[p])) return;
-    bg[p] = 1;
-    stack.push(x, y);
-  };
-  for (let x = 0; x < W; x++) {
-    push(x, 0);
-    push(x, H - 1);
-  }
-  for (let y = 0; y < H; y++) {
-    push(0, y);
-    push(W - 1, y);
-  }
-  while (stack.length) {
-    const y = stack.pop();
-    const x = stack.pop();
-    push(x + 1, y);
-    push(x - 1, y);
-    push(x, y + 1);
-    push(x, y - 1);
-  }
-
-  let removed = 0;
-  for (let p = 0; p < N; p++) {
-    if (!bg[p]) continue;
-    const d = lum(p);
-    const a = d <= inner ? 0 : Math.round(((d - inner) / (outer - inner)) * 255);
-    if (a > 0 && a < 255) {
-      const k = 255 / a;
-      for (let c = 0; c < 3; c++) data[p * C + c] = Math.min(255, Math.round(data[p * C + c] * k));
-    }
-    data[p * C + 3] = a;
-    if (a === 0) removed++;
-  }
-  console.log(`  xoá nền đen: ${((removed / N) * 100).toFixed(1)}% pixel trong suốt`);
-
-  const png = await sharp(data, { raw: { width: W, height: H, channels: C } })
-    .png()
-    .toBuffer();
-  return sharp(png).trim({ threshold: 1 }).png().toBuffer();
-}
-
 /** PNG nén bảng màu - logo là hình đồ hoạ nên giảm được rất nhiều dung lượng. */
 const pngOpts = { palette: true, quality: 90, effort: 10, compressionLevel: 9 };
 
@@ -327,7 +217,7 @@ function buildIco(entries) {
  *
  *   node packages/brand/build-assets.js --chi-og   # chỉ sinh lại og-image.png
  */
-async function buildOg(logo) {
+async function buildOg(lockup) {
   console.log('\n[5/5] Ảnh Open Graph 1200x630 - hoạ tiết quang-sang');
   const product = JSON.parse(
     fs.readFileSync(path.join(ROOT, '.standards', 'tokens', 'products', 'tsudev.json'), 'utf8')
@@ -343,7 +233,7 @@ async function buildOg(logo) {
   const ACCENT_A = 0.12;
   const OG_W = 1200;
   const OG_H = 630;
-  const LOGO_H = 400;
+  const LOGO_H = 300;
   const ogBackdrop = Buffer.from(
     `<svg xmlns="http://www.w3.org/2000/svg" width="${OG_W}" height="${OG_H}">
       <defs>
@@ -372,7 +262,7 @@ async function buildOg(logo) {
       </text>
       <text x="${OG_W / 2}" y="${OG_H - 46}" text-anchor="middle"
             font-family="DejaVu Sans, Verdana, sans-serif" font-size="24" fill="${dark.primary}">
-        tsudev.com
+        tsumind.com
       </text>
     </svg>`
   );
@@ -380,49 +270,157 @@ async function buildOg(logo) {
     'og-image.png',
     await sharp(ogBackdrop)
       .composite([
-        { input: await square(logo, LOGO_H), left: Math.round((OG_W - LOGO_H) / 2), top: 36 },
+        await (async () => {
+          const input = await lockupAt(lockup, LOGO_H).png().toBuffer();
+          const { width } = await sharp(input).metadata();
+          return { input, left: Math.round((OG_W - width) / 2), top: 120 };
+        })(),
       ])
       .png(pngOpts)
       .toBuffer()
   );
 }
 
+/** Nạp master PNG RGBA (đã trong suốt) của bộ TsuMIND và cắt viền trong suốt thừa. */
+const loadMaster = async (name) =>
+  sharp(path.join(SRC, `${name}.png`))
+    .ensureAlpha()
+    .trim()
+    .png()
+    .toBuffer();
+
+/** Logo ngang giữ NGUYÊN tỉ lệ, cao `h` px (rộng tự tính). */
+const lockupAt = (buf, h) => sharp(buf).resize({ height: h, fit: 'inside' });
+
+/** Dải trong suốt RỘNG NHẤT theo cột (`axis='x'`) hoặc hàng (`'y'`) của ảnh RGBA: `[đầu, cuối)` hoặc null. */
+async function widestGap(buf, axis) {
+  const { data, info } = await sharp(buf).raw().toBuffer({ resolveWithObject: true });
+  const [outer, inner] = axis === 'x' ? [info.width, info.height] : [info.height, info.width];
+  const alpha = (o, i) => data[(axis === 'x' ? i * info.width + o : o * info.width + i) * 4 + 3];
+  let best = null;
+  let start = -1;
+  for (let o = 0; o <= outer; o++) {
+    let empty = o < outer;
+    for (let i = 0; empty && i < inner; i++) if (alpha(o, i) > 16) empty = false;
+    if (empty && start < 0) start = o;
+    if (!empty && start >= 0) {
+      if (!best || o - start > best[1] - best[0]) best = [start, o];
+      start = -1;
+    }
+  }
+  return { gap: best, width: info.width, height: info.height };
+}
+
+/**
+ * Chỉ phần CHỮ "TSUMIND" của logo ngang (wordmark, Phase UX3-m - dòng "Tác giả" trên thẻ app).
+ * Cắt từ master, không vẽ lại: (1) bỏ cú - lấy phần phải của khe cột trong suốt rộng nhất
+ * (master 884px: cột 373-409); (2) bỏ đường mạch gạch chân dưới chữ (phiếu LO1 2C "bỏ gạch chân") -
+ * lấy phần trên của khe hàng trong suốt rộng nhất. Mỗi bước một pipeline: trong MỘT pipeline sharp
+ * chạy trim TRƯỚC extract. Master đổi bố cục mà mất khe ⇒ ném lỗi, không đoán.
+ */
+async function wordmarkOf(buf) {
+  const cols = await widestGap(buf, 'x');
+  if (!cols.gap || cols.gap[1] - cols.gap[0] < 8)
+    throw new Error('wordmark: không tìm thấy khe giữa cú và chữ');
+  const text = await sharp(buf)
+    .extract({ left: cols.gap[1], top: 0, width: cols.width - cols.gap[1], height: cols.height })
+    .png()
+    .toBuffer();
+  const trimmed = await sharp(text).trim().png().toBuffer();
+  const rows = await widestGap(trimmed, 'y');
+  if (!rows.gap || rows.gap[1] - rows.gap[0] < 3)
+    throw new Error('wordmark: không tìm thấy khe giữa chữ và gạch chân');
+  const glyphs = await sharp(trimmed)
+    .extract({ left: 0, top: 0, width: rows.width, height: rows.gap[0] })
+    .png()
+    .toBuffer();
+  return sharp(glyphs).trim().png().toBuffer();
+}
+
+/** Bậc chiều cao wordmark (Wordmark.tsx đọc cùng danh sách - đổi thì đổi cả hai). */
+const WORDMARK_HEIGHTS = [16, 32, 48];
+
+async function buildWordmarks(lockup, lockupLight) {
+  for (const [name, buf] of [
+    ['tsumind-wordmark', await wordmarkOf(lockup)],
+    ['tsumind-wordmark-light', await wordmarkOf(lockupLight)],
+  ]) {
+    const meta = await sharp(buf).metadata();
+    console.log(
+      `  ${name}: ${meta.width}x${meta.height} (tỉ lệ ${(meta.width / meta.height).toFixed(4)})`
+    );
+    for (const h of WORDMARK_HEIGHTS) {
+      const base = lockupAt(buf, h);
+      emit(
+        `brand/${name}-${h}h.avif`,
+        await base.clone().avif({ quality: 70, effort: 9 }).toBuffer()
+      );
+      emit(
+        `brand/${name}-${h}h.webp`,
+        await base.clone().webp({ quality: 90, effort: 6 }).toBuffer()
+      );
+    }
+    emit(`brand/${name}-48h.png`, await lockupAt(buf, 48).png(pngOpts).toBuffer());
+  }
+}
+
 async function main() {
   for (const pub of APPS) ensureDir(pub);
 
-  console.log('\n[1/5] Logo - xoá nền đen, giữ nguyên hình');
-  const logo = await removeDarkBackground(path.join(SRC, 'logo-tsudev.png'));
-  if (process.argv.includes('--chi-og')) return buildOg(logo);
-  const meta = await sharp(logo).metadata();
-  console.log(`  logo sau khi cắt viền trong suốt: ${meta.width}x${meta.height}`);
+  // Từ 01/12/2026 (TM7 B5): bộ nhận diện TsuMIND - master chép NGUYÊN từ
+  // tsumind-standards v10.7.0 `assets/brand/tsumind/source/master/` (BRAND_ASSETS.md mục 16):
+  // `tsumind-mark` (cú trong vòng tròn, cho chỗ vuông + favicon), `tsumind-lockup` (cú + chữ,
+  // nền TỐI) và `tsumind-lockup-light` (chữ Midnight Navy cho nền SÁNG). Chỉ thu nhỏ, không vẽ lại.
+  console.log('\n[1/5] Logo TsuMIND - biểu tượng vuông + logo ngang hai bản Tối/Sáng');
+  const mark = await loadMaster('tsumind-mark');
+  const lockup = await loadMaster('tsumind-lockup');
+  const lockupLight = await loadMaster('tsumind-lockup-light');
+  if (process.argv.includes('--chi-og')) return buildOg(lockup);
+  if (process.argv.includes('--chi-wordmark')) return buildWordmarks(lockup, lockupLight);
 
-  // Bản lớn cho README, tài liệu, bản in.
   emit(
-    'brand/logo-tsudev.png',
-    await sharp(await square(logo, 1024))
+    'brand/tsumind-mark.png',
+    await sharp(await square(mark, 1024))
       .png(pngOpts)
       .toBuffer()
   );
-  // Bản cho giao diện: header vẽ logo ở 40-48px. Logo.tsx chọn bậc vừa cỡ qua
-  // <picture> + srcset (AVIF trước, WebP sau, PNG 256 làm đường lui cuối) - đổi bậc
-  // thì sửa LOGO_SIZES ở Logo.tsx.
+  // Logo.tsx chọn bậc vừa cỡ qua <picture> + srcset (AVIF trước, WebP sau, PNG cuối) - đổi
+  // bậc thì sửa MARK_SIZES / LOCKUP_HEIGHTS ở Logo.tsx.
   for (const s of [48, 96, 144, 192]) {
-    const base = sharp(await square(logo, s));
+    const base = sharp(await square(mark, s));
     emit(
-      `brand/logo-tsudev-${s}.avif`,
+      `brand/tsumind-mark-${s}.avif`,
       await base.clone().avif({ quality: 70, effort: 9 }).toBuffer()
     );
     emit(
-      `brand/logo-tsudev-${s}.webp`,
+      `brand/tsumind-mark-${s}.webp`,
       await base.clone().webp({ quality: 90, effort: 6 }).toBuffer()
     );
   }
   emit(
-    'brand/logo-tsudev-256.png',
-    await sharp(await square(logo, 256))
+    'brand/tsumind-mark-256.png',
+    await sharp(await square(mark, 256))
       .png(pngOpts)
       .toBuffer()
   );
+  for (const [name, buf] of [
+    ['tsumind-lockup', lockup],
+    ['tsumind-lockup-light', lockupLight],
+  ]) {
+    for (const h of [40, 80, 120, 160]) {
+      const base = lockupAt(buf, h);
+      emit(
+        `brand/${name}-${h}h.avif`,
+        await base.clone().avif({ quality: 70, effort: 9 }).toBuffer()
+      );
+      emit(
+        `brand/${name}-${h}h.webp`,
+        await base.clone().webp({ quality: 90, effort: 6 }).toBuffer()
+      );
+    }
+    emit(`brand/${name}-160h.png`, await lockupAt(buf, 160).png(pngOpts).toBuffer());
+  }
+  await buildWordmarks(lockup, lockupLight);
 
   console.log('\n[2/5] Avatar mặc định - quả cầu lưới, 6 tông × 2 mức chi tiết');
   for (const d of [DETAIL.lg, DETAIL.sm]) {
@@ -435,11 +433,11 @@ async function main() {
     }
   }
 
-  console.log('\n[3/5] Favicon - NGUYÊN logo (cú + chữ "TsuDEV"), nền trong suốt');
-  // Chủ dự án chốt 13/11/2026: favicon là logo HOÀN CHỈNH có chữ, chỉ bỏ nền -
-  // `.standards/docs/BRAND_ASSETS.md` mục 2 nhận lựa chọn này từ v3.6.0.
+  console.log('\n[3/5] Favicon - biểu tượng cú TsuMIND, nền trong suốt');
+  // TsuMIND (BRAND_ASSETS.md mục 16.2): favicon là BIỂU TƯỢNG (cú trong vòng tròn) - chữ
+  // "TSUMIND" ở 16-48px không đọc được.
   const PNG_SMALL = { compressionLevel: 9, palette: true, quality: 90, effort: 10 };
-  const iconAt = (size) => square(logo, size);
+  const iconAt = (size) => square(mark, size);
   const iconPng = async (size) =>
     sharp(await iconAt(size))
       .png(PNG_SMALL)
@@ -487,10 +485,10 @@ async function main() {
 
   console.log('\n[4/5] Web app manifest');
   const manifest = {
-    name: 'TsuDEV - Hệ sinh thái phần mềm',
-    short_name: 'TsuDEV',
+    name: 'TsuMIND - Hệ sinh thái phần mềm',
+    short_name: 'TsuMIND',
     description:
-      'Tìm, tải và cài ứng dụng của hệ sinh thái tsudev bằng một lệnh: winget, Scoop, Homebrew, APT, DNF.',
+      'Tìm, tải và cài ứng dụng của hệ sinh thái TsuMIND bằng một lệnh: winget, Scoop, Homebrew, APT, DNF.',
     start_url: '/',
     display: 'standalone',
     // = `--bg-base` chế độ Tối (mặc định); `test/themeTokens.test.ts` canh.
@@ -518,7 +516,7 @@ async function main() {
   };
   emit('site.webmanifest', Buffer.from(JSON.stringify(manifest, null, 2) + '\n'));
 
-  await buildOg(logo);
+  await buildOg(lockup);
 
   console.log('\nXong. Đầu ra:');
   for (const pub of APPS) console.log('  ' + path.relative(ROOT, pub));

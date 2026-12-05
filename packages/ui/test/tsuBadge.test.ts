@@ -36,7 +36,7 @@ describe('TsuBadge', () => {
   it('en ⇒ Supporter + nhãn tiếng Anh', () => {
     const h = html({ badge: 'donor', lang: 'en' });
     expect(h).toContain('Supporter');
-    expect(h).toContain('aria-label="Supported TsuDEV"');
+    expect(h).toContain('aria-label="Supported TsuMIND"');
   });
 
   it('CSS: tắt shimmer + nhịp tim khi giảm chuyển động; nhịp shimmer ≥ 6 giây', () => {

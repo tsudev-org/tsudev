@@ -16,12 +16,33 @@ if [ "$ALLOW_MAIN_FORCE" = "1" ]; then
 fi
 
 protected="main"
+zero="0000000000000000000000000000000000000000"
+head_sha=$(git rev-parse HEAD)
+khac_head=""
 while read -r local_ref local_sha remote_ref remote_sha; do
+  # Đẩy nhánh KHÁC nhánh đang mở: test-cham chỉ chạy được trên cây làm việc (HEAD) - 03/12/2026 đẩy
+  # fix/lo1-id-dieu-huong khi đang mở nhánh tài liệu ⇒ "không workspace có test nào bị chạm", không test nào chạy.
+  if [ "$local_sha" != "$zero" ] && [ "$local_sha" != "$head_sha" ]; then
+    khac_head="$khac_head ${local_ref#refs/heads/}"
+  fi
   branch=$(echo "$remote_ref" | sed -n 's#^refs/heads/##p')
   if [ "$branch" = "$protected" ]; then
     echo "🚫 Chặn push thẳng lên '$protected'. Tạo nhánh feature + PR, hoặc dùng ALLOW_MAIN_FORCE=1 nếu thật sự cần." >&2
     exit 1
   fi
 done
+
+# Test của MỌI workspace bị chạm + workspace phụ thuộc + test đọc .standards/ (scripts/test-cham.js). Sinh ra từ
+# PR #455 (03/12/2026): chọn test theo tên bỏ sót trustData.test.ts ⇒ CI đỏ. Nhánh chỉ đổi tài liệu ⇒ thoát ngay.
+# Vượt (chỉ khi đã chạy tay ngay trước đó, ghi lý do vào PR): SKIP_TEST_CHAM=1 git push
+if [ "$SKIP_TEST_CHAM" != "1" ] && [ -n "$khac_head" ]; then
+  echo "🚫 test-cham chỉ kiểm được nhánh đang mở, không kiểm được:$khac_head" >&2
+  echo "   git switch <nhánh> rồi đẩy lại (hoặc SKIP_TEST_CHAM=1 khi đã chạy test của nhánh đó)." >&2
+  exit 1
+fi
+if [ "$SKIP_TEST_CHAM" != "1" ] && ! node scripts/test-cham.js; then
+  echo "🚫 test-cham đỏ - sửa test trước khi đẩy (SKIP_TEST_CHAM=1 chỉ khi đã chạy tay)." >&2
+  exit 1
+fi
 
 exit 0

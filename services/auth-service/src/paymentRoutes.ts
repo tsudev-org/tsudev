@@ -1,9 +1,9 @@
 import express from 'express'
 import type { Request, Response } from 'express'
 import { randomInt } from 'crypto'
-import { prisma } from '@tsudev/db'
-import { lookupUser, requireSecondFactor } from '@tsudev/auth'
-import { createRateLimit } from '@tsudev/ratelimit'
+import { prisma } from '@tsumind/db'
+import { lookupUser, requireSecondFactor } from '@tsumind/auth'
+import { createRateLimit } from '@tsumind/ratelimit'
 import { badgeFor, loadState, recordEvent } from './entitlements'
 import type { BadgeDisplay } from './entitlements'
 

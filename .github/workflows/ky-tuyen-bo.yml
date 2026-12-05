@@ -1,0 +1,90 @@
+# Ký Tuyên bố liên tục khoá `docs/key-continuity/tsumind.json` (DISTRIBUTION_TRUST v1.7.0 mục 2.1 điểm 5, phiếu XD-0007).
+#
+# Khoá cũ tsu-versions-2026 / tsu-2026-08-efdb94 NGHI LỘ (XK-0001) ⇒ KHÔNG ký bằng chúng (có .sig của khoá cũ là cổng trượt).
+# Ký bằng: (1) hai khoá MỚI tsu-versions-2026b + tsu-2026-12-97f5c9 (Ed25519, secret của Environment `production`);
+#          (2) Sigstore keyless - danh tính = CHÍNH tệp này trên nhánh `main` (neo `sigstore` khai trong tuyên bố). Đổi tên tệp
+#              này ⇒ phải sửa `trust_anchors[].identity` rồi ký lại.
+# Chạy tay (workflow_dispatch) từ `main`. Environment `production` PHẢI được tạo TRƯỚC khi thêm secret: giới hạn nhánh CHỈ
+# `main` + người duyệt bắt buộc là chủ dự án; secret `KC_*` CHỈ đặt ở cấp environment (không cấp repo) - nếu không, người có
+# quyền ghi đẩy một nhánh với workflow đã sửa là rút được khoá riêng (dòng `if` bên dưới không chặn được việc đó).
+# Đầu ra chỉ gồm chữ ký CÔNG KHAI (artifact)
+# để chép vào `apps/frontend-main/public/.well-known/tsumind/key-continuity/`.
+name: Ký tuyên bố liên tục khoá
+
+on:
+  workflow_dispatch:
+    inputs:
+      sha256:
+        description: 'SHA-256 của docs/key-continuity/tsumind.json đã chốt - lệch thì dừng'
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ky-tuyen-bo-lien-tuc-khoa
+  cancel-in-progress: false
+
+jobs:
+  ky:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    permissions:
+      contents: read
+      id-token: write # chỉ cho Sigstore keyless (OIDC), không khoá dài hạn
+    env:
+      MA: tsumind
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+
+      - name: Kiểm tệp tuyên bố đúng bản đã chốt
+        env:
+          SHA_CHOT: ${{ inputs.sha256 }}
+        run: |
+          set -euo pipefail
+          tep="docs/key-continuity/${MA}.json"
+          that="$(sha256sum "$tep" | cut -d' ' -f1)"
+          [[ "$that" == "$SHA_CHOT" ]] || { echo "SHA-256 lệch bản đã chốt - dừng"; exit 1; }
+          python3 -I .standards/scripts/kiem-lien-tuc-khoa.py --nhap "$tep" || [[ $? -eq 3 ]]
+          mkdir -p "${RUNNER_TEMP}/ra"
+          cp "$tep" "${RUNNER_TEMP}/ra/"
+
+      - name: Ký bằng hai khoá Ed25519 mới
+        env:
+          KHOA_BAN_KE: ${{ secrets.KC_VERSIONS_SIGNING_KEY }}
+          KHOA_PHAT_HANH: ${{ secrets.KC_RELEASE_SIGNING_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          trap 'shred -u "${RUNNER_TEMP}/k.pem" 2>/dev/null || true' EXIT
+          ky() { # $1 = kid, $2 = tên biến chứa PEM PKCS#8 base64 (không bao giờ in giá trị)
+            local pem="${RUNNER_TEMP}/k.pem"
+            [[ -n "${!2:-}" ]] || { echo "thiếu secret cho $1"; exit 1; }
+            printf '%s' "${!2}" | base64 -d > "$pem"
+            openssl pkeyutl -sign -rawin -inkey "$pem" -in "${RUNNER_TEMP}/ra/${MA}.json" \
+              | base64 -w0 > "${RUNNER_TEMP}/ra/${MA}.json.$1.sig"
+            shred -u "$pem"
+          }
+          ky tsu-versions-2026b KHOA_BAN_KE
+          ky tsu-2026-12-97f5c9 KHOA_PHAT_HANH
+
+      - name: Ký Sigstore keyless
+        run: |
+          set -euo pipefail
+          cosign sign-blob --yes --bundle "${RUNNER_TEMP}/ra/${MA}.json.sigstore.json" "${RUNNER_TEMP}/ra/${MA}.json"
+
+      - name: Tự kiểm như cổng website (chính thức + --sigstore)
+        run: python3 -I .standards/scripts/kiem-lien-tuc-khoa.py --sigstore "${RUNNER_TEMP}/ra/${MA}.json"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tuyen-bo-lien-tuc-khoa
+          path: ${{ runner.temp }}/ra/
+          if-no-files-found: error
+          retention-days: 30

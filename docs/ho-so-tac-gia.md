@@ -7,7 +7,7 @@
 ## 1. Danh tính
 
 - Họ tên hiển thị: Nguyễn Trang Tình Sử
-- Tên thương hiệu: TsuDEV
+- Tên thương hiệu: TsuMIND
 - Chức danh một dòng (vd. "Lập trình viên độc lập - xây hệ sinh thái phần mềm mã nguồn mở"): ...
 - Nơi làm việc / khu vực (vd. "Việt Nam"): ...
 - Ảnh chân dung (đường dẫn tệp trên máy hoặc "không dùng ảnh"): ...
@@ -16,7 +16,7 @@
 
 ...
 
-## 3. Câu chuyện TsuDEV (tuỳ chọn, 1 đoạn)
+## 3. Câu chuyện TsuMIND (tuỳ chọn, 1 đoạn)
 
 - Bắt đầu từ năm: ...
 - Vì sao xây hệ sinh thái này: ...
@@ -44,7 +44,7 @@
 
 ## 7. Liên kết công khai
 
-- GitHub: https://github.com/tsudev-org
+- GitHub: https://github.com/tsumind-org
 - Email liên hệ công khai: contact@tsudev.com
 - Mạng xã hội khác (nếu muốn): ...
 

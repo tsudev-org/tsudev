@@ -10,7 +10,7 @@
 //
 // Khuôn: `deploy-YYYY.MM.DD.N` (N đếm từ 1 trong ngày, giờ Việt Nam). Thẻ ANNOTATED,
 // nội dung là ghi chú phát hành: danh sách PR đã merge kể từ thẻ trước. GitHub hiện
-// nó ở https://github.com/tsudev-org/tsudev/releases/tag/<thẻ>.
+// nó ở https://github.com/tsumind-org/tsumind/releases/tag/<thẻ>.
 //
 // Từ 17/11/2026 (phiếu toàn hệ 20261117-V1 bước 8) tiền tố là `deploy-`, không còn `v`:
 // thẻ `v...` trong hệ tsudev dành cho PHIÊN BẢN APP (`v26.11.1704`), và `v2026.11.17.6`

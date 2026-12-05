@@ -8,8 +8,8 @@ process.env.INTERNAL_IDENTITY_SECRET = 'khoa-test-du-dai-cho-hmac-256-bit!!'
 delete process.env.INTERNAL_API_TOKEN
 
 const request = require('supertest')
-const { prisma } = require('@tsudev/db')
-const { signIdentity } = require('@tsudev/identity-token')
+const { prisma } = require('@tsumind/db')
+const { signIdentity } = require('@tsumind/identity-token')
 const { app } = require('../src/index')
 
 const ADMIN = 'test-admin-moderation'
@@ -38,7 +38,7 @@ beforeAll(async () => {
     await prisma.user.upsert({
       where: { username },
       update: { role },
-      create: { username, email: `${username}@tsudev.local`, displayName: username, role },
+      create: { username, email: `${username}@tsumind.local`, displayName: username, role },
     })
   }
   // Ép 2FA (G6): requireAdmin đòi TOTP đã xác nhận hoặc passkey.

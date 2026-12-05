@@ -1,9 +1,10 @@
 import express from 'express'
 import type { NextFunction, Request, Response } from 'express'
-import { prisma } from '@tsudev/db'
-import { createRateLimit } from '@tsudev/ratelimit'
+import { prisma } from '@tsumind/db'
+import { createRateLimit } from '@tsumind/ratelimit'
 import * as xd from './crossDevice'
 import { findAccessToken } from './oidc'
+import { hasScope, scopeHint, XD_SCOPES } from './scopes'
 import { accountIsLocked, callerCountry, callerIp } from './throttle'
 
 /**
@@ -20,7 +21,8 @@ import { accountIsLocked, callerCountry, callerIp } from './throttle'
  * Giới hạn: 60/phút/IP trước khi tra token (chặn dò token), rồi 20/phút/tài khoản (mục 5: quét 20/phút/tài khoản).
  * Máy trạng thái, kiểm quốc gia, mã khớp: dùng NGUYÊN các hàm của `crossDevice.ts` như luồng trình duyệt.
  */
-export const XD_SCOPE = 'tsudev.xd'
+/** Tên cũ - giữ trong mã lỗi JSON (hợp đồng app đã cài) tới TM11; kiểm quyền dùng `XD_SCOPES`. */
+export const XD_SCOPE = XD_SCOPES[1]
 
 type Approver = { id: string; country: string }
 type XdReq = Request & { xdApprover?: Approver }
@@ -42,7 +44,7 @@ const bearer = (req: Request): string => {
   return typeof h === 'string' && /^Bearer [^\s]+$/.test(h) ? h.slice(7) : ''
 }
 
-/** Access token OIDC còn hạn + scope `tsudev.xd` + tài khoản không bị khoá. */
+/** Access token OIDC còn hạn + scope `tsumind.xd` (hoặc `tsudev.xd`) + tài khoản không bị khoá. */
 xdAppRouter.use((req: XdReq, res: Response, next: NextFunction) => {
   ;(async () => {
     const t = await findAccessToken(bearer(req))
@@ -50,8 +52,11 @@ xdAppRouter.use((req: XdReq, res: Response, next: NextFunction) => {
       res.setHeader('WWW-Authenticate', 'Bearer error="invalid_token"')
       return void res.status(401).json({ error: 'invalid_token' })
     }
-    if (!t.scopes.includes(XD_SCOPE)) {
-      res.setHeader('WWW-Authenticate', `Bearer error="insufficient_scope", scope="${XD_SCOPE}"`)
+    if (!hasScope(t.scopes, XD_SCOPES)) {
+      res.setHeader(
+        'WWW-Authenticate',
+        `Bearer error="insufficient_scope", scope="${scopeHint(XD_SCOPES)}"`
+      )
       return void res.status(403).json({ error: 'insufficient_scope', scope: XD_SCOPE })
     }
     const user = await prisma.user.findUnique({ where: { id: t.accountId } })

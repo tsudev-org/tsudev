@@ -9,7 +9,7 @@ import { kyBien } from '../../../infrastructure/canh-site-cron/src/edge';
 
 /**
  * CP1 - chữ ký biên `X-Tsu-Edge` (ADR-0005 mục 5). Vectơ dưới đây PHẢI trùng
- * `services/content-service/test/edgeGuard.test.ts`: bên kiểm (@tsudev/auth, Node), bên ký Worker Next
+ * `services/content-service/test/edgeGuard.test.ts`: bên kiểm (@tsumind/auth, Node), bên ký Worker Next
  * (node:crypto) và bên ký Worker cron (WebCrypto) khớp nhau qua đúng hai chuỗi này.
  */
 const KEY = 'tsu-edge-vector-key';

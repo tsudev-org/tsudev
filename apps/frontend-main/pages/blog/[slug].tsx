@@ -1,9 +1,9 @@
 import React from 'react';
 import { useRecoverBuildPlaceholder } from '../../lib/useRecoverBuildPlaceholder';
 import Seo from '../../components/Seo';
-import { Layout, Badge, Avatar, TableOfContents, EmptyState, Card, Icon } from '@tsudev/ui';
+import { Layout, Badge, Avatar, TableOfContents, EmptyState, Card, Icon } from '@tsumind/ui';
 import PageHeader from '../../components/PageHeader';
-import type { TocItem } from '@tsudev/ui';
+import type { TocItem } from '@tsumind/ui';
 import { api } from '../../lib/api';
 import { extractHeadings, renderMarkdown } from '../../lib/md';
 import type { GetStaticPropsContext } from 'next';
@@ -86,9 +86,9 @@ export default function BlogPost({ post, related, failed, slug, toc, html }: Blo
         meta={
           <>
             <span className="inline-flex items-center gap-2 text-sm">
-              <Avatar name={post.author?.displayName || 'TsuDEV'} size={28} />
+              <Avatar name={post.author?.displayName || 'TsuMIND'} size={28} />
               <span className="font-medium text-fg-secondary">
-                {post.author?.displayName || 'TsuDEV'}
+                {post.author?.displayName || 'TsuMIND'}
               </span>
             </span>
             <span className="text-sm text-fg-muted">

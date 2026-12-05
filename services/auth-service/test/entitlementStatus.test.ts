@@ -10,7 +10,7 @@
 //  4. Bằng chứng DPoP sai mà JWS vẫn được cấp (có/không `cnf`) - khoá thiết bị vô nghĩa.
 process.env.NODE_ENV = 'test'
 process.env.INTERNAL_IDENTITY_SECRET = 'khoa-test-du-dai-cho-hmac-256-bit!!'
-process.env.SITE_URL = 'https://tsudev.test'
+process.env.SITE_URL = 'https://tsumind.test'
 process.env.RATE_LIMIT_ENTITLEMENT_MAX = '1000'
 process.env.RATE_LIMIT_ENTITLEMENT_STATUS_MAX = '1000'
 delete process.env.INTERNAL_API_TOKEN
@@ -19,7 +19,7 @@ export {}
 
 const request = require('supertest')
 const crypto = require('crypto')
-const { prisma } = require('@tsudev/db')
+const { prisma } = require('@tsumind/db')
 const oidc = require('../src/oidc')
 const ent = require('../src/entitlements')
 const routes = require('../src/entitlementRoutes')
@@ -30,8 +30,8 @@ const P = 'test-st-'
 const CLIENT = `${P}rp`
 const OTHER = `${P}khac`
 const SYNC = `${P}tsusync`
-const STATUS_AUD = 'https://tsudev.test/api/rp/entitlements/status'
-const HTU = 'https://tsudev.test/api/me/entitlements'
+const STATUS_AUD = 'https://tsumind.test/api/rp/entitlements/status'
+const HTU = 'https://tsumind.test/api/me/entitlements'
 
 type Keys = { privateKey: unknown; publicKey: { export: (o: object) => object } }
 const keyPair = (): Keys => crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })
@@ -57,7 +57,7 @@ const status = (body: unknown, token = assertion()) =>
 const mkUser = async (name: string) =>
   (
     await prisma.user.create({
-      data: { username: `${P}${name}`, email: `${P}${name}@tsudev.local`, role: 'MEMBER' },
+      data: { username: `${P}${name}`, email: `${P}${name}@tsumind.local`, role: 'MEMBER' },
     })
   ).id
 
@@ -168,7 +168,7 @@ describe('POST /ent/status - xác thực (mục 2.2)', () => {
   })
 
   it.each([
-    ['aud của kênh JWS (không phải /status)', { aud: 'https://tsudev.test/api/rp/entitlements' }],
+    ['aud của kênh JWS (không phải /status)', { aud: 'https://tsumind.test/api/rp/entitlements' }],
     ['aud lạ', { aud: 'https://tsudev.com/api/rp/entitlements/status' }],
     ['exp quá 300 giây', { exp: Math.floor(Date.now() / 1000) + 3600 }],
     ['thiếu jti', { jti: undefined }],
@@ -268,7 +268,7 @@ describe('POST /ent/status - kết quả (mục 2.2)', () => {
       .get(`/ent/rp/${ids.old}`)
       .set(
         'Authorization',
-        `Bearer ${assertion({ aud: 'https://tsudev.test/api/rp/entitlements' })}`
+        `Bearer ${assertion({ aud: 'https://tsumind.test/api/rp/entitlements' })}`
       )
     expect(j.status).toBe(404)
   })
@@ -426,7 +426,7 @@ describe('DPoP cho GET /ent/me', () => {
 
   it.each([
     ['htm sai', { htm: 'POST' }, {}],
-    ['htu sai', { htu: 'https://tsudev.test/api/me/khac' }, {}],
+    ['htu sai', { htu: 'https://tsumind.test/api/me/khac' }, {}],
     ['iat lệch quá 60 giây', { iat: Math.floor(Date.now() / 1000) - 120 }, {}],
     ['iat ở tương lai quá 60 giây', { iat: Math.floor(Date.now() / 1000) + 120 }, {}],
     ['thiếu jti', { jti: undefined }, {}],

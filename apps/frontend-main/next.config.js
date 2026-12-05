@@ -3,7 +3,7 @@
 const CONSOLE_URL = (
   process.env.NEXT_PUBLIC_CONSOLE_URL ||
   (process.env.NODE_ENV === 'production'
-    ? 'https://console.tsudev.com'
+    ? 'https://console.tsumind.com'
     : 'http://console.tsudev.localhost:8080')
 ).replace(/\/+$/, '');
 
@@ -11,7 +11,7 @@ const CONSOLE_URL = (
 const ID_URL = (
   process.env.NEXT_PUBLIC_ID_URL ||
   (process.env.NODE_ENV === 'production'
-    ? 'https://id.tsudev.com'
+    ? 'https://id.tsumind.com'
     : 'http://id.tsudev.localhost:8080')
 ).replace(/\/+$/, '');
 
@@ -117,6 +117,8 @@ const nextConfig = {
       ],
       afterFiles: [
         { source: '/.well-known/tsudev-release-jwks.json', destination: '/api/releases/jwks' },
+        // TM5b (ADR-0006): Related Origin Requests cho passkey rpID cũ - phục vụ ở tên cũ (đường miễn trừ).
+        { source: '/.well-known/webauthn', destination: '/api/well-known/webauthn' },
         // INT1-a: bản kê phiên bản có chữ ký + khoá công khai (pipeline nâng qua /api/versions/raise/*).
         {
           source:
@@ -169,7 +171,7 @@ const nextConfig = {
           // tabnabbing và rò trạng thái qua XS-Leaks). Đăng nhập OAuth đi bằng
           // chuyển hướng toàn trang, không bằng cửa sổ bật - nên không vỡ gì.
           { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
-          // Tài nguyên của tsudev.com chỉ được NHÚNG bởi chính hệ *.tsudev.com
+          // Tài nguyên của tsumind.com chỉ được NHÚNG bởi chính hệ *.tsudev.com
           // (logo, ảnh đại diện ở các site con). Site ngoài nhúng thì trình duyệt
           // chặn - không ai dựng lại được giao diện tsudev bằng tài nguyên thật.
           { key: 'Cross-Origin-Resource-Policy', value: 'same-site' },
@@ -193,7 +195,7 @@ const nextConfig = {
   // hai bản next-auth là hai SessionContext, `useSession()` trả undefined lúc prerender.
   // Kiểm khi đụng lại: `find . -path '*/node_modules/react/package.json'` phải ra
   // ĐÚNG một dòng ngoài `.open-next/`.
-  transpilePackages: ['@tsudev/ui', 'next-auth'],
+  transpilePackages: ['@tsumind/ui', 'next-auth'],
 };
 
 module.exports = nextConfig;

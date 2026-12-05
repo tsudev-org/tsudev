@@ -8,8 +8,8 @@ delete process.env.INTERNAL_API_TOKEN
 export {}
 
 const request = require('supertest')
-const { prisma } = require('@tsudev/db')
-const { signIdentity } = require('@tsudev/identity-token')
+const { prisma } = require('@tsumind/db')
+const { signIdentity } = require('@tsumind/identity-token')
 const { app } = require('../src/index')
 
 const stamp = Date.now()
@@ -25,7 +25,7 @@ const mk = (username: string, role: string) =>
   prisma.user.create({
     data: {
       username,
-      email: `${username}@tsudev.local`,
+      email: `${username}@tsumind.local`,
       role,
       emailVerifiedAt: new Date(),
       totp: { create: TOTP_ON },

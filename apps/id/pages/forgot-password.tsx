@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button, Input } from '@tsudev/ui';
+import { Button, Input } from '@tsumind/ui';
 
 import { AuthShell, Notice } from '../../frontend-main/components/AuthShell';
 import { Turnstile } from '../../frontend-main/components/Turnstile';
@@ -59,7 +59,7 @@ export default function ForgotPasswordPage() {
         }
       >
         <Notice kind="ok">
-          Nếu <strong>{email}</strong> có tài khoản TsuDEV, chúng tôi vừa gửi tới đó một liên kết
+          Nếu <strong>{email}</strong> có tài khoản TsuMIND, chúng tôi vừa gửi tới đó một liên kết
           đặt lại mật khẩu.
         </Notice>
         <p className="text-sm text-fg-muted">

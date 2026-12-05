@@ -7,10 +7,10 @@ process.env.INTERNAL_IDENTITY_SECRET = 'khoa-test-du-dai-cho-hmac-256-bit!!'
 delete process.env.INTERNAL_API_TOKEN
 
 const request = require('supertest')
-const { prisma } = require('@tsudev/db')
+const { prisma } = require('@tsumind/db')
 const { app } = require('../src/index')
 
-const { signIdentity } = require('@tsudev/identity-token')
+const { signIdentity } = require('@tsumind/identity-token')
 
 /** Header Authorization như BFF sẽ gửi - thay cho header `x-dev-user` đã gỡ. */
 const asUser = async (sub: string) => ({
@@ -23,7 +23,7 @@ beforeAll(async () => {
   await prisma.user.upsert({
     where: { username: USER },
     update: { role: 'MEMBER' },
-    create: { username: USER, email: `${USER}@tsudev.local`, displayName: USER, role: 'MEMBER' },
+    create: { username: USER, email: `${USER}@tsumind.local`, displayName: USER, role: 'MEMBER' },
   })
 })
 

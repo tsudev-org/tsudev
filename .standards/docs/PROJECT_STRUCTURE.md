@@ -42,7 +42,7 @@ Dùng cho: một app web, một app Electron, một CLI, một thư viện, mộ
 ├── logs/                      # Trạng thái phối hợp giữa các phiên (ĐƯỢC COMMIT)
 │   ├── STATE.md               # Hàng đợi task + đang làm + đã xong + quyết định
 │   ├── LOCKS.md               # File đang bị khóa: path | agent | thời điểm
-│   └── handover/              # Phiếu bàn giao: YYYYMMDD-NN_<chu-de>.md
+│   └── handover/              # Phiếu: YYYYMMDD_<LOAI>-<NNNN>_<chu-de>.md (ADR-0017)
 │
 ├── src/                       # TOÀN BỘ mã nguồn
 │   ├── main/  hoặc  app/      # Điểm vào ứng dụng
@@ -174,7 +174,7 @@ phần B.
 ## 4. Bộ quy ước và token trung tâm
 
 Bộ `docs/` chuẩn, `tokens/` và `templates/` đặt tại repo trung tâm
-**`tsudev-org/tsudev-standards`** (Public). Repo con lấy về bằng
+**`tsumind-org/tsumind-standards`** (Public). Repo con lấy về bằng
 `scripts/sync-standards.sh` - xem [`SYNC.md`](SYNC.md).
 
 Đổi một mã màu ở trung tâm, chạy đồng bộ, toàn hệ sinh thái cập nhật. `MUST NOT`

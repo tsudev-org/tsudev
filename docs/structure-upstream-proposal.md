@@ -5,10 +5,10 @@
 > ứng dụng đơn** và **§2 Hình trạng B - monorepo nhiều workspace**, đúng đề nghị
 > dưới đây, kèm bảng phân biệt `services/` ở gốc repo (tiến trình độc lập) với
 > `src/services/` bên trong một app.
-> Issue nguồn: [tsudev-standards#2](https://github.com/tsudev-org/tsudev-standards/issues/2).
+> Issue nguồn: [tsudev-standards#2](https://github.com/tsumind-org/tsumind-standards/issues/2).
 >
 > Hệ quả: tsudev-web **hết lệch** quy ước cấu trúc - repo khai theo Hình trạng B.
-> Mục "Điểm lệch cần biết" của [`architecture.md`](architecture.md) đã rút xuống
+> Mục "Điểm lệch cần biết" của [`ARCHITECTURE.md`](ARCHITECTURE.md) đã rút xuống
 > một dòng khai báo, đúng như đoạn cuối file này dự trù.
 >
 > File giữ lại làm hồ sơ, không phải việc còn dở. Cùng loại với
@@ -76,5 +76,5 @@ Một repo lệch quy ước rồi ghi chú lại thì người đọc vẫn ph�
 Hai repo lệch theo hai kiểu khác nhau thì quy ước thôi trả lời được câu hỏi
 "đặt file mới ở đâu" - mà đó là toàn bộ lý do nó tồn tại.
 
-Hiện tsudev-web đang ghi điểm lệch trong `docs/architecture.md` §"Điểm lệch cần
+Hiện tsudev-web đang ghi điểm lệch trong `docs/ARCHITECTURE.md` §"Điểm lệch cần
 biết". Nếu trung tâm nhận hình trạng B, đoạn đó rút xuống còn một dòng khai báo.

@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
 import { useSession } from '../../../lib/session';
-import { Badge, Button, Icon, Input } from '@tsudev/ui';
+import { Badge, Button, Icon, Input } from '@tsumind/ui';
 
 import { WorkspaceLayout } from '../../../components/WorkspaceLayout';
 import { Notice } from '../../../../frontend-main/components/AuthShell';
@@ -759,7 +759,7 @@ export default function StudioPostEditor() {
                 />
               )}
               <div className="p-3">
-                <p className="text-xs text-fg-muted">tsudev.com</p>
+                <p className="text-xs text-fg-muted">tsumind.com</p>
                 <p className="truncate text-sm font-medium text-fg">
                   {form.title || 'Tiêu đề bài'}
                 </p>

@@ -8,8 +8,8 @@
 // từ `User.role` trong DB (claim chỉ tham khảo). Người dùng tạo ở đây có email
 // đã xác minh + TOTP đã xác nhận để đo ĐÚNG cổng vai trò, không đo nhầm cổng
 // email/2FA (hai cổng đó có test riêng).
-import { prisma } from '@tsudev/db'
-import { signIdentity } from '@tsudev/identity-token'
+import { prisma } from '@tsumind/db'
+import { signIdentity } from '@tsumind/identity-token'
 
 /** Thang vai trò đầy đủ (packages/types). `GUEST` = không gửi danh tính. */
 export const ROLE_LADDER = [
@@ -45,7 +45,7 @@ export async function makeRoleUsers(tag: string): Promise<Record<LadderRole, Mat
       },
       create: {
         username,
-        email: `${username}@tsudev.local`,
+        email: `${username}@tsumind.local`,
         displayName: username,
         role,
         emailVerifiedAt: new Date(),

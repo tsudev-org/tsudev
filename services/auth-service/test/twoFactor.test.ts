@@ -12,7 +12,7 @@ delete process.env.INTERNAL_API_TOKEN
 
 const { createHash } = require('crypto')
 const request = require('supertest')
-const { prisma } = require('@tsudev/db')
+const { prisma } = require('@tsumind/db')
 const { app } = require('../src/index')
 const { hashPassword } = require('../src/password')
 const { encryptSecret, generateSecret, generateBackupCodes, totpCode } = require('../src/totp')
@@ -42,7 +42,7 @@ beforeEach(async () => {
   const u = await prisma.user.create({
     data: {
       username: USER,
-      email: `${USER}@tsudev.local`,
+      email: `${USER}@tsumind.local`,
       displayName: USER,
       role: 'MEMBER',
       passwordHash: await hashPassword(PASSWORD),

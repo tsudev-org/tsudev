@@ -2,9 +2,9 @@ import React, { useCallback, useEffect, useRef, useState, useSyncExternalStore }
 import { useRouter } from 'next/router';
 import Seo from '../components/Seo';
 import PageHeader from '../components/PageHeader';
-import { Layout, Card, Badge, Avatar, RecordFooter, usePageSize, EmptyState } from '@tsudev/ui';
-import { DEFAULT_PAGE_SIZE, normalizePage } from '@tsudev/types';
-import { findMatchRanges } from '@tsudev/search';
+import { Layout, Card, Badge, Avatar, RecordFooter, usePageSize, EmptyState } from '@tsumind/ui';
+import { DEFAULT_PAGE_SIZE, normalizePage } from '@tsumind/types';
+import { findMatchRanges } from '@tsumind/search';
 import { api } from '../lib/api';
 import type { PostSearchResult, SearchHit } from '../lib/types';
 import type { GetServerSidePropsContext } from 'next';
@@ -269,7 +269,7 @@ export default function SearchPage({
       <Seo
         title="Tìm kiếm"
         path="/search"
-        description="Tìm bài viết và tài liệu trên TsuDEV."
+        description="Tìm bài viết và tài liệu trên TsuMIND."
         noindex
       />
       <PageHeader
@@ -519,8 +519,8 @@ export default function SearchPage({
                       <div className="mt-3 flex items-center gap-2 text-xs text-fg-muted">
                         {h.kind === 'post' ? (
                           <>
-                            <Avatar name={h.author?.displayName || 'TsuDEV'} size={20} />
-                            {h.author?.displayName || 'TsuDEV'}
+                            <Avatar name={h.author?.displayName || 'TsuMIND'} size={20} />
+                            {h.author?.displayName || 'TsuMIND'}
                             {' · '}
                             {formatDateVN(h.publishedAt || h.createdAt)}
                           </>

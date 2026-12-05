@@ -3,8 +3,10 @@ const { test, expect } = require('@playwright/test');
 const { loadTopology, publicUrl } = require('../../scripts/topology/load');
 
 // Nghiệm thu ECO1-a (phiếu 20261125-ECO1): thẻ app ở trang chủ + /apps mang dải chéo góc
-// "Open"/"Private" và dòng "Author: TsuDEV…" dưới tên app; axe 0 critical/serious ở CẢ HAI chế
-// độ; ở 390 px trang không cuộn ngang (dải tuyệt đối ở góc không được đẩy bề rộng).
+// "Open"/"Private" và dòng tác giả dưới tên app; axe 0 critical/serious ở CẢ HAI chế độ; ở 390 px
+// trang không cuộn ngang (dải tuyệt đối ở góc không được đẩy bề rộng). Từ UX3-m (phiếu 20261203-LO1
+// mục 2C): "Tác giả" + ẢNH chữ TSUMIND (đúng một bản hiện theo chế độ, alt TsuMIND) + nhãn "Tự phát
+// triển" hoặc "N người đóng góp"; không còn chữ "Author"/"Contributor".
 const MAIN = process.env.E2E_MAIN_URL || publicUrl(loadTopology(), 'main');
 
 // axe-core nạp từ node_modules (CSP chặn script ngoài) - cùng cách studio.spec.js.
@@ -33,7 +35,7 @@ const axeSerious = async (page) => {
 
 for (const theme of ['dark', 'light']) {
   for (const width of [1280, 390]) {
-    test(`thẻ app ${theme} ${width}px: dải OPEN/PRIVATE + Author, axe sạch, không cuộn ngang`, async ({
+    test(`thẻ app ${theme} ${width}px: dải OPEN/PRIVATE + Tác giả, axe sạch, không cuộn ngang`, async ({
       browser,
     }, testInfo) => {
       test.setTimeout(120 * 1000);
@@ -51,9 +53,16 @@ for (const theme of ['dark', 'light']) {
         // Nhãn chữ cũ đã thay bằng dải chéo góc.
         await expect(cards.getByText('Mã nguồn mở', { exact: true })).toHaveCount(0);
         await expect(cards.first().locator('.tsu-ribbon__band')).toHaveText(/^(OPEN|PRIVATE)$/);
+        const author = cards.first().locator('[data-author-row]');
+        await expect(author).toContainText('Tác giả');
+        await expect(author.getByRole('img', { name: 'TsuMIND' })).toBeVisible();
         await expect(
-          cards.first().getByText(/^Author: TsuDEV( \+ \d+ Contributors?)?/)
+          cards
+            .first()
+            .locator('[data-author-badges]')
+            .getByText(/^(Tự phát triển|\d+ người đóng góp)$/)
         ).toBeVisible();
+        await expect(cards.getByText(/Author|Contributor/)).toHaveCount(0);
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth - document.documentElement.clientWidth
         );

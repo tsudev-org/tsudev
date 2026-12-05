@@ -1,27 +1,28 @@
 import React from 'react';
 import type { GetServerSideProps } from 'next';
-import { Button, MAIN_URL } from '@tsudev/ui';
+import { Button, LEGACY_MAIN_URLS, MAIN_URL } from '@tsumind/ui';
 
 import { AuthShell, Notice } from '../../../../frontend-main/components/AuthShell';
-import { IDENTITY, internalHeaders } from '../../../../frontend-main/lib/services';
 import { readSessionToken } from '../../../../frontend-main/lib/sessionCookie';
+import { fetchOidcSummary, legacyBaseOfIssuer } from '../../../lib/oidcSummary';
 
 /**
- * Trang đồng ý "Đăng nhập bằng tài khoản TsuDEV" (P4, D1) - ở cổng `id.` từ CP4 (ADR-0005 mục 2). Issuer vẫn là
- * `https://tsudev.com/oidc`; provider chuyển trình duyệt tới đây (`interactions.url`).
+ * Trang đồng ý "Đăng nhập bằng tài khoản TsuMIND" (P4, D1) - ở cổng `id.` từ CP4 (ADR-0005 mục 2). Issuer vẫn là
+ * theo host (TM5, ADR-0006): `https://tsumind.com/oidc` chính tắc, `https://tsudev.com/oidc` cho app đã cài; provider
+ * chuyển trình duyệt tới đây (`interactions.url`).
  *
- * - Tóm tắt (tên client, scope, gợi ý lối đăng nhập) đọc THEO UID - cookie `_interaction` ở host tsudev.com không
+ * - Tóm tắt (tên client, scope, gợi ý lối đăng nhập) đọc THEO UID - cookie `_interaction` ở host tsumind.com không
  *   tới được cổng.
  * - Chưa đăng nhập ⇒ `/login` của cổng rồi quay lại; `idp_hint` hợp lệ ⇒ mở thẳng provider đó (QT4).
  * - Cho phép/Từ chối là FORM POST về `tsudev.com/oidc/interaction/<uid>/confirm`: cùng site nên cookie `_interaction`
  *   đi kèm và provider chỉ hoàn tất cho ĐÚNG trình duyệt đã mở luồng (biết uid thôi không đủ).
  */
 type Props =
-  | { ok: true; uid: string; clientName: string; scopes: string[]; err: string }
+  | { ok: true; uid: string; clientName: string; scopes: string[]; err: string; legacy: boolean }
   | { ok: false; uid: string };
 
 const SCOPE_TEXT: Record<string, string> = {
-  openid: 'Biết bạn là ai (mã tài khoản TsuDEV)',
+  openid: 'Biết bạn là ai (mã tài khoản TsuMIND)',
   profile: 'Tên hiển thị, tên đăng nhập, ảnh đại diện',
   email: 'Địa chỉ email và trạng thái xác minh',
   offline_access: 'Giữ đăng nhập khi bạn không mở trang (tối đa 30 ngày)',
@@ -34,30 +35,11 @@ const ERR_TEXT: Record<string, string> = {
 };
 
 const UID_RE = /^[A-Za-z0-9_-]{1,64}$/;
-const IDP_HINTS = new Set(['google', 'github']);
-
-type Summary = { clientName: string; scopes: string[]; hint: string | null };
-
-async function fetchSummary(uid: string): Promise<Summary | null> {
-  const url = `${IDENTITY}/api/identity/oidc-summary/${encodeURIComponent(uid)}`;
-  try {
-    const r = await fetch(url, { headers: internalHeaders('GET', url) });
-    if (!r.ok) return null;
-    const d = (await r.json()) as Partial<Summary>;
-    return {
-      clientName: String(d.clientName || ''),
-      scopes: Array.isArray(d.scopes) ? d.scopes.map(String) : [],
-      hint: typeof d.hint === 'string' && IDP_HINTS.has(d.hint) ? d.hint : null,
-    };
-  } catch {
-    return null;
-  }
-}
 
 export const getServerSideProps: GetServerSideProps<Props> = async ({ req, params, query }) => {
   const uid = String(params?.uid || '');
   if (!UID_RE.test(uid)) return { props: { ok: false, uid: '' } };
-  const summary = await fetchSummary(uid);
+  const summary = await fetchOidcSummary(uid);
   if (!summary) return { props: { ok: false, uid } };
   const token = await readSessionToken(req);
   if (!token) {
@@ -73,6 +55,7 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ req, param
       clientName: summary.clientName,
       scopes: summary.scopes,
       err: loi ? (ERR_TEXT[loi] as string) : '',
+      legacy: !!legacyBaseOfIssuer(summary.issuer, LEGACY_MAIN_URLS),
     },
   };
 };
@@ -89,9 +72,13 @@ export default function OidcConsent(props: Props) {
     );
   }
 
-  const action = `${MAIN_URL}/oidc/interaction/${encodeURIComponent(props.uid)}/confirm`;
+  // Issuer chính tắc: POST cùng site tới issuer (cookie `_interaction` đi kèm). Issuer cũ (TM5b): POST cùng origin
+  // tới cổng, cổng ký khẳng định 60 giây rồi chuyển GET sang host cũ (`/api/oidc-consent-legacy`).
+  const action = props.legacy
+    ? '/api/oidc-consent-legacy'
+    : `${MAIN_URL}/oidc/interaction/${encodeURIComponent(props.uid)}/confirm`;
   return (
-    <AuthShell noindex title={`${props.clientName} muốn dùng tài khoản TsuDEV của bạn`}>
+    <AuthShell noindex title={`${props.clientName} muốn dùng tài khoản TsuMIND của bạn`}>
       {props.err && <Notice kind="error">{props.err}</Notice>}
       <p className="text-sm text-fg-secondary">Ứng dụng sẽ được biết:</p>
       <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-fg">
@@ -104,6 +91,7 @@ export default function OidcConsent(props: Props) {
         thiết bị&quot; ở Bảo mật tài khoản.
       </p>
       <form method="post" action={action} className="mt-5 flex gap-2">
+        {props.legacy && <input type="hidden" name="uid" value={props.uid} />}
         <Button type="submit" name="allow" value="1" className="flex-1">
           Cho phép
         </Button>

@@ -6,14 +6,14 @@ import {
   verify as cryptoVerify,
 } from 'crypto'
 import type { JsonWebKey, KeyObject } from 'crypto'
-import { prisma } from '@tsudev/db'
+import { prisma } from '@tsumind/db'
 import type { AccountStatus, StatusReason, StatusResult } from './accountStatus'
 
 /**
  * PRO-B - máy chủ quyền lợi dùng chung (docs/adr/0002-may-chu-quyen-loi.md).
  *
  * Hợp đồng chung ở tsudev-standards `docs/PRODUCT_POLICY.md` mục 7.4: JWS ES256 ký bằng
- * khoá OIDC của tsudev.com, `exp` ≤ `iat` + 7 ngày, `badge` đã áp `badge_display`,
+ * khoá OIDC của tsumind.com, `exp` ≤ `iat` + 7 ngày, `badge` đã áp `badge_display`,
  * `devices_30d` là SỐ ĐẾM (không bao giờ là danh sách).
  *
  * Bất biến (test/entitlements.test.ts canh):
@@ -292,7 +292,7 @@ export async function recordEvent(e: {
 // ---------------------------------------------------------------------------
 const seenJti = new Map<string, number>()
 
-/** Chống phát lại `jti` trong tiến trình (một tiến trình - như @tsudev/ratelimit). */
+/** Chống phát lại `jti` trong tiến trình (một tiến trình - như @tsumind/ratelimit). */
 function claimJti(clientId: string, jti: string, expS: number, nowS: number): boolean {
   for (const [k, exp] of seenJti) if (exp < nowS) seenJti.delete(k)
   const k = `${clientId}\u0000${jti}`
@@ -307,12 +307,12 @@ export const _resetJti = (): void => seenJti.clear()
 
 /**
  * Kiểm client assertion RFC 7523 của máy chủ RP. Trả `client_id` hoặc `null`.
- * `iss` = `sub` = client_id; `aud` khớp TUYỆT ĐỐI `expectedAud`; `exp` trong tương lai và
+ * `iss` = `sub` = client_id; `aud` khớp TUYỆT ĐỐI một giá trị của `expectedAud` (TM5: mỗi tên miền một URL); `exp` trong tương lai và
  * không quá 300 giây; `jti` bắt buộc, dùng một lần; khoá công khai lấy từ OAuthClient.
  */
 export async function verifyClientAssertion(
   token: string,
-  expectedAud: string,
+  expectedAud: string | readonly string[],
   now: Date
 ): Promise<string | null> {
   const parts = typeof token === 'string' ? token.split('.') : []
@@ -340,7 +340,8 @@ export async function verifyClientAssertion(
   const p = v.payload
   const nowS = Math.floor(now.getTime() / 1000)
   const aud = Array.isArray(p.aud) ? p.aud : [p.aud]
-  if (!aud.includes(expectedAud)) return null
+  const wanted: readonly string[] = typeof expectedAud === 'string' ? [expectedAud] : expectedAud
+  if (!aud.some((a: unknown) => typeof a === 'string' && wanted.includes(a))) return null
   if (typeof p.exp !== 'number' || p.exp <= nowS || p.exp > nowS + ASSERTION_MAX_TTL_S) return null
   if (typeof p.iat === 'number' && p.iat > nowS + 60) return null
   if (typeof p.jti !== 'string' || !p.jti || p.jti.length > 128) return null

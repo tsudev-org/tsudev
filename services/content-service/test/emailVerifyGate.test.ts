@@ -5,18 +5,18 @@
 // xác minh ⇒ 403 email_unverified. Đường ĐỌC (list/get) KHÔNG bị chặn: xem bản
 // nháp của mình khi chưa xác minh là vô hại.
 //
-// Ngưỡng ân hạn sống ở @tsudev/types (emailUsable), dùng chung với cổng nâng vai
+// Ngưỡng ân hạn sống ở @tsumind/types (emailUsable), dùng chung với cổng nâng vai
 // trò của auth-service - test này khoá hành vi phía content-service.
 process.env.INTERNAL_IDENTITY_SECRET = 'khoa-test-du-dai-cho-hmac-256-bit!!'
 delete process.env.INTERNAL_API_TOKEN
 
 const request = require('supertest')
-const { prisma } = require('@tsudev/db')
+const { prisma } = require('@tsumind/db')
 
 // P1.2 (14/11/2026): đường GHI của tác giả đòi TOTP đã xác nhận - tài khoản test
 // mang sẵn một TOTP để test ở đây vẫn đo đúng thứ nó định đo.
 const TOTP_ON = { secretEnc: 'test', confirmedAt: new Date() }
-const { signIdentity } = require('@tsudev/identity-token')
+const { signIdentity } = require('@tsumind/identity-token')
 const { app } = require('../src/index')
 
 const stamp = Date.now()
@@ -43,7 +43,7 @@ const mkUser = (username: string, emailVerifiedAt: Date | null, createdAt: Date)
     create: {
       totp: { create: TOTP_ON },
       username,
-      email: `${username}@tsudev.local`,
+      email: `${username}@tsumind.local`,
       displayName: username,
       role: 'AUTHOR',
       emailVerifiedAt,

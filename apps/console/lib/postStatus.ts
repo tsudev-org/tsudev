@@ -1,4 +1,4 @@
-import type { BadgeTone } from '@tsudev/ui';
+import type { BadgeTone } from '@tsumind/ui';
 
 /** Trạng thái bài (P2) - khớp enum `PostStatus` của schema, nhãn tiếng Việt cho mọi trang CMS. */
 export type PostStatus = 'DRAFT' | 'PENDING' | 'SCHEDULED' | 'PUBLISHED' | 'ARCHIVED';

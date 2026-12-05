@@ -25,7 +25,7 @@
  * Tài khoản có từ trước khi mật khẩu được giữ trong DB thì không có
  * `passwordHash`. Đường tự phục hồi
  * là "quên mật khẩu", nhưng nó chỉ chạy khi tài khoản có địa chỉ email THẬT -
- * mà `resolveUser()` tạo tài khoản với `<username>@tsudev.local`, một tên miền
+ * mà `resolveUser()` tạo tài khoản với `<username>@tsumind.local`, một tên miền
  * không nhận được thư. Script này là đường vào cho những tài khoản đó.
  *
  * Nó cũng tăng `sessionVersion`, tức là đá mọi phiên đang mở của tài khoản đó.
@@ -38,7 +38,7 @@ if (!process.env.DATABASE_URL) {
   require('dotenv').config({ path: require('path').join(__dirname, '../../../.env') })
 }
 
-const { prisma } = require('@tsudev/db')
+const { prisma } = require('@tsumind/db')
 const { hashPassword, checkPasswordPolicy } = require('../dist/password')
 
 /**

@@ -1,4 +1,4 @@
-import { MAIN_URL } from '@tsudev/ui';
+import { MAIN_URL } from '@tsumind/ui';
 import { api, orThrow } from '../lib/api';
 import type { GetServerSidePropsContext } from 'next';
 
@@ -64,7 +64,7 @@ export async function getServerSideProps({ res }: GetServerSidePropsContext) {
   // Lập luận đó SAI, và cái giá đã được trả. Sitemap không phải "thiếu thông
   // tin" khi rỗng; nó là THÔNG TIN SAI: nó khẳng định với Google rằng site này
   // chỉ có đúng 7 trang tĩnh. Đo ngày 28/10/2026, khi Neon treo compute:
-  // `/sitemap.xml` trả 200 với đúng 7 `<url>` - tức tsudev.com tự nguyện xin gỡ
+  // `/sitemap.xml` trả 200 với đúng 7 `<url>` - tức tsumind.com tự nguyện xin gỡ
   // toàn bộ blog, tài liệu và dự án khỏi chỉ mục, trong im lặng, suốt hai tháng.
   //
   // Crawler hiểu 5xx là "thử lại sau" và KHÔNG gỡ gì. Nó không có cách nào hiểu

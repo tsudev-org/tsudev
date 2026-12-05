@@ -19,7 +19,7 @@ export {}
 const fs = require('node:fs')
 const path = require('node:path')
 const request = require('supertest')
-const { prisma } = require('@tsudev/db')
+const { prisma } = require('@tsumind/db')
 const oidc = require('../src/oidc')
 const { app } = require('../src/index')
 const { clearAppVersionCache, compareAppVersion, parseXTsuApp } = require('../src/appVersionGate')
@@ -28,7 +28,7 @@ const { ipPrefix, purgeSecurityAudit, resetSecurityAuditState } = require('../sr
 const stamp = Date.now().toString(36)
 const SP = `test-gate-${stamp}`
 const LATEST = '26.11.2601'
-const URL_GH = `https://github.com/tsudev-org/${SP}/releases/tag/v${LATEST}`
+const URL_GH = `https://github.com/tsumind-org/${SP}/releases/tag/v${LATEST}`
 
 const waitFor = async <T>(fn: () => Promise<T | null | undefined>, ms = 3000): Promise<T> => {
   const end = Date.now() + ms

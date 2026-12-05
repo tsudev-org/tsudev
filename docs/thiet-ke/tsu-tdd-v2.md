@@ -2,17 +2,17 @@
 
 # Tái cấu trúc toàn diện hệ thống website TsuDEV (tsudev.com) - v2.0
 
-| Thuộc tính          | Giá trị                                                                                                                      |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Mã tài liệu         | TSU-TDD-2026-001                                                                                                             |
-| Phiên bản           | **2.0** (thay v1.0 cùng ngày; v1.0 giữ nguyên làm hồ sơ)                                                                     |
-| Ngày lập            | 19/11/2026                                                                                                                   |
-| Chủ sở hữu sản phẩm | TsuDEV (vai trò OWNER)                                                                                                       |
-| Đối tượng đọc       | Lập trình viên full-stack, kỹ sư hạ tầng/bảo mật, UI/UX                                                                      |
-| Nguồn hiện trạng    | `docs/thiet-ke/ra-quet-20261119.md` (rà quét P1, mã F-xx / F-P1-xx) + mã nguồn repo `tsudev-org/tsudev` tại commit `f1d6225` |
-| Kế hoạch thực thi   | phiếu `logs/handover/20261119-65_ke-hoach-tai-cau-truc-toan-dien.md` (phase P4-P9)                                           |
-| Trạng thái          | **Hoàn chỉnh** chương 1-23 (P2: 1-13, P3: 14-23, 19/11/2026); thực thi theo chương 23 (P4-P9)                                |
-| Bản sao review      | `docs/thiet-ke/tsu-tdd-v2.md` trong repo (qua PR). Tệp này và bản sao phải giống nhau                                        |
+| Thuộc tính          | Giá trị                                                                                                                        |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Mã tài liệu         | TSU-TDD-2026-001                                                                                                               |
+| Phiên bản           | **2.0** (thay v1.0 cùng ngày; v1.0 giữ nguyên làm hồ sơ)                                                                       |
+| Ngày lập            | 19/11/2026                                                                                                                     |
+| Chủ sở hữu sản phẩm | TsuDEV (vai trò OWNER)                                                                                                         |
+| Đối tượng đọc       | Lập trình viên full-stack, kỹ sư hạ tầng/bảo mật, UI/UX                                                                        |
+| Nguồn hiện trạng    | `docs/thiet-ke/ra-quet-20261119.md` (rà quét P1, mã F-xx / F-P1-xx) + mã nguồn repo `tsumind-org/tsumind` tại commit `f1d6225` |
+| Kế hoạch thực thi   | phiếu `logs/handover/20261119-65_ke-hoach-tai-cau-truc-toan-dien.md` (phase P4-P9)                                             |
+| Trạng thái          | **Hoàn chỉnh** chương 1-23 (P2: 1-13, P3: 14-23, 19/11/2026); thực thi theo chương 23 (P4-P9)                                  |
+| Bản sao review      | `docs/thiet-ke/tsu-tdd-v2.md` trong repo (qua PR). Tệp này và bản sao phải giống nhau                                          |
 
 > **Quy ước từ khoá**: **PHẢI** = bắt buộc; **NÊN** = khuyến nghị mạnh, bỏ qua phải ghi lý do; **CÓ THỂ** = tuỳ chọn.
 > Mỗi yêu cầu có mã để truy vết trong PR và test nghiệm thu:
@@ -101,7 +101,7 @@ Chi tiết và cách đo: `docs/thiet-ke/ra-quet-20261119.md`. Chương này ch�
 | Frontend        | MỘT app `apps/frontend-main`: Next 16 **Pages Router**, React 19, Tailwind 4, OpenNext trên Cloudflare Workers; 7 trang đọc là ISR (cache R2) |
 | BFF             | `pages/api/*/[...path].ts` proxy tới service; ký khẳng định danh tính bằng `INTERNAL_IDENTITY_SECRET`; IP người gọi qua `lib/clientIp.ts`     |
 | Backend         | content (4001), storage (4002), auth (4004) - Express, gộp `services/backend-bundle` trên Render free                                         |
-| Dữ liệu         | Neon Postgres 18 qua `@tsudev/db` (Prisma); R2 cho tệp phát hành + ảnh                                                                        |
+| Dữ liệu         | Neon Postgres 18 qua `@tsumind/db` (Prisma); R2 cho tệp phát hành + ảnh                                                                       |
 | Trình soạn      | Tiptap 3 + `@tiptap/markdown` (`components/MarkdownEditor.tsx`) ở `/author/posts/[slug]` (gồm `new`); form textarea thô ở `/author`           |
 | Bộ vẽ công khai | `lib/md.ts` - regex tự viết, **lệch trình soạn** (F-P1-01) ⇒ ADR-0003 thay bằng `marked` 17.0.6                                               |
 | Giao diện chung | `packages/ui`: `SiteHeader`, `SiteFooter`, `Layout`, `Modal`, `Toast`, `Input`, `Button`, `Card`, `Badge`, `EmptyState`, `TableOfContents`... |
@@ -1026,25 +1026,25 @@ sát/nhật ký · `PF-` hiệu năng/SEO/a11y · `CI-` kiểm thử/CI/CD · `R
 
 ### 14.1. Ngăn xếp thật và đề xuất v1.0 bị thay
 
-| Lớp            | v1.0 đề xuất                               | Giữ / thay bằng (lý do)                                                                                                                                                                                                             |
-| -------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Frontend + BFF | Next App Router + RSC                      | **Giữ Next 16 Pages Router** trên Cloudflare Workers (OpenNext). Vỏ trang qua `getLayout` (chương 6). App Router chỉ khi có ADR riêng: đổi router = viết lại 40+ trang, proxy BFF, ISR R2 - không đổi được hành vi người dùng thấy  |
-| Giao diện      | Tailwind 4 + Radix                         | **Giữ Tailwind 4 + `@tsudev/ui`** (component tự viết, token `.standards/`). Không thêm Radix: hộp thoại/disclosure đã có trong `packages/ui`, thêm thư viện thứ hai là hai nguồn hành vi bàn phím                                   |
-| Trình soạn     | TipTap 2 + JSON                            | **Tiptap 3 + Markdown GFM** (ADR-0001, ADR-0003)                                                                                                                                                                                    |
-| Vẽ Markdown    | unified + rehype-sanitize + Shiki          | **`marked` dùng chung trình soạn + bộ lọc HTML** (ADR-0003, PG-01). Shiki (~1 MB ngữ pháp) không chạy được trong trần 10 ms CPU của Worker cho trang ISR lớn - tô màu mã giữ phía trình duyệt như hiện có                           |
-| API nghiệp vụ  | Monolith mô-đun, có thể tách Rust          | **3 service Express (CommonJS) gộp `backend-bundle`** - một tiến trình Render free (750 giờ/tháng cho cả workspace). Rust chỉ ở `packages/trust-crypto` (WASM, ký bản phát hành)                                                    |
-| CSDL           | Postgres 17 + RLS + Drizzle                | **Neon Postgres 18 + Prisma**. Không RLS (một vai trò DB cho cả bundle; ranh giới là `@tsudev/auth` + trigger chỉ-thêm). Đổi ORM không có lợi đo được                                                                               |
-| Cache/hàng đợi | Valkey + BullMQ                            | **Không có**. Rate limit = bảng Postgres (`@tsudev/ratelimit`); hàng đợi ISR = `memoryQueue`; việc theo lịch = Worker cron `canh-site-cron` gọi `/api/internal/*`. Không Queues (gói trả phí - `docs/free-tier.md` "Danh sách cấm") |
-| Tìm kiếm       | Meilisearch                                | **Postgres FTS + `unaccent` + `searchBodyNorm`** (`@tsudev/search`, SEARCH_AND_FILTER). `pg_trgm` cho lỗi gõ: xem DB-09                                                                                                             |
-| Lưu trữ        | MinIO tự host + imgproxy                   | **R2** (prod) / MinIO (dev). Biến thể ảnh: nén WebP ở trình duyệt (ED-07), không imgproxy (tiến trình thứ hai)                                                                                                                      |
-| Quét tệp       | ClamAV                                     | **Magic bytes + danh sách loại + trần kích thước** (SEC-05); bản phát hành giữ VirusTotal hiện có (`releaseSecurity.ts`). ClamAV cần ~1 GB RAM thường trực - vượt Render free 512 MB                                                |
-| Xác thực       | Lucia/SimpleWebAuthn hoặc Kratos/Keycloak  | **Giữ auth-service** (Argon2id, passkey, TOTP, step-up, OIDC provider ES256). IdP tự host = tiến trình thứ hai                                                                                                                      |
-| Thư            | SMTP có SPF/DKIM/DMARC                     | **Resend** (3.000 thư/tháng, 100/ngày) - mọi thư mới (WF-09, SEC-10) PHẢI tính vào trần này (OB-05)                                                                                                                                 |
-| Quan sát       | OTel + Grafana/Loki/Tempo + Sentry tự host | **Workers Logs + log Render + `packages/observability` (Sentry gói free nếu có DSN, `notify.js` Telegram/email) + Worker cron đo nội dung** (chương 19)                                                                             |
-| Biên           | CDN + WAF (Coraza/CRS) + bot mgmt          | **Cloudflare** (proxy, TLS, WAF managed rules của gói Free, Turnstile). Không WAF tự host                                                                                                                                           |
-| Hạ tầng/IaC    | K8s/Nomad + OpenTofu                       | **`render.yaml` + hai `wrangler.jsonc` + `config/topology.json`** là IaC hiện có. Không K8s                                                                                                                                         |
-| Bí mật         | Vault/OpenBao hoặc SOPS + age              | **Biến môi trường Render + secret Wrangler + GitHub Secrets**; sao lưu khoá ký + DB mã hoá bằng `age` (`infrastructure/sao-luu/`, G11/G12). Vault = tiến trình thứ hai                                                              |
-| Môi trường     | dev · staging · production                 | **dev (máy) · preview Worker (tuỳ chọn) · production**. Staging đầy đủ cần Render service thứ hai - vi phạm ngân sách số 1. Thay bằng E2E ở CI trên Postgres dịch vụ + MinIO và `opennextjs-cloudflare preview` cho frontend        |
+| Lớp            | v1.0 đề xuất                               | Giữ / thay bằng (lý do)                                                                                                                                                                                                              |
+| -------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Frontend + BFF | Next App Router + RSC                      | **Giữ Next 16 Pages Router** trên Cloudflare Workers (OpenNext). Vỏ trang qua `getLayout` (chương 6). App Router chỉ khi có ADR riêng: đổi router = viết lại 40+ trang, proxy BFF, ISR R2 - không đổi được hành vi người dùng thấy   |
+| Giao diện      | Tailwind 4 + Radix                         | **Giữ Tailwind 4 + `@tsumind/ui`** (component tự viết, token `.standards/`). Không thêm Radix: hộp thoại/disclosure đã có trong `packages/ui`, thêm thư viện thứ hai là hai nguồn hành vi bàn phím                                   |
+| Trình soạn     | TipTap 2 + JSON                            | **Tiptap 3 + Markdown GFM** (ADR-0001, ADR-0003)                                                                                                                                                                                     |
+| Vẽ Markdown    | unified + rehype-sanitize + Shiki          | **`marked` dùng chung trình soạn + bộ lọc HTML** (ADR-0003, PG-01). Shiki (~1 MB ngữ pháp) không chạy được trong trần 10 ms CPU của Worker cho trang ISR lớn - tô màu mã giữ phía trình duyệt như hiện có                            |
+| API nghiệp vụ  | Monolith mô-đun, có thể tách Rust          | **3 service Express (CommonJS) gộp `backend-bundle`** - một tiến trình Render free (750 giờ/tháng cho cả workspace). Rust chỉ ở `packages/trust-crypto` (WASM, ký bản phát hành)                                                     |
+| CSDL           | Postgres 17 + RLS + Drizzle                | **Neon Postgres 18 + Prisma**. Không RLS (một vai trò DB cho cả bundle; ranh giới là `@tsumind/auth` + trigger chỉ-thêm). Đổi ORM không có lợi đo được                                                                               |
+| Cache/hàng đợi | Valkey + BullMQ                            | **Không có**. Rate limit = bảng Postgres (`@tsumind/ratelimit`); hàng đợi ISR = `memoryQueue`; việc theo lịch = Worker cron `canh-site-cron` gọi `/api/internal/*`. Không Queues (gói trả phí - `docs/free-tier.md` "Danh sách cấm") |
+| Tìm kiếm       | Meilisearch                                | **Postgres FTS + `unaccent` + `searchBodyNorm`** (`@tsumind/search`, SEARCH_AND_FILTER). `pg_trgm` cho lỗi gõ: xem DB-09                                                                                                             |
+| Lưu trữ        | MinIO tự host + imgproxy                   | **R2** (prod) / MinIO (dev). Biến thể ảnh: nén WebP ở trình duyệt (ED-07), không imgproxy (tiến trình thứ hai)                                                                                                                       |
+| Quét tệp       | ClamAV                                     | **Magic bytes + danh sách loại + trần kích thước** (SEC-05); bản phát hành giữ VirusTotal hiện có (`releaseSecurity.ts`). ClamAV cần ~1 GB RAM thường trực - vượt Render free 512 MB                                                 |
+| Xác thực       | Lucia/SimpleWebAuthn hoặc Kratos/Keycloak  | **Giữ auth-service** (Argon2id, passkey, TOTP, step-up, OIDC provider ES256). IdP tự host = tiến trình thứ hai                                                                                                                       |
+| Thư            | SMTP có SPF/DKIM/DMARC                     | **Resend** (3.000 thư/tháng, 100/ngày) - mọi thư mới (WF-09, SEC-10) PHẢI tính vào trần này (OB-05)                                                                                                                                  |
+| Quan sát       | OTel + Grafana/Loki/Tempo + Sentry tự host | **Workers Logs + log Render + `packages/observability` (Sentry gói free nếu có DSN, `notify.js` Telegram/email) + Worker cron đo nội dung** (chương 19)                                                                              |
+| Biên           | CDN + WAF (Coraza/CRS) + bot mgmt          | **Cloudflare** (proxy, TLS, WAF managed rules của gói Free, Turnstile). Không WAF tự host                                                                                                                                            |
+| Hạ tầng/IaC    | K8s/Nomad + OpenTofu                       | **`render.yaml` + hai `wrangler.jsonc` + `config/topology.json`** là IaC hiện có. Không K8s                                                                                                                                          |
+| Bí mật         | Vault/OpenBao hoặc SOPS + age              | **Biến môi trường Render + secret Wrangler + GitHub Secrets**; sao lưu khoá ký + DB mã hoá bằng `age` (`infrastructure/sao-luu/`, G11/G12). Vault = tiến trình thứ hai                                                               |
+| Môi trường     | dev · staging · production                 | **dev (máy) · preview Worker (tuỳ chọn) · production**. Staging đầy đủ cần Render service thứ hai - vi phạm ngân sách số 1. Thay bằng E2E ở CI trên Postgres dịch vụ + MinIO và `opennextjs-cloudflare preview` cho frontend         |
 
 ### 14.2. Sơ đồ triển khai (thật)
 
@@ -1301,7 +1301,7 @@ thoát 1 nếu thứ tự đảo. Không sửa migration đã áp dụng (kể c
 ### 15.4. Quyết định cho các điểm P2 chuyển sang
 
 - **Bảng phiên liệt kê thiết bị (10.2)**: KHÔNG thêm ở P4-P9. Lý do: muốn thu hồi TỪNG thiết bị phải đưa `sid` vào
-  JWT next-auth, đưa nó vào khẳng định danh tính BFF→service và cho `@tsudev/auth` tra bảng ở mọi request - đổi ranh
+  JWT next-auth, đưa nó vào khẳng định danh tính BFF→service và cho `@tsumind/auth` tra bảng ở mọi request - đổi ranh
   giới bảo mật cho giá trị thấp (vài tài khoản). Thay bằng: `/settings/sessions` hiện "Đăng nhập gần đây" đọc
   `SecurityEvent` loại đăng nhập (thiết bị, quốc gia, thời điểm - đã ghi) + nút "Đăng xuất mọi thiết bị khác" có sẵn.
   Mở lại bằng ADR nếu có tài khoản nhiều người dùng chung.
@@ -1437,7 +1437,7 @@ Trạng thái: ✅ đã có (nguồn) · ➕ thiếu, thêm mã SEC- mới · �
 | v1.0 SEC-034 Làm sạch HTML nội dung                    | ➕ SEC-06          | Bộ vẽ đổi sang `marked` (ADR-0003, PG-01) ⇒ PHẢI qua bộ lọc thẻ/thuộc tính, chặn `javascript:`/`data:` ở `href`/`src`, liên kết ngoài `rel="noopener noreferrer nofollow ugc"`                   |
 | v1.0 SEC-035 Iframe chỉ miền cho phép                  | ➕ SEC-07          | Nhúng YouTube/Vimeo (ADR-0003) ⇒ `frame-src` thêm đúng `https://www.youtube-nocookie.com https://player.vimeo.com`; iframe có `sandbox="allow-scripts allow-same-origin allow-presentation"`     |
 | v1.0 SEC-036 Chống SSRF                                | ✅/✖               | Không có tính năng máy chủ lấy URL người dùng (đã bỏ kiểm liên kết gãy, xem trước liên kết, ảnh từ URL - 9.3). Thêm tính năng đó ⇒ phải có bộ chặn dải IP nội bộ                                 |
-| v1.0 SEC-037 Rate limit theo endpoint                  | ✅/➕              | Có ở 3 service (`@tsudev/ratelimit`, Postgres cho tầng nhạy cảm). Thêm cho báo cáo (5/giờ), tự lưu (6/phút/người), xuất dữ liệu (3/ngày) - SEC-05, API-06                                        |
+| v1.0 SEC-037 Rate limit theo endpoint                  | ✅/➕              | Có ở 3 service (`@tsumind/ratelimit`, Postgres cho tầng nhạy cảm). Thêm cho báo cáo (5/giờ), tự lưu (6/phút/người), xuất dữ liệu (3/ngày) - SEC-05, API-06                                       |
 | v1.0 SEC-038 SQL tham số hoá                           | ✅                 | Prisma + `$queryRaw` mẫu tag; CodeQL canh                                                                                                                                                        |
 | v1.0 SEC-039 Không lộ thông tin                        | ✅                 | Express tắt `x-powered-by`; lỗi chung. ➕ kiểm `/debug/boom` của content chỉ bật ngoài production (SEC-11)                                                                                       |
 | v1.0 SEC-040 `security.txt`                            | ➕ SEC-12          | PG-12 (P6) tạo tệp; P9 kiểm hạn                                                                                                                                                                  |

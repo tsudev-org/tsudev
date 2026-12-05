@@ -15,9 +15,9 @@ delete process.env.INTERNAL_API_TOKEN
 export {}
 
 const request = require('supertest')
-const { prisma } = require('@tsudev/db')
-const { signIdentity } = require('@tsudev/identity-token')
-const { issueStepUp } = require('@tsudev/auth')
+const { prisma } = require('@tsumind/db')
+const { signIdentity } = require('@tsumind/identity-token')
+const { issueStepUp } = require('@tsumind/auth')
 const { app } = require('../src/index')
 const { canonicalEmail, findEmailOwnerId } = require('../src/emailCanon')
 const { assertLocalDatabase } = require('../../../packages/db/prisma/localOnly')
