@@ -69,8 +69,8 @@ wrangler dùng chung - trái ADR-0003): sửa sang token tầng 1 trong cùng Ph
 - 05/12/2026 - `NEWSROOM_TICK_TOKEN` - A - gỡ khỏi Worker cron (không mã nào đọc từ 29/10) - cũ: CÓ (đã gỡ) - agent
 - 05/12/2026 - khoá bản kê `tsu-versions-2026` - ký - sinh `tsu-versions-2026b`, JWKS công bố cả hai (`VERSIONS_SIGNING_KEYS_NEXT`),
   phiếu HD-0029 cho app ghim thêm - cũ: CHƯA (máy chủ còn ký bằng khoá cũ tới khi app phát hành bản ghim mới) - agent
-- 05/12/2026 - `RELEASE_SIGNING_KEY` - ký - khoá mới đã sinh (`~/.config/tsumind/khoa-ky/release-2026-12/`, bản `.age`); đặt lên Render bị
-  bộ phân loại chặn ⇒ 👤 chủ dự án chạy `scripts/xoay-khoa-phat-hanh.sh` + OWNER ký lại bản đang công bố - cũ: CHƯA
+- 05/12/2026 - `RELEASE_SIGNING_KEY` - ký - chủ dự án chạy `scripts/xoay-khoa-phat-hanh.sh`: ký bằng `tsu-2026-12-97f5c9`, kid cũ vào
+  RETIRED; JWKS 2 tên miền có cả hai, `/health` 200 - cũ: CHƯA (gỡ khỏi RETIRED sau khi xác nhận không còn bản cần ký lại) - chủ dự án + agent
 - Còn của phiếu: nhóm B `NEON_API_KEY`, nhóm C (`GITHUB/GOOGLE_CLIENT_SECRET`, `TELEGRAM_BOT_TOKEN`), `VERSIONS_RAISE_TOKEN` (trên máy
   từ 26/11, dùng chung với CI của app) - Phase sau.
 

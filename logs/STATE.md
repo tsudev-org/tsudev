@@ -23,8 +23,8 @@ do chủ dự án chạy lệnh `!`. Deploy `tsumind.com` `deploy-2026.12.03.2` 
 > đủ kết quả sau khi xoá `_PREV`, log Render không có lượt `sai`; tệp `~/.config/tsudev/keys/{edge,console,id}.env` đã huỷ; bản gốc mới
 > `~/.config/tsumind/keys/noi-bo.env` (600). `NEXTAUTH_SECRET` đổi ⇒ mọi phiên đăng xuất một lần. JWKS bản kê có `tsu-versions-2026` +
 > `tsu-versions-2026b`; phiếu HD-0029 (4 app ghim), HD-0027 (TM11, 6 repo), XD-0007 (bộ quy ước: khuôn tuyên bố khi khoá cũ nghi lộ).
-> **👤 CHỦ DỰ ÁN**: `./scripts/xoay-khoa-phat-hanh.sh ~/.config/tsumind/khoa-ky/release-2026-12/key.env` (bộ phân loại chặn agent ghi
-> khoá ký lên Render) ⇒ OWNER "Ký lại" từng bản đang công bố ở Trung tâm an ninh (TOTP) ⇒ agent gỡ kid cũ khỏi RETIRED.
+> Khoá phát hành ĐÃ XOAY (chủ dự án chạy script 05/12): ký bằng `tsu-2026-12-97f5c9`, kid cũ `tsu-2026-08-efdb94` còn trong RETIRED; 0 dự án
+> công bố. **👤** xác nhận Trung tâm an ninh không còn bản `KHOA_DA_NGHI` (hoặc "Ký lại") ⇒ agent gỡ kid cũ khỏi RETIRED + huỷ tệp khoá cũ.
 > Còn MỞ: HD-0026 (linux-packages `paused`), XK-0001 nhóm B/C + `VERSIONS_RAISE_TOKEN`, TM11 chờ app, B9c, HD-0018.
 >
 > **[OWNER] Đề xuất quyền (SECURITY_BASELINE 12.9 - agent không tự cấp)**: chủ dự án 05/12 muốn agent bớt hỏi lại. Quy tắc hẹp nhất cho việc
