@@ -8,7 +8,7 @@
 //  4. Mã cài đặt thô nằm trong DB (thành định danh thiết bị).
 process.env.NODE_ENV = 'test'
 process.env.INTERNAL_IDENTITY_SECRET = 'khoa-test-du-dai-cho-hmac-256-bit!!'
-process.env.SITE_URL = 'https://tsudev.test'
+process.env.SITE_URL = 'https://tsumind.test'
 process.env.RATE_LIMIT_ENTITLEMENT_MAX = '1000'
 delete process.env.INTERNAL_API_TOKEN
 
@@ -25,7 +25,7 @@ const DAY = 24 * 60 * 60 * 1000
 const USER = 'test-ent-user'
 const CLIENT = 'test-ent-rp'
 const OTHER = 'test-ent-khac'
-const AUD = 'https://tsudev.test/api/rp/entitlements'
+const AUD = 'https://tsumind.test/api/rp/entitlements'
 
 const ev = (o: Record<string, unknown>) => ({
   kind: 'web.vietqr',
@@ -162,7 +162,7 @@ beforeAll(async () => {
   await clean()
   rpKeys = crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' })
   const u = await prisma.user.create({
-    data: { username: USER, email: `${USER}@tsudev.local`, role: 'MEMBER' },
+    data: { username: USER, email: `${USER}@tsumind.local`, role: 'MEMBER' },
   })
   userId = u.id
   await prisma.oAuthClient.create({
@@ -331,7 +331,7 @@ describe('GET /ent/rp/:sub (private_key_jwt)', () => {
   })
 
   it.each([
-    ['sai aud', { aud: 'https://tsudev.test/api/rp' }],
+    ['sai aud', { aud: 'https://tsumind.test/api/rp' }],
     ['exp quá 300 giây', { exp: Math.floor(Date.now() / 1000) + 3600 }],
     ['đã hết hạn', { exp: Math.floor(Date.now() / 1000) - 1 }],
     ['thiếu jti', { jti: undefined }],
@@ -349,7 +349,7 @@ describe('GET /ent/rp/:sub (private_key_jwt)', () => {
 
   it('sub chưa cấp quyền cho client / sub lạ ⇒ cùng 404', async () => {
     const other = await prisma.user.create({
-      data: { username: `${USER}-2`, email: `${USER}-2@tsudev.local`, role: 'MEMBER' },
+      data: { username: `${USER}-2`, email: `${USER}-2@tsumind.local`, role: 'MEMBER' },
     })
     try {
       const r1 = await get(other.id, assertion())

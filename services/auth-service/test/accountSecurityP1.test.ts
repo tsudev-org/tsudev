@@ -52,7 +52,7 @@ beforeEach(async () => {
   const u = await prisma.user.create({
     data: {
       username: USER,
-      email: `${USER}@tsudev.local`,
+      email: `${USER}@tsumind.local`,
       displayName: USER,
       passwordHash: await hashPassword(PW),
       emailVerifiedAt: new Date(),
@@ -105,7 +105,7 @@ describe('P1.1 security/posture', () => {
 
 describe('P1.3 step-up khi tài khoản có TOTP', () => {
   const cases: [string, Record<string, unknown>][] = [
-    ['email/change', { password: PW, newEmail: 'moi-p1@tsudev.local' }],
+    ['email/change', { password: PW, newEmail: 'moi-p1@tsumind.local' }],
     ['password/change', { currentPassword: PW, newPassword: 'mat-khau-moi-du-dai-p1-2026' }],
     ['totp/disable', { password: PW }],
     ['passkey/delete', { id: 'khong-co' }],

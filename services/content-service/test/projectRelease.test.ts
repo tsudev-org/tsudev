@@ -68,7 +68,7 @@ beforeAll(async () => {
     await prisma.user.upsert({
       where: { username: u },
       update: { role },
-      create: { username: u, email: `${u}@tsudev.local`, displayName: u, role },
+      create: { username: u, email: `${u}@tsumind.local`, displayName: u, role },
     })
   }
   // Ép 2FA (G6): requireAdmin đòi TOTP đã xác nhận hoặc passkey.

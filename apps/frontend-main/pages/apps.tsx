@@ -64,7 +64,7 @@ const CHANNELS: { name: string; os: string; icon: IconName; setup: string; note:
     os: 'Ubuntu, Debian, Fedora',
     icon: 'linux',
     setup: `curl -fsSL ${PKG_REPO.keyring} | sudo tee /usr/share/keyrings/tsudev.gpg >/dev/null`,
-    note: 'Kho pkg.tsudev.com ký GPG; apt/dnf tự kiểm chữ ký. Linux tạm dừng phát triển (trừ Lotus Share) - thẻ từng app ghi rõ.',
+    note: 'Kho pkg.tsumind.com ký GPG; apt/dnf tự kiểm chữ ký. Linux tạm dừng phát triển (trừ Lotus Share) - thẻ từng app ghi rõ.',
   },
 ];
 

@@ -10,7 +10,7 @@
 //  7. Câu chữ trôi khỏi nguyên văn bộ quy ước.
 process.env.NODE_ENV = 'test'
 process.env.INTERNAL_IDENTITY_SECRET = 'khoa-test-du-dai-cho-hmac-256-bit!!'
-process.env.SITE_URL = 'https://tsudev.test'
+process.env.SITE_URL = 'https://tsumind.test'
 process.env.RESEND_API_KEY = 'test-resend'
 process.env.INTERNAL_API_TOKEN = 'test-internal-token'
 process.env.RATE_LIMIT_PRO_REMINDER_MAX = '1000'
@@ -69,7 +69,7 @@ const mk = async (
   const u = await prisma.user.create({
     data: {
       username: `${P}${name}`,
-      email: `${P}${name}@tsudev.local`,
+      email: `${P}${name}@tsumind.local`,
       role: 'MEMBER',
       emailVerifiedAt: o.verified === false ? null : new Date(NOW - 100 * DAY),
     },
@@ -130,11 +130,11 @@ describe('runReminders', () => {
     const m = mine(sent)[0] as Sent
     expect(m.subject).toBe('Gia hạn TsuMIND Pro')
     expect(m.html).toContain('hết hạn sau 4 ngày (ngày 18/01/2027)')
-    expect(m.html).toContain('https://tsudev.test/pro"')
+    expect(m.html).toContain('https://tsumind.test/pro"')
     const link = pr.unsubscribeUrl(u.id)
     expect(m.html).toContain(link.replace(/&/g, '&amp;'))
     expect(m.headers?.['List-Unsubscribe']).toBe(
-      `<https://tsudev.test/api/pro/huy-nhac?${link.split('?')[1]}>`
+      `<https://tsumind.test/api/pro/huy-nhac?${link.split('?')[1]}>`
     )
     expect(m.headers?.['List-Unsubscribe-Post']).toBe('List-Unsubscribe=One-Click')
   })

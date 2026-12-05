@@ -52,7 +52,7 @@ const mkUser = (username: string, role: string) =>
     create: {
       totp: { create: TOTP_ON },
       username,
-      email: `${username}@tsudev.local`,
+      email: `${username}@tsumind.local`,
       displayName: username,
       role,
     },
@@ -96,7 +96,7 @@ describe('cổng vai trò', () => {
     await prisma.user.create({
       data: {
         username: NOTOTP,
-        email: `${NOTOTP}@tsudev.local`,
+        email: `${NOTOTP}@tsumind.local`,
         role: 'AUTHOR',
         emailVerifiedAt: new Date(),
       },

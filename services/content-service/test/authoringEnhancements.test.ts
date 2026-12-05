@@ -42,7 +42,7 @@ beforeAll(async () => {
     create: {
       totp: { create: TOTP_ON },
       username: AUTHOR,
-      email: `${AUTHOR}@tsudev.local`,
+      email: `${AUTHOR}@tsumind.local`,
       displayName: AUTHOR,
       role: 'MODERATOR',
       emailVerifiedAt: new Date(),

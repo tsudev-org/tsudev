@@ -15,9 +15,9 @@ import type { JWT } from 'next-auth/jwt';
  * `_interaction` của provider đi kèm. Người dùng phải ĐANG đăng nhập.
  *
  * CP4: trang đồng ý ở cổng `id.` gửi FORM (application/x-www-form-urlencoded, `allow=1|0`) - điều hướng cả trang,
- * cùng site nên cookie `_interaction` (host tsudev.com, SameSite=Lax) và cookie phiên đi kèm; không cần CORS. Thành
+ * cùng site nên cookie `_interaction` (host tsumind.com, SameSite=Lax) và cookie phiên đi kèm; không cần CORS. Thành
  * công ⇒ 303 tới `redirectTo` của provider; hỏng ⇒ 303 về trang đồng ý ở cổng kèm `?loi=`. Bản JSON (fetch) giữ
- * nguyên cho luồng cũ. Origin khác tsudev.com/`id.` ⇒ 403 (lớp thứ hai sau SameSite).
+ * nguyên cho luồng cũ. Origin khác tsumind.com/`id.` ⇒ 403 (lớp thứ hai sau SameSite).
  *
  * TM5b (ADR-0006 mục 4): luồng của issuer CŨ (`tsudev.com/oidc`) tới đây bằng GET `?a=<khẳng định>` do cổng ký
  * (lib/legacyConsent.ts) - CHỈ trên host cũ, nơi có cookie `_interaction` của luồng đó. Danh tính lấy từ khẳng định

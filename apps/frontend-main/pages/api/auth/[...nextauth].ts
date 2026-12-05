@@ -200,16 +200,16 @@ const qrProvider = CredentialsProvider({
 });
 
 /**
- * CP4 - một nguồn, hai bản dựng: tệp này chạy ở Worker `tsudev` (tsudev.com) VÀ Worker cổng `tsudev-id`
+ * CP4 - một nguồn, hai bản dựng: tệp này chạy ở Worker `tsudev` (tsumind.com) VÀ Worker cổng `tsudev-id`
  * (`apps/id` tái xuất nguyên văn), phân biệt bằng `NEXTAUTH_ZONE`.
  *
  * - `id`: giữ mọi lối nhập thông tin đăng nhập - mật khẩu, passkey, QR. Chuẩn "một cổng đăng nhập"
  *   (AUTH_AND_ACCOUNT mục 2.1): đây là nơi DUY NHẤT nhận chúng.
- * - còn lại (tsudev.com): KHÔNG còn provider nhận mật khẩu/passkey/QR. Chỉ giữ Google/GitHub vì callback đã đăng ký
- *   ở hai nhà cung cấp vẫn là tsudev.com (cầu `oauth-start`, lib/oauthBridge.ts) - chuyển sang cổng ở CP4b (👤).
+ * - còn lại (tsumind.com): KHÔNG còn provider nhận mật khẩu/passkey/QR. Chỉ giữ Google/GitHub vì callback đã đăng ký
+ *   ở hai nhà cung cấp vẫn là tsumind.com (cầu `oauth-start`, lib/oauthBridge.ts) - chuyển sang cổng ở CP4b (👤).
  *
- * Cả hai cấp CÙNG cookie phiên (`.tsudev.com`, cùng NEXTAUTH_SECRET) ở CP4a nên đăng nhập ở cổng là đăng nhập
- * tsudev.com + console; `test/idGatewaySplit.test.ts` canh sự phân chia này.
+ * Cả hai cấp CÙNG cookie phiên (`.tsumind.com`, cùng NEXTAUTH_SECRET) ở CP4a nên đăng nhập ở cổng là đăng nhập
+ * tsumind.com + console; `test/idGatewaySplit.test.ts` canh sự phân chia này.
  */
 export const NEXTAUTH_ZONE: 'id' | 'main' = process.env.NEXTAUTH_ZONE === 'id' ? 'id' : 'main';
 
@@ -420,7 +420,7 @@ export const authOptions: NextAuthOptions = {
   secret: process.env.NEXTAUTH_SECRET,
   session: { strategy: 'jwt' },
   pages: {
-    // Trang đăng nhập của cổng (tsudev.com/login chuyển 308 sang `id.`), không phải trang mặc định của next-auth.
+    // Trang đăng nhập của cổng (tsumind.com/login chuyển 308 sang `id.`), không phải trang mặc định của next-auth.
     signIn: '/login',
     error: '/login',
   },
@@ -475,7 +475,7 @@ export const authOptions: NextAuthOptions = {
         //   cookies: { ...defaultCookies(secure), ...authOptions.cookies }
         // Khai `sessionToken` là thay thế TRỌN GÓI mặc định, kể cả
         // `httpOnly: true` nằm bên trong `options`. Trước dòng này, cookie phiên
-        // của tsudev.com ĐỌC ĐƯỢC BẰNG JAVASCRIPT - nghĩa là bất kỳ lỗ XSS nào
+        // của tsumind.com ĐỌC ĐƯỢC BẰNG JAVASCRIPT - nghĩa là bất kỳ lỗ XSS nào
         // cũng nâng cấp thành chiếm tài khoản.
         httpOnly: true,
         domain: process.env.NEXTAUTH_COOKIE_DOMAIN || process.env.COOKIE_DOMAIN || undefined,

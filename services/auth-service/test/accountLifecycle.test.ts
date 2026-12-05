@@ -41,7 +41,7 @@ const login = (identifier: string) =>
 
 const mk = (username: string, role = 'MEMBER', extra: Record<string, unknown> = {}) =>
   prisma.user.create({
-    data: { username, email: `${username}@tsudev.local`, role, ...extra },
+    data: { username, email: `${username}@tsumind.local`, role, ...extra },
   })
 
 beforeAll(async () => {

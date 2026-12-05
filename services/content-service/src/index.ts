@@ -24,6 +24,7 @@ import {
   lookupUser,
   requireSecondFactor,
   requireStepUp,
+  tokenMatchesAny,
 } from '@tsumind/auth'
 import { createRateLimit, identityKey, largePageRateLimit, peerIp } from '@tsumind/ratelimit'
 import type { Doc, Post, Prisma, Project, ProjectRelease, User } from '@prisma/client'
@@ -1928,12 +1929,10 @@ app.post(
 /// closed - không có chế độ "để trống là mở"). Nằm ngoài /api/admin vì không có
 /// người dùng nào đứng sau.
 const INTEGRITY_TOKEN = process.env.RELEASE_INTEGRITY_TOKEN || ''
-const khopTokenKiem = (got: unknown): boolean => {
-  if (!INTEGRITY_TOKEN || typeof got !== 'string' || !got) return false
-  const a = createHash('sha256').update(got).digest()
-  const b = createHash('sha256').update(INTEGRITY_TOKEN).digest()
-  return timingSafeEqual(a, b)
-}
+// `_PREV`: xoay không gián đoạn (XK1) - chỉ có tác dụng khi khoá hiện hành có.
+const khopTokenKiem = (got: unknown): boolean =>
+  Boolean(INTEGRITY_TOKEN) &&
+  tokenMatchesAny(got, [INTEGRITY_TOKEN, process.env.RELEASE_INTEGRITY_TOKEN_PREV])
 app.post(
   '/api/internal/releases/integrity',
   asyncHandler(async (req, res) => {
@@ -1971,14 +1970,10 @@ app.post(
   '/api/internal/post-views',
   asyncHandler(async (req, res) => {
     if (!VIEWS_TOKEN) return res.status(503).json({ error: 'POST_VIEWS_TOKEN chưa cấu hình' })
-    const got = req.get('x-post-views-token')
-    const khop =
-      typeof got === 'string' &&
-      got.length > 0 &&
-      timingSafeEqual(
-        createHash('sha256').update(got).digest(),
-        createHash('sha256').update(VIEWS_TOKEN).digest()
-      )
+    const khop = tokenMatchesAny(req.get('x-post-views-token'), [
+      VIEWS_TOKEN,
+      process.env.POST_VIEWS_TOKEN_PREV,
+    ])
     if (!khop) return res.status(401).json({ error: 'sai hoặc thiếu x-post-views-token' })
 
     const items = (req.body as { items?: unknown } | undefined)?.items
@@ -2149,7 +2144,7 @@ async function requireVerifiedAuthor(req: Request, res: Response): Promise<User 
   }
   // P1.2: từ AUTHOR trở lên, đường GHI đòi TOTP đã xác nhận (trước 14/11/2026 chỉ
   // ADMIN). Một tài khoản đăng bài bị chiếm bằng mật khẩu lộ là trang công khai
-  // của tsudev.com bị viết hộ. Đường ĐỌC (xem nháp của mình) không chặn - để trang
+  // của tsumind.com bị viết hộ. Đường ĐỌC (xem nháp của mình) không chặn - để trang
   // /author vẫn mở được và chỉ đường bật 2FA. 403 `MFA_REQUIRED`, lỗi DB ⇒ 503.
   if (!(await requireSecondFactor(me, res))) return null
   return me
@@ -3551,11 +3546,20 @@ async function nangPhienBan(
   if (!v.ok) return res.status(409).json({ error: 'download_unverified', reason: v.reason })
 
   const now = new Date()
-  const row = await prisma.appVersionChannel.upsert({
-    where: { product_channel: { product, channel } },
-    create: { product, channel, latest, url: url || null, verifiedAt: now, raisedBy: actor.name },
-    update: { latest, url: url || null, verifiedAt: now, raisedBy: actor.name },
-  })
+  const data = { url: url || null, verifiedAt: now, raisedBy: actor.name }
+  // Cùng giao dịch: `latest` và lịch sử (nguồn của `recent`, APP_INTEGRITY 2.6) không bao giờ lệch nhau.
+  const [row] = await prisma.$transaction([
+    prisma.appVersionChannel.upsert({
+      where: { product_channel: { product, channel } },
+      create: { product, channel, latest, ...data },
+      update: { latest, ...data },
+    }),
+    prisma.appVersionHistory.upsert({
+      where: { product_channel_version: { product, channel, version: latest } },
+      create: { product, channel, version: latest, ...data },
+      update: data,
+    }),
+  ])
   await prisma.trustAuditLog.create({
     data: {
       actorId: actor.id,

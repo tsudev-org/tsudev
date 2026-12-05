@@ -42,7 +42,7 @@ beforeEach(async () => {
   const u = await prisma.user.create({
     data: {
       username: USER,
-      email: `${USER}@tsudev.local`,
+      email: `${USER}@tsumind.local`,
       displayName: USER,
       role: 'MEMBER',
       passwordHash: await hashPassword(PASSWORD),

@@ -70,10 +70,10 @@ beforeAll(async () => {
   await prisma.user.deleteMany({ where: { username: { in: USERS } } })
   const [a, b] = await Promise.all([
     prisma.user.create({
-      data: { username: U_A, email: `${U_A}@tsudev.local`, role: 'MEMBER' },
+      data: { username: U_A, email: `${U_A}@tsumind.local`, role: 'MEMBER' },
     }),
     prisma.user.create({
-      data: { username: U_B, email: `${U_B}@tsudev.local`, role: 'MEMBER' },
+      data: { username: U_B, email: `${U_B}@tsumind.local`, role: 'MEMBER' },
     }),
   ])
   idA = a.id

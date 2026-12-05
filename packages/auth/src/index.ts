@@ -4,7 +4,13 @@ import { prisma } from '@tsumind/db';
 import type { User } from '@prisma/client';
 import { hasAtLeastRole } from '@tsumind/types';
 import type { Role } from '@tsumind/types';
-import { readSecret, verifyIdentity, SECRET_ENV, MIN_SECRET_LEN } from '@tsumind/identity-token';
+import {
+  readSecret,
+  readSecrets,
+  verifyIdentityAny,
+  SECRET_ENV,
+  MIN_SECRET_LEN,
+} from '@tsumind/identity-token';
 import { isEdgeSigned } from './edge';
 
 export type { Role };
@@ -31,7 +37,7 @@ declare global {
     role?: string;
     /** Xem `IdentityClaims.sv` - đối chiếu với User.sessionVersion. */
     sv?: number;
-    /** Vùng đã ký khẳng định (`main` = tsudev.com, `console` = console.tsudev.com). Xem `requireConsole()`. */
+    /** Vùng đã ký khẳng định (`main` = tsumind.com, `console` = console.tsumind.com). Xem `requireConsole()`. */
     zone?: 'main' | 'console' | 'id';
   };
 }
@@ -81,12 +87,11 @@ export function createAuthMiddleware(
     // Vùng `main` trước (đa số lượt), rồi `id` (cổng, CP4) và `console` nếu có khoá riêng. Khoá + `aud` khác nhau nên
     // một khẳng định không bao giờ khớp hai vùng; `zone` lấy từ VÙNG KIỂM ĐƯỢC, không từ payload.
     const raw = authHeader.slice(7);
-    const idSecret = readSecret(process.env, 'id');
-    const consoleSecret = readSecret(process.env, 'console');
+    // `readSecrets` = khoá hiện hành + `_PREV` khi đang xoay (XK1).
     const claims =
-      (await verifyIdentity(raw, secret, 'main')) ??
-      (idSecret ? await verifyIdentity(raw, idSecret, 'id') : null) ??
-      (consoleSecret ? await verifyIdentity(raw, consoleSecret, 'console') : null);
+      (await verifyIdentityAny(raw, readSecrets(process.env, 'main'), 'main')) ??
+      (await verifyIdentityAny(raw, readSecrets(process.env, 'id'), 'id')) ??
+      (await verifyIdentityAny(raw, readSecrets(process.env, 'console'), 'console'));
     if (!claims) {
       return res.status(401).json({ error: 'Invalid token' });
     }
@@ -147,7 +152,7 @@ export async function resolveUser(req: Request): Promise<User | null> {
     update: {},
     create: {
       username,
-      email: `${username}@tsudev.local`,
+      email: `${username}@tsumind.local`,
       displayName: username,
       role: 'MEMBER',
     },
@@ -281,11 +286,27 @@ export function internalTokenMatches(req: Request, expected: string): boolean {
   if (!expected) return false;
   // CP2: chữ ký biên `X-Tsu-Edge` hợp lệ (edgeGuard gắn TRƯỚC cổng này ở mọi service) là bằng chứng mạnh hơn.
   if (isEdgeSigned(req)) return true;
-  const got = req.get('x-internal-token');
+  // XK1: `INTERNAL_API_TOKEN_PREV` chỉ có tác dụng khi khoá hiện hành có (đã kiểm `expected` ở trên).
+  return tokenMatchesAny(req.get('x-internal-token'), [
+    expected,
+    process.env.INTERNAL_API_TOKEN_PREV,
+  ]);
+}
+
+/**
+ * `got` có khớp MỘT trong `expected` không - so THỜI GIAN HẰNG trên SHA-256 (cùng lý do như trên). Phần tử rỗng/thiếu
+ * bị bỏ qua; mảng không còn phần tử nào ⇒ false (fail closed). Dùng cho token tĩnh có `_PREV` lúc xoay (XK1).
+ * So hết mọi phần tử, không dừng ở phần tử khớp đầu - thời gian không lộ khoá nào khớp.
+ */
+export function tokenMatchesAny(got: unknown, expected: Array<string | undefined>): boolean {
   if (typeof got !== 'string' || !got) return false;
   const a = createHash('sha256').update(got).digest();
-  const b = createHash('sha256').update(expected).digest();
-  return timingSafeEqual(a, b);
+  let ok = false;
+  for (const e of expected) {
+    if (!e) continue;
+    if (timingSafeEqual(a, createHash('sha256').update(e).digest())) ok = true;
+  }
+  return ok;
 }
 
 // ---------------------------------------------------------------------------

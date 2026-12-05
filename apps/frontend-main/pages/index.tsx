@@ -147,7 +147,7 @@ export default function Home({
         </section>
 
         {/* ---------- TẢI VỀ ----------
-            Đặt TRƯỚC khu "Dự án": thứ người lạ vào tsudev.com muốn làm được
+            Đặt TRƯỚC khu "Dự án": thứ người lạ vào tsumind.com muốn làm được
             ngay là TẢI một thứ về dùng, không phải đọc mô tả dự án. Khu này tự
             ẩn khi chưa có bản phát hành nào - xem DownloadSection. */}
         <DownloadSection items={downloads} failed={downloadsFailed} />

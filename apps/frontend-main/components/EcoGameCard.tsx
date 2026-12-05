@@ -12,7 +12,7 @@ import EcoRibbon, { ribbonSrLabel } from './EcoRibbon';
  * Thẻ một trò chơi của hệ sinh thái (mục "Trò chơi" ở /apps).
  *
  * Game chạy trên trình duyệt ở website riêng: nút chính mở tab mới. Game đã có bản
- * cài máy tính trong kho pkg.tsudev.com (`pkg`) thì hiện thêm khối lệnh APT/DNF
+ * cài máy tính trong kho pkg.tsumind.com (`pkg`) thì hiện thêm khối lệnh APT/DNF
  * (phiếu 20261113-01) và CHỌN ĐƯỢC như thẻ app để vào lệnh cài gộp. Không nhúng
  * iframe - game cấm đóng khung (`frame-ancestors 'self'`). Repo private ⇒ nhãn PRIVATE (ECO2,
  * PRODUCT_POLICY 3.7.7): chỉ giới thiệu, không link mã nguồn/tổ chức GitHub. Bố cục giống `EcoAppCard` (hàng nền tảng ở đáy thẻ).

@@ -54,6 +54,6 @@
       "ignoreDependencies": ["tailwindcss"]
     }
   },
-  "ignoreBinaries": ["jest"],
+  "ignoreBinaries": ["jest", "gpg"],
   "tags": ["-testonly"]
 }

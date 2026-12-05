@@ -1,8 +1,9 @@
-# Đầu mối tiếp nhận và xử lý vấn đề an toàn thông tin của tsudev.com (RFC 9116).
+# Đầu mối tiếp nhận và xử lý vấn đề an toàn thông tin của tsumind.com (RFC 9116).
 # Ưu tiên kênh riêng tư của GitHub; thư điện tử khi không dùng được GitHub.
 Contact: https://github.com/tsumind-org/tsumind/security/advisories/new
 Contact: mailto:security@tsudev.com
 Expires: 2027-11-24T00:00:00.000Z
 Preferred-Languages: vi, en
+Canonical: https://tsumind.com/.well-known/security.txt
 Canonical: https://tsudev.com/.well-known/security.txt
-Policy: https://tsudev.com/security
+Policy: https://tsumind.com/security

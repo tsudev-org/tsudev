@@ -25,7 +25,7 @@ let uId: string
 beforeAll(async () => {
   await prisma.user.deleteMany({ where: { username: U } })
   const u = await prisma.user.create({
-    data: { username: U, email: `${U}@tsudev.local`, role: 'MEMBER' },
+    data: { username: U, email: `${U}@tsumind.local`, role: 'MEMBER' },
   })
   uId = u.id
 })

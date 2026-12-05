@@ -42,7 +42,7 @@ beforeAll(async () => {
     update: { role: 'ADMIN' },
     create: {
       username: ADMIN,
-      email: `${ADMIN}@tsudev.local`,
+      email: `${ADMIN}@tsumind.local`,
       displayName: ADMIN,
       role: 'ADMIN',
     },

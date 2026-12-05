@@ -74,7 +74,7 @@ const send = async (method: string, p: string, headers: Record<string, string>) 
 
 const mkUser = (username: string, role: string) =>
   prisma.user.create({
-    data: { username, email: `${username}@tsudev.local`, displayName: username, role },
+    data: { username, email: `${username}@tsumind.local`, displayName: username, role },
   })
 
 const ids: Record<string, string> = {}

@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-LO1 (`LO` lỗi ở repo khác + yêu cầu trực tiếp của chủ dự án)
 - **Từ**: `TsuTmyLINK/tsutmylink` (phiên `agent-tsutmylink`) - **Đến**: `tsumind-org/tsumind` (`~/projects/tsudev`, phiên `tsudev-f4`)
 - **Thời điểm**: 17:55 03/12/2026
-- **Trạng thái**: ĐANG XỬ LÝ (2A + 2B xong + đo production 03/12; 2C = Phase UX3-m)
+- **Trạng thái**: HOÀN THÀNH (03/12/2026: 2A + 2B #473, 2C #477; deploy `deploy-2026.12.03.3`, đo production đạt cả 3 tiêu chí)
 - **Ưu tiên / hạn**: vừa - lỗi điều hướng làm trước; phần giao diện modal đưa vào `docs/PLAN.md` của repo website chính
 - **AKB**: không
 
@@ -104,3 +104,9 @@ Liên kết header đọc trên trang `/login` của cổng: `"" -> /`, `Trang c
   `https://tsumind.com/...`, đích trả 200 thẳng (không 3xx); `/terms`, `/privacy` ⇒ `https://tsumind.com/...`; `Permissions-Policy` của
   `id` và `console` không còn `interest-cohort`; CSP `img-src` ⇒ `cdn.tsumind.com`; `/api/auth/providers` chỉ Mật khẩu + Passkey.
   ⇒ Tiêu chí 1 + 2 ĐẠT. Phiếu giữ ĐANG XỬ LÝ tới khi Phase UX3-m (tiêu chí 3) xong.
+- **UX3-m (03/12/2026, nhánh `feat/ux3-m-the-tac-gia`)**: "Author" ⇒ "Tác giả" + ẢNH chữ TSUMIND (cắt từ master, bỏ cú + đường mạch gạch
+  chân; Tối chữ sáng, Sáng màu gốc; `alt="TsuMIND"`), nhãn "Tự phát triển" khi 0 người đóng góp ngoài, nhãn "N người đóng góp" có icon
+  (cặp `--info-ink/--info-tint`, AA hai chế độ). Dữ liệu có cấu trúc `ecoAuthorship()`. Ảnh sáng/tối trước-sau:
+  `docs/thiet-ke/anh/ux3-m-the-ung-dung-truoc-sau.webp`. Còn: rà `DownloadModal` + `HomeShowcase`; tiêu chí 3 đo sau deploy.
+- **Đóng (03/12/2026)**: #477 gộp `98f07cc`, deploy `deploy-2026.12.03.3`. Tiêu chí 3 đo trên `https://tsumind.com` (trang chủ + `/apps`, hai
+  chế độ, 1280/390): 11/11 "Tác giả" + ảnh chữ TSUMIND, nhãn "Tự phát triển" (8) / "N người đóng góp" (3), axe 0 critical/serious.

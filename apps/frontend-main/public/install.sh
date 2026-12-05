@@ -1,15 +1,15 @@
 #!/bin/sh
 # Cài ứng dụng TsuMIND bằng một lệnh (Linux, macOS).
 #
-#   curl -fsSL https://tsudev.com/install.sh | sh -s -- <tên-gói> [tên-gói ...]
-#   curl -fsSL https://tsudev.com/install.sh | sh -s -- --list
+#   curl -fsSL https://tsumind.com/install.sh | sh -s -- <tên-gói> [tên-gói ...]
+#   curl -fsSL https://tsumind.com/install.sh | sh -s -- --list
 #
-# Kiểm trước khi chạy: https://tsudev.com/install.sh.sha256 (SHA-256 của chính tệp này).
+# Kiểm trước khi chạy: https://tsumind.com/install.sh.sha256 (SHA-256 của chính tệp này).
 #
-# Script CHỈ làm ba việc (tsudev-standards PACKAGING.md mục 6):
+# Script CHỈ làm ba việc (tsumind-standards PACKAGING.md mục 6):
 #   1. kiểm MỌI tên gói và tra chúng trong catalog.json của kho (gói phải ĐÃ có, đã được cài
 #      thử) - một tên sai là dừng TRƯỚC khi đụng vào máy, không cài dở một nửa;
-#   2. thêm nguồn tsudev vào trình quản lý gói có sẵn (apt / dnf / brew) - lệnh thêm nguồn
+#   2. thêm nguồn TsuMIND vào trình quản lý gói có sẵn (apt / dnf / brew) - lệnh thêm nguồn
 #      GHI CỨNG ở đây, KHÔNG chạy lệnh nào tải về; khoá ký được kiểm SHA-256 ghim cứng;
 #   3. gọi trình quản lý gói cài gói - apt/dnf/brew tự kiểm chữ ký và mã băm của gói.
 # Không có trình quản lý gói phù hợp thì dừng và chỉ đường tải tay, không tự tải tệp chạy.
@@ -17,7 +17,7 @@
 # Mã nguồn: https://github.com/tsumind-org/tsumind/blob/main/apps/frontend-main/public/install.sh
 set -eu
 
-PKG_BASE="https://pkg.tsudev.com"
+PKG_BASE="https://pkg.tsumind.com"
 CATALOG_PKG="$PKG_BASE/catalog.json"
 CATALOG_BREW="https://raw.githubusercontent.com/tsumind-org/homebrew-tap/main/catalog.json"
 # Khoá ký kho APT/RPM. Đổi khoá ⇒ đổi cả hai băm này qua PR (khớp keys/ của tsumind-org/linux-packages).
@@ -25,9 +25,9 @@ FINGERPRINT="3883 10F4 7FA8 224D 76C0  A9C7 9745 B6AF 3EA3 3C74"
 PIN_GPG_SHA256="feacfdd558aa202e589f367649d461b15ec55603c0b79b90e1bbfe96faefdceb"
 PIN_ASC_SHA256="ad6040e27c1b5e81079dbf91296b4cb98cc8c0d0075523afab2c803e075600bf"
 
-say() { printf '%s\n' "tsudev: $*"; }
+say() { printf '%s\n' "tsumind: $*"; }
 die() {
-  printf '%s\n' "tsudev: LỖI - $*" >&2
+  printf '%s\n' "tsumind: LỖI - $*" >&2
   exit 1
 }
 has() { command -v "$1" >/dev/null 2>&1; }
@@ -36,10 +36,10 @@ usage() {
   cat <<'EOF'
 Cài ứng dụng TsuMIND bằng trình quản lý gói của máy.
 
-  curl -fsSL https://tsudev.com/install.sh | sh -s -- <tên-gói> [tên-gói ...]
-  curl -fsSL https://tsudev.com/install.sh | sh -s -- --list     # liệt kê gói có thể cài
+  curl -fsSL https://tsumind.com/install.sh | sh -s -- <tên-gói> [tên-gói ...]
+  curl -fsSL https://tsumind.com/install.sh | sh -s -- --list     # liệt kê gói có thể cài
 
-Danh bạ đầy đủ và lệnh cho Windows: https://tsudev.com/apps#cai-bang-lenh
+Danh bạ đầy đủ và lệnh cho Windows: https://tsumind.com/apps#cai-bang-lenh
 EOF
 }
 
@@ -78,7 +78,7 @@ trap cleanup EXIT INT TERM
 
 # Gọi trong $(...) (subshell) - thư mục tạm TMP phải được tạo ở shell cha TRƯỚC đó.
 verified_key() { # $1 = tệp khoá (gpg|asc), $2 = băm mong đợi → in đường dẫn tệp đã kiểm
-  fetch "$PKG_BASE/tsudev-archive-keyring.$1" >"$TMP/key.$1"
+  fetch "$PKG_BASE/tsumind-archive-keyring.$1" >"$TMP/key.$1"
   got="$(sha256_of "$TMP/key.$1")"
   [ "$got" = "$2" ] || die "khoá ký tải về có SHA-256 $got, KHÁC giá trị ghim $2 - dừng, không thêm kho"
   printf '%s' "$TMP/key.$1"
@@ -90,9 +90,9 @@ install_apt() {
   key="$(verified_key gpg "$PIN_GPG_SHA256")" || exit 1
   say "khoá ký đã kiểm (vân tay $FINGERPRINT) - thêm kho APT"
   $SUDO install -d -m 0755 /usr/share/keyrings
-  $SUDO install -m 0644 "$key" /usr/share/keyrings/tsudev.gpg
-  echo "deb [signed-by=/usr/share/keyrings/tsudev.gpg] $PKG_BASE/apt stable main" |
-    $SUDO tee /etc/apt/sources.list.d/tsudev.list >/dev/null
+  $SUDO install -m 0644 "$key" /usr/share/keyrings/tsumind.gpg
+  echo "deb [signed-by=/usr/share/keyrings/tsumind.gpg] $PKG_BASE/apt stable main" |
+    $SUDO tee /etc/apt/sources.list.d/tsumind.list >/dev/null
   $SUDO apt-get update
   $SUDO apt-get install -y "$@"
 }
@@ -103,14 +103,14 @@ install_dnf() {
   key="$(verified_key asc "$PIN_ASC_SHA256")" || exit 1
   say "khoá ký đã kiểm (vân tay $FINGERPRINT) - thêm kho RPM"
   $SUDO rpm --import "$key"
-  $SUDO tee /etc/yum.repos.d/tsudev.repo >/dev/null <<EOF
-[tsudev]
-name=tsudev
+  $SUDO tee /etc/yum.repos.d/tsumind.repo >/dev/null <<EOF
+[tsumind]
+name=TsuMIND
 baseurl=$PKG_BASE/rpm
 enabled=1
 gpgcheck=1
 repo_gpgcheck=1
-gpgkey=$PKG_BASE/tsudev-archive-keyring.asc
+gpgkey=$PKG_BASE/tsumind-archive-keyring.asc
 metadata_expire=6h
 EOF
   $SUDO dnf install -y "$@"
@@ -144,26 +144,26 @@ main() {
     # Kiểm HẾT trước khi thêm kho: một tên sai không được để lại máy nửa vời.
     for pkg in "$@"; do
       in_catalog "$pkg" "$CATALOG_PKG" ||
-        die "gói '$pkg' chưa có trong kho APT/RPM - xem: curl -fsSL https://tsudev.com/install.sh | sh -s -- --list"
+        die "gói '$pkg' chưa có trong kho APT/RPM - xem: curl -fsSL https://tsumind.com/install.sh | sh -s -- --list"
     done
     if has apt-get; then
       install_apt "$@"
     elif has dnf; then
       install_dnf "$@"
     else
-      die "máy không có apt hoặc dnf - tải bản cài từ trang phát hành GitHub của tsumind-org và kiểm SHA-256 (https://tsudev.com/apps)"
+      die "máy không có apt hoặc dnf - tải bản cài từ trang phát hành GitHub của tsumind-org và kiểm SHA-256 (https://tsumind.com/apps)"
     fi
     ;;
   Darwin)
-    has brew || die "cần Homebrew (https://brew.sh) - hoặc tải bản cài từ https://tsudev.com/apps"
+    has brew || die "cần Homebrew (https://brew.sh) - hoặc tải bản cài từ https://tsumind.com/apps"
     for pkg in "$@"; do
       in_catalog "$pkg" "$CATALOG_BREW" ||
-        die "cask '$pkg' chưa có trong tap tsumind-org/tap - xem: curl -fsSL https://tsudev.com/install.sh | sh -s -- --list"
+        die "cask '$pkg' chưa có trong tap tsumind-org/tap - xem: curl -fsSL https://tsumind.com/install.sh | sh -s -- --list"
     done
     for pkg in "$@"; do brew install --cask "tsumind-org/tap/$pkg"; done
     ;;
   *)
-    die "hệ điều hành $(uname -s) chưa hỗ trợ - Windows: & ([scriptblock]::Create((irm https://tsudev.com/install.ps1))) <tên-gói>"
+    die "hệ điều hành $(uname -s) chưa hỗ trợ - Windows: & ([scriptblock]::Create((irm https://tsumind.com/install.ps1))) <tên-gói>"
     ;;
   esac
   say "đã cài: $*"

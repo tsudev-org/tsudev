@@ -11,7 +11,7 @@
  * chuẩn hoá. Ký tự điều khiển (tab, xuống dòng - trình duyệt xoá chúng khỏi URL)
  * bị từ chối trước.
  */
-const GOC = 'https://tsudev.invalid';
+const GOC = 'https://tsumind.invalid';
 
 export function safeNext(raw: unknown, fallback = '/'): string {
   if (typeof raw !== 'string' || !raw.startsWith('/')) return fallback;
@@ -29,7 +29,7 @@ export function safeNext(raw: unknown, fallback = '/'): string {
 
 /**
  * CP4: đích quay về sau đăng nhập ở cổng `id.` - đường tương đối (qua `safeNext`) HOẶC URL tuyệt đối thuộc đúng
- * một trong ba origin của hệ (tsudev.com, console., id.). Origin khác ⇒ `fallback` (chống open redirect).
+ * một trong ba origin của hệ (tsumind.com, console., id.). Origin khác ⇒ `fallback` (chống open redirect).
  */
 export function safeReturn(raw: unknown, origins: readonly string[], fallback = '/'): string {
   if (typeof raw === 'string' && raw.startsWith('/')) return safeNext(raw, fallback);

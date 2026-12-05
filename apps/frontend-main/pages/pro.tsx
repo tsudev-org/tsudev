@@ -19,7 +19,7 @@ import {
 import type { PayStatus, PlanKind } from '../lib/pay';
 
 /**
- * Trang mua TsuMIND Pro trên web - đích của `https://tsudev.com/pro?app=<client_id>`
+ * Trang mua TsuMIND Pro trên web - đích của `https://tsumind.com/pro?app=<client_id>`
  * (PRODUCT_POLICY 7.4) cho bản web/desktop/APK ngoài cửa hàng. Thanh toán bằng chuyển khoản
  * VietQR có mã `TSU <8 ký tự>`, OWNER đối soát ở /admin/thanh-toan (PRO-B bước B3).
  *

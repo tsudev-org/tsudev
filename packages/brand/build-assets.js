@@ -262,7 +262,7 @@ async function buildOg(lockup) {
       </text>
       <text x="${OG_W / 2}" y="${OG_H - 46}" text-anchor="middle"
             font-family="DejaVu Sans, Verdana, sans-serif" font-size="24" fill="${dark.primary}">
-        tsudev.com
+        tsumind.com
       </text>
     </svg>`
   );
@@ -292,6 +292,78 @@ const loadMaster = async (name) =>
 /** Logo ngang giữ NGUYÊN tỉ lệ, cao `h` px (rộng tự tính). */
 const lockupAt = (buf, h) => sharp(buf).resize({ height: h, fit: 'inside' });
 
+/** Dải trong suốt RỘNG NHẤT theo cột (`axis='x'`) hoặc hàng (`'y'`) của ảnh RGBA: `[đầu, cuối)` hoặc null. */
+async function widestGap(buf, axis) {
+  const { data, info } = await sharp(buf).raw().toBuffer({ resolveWithObject: true });
+  const [outer, inner] = axis === 'x' ? [info.width, info.height] : [info.height, info.width];
+  const alpha = (o, i) => data[(axis === 'x' ? i * info.width + o : o * info.width + i) * 4 + 3];
+  let best = null;
+  let start = -1;
+  for (let o = 0; o <= outer; o++) {
+    let empty = o < outer;
+    for (let i = 0; empty && i < inner; i++) if (alpha(o, i) > 16) empty = false;
+    if (empty && start < 0) start = o;
+    if (!empty && start >= 0) {
+      if (!best || o - start > best[1] - best[0]) best = [start, o];
+      start = -1;
+    }
+  }
+  return { gap: best, width: info.width, height: info.height };
+}
+
+/**
+ * Chỉ phần CHỮ "TSUMIND" của logo ngang (wordmark, Phase UX3-m - dòng "Tác giả" trên thẻ app).
+ * Cắt từ master, không vẽ lại: (1) bỏ cú - lấy phần phải của khe cột trong suốt rộng nhất
+ * (master 884px: cột 373-409); (2) bỏ đường mạch gạch chân dưới chữ (phiếu LO1 2C "bỏ gạch chân") -
+ * lấy phần trên của khe hàng trong suốt rộng nhất. Mỗi bước một pipeline: trong MỘT pipeline sharp
+ * chạy trim TRƯỚC extract. Master đổi bố cục mà mất khe ⇒ ném lỗi, không đoán.
+ */
+async function wordmarkOf(buf) {
+  const cols = await widestGap(buf, 'x');
+  if (!cols.gap || cols.gap[1] - cols.gap[0] < 8)
+    throw new Error('wordmark: không tìm thấy khe giữa cú và chữ');
+  const text = await sharp(buf)
+    .extract({ left: cols.gap[1], top: 0, width: cols.width - cols.gap[1], height: cols.height })
+    .png()
+    .toBuffer();
+  const trimmed = await sharp(text).trim().png().toBuffer();
+  const rows = await widestGap(trimmed, 'y');
+  if (!rows.gap || rows.gap[1] - rows.gap[0] < 3)
+    throw new Error('wordmark: không tìm thấy khe giữa chữ và gạch chân');
+  const glyphs = await sharp(trimmed)
+    .extract({ left: 0, top: 0, width: rows.width, height: rows.gap[0] })
+    .png()
+    .toBuffer();
+  return sharp(glyphs).trim().png().toBuffer();
+}
+
+/** Bậc chiều cao wordmark (Wordmark.tsx đọc cùng danh sách - đổi thì đổi cả hai). */
+const WORDMARK_HEIGHTS = [16, 32, 48];
+
+async function buildWordmarks(lockup, lockupLight) {
+  for (const [name, buf] of [
+    ['tsumind-wordmark', await wordmarkOf(lockup)],
+    ['tsumind-wordmark-light', await wordmarkOf(lockupLight)],
+  ]) {
+    const meta = await sharp(buf).metadata();
+    console.log(
+      `  ${name}: ${meta.width}x${meta.height} (tỉ lệ ${(meta.width / meta.height).toFixed(4)})`
+    );
+    for (const h of WORDMARK_HEIGHTS) {
+      const base = lockupAt(buf, h);
+      emit(
+        `brand/${name}-${h}h.avif`,
+        await base.clone().avif({ quality: 70, effort: 9 }).toBuffer()
+      );
+      emit(
+        `brand/${name}-${h}h.webp`,
+        await base.clone().webp({ quality: 90, effort: 6 }).toBuffer()
+      );
+    }
+    emit(`brand/${name}-48h.png`, await lockupAt(buf, 48).png(pngOpts).toBuffer());
+  }
+}
+
 async function main() {
   for (const pub of APPS) ensureDir(pub);
 
@@ -304,6 +376,7 @@ async function main() {
   const lockup = await loadMaster('tsumind-lockup');
   const lockupLight = await loadMaster('tsumind-lockup-light');
   if (process.argv.includes('--chi-og')) return buildOg(lockup);
+  if (process.argv.includes('--chi-wordmark')) return buildWordmarks(lockup, lockupLight);
 
   emit(
     'brand/tsumind-mark.png',
@@ -347,6 +420,7 @@ async function main() {
     }
     emit(`brand/${name}-160h.png`, await lockupAt(buf, 160).png(pngOpts).toBuffer());
   }
+  await buildWordmarks(lockup, lockupLight);
 
   console.log('\n[2/5] Avatar mặc định - quả cầu lưới, 6 tông × 2 mức chi tiết');
   for (const d of [DETAIL.lg, DETAIL.sm]) {

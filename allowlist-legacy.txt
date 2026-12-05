@@ -9,6 +9,9 @@ HANDOFF.md:
 docs/adr/
 docs/thiet-ke/
 documents-tsudev.md:
+# Hai đặc tả gốc của chủ dự án (27/11/2026) trích nguyên văn tên cũ để định nghĩa phép đổi tên.
+20261127-TSUMIND-TECH-SPEC.md:
+20261127-TSUMIND_NAMING_CONVENTION.md:
 packages/db/prisma/migrations/
 # Logo và tên cũ vẫn là nhãn hiệu được bảo vệ (thông báo pháp lý giữ nguyên văn).
 NOTICE:
@@ -19,3 +22,64 @@ apps/frontend-main/lib/proRenewal.ts:
 packages/ui/src/lib/appGate.ts:
 services/auth-service/src/proReminders.ts:
 services/auth-service/test/proReminders.test.ts:
+
+# --- VĨNH VIỄN: định danh HỢP ĐỒNG đổi là gãy cài đặt/dữ liệu cũ (phiếu TM7 mục 3; TM7 B7b 04/12/2026) ---
+# Khớp theo NỘI DUNG dòng (tệp bất kỳ), không theo số dòng. Chỉ thêm token mà đổi tên là phá hợp đồng đã phát hành.
+# Scope OIDC mà app đã cài xin (tsudev.entitlements, tsudev.xd) - đổi là app cũ mất quyền lợi.
+[^:]*:[0-9]*:.*tsudev\.entitlements
+[^:]*:[0-9]*:.*tsudev\.xd
+# Hàm/GUC Postgres khai trong migration BẤT BIẾN - mã và test phải gọi đúng tên đó.
+[^:]*:[0-9]*:.*tsudev\.allow_
+[^:]*:[0-9]*:.*tsudev_block_hard_delete
+[^:]*:[0-9]*:.*tsudev_trust_audit_hash
+# Khoá localStorage trên trình duyệt người dùng (lựa chọn giao diện, cờ Pro, cỡ trang) - đổi là mất lựa chọn đã lưu.
+[^:]*:[0-9]*:.*tsudev-theme
+[^:]*:[0-9]*:.*tsudev-pro-theme
+[^:]*:[0-9]*:.*tsudev-pro-ok
+[^:]*:[0-9]*:.*tsudev\.pagesize
+# Mã sản phẩm Google Play + muối obfuscatedAccountId khớp app đã phát hành; tên gói Dart tsudev_ui do app giữ.
+[^:]*:[0-9]*:.*tsudev_pro
+[^:]*:[0-9]*:.*tsudev-pro[|]
+[^:]*:[0-9]*:.*tsudev_ui
+# Đường bản kê phiên bản + JWKS phát hành mà updater của app đã cài gọi.
+[^:]*:[0-9]*:.*/\.well-known/tsudev
+[^:]*:[0-9]*:.*tsudev-release-jwks\.json
+# Nguồn kho gói APT/RPM đã ghi trên máy người dùng (keyring, tệp .list/.repo, mục [tsudev]).
+[^:]*:[0-9]*:.*keyrings/tsudev\.gpg
+[^:]*:[0-9]*:.*tsudev-archive-keyring
+[^:]*:[0-9]*:.*tsudev\.list
+[^:]*:[0-9]*:.*tsudev\.repo
+# Hạ tầng đang chạy giữ tên (D-07): Worker, D1, R2, dịch vụ Render.
+[^:]*:[0-9]*:.*tsudev-luot-xem
+[^:]*:[0-9]*:.*tsudev-next-cache
+[^:]*:[0-9]*:.*tsudev-media
+[^:]*:[0-9]*:.*tsudev-backend
+[^:]*:[0-9]*:.*tsudev-console
+[^:]*:[0-9]*:.*tsudev-id\b
+apps/[a-z-]*/wrangler\.jsonc:[0-9]*:.*"\(name\|service\)": "tsudev"
+
+# --- TẠM tới TM11: cầu nối tên miền cũ tsudev.com (ADR-0006, topology `legacyDomains`/`legacyExempt`; TM7 B9 04/12/2026) ---
+# App đã cài ghim issuer/API/bản kê/lệnh cài/QR trên tên cũ - proxy.ts phục vụ tại chỗ, không 301. Gỡ cùng lớp cầu nối ở TM11.
+[^:]*:[0-9]*:.*tsudev\.com/oidc
+[^:]*:[0-9]*:.*tsudev\.com/api/
+[^:]*:[0-9]*:.*tsudev\.com/\.well-known
+[^:]*:[0-9]*:.*tsudev\.com/install
+[^:]*:[0-9]*:.*tsudev\.com/x/
+# Route Worker + Canonical/biến môi trường còn khai tên cũ để lớp mỏng chạy.
+[^:]*:[0-9]*:.*"pattern": "\(www\.\|id\.\|console\.\)\?tsudev\.com"
+[^:]*:[0-9]*:.*LEGACY_MAIN_URLS
+[^:]*:[0-9]*:.*legacyDomains
+# Tệp mà TOÀN BỘ nội dung là lớp cầu nối hoặc test của nó.
+apps/frontend-main/lib/issuerHost\.ts:
+apps/frontend-main/lib/legacyConsent\.ts:
+apps/frontend-main/pages/api/well-known/webauthn\.ts:
+apps/frontend-main/test/legacyHost\.test\.ts:
+apps/frontend-main/test/legacyConsent\.test\.ts:
+apps/frontend-main/test/oidcResume\.test\.ts:
+# Test cơ chế "tên miền song song" (TMD1) lấy tsudev.com làm chính tắc giả định.
+apps/frontend-main/test/csp\.test\.ts:
+services/auth-service/test/tm5HostIssuers\.test\.ts:
+scripts/tm5b/
+# --- TẠM tới TM10: hộp thư @tsudev.com (Email Routing) còn là địa chỉ nhận thật; đổi khi @tsumind.com nhận được thư ---
+[^:]*:[0-9]*:.*[a-z*-]@tsudev\.com
+[^:]*:[0-9]*:.*INTERNAL_MAIL_DOMAIN

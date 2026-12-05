@@ -145,7 +145,7 @@ test('dự án: danh sách có dự án thật và mở được trang chi tiế
 });
 
 test('đường ghi dự án từ chối người chưa đăng nhập', async ({ page }) => {
-  // CP3: tsudev.com không còn proxy /api/content - đường ghi chỉ ở console, và ở đó cũng phải từ chối khi không
+  // CP3: tsumind.com không còn proxy /api/content - đường ghi chỉ ở console, và ở đó cũng phải từ chối khi không
   // có phiên (hay không cùng origin). Hỏng chỗ này là bất kỳ ai cũng sửa được danh mục dự án.
   const pub = await page.request.post(`${MAIN}/api/content/admin/projects`, {
     data: { slug: 'ke-gian', name: 'x', summary: 'x' },
@@ -159,7 +159,7 @@ test('đường ghi dự án từ chối người chưa đăng nhập', async ({
   expect([401, 403]).toContain(con.status());
 });
 
-test('CP3: đường điều hành cũ ở tsudev.com chuyển 308 sang console', async ({ page }) => {
+test('CP3: đường điều hành cũ ở tsumind.com chuyển 308 sang console', async ({ page }) => {
   for (const [from, to] of [
     ['/admin', '/'],
     ['/admin/projects', '/projects'],

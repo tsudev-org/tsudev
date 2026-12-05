@@ -94,7 +94,7 @@ export function linkIntentCookie(
   value: string,
   secure: boolean,
   maxAge = LINK_INTENT_TTL_S,
-  // CP4a: cổng `id.` đặt cookie, chặng callback OAuth chạy ở tsudev.com (cầu OAuth) ⇒ cùng Domain với cookie phiên.
+  // CP4a: cổng `id.` đặt cookie, chặng callback OAuth chạy ở tsumind.com (cầu OAuth) ⇒ cùng Domain với cookie phiên.
   domain?: string
 ) {
   return [

@@ -101,13 +101,13 @@ beforeAll(async () => {
     // Ép 2FA (G6): requireOwner đòi TOTP đã xác nhận hoặc passkey.
     data: {
       username: OWNER,
-      email: `${OWNER}@tsudev.local`,
+      email: `${OWNER}@tsumind.local`,
       role: 'OWNER',
       totp: { create: { secretEnc: 'test', confirmedAt: new Date() } },
     },
   })
   await prisma.user.create({
-    data: { username: MEMBER, email: `${MEMBER}@tsudev.local`, role: 'MEMBER' },
+    data: { username: MEMBER, email: `${MEMBER}@tsumind.local`, role: 'MEMBER' },
   })
 }, 30000)
 

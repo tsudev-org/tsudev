@@ -1,5 +1,5 @@
-// CP4 - cổng id.tsudev.com. Canh ba bất biến: rpID passkey KHÔNG đổi (passkey cũ dùng được ở id.), origin của
-// cổng được nhận thêm, và link thư tài khoản trỏ về cổng; issuer OIDC vẫn ở tsudev.com.
+// CP4 - cổng id.tsumind.com. Canh ba bất biến: rpID passkey KHÔNG đổi (passkey cũ dùng được ở id.), origin của
+// cổng được nhận thêm, và link thư tài khoản trỏ về cổng; issuer OIDC vẫn ở tsumind.com.
 import { readFileSync } from 'fs'
 import { join } from 'path'
 
@@ -12,24 +12,24 @@ afterEach(() => {
 })
 
 test('idUrl suy id.<host> giữ giao thức + cổng; biến ID_URL thắng', () => {
-  process.env.NEXT_PUBLIC_MAIN_URL = 'https://tsudev.com/'
+  process.env.NEXT_PUBLIC_MAIN_URL = 'https://tsumind.com/'
   delete process.env.ID_URL
   delete process.env.NEXT_PUBLIC_ID_URL
-  expect(mainUrl()).toBe('https://tsudev.com')
-  expect(idUrl()).toBe('https://id.tsudev.com')
-  process.env.NEXT_PUBLIC_MAIN_URL = 'http://tsudev.test:8443'
-  expect(idUrl()).toBe('http://id.tsudev.test:8443')
+  expect(mainUrl()).toBe('https://tsumind.com')
+  expect(idUrl()).toBe('https://id.tsumind.com')
+  process.env.NEXT_PUBLIC_MAIN_URL = 'http://tsumind.test:8443'
+  expect(idUrl()).toBe('http://id.tsumind.test:8443')
   process.env.ID_URL = 'https://cong.example/'
   expect(idUrl()).toBe('https://cong.example')
 })
 
-test('passkey: rpID giữ tsudev.com, origin nhận cả tsudev.com và id.tsudev.com', () => {
-  process.env.NEXT_PUBLIC_MAIN_URL = 'https://tsudev.com'
+test('passkey: rpID giữ tsumind.com, origin nhận cả tsumind.com và id.tsumind.com', () => {
+  process.env.NEXT_PUBLIC_MAIN_URL = 'https://tsumind.com'
   delete process.env.ID_URL
   delete process.env.NEXT_PUBLIC_ID_URL
   const r = rp()
-  expect(r.id).toBe('tsudev.com')
-  expect(r.origins).toEqual(['https://tsudev.com', 'https://id.tsudev.com'])
+  expect(r.id).toBe('tsumind.com')
+  expect(r.origins).toEqual(['https://tsumind.com', 'https://id.tsumind.com'])
 })
 
 test('nguồn: link thư tài khoản trỏ cổng, interactions.url trỏ cổng, issuer không dính idUrl', () => {

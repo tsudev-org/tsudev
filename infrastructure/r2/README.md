@@ -18,14 +18,14 @@ configuration does not exist`). `ensureBucket()` của storage-service có gọi
   `PutBucketCors` lúc khởi động, nhưng khoá S3 của R2 không có quyền quản trị
   bucket nên lệnh đó thất bại và chỉ để lại một dòng `console.warn` - không gì
   đỏ lên. Đừng dựa vào nó cho production.
-- Origin khai HẸP - CHỈ `https://console.tsudev.com` (từ CP3, 27/11/2026), không phải `*`: tải tệp lên chỉ còn ở
-  trạm điều hành; `tsudev.com` không còn gọi R2 từ trình duyệt (tải về là điều hướng tới URL presign GET, không
+- Origin khai HẸP - CHỈ `https://console.tsumind.com` (CP3 27/11/2026 là `console.tsudev.com`; TM5b 03/12 tên cũ 301 sang tên mới nên đổi theo - TM7 B9 04/12), không phải `*`: tải tệp lên chỉ còn ở
+  trạm điều hành; `tsumind.com` không còn gọi R2 từ trình duyệt (tải về là điều hướng tới URL presign GET, không
   cần CORS). URL presign vốn đã là quyền ghi, nhưng không có lý do gì cho trang khác đọc được phản hồi.
 
 Triệu chứng khi thiếu: nút "Tải lên và tạo" báo _"Không gửi được tệp tới kho
 lưu trữ (mạng hoặc CORS của bucket)"_, tab Network thấy preflight `OPTIONS` bị
 chặn.
 
-⚠️ Chạy `wrangler whoami` trước: tài khoản phải là chủ zone `tsudev.com`. Và
+⚠️ Chạy `wrangler whoami` trước: tài khoản phải là chủ zone `tsumind.com`. Và
 nếu `wrangler` vẫn gọi tài khoản cũ sau khi đăng nhập lại, xoá
 `node_modules/.cache/wrangler/wrangler-account.json` (bẫy đã gặp 05/11/2026).

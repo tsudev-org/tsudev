@@ -25,5 +25,9 @@
     "Licensed under the Apache License",
     "All rights reserved",
     "trademark"
+  ],
+  "doi_ten_duoc_phep": [
+    ["@tsudev-org/chu-so-huu", "@tsumind-org/maintainers"],
+    ["@tsumind-org/chu-so-huu", "@tsumind-org/maintainers"]
   ]
 }

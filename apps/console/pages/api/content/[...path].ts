@@ -1,5 +1,5 @@
 // Proxy của trạm điều hành tới content-service (CP3): đường GHI của Studio, duyệt bài, dự án, bản phát hành và an
-// ninh phát hành. Trước CP3 nó nằm ở tsudev.com; nay chỉ có ở đây:
+// ninh phát hành. Trước CP3 nó nằm ở tsumind.com; nay chỉ có ở đây:
 //  - khẳng định danh tính ký ở VÙNG `console` (L5) - `requireAuthor/Moderator/Admin` từ chối khẳng định vùng main;
 //  - chuyển tiếp JWT Cloudflare Access để backend kiểm lại (L2);
 //  - danh sách trắng nhánh đầu: chỉ `admin` và `author`;

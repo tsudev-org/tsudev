@@ -1,0 +1,76 @@
+{
+  "v": 2,
+  "type": "tsumind-key-continuity",
+  "product": "tsumind",
+  "effective_date": "2026-11-30",
+  "rename": {
+    "brand_from": "TsuDEV",
+    "brand_to": "TsuMIND",
+    "names_from": [
+      "tsudev"
+    ],
+    "name_to": "tsumind",
+    "repo_from": "https://github.com/tsudev-org/tsudev",
+    "repo_to": "https://github.com/tsumind-org/tsumind"
+  },
+  "keys": [
+    {
+      "id": "tsu-versions-2026",
+      "alg": "ed25519",
+      "purpose": "manifest",
+      "public_key": "ld1fFoBdWmYU/iTKEq8/0x+0KBWOo2U2KJIVLL8TVBI=",
+      "fingerprint": "sha256:bba58740bd3e052901b7ef605e79c2358983c73b29664f4f0d2172b5ea98aec8",
+      "changed": true,
+      "status": "retiring",
+      "reason": "compromised_suspected",
+      "replaced_by": "tsu-versions-2026b",
+      "retire_date": "2026-12-31",
+      "note": "Khoá ký bản kê phiên bản /.well-known/tsudev/versions.json cũ. Nghi lộ (phiếu XK-0001): máy chủ chỉ còn ký tới retire_date để app đã cài kịp chuyển sang khoá mới, sau đó gỡ khỏi JWKS versions-jwks.json."
+    },
+    {
+      "id": "tsu-versions-2026b",
+      "alg": "ed25519",
+      "purpose": "manifest",
+      "public_key": "6WL+wocmhJK/ULIwy9UUcedAKT5jJZ3tEIliytVk4q0=",
+      "fingerprint": "sha256:5bcc1eb110f7b12af3f0e4b49f6d414080bd29468d540358638232495e659fa2",
+      "changed": true,
+      "replaces": "tsu-versions-2026",
+      "note": "Khoá ký bản kê phiên bản mới, công bố trong JWKS /.well-known/tsudev/versions-jwks.json (kid tsu-versions-2026b) từ 05/12/2026."
+    },
+    {
+      "id": "tsu-2026-08-efdb94",
+      "alg": "ed25519",
+      "purpose": "release",
+      "public_key": "isvbOlZHyjs+tULuF/QjaZLDkSx/Re+UGj+ezVqrzuo=",
+      "fingerprint": "sha256:e8664392f9beb03ab925190ad5fd8434ad5c73f7e01a73b7e824ca20f5aec626",
+      "changed": true,
+      "status": "retired",
+      "reason": "compromised_suspected",
+      "replaced_by": "tsu-2026-12-97f5c9",
+      "retire_date": "2026-12-05",
+      "note": "Khoá ký bản phát hành cũ. Nghi lộ (phiếu XK-0001): thôi dùng từ 05/12/2026, đã gỡ khỏi JWKS /.well-known/tsudev-release-jwks.json; không bản phát hành nào còn mang chữ ký của nó."
+    },
+    {
+      "id": "tsu-2026-12-97f5c9",
+      "alg": "ed25519",
+      "purpose": "release",
+      "public_key": "Lmc2G6nePByEzN9AFsJXoi/40OlMi4m+2XCjhLM7Jco=",
+      "fingerprint": "sha256:22e53a2e776ed006ed65f4ca992150edf47f1d52f4497ad94d3f71e3fd539816",
+      "changed": true,
+      "replaces": "tsu-2026-08-efdb94",
+      "note": "Khoá ký bản phát hành trên tsumind.com từ 05/12/2026 (JWKS /.well-known/tsudev-release-jwks.json, kid tsu-2026-12-97f5c9)."
+    }
+  ],
+  "trust_anchors": [
+    {
+      "type": "https",
+      "url": "https://tsumind.com/.well-known/tsumind/key-continuity/tsumind.json"
+    },
+    {
+      "type": "sigstore",
+      "identity": "https://github.com/tsumind-org/tsumind/.github/workflows/ky-tuyen-bo.yml@refs/heads/main",
+      "issuer": "https://token.actions.githubusercontent.com"
+    }
+  ],
+  "statement": "TsuDEV đổi tên thành TsuMIND (ngày hiệu lực ở trên); sản phẩm vẫn do cùng chủ dự án phát triển và phát hành. Cùng đợt này hai khoá ký cũ bị coi là có thể đã lộ và được THAY: khoá ký bản phát hành tsu-2026-08-efdb94 thôi dùng từ 05/12/2026, thay bằng tsu-2026-12-97f5c9; khoá ký bản kê phiên bản tsu-versions-2026 thôi dùng sau 31/12/2026, thay bằng tsu-versions-2026b. Từ các ngày đó, mọi chữ ký bằng khoá cũ là KHÔNG chính thức. Tệp này KHÔNG được ký bằng khoá cũ (chữ ký của khoá có thể đã lộ không chứng minh được gì); nó được ký bằng các khoá mới và bằng Sigstore từ CI nhánh main của repo tsumind-org/tsumind - tuyên bố thiếu chữ ký Sigstore hợp lệ là KHÔNG chính thức."
+}

@@ -23,7 +23,7 @@ beforeAll(async () => {
   await prisma.user.upsert({
     where: { username: USER },
     update: { role: 'MEMBER' },
-    create: { username: USER, email: `${USER}@tsudev.local`, displayName: USER, role: 'MEMBER' },
+    create: { username: USER, email: `${USER}@tsumind.local`, displayName: USER, role: 'MEMBER' },
   })
 })
 

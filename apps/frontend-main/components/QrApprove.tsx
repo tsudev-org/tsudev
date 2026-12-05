@@ -67,7 +67,7 @@ export function QrCodeShow({ code }: { code: string }) {
         {code}
       </p>
       <p className="text-xs text-fg-muted">
-        Nhập mã này trên thiết bị mới. tsudev không bao giờ hỏi mã này qua điện thoại, tin nhắn hay
+        Nhập mã này trên thiết bị mới. TsuMIND không bao giờ hỏi mã này qua điện thoại, tin nhắn hay
         trang web khác.
       </p>
     </div>
