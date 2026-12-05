@@ -21,9 +21,19 @@ do chủ dự án chạy lệnh `!`. Deploy `tsumind.com` `deploy-2026.12.03.2` 
 > mẫu ADR-0022: `python3 ~/projects/tsudev-standards/tsudev-standards/scripts/agent-hooks/ap-mau-quyen.py --ghi` (chạy từ repo, KHÔNG từ bản
 > sao trong thư mục hook - LO-0016) + tự thêm khối `autoMode.allow` từ `templates/claude-permissions.json` (XD-0006).
 
+> 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (05/12/2026 khuya, hàng đợi PR)** - thêm trên khối "05/12/2026 đêm".
+>
+> Đã gộp: #505 (UX3-n), #506 (WEB-0007 Quly Thu Chi), #507 (WEB-0008 logo Tsu Tmy LINK), #480, #427. **Chưa deploy** ⇒ `/apps` +
+> hoạ tiết lên `tsumind.com` ở lần deploy kế (👤 `scripts/deploy-frontend.js`).
+> **👤 Chủ dự án**: (1) gộp #370 (Dependabot marked 17→18 MAJOR, đã Approve, CI xanh @ `512fef2`) - agent bị bộ phân loại chặn gộp PR
+> Dependabot; (2) Approve LẠI #504 (XK1: sync v13.44.1 + sửa `/security` hiện khoá phát hành mới `tsu-2026-12-97f5c9` thay khoá cũ nghi
+> lộ - trước đó trang ghi khoá cũ và câu "đổi tên không đổi khoá") rồi Re-run "Bảo vệ bản quyền"; #489, #396 cũng chạm tệp được bảo
+> vệ: cập nhật nhánh làm mất Approve ⇒ duyệt từng PR một sau khi agent cập nhật (XD-0015; bộ quy ước gỡ bằng ADR-0024 làn C, chờ cài
+> `duyet-pr.py` mới). Chờ khác: `/.well-known/tsumind/versions.json` 404 (HD-0007) - xong thì nhắn tsutmylink. Phase kế: **UX3-a..d**.
+
 > 🔔 **PHIÊN KẾ TIẾP BẮT ĐẦU Ở ĐÂY (05/12/2026 đêm, UX3-n XONG)** - thêm trên khối "05/12/2026 khuya".
 >
-> UX3-n (nhánh `feat/ux3n-hoa-tiet`): hoạ tiết theo thể loại bằng CSS `.tsu-pt` (mask SVG, 0 JS), bỏ gradient ở `HomeShowcase`/`EcoIcon`,
+> UX3-n (#505 GỘP): hoạ tiết theo thể loại bằng CSS `.tsu-pt` (mask SVG, 0 JS), bỏ gradient ở `HomeShowcase`/`EcoIcon`,
 > thẻ `/apps` theo danh mục; cổng `test/categoryPattern.test.ts`. Phase kế: **UX3-a..d**. Song song: XK1 #504 chờ sync bộ quy ước
 > **v13.44.1** (XD-0011 đã vá, phiên bộ quy ước báo 05/12) + chủ dự án Approve (cổng bản quyền - tệp workflow). Phiếu **WEB-0007**
 > (Quly Thu Chi: không tài khoản + trang `/privacy/`) MỞ, chờ đối chiếu `ecosystem.ts`.
