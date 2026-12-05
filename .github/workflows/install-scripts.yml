@@ -1,6 +1,6 @@
 name: Script cài một dòng
 
-# Thử THẬT install.sh / install.ps1 (tsudev-standards PACKAGING.md mục 6) - test jest chỉ quét
+# Thử THẬT install.sh / install.ps1 (tsumind-standards PACKAGING.md mục 6) - test jest chỉ quét
 # nguồn, không chạy được `curl | sh`. Chạy khi đổi script, và hằng tuần vì kho gói / catalog
 # đổi bên ngoài repo này.
 on:
@@ -59,8 +59,8 @@ jobs:
           docker run --rm -e DEBIAN_FRONTEND=noninteractive -v /tmp/install-sai.sh:/s.sh:ro "$IMAGE" sh -euc '
             if command -v apt-get >/dev/null; then apt-get update -q && apt-get install -yq --no-install-recommends curl ca-certificates; fi
             if sh /s.sh tsudev-luyen-go-phim; then echo "khoá sai mà vẫn cài"; exit 1; fi
-            test ! -e /etc/apt/sources.list.d/tsudev.list
-            test ! -e /etc/yum.repos.d/tsudev.repo
+            test ! -e /etc/apt/sources.list.d/tsumind.list
+            test ! -e /etc/yum.repos.d/tsumind.repo
             echo "đã từ chối đúng"
           '
 
@@ -80,12 +80,12 @@ jobs:
           $bad = $false
           try { & ([scriptblock]::Create($t)) 'x;rm' } catch { $bad = $true }
           if (-not $bad) { throw 'tên gói xấu lọt qua' }
-      - name: Cài thật qua Scoop (tsudev-trafficmonitor)
+      - name: Cài thật qua Scoop (tsutramon)
         shell: powershell
         run: |
           Invoke-RestMethod -Uri https://get.scoop.sh -OutFile "$env:RUNNER_TEMP\scoop.ps1"
           & "$env:RUNNER_TEMP\scoop.ps1" -RunAsAdmin
           $env:PATH = "$env:USERPROFILE\scoop\shims;$env:PATH"
           $t = Get-Content -Raw apps/frontend-main/public/install.ps1
-          & ([scriptblock]::Create($t)) tsudev-trafficmonitor
-          scoop list tsudev-trafficmonitor
+          & ([scriptblock]::Create($t)) tsutramon
+          scoop list tsutramon

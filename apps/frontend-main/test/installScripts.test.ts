@@ -35,7 +35,7 @@ describe('install.sh / install.ps1', () => {
   test('install.sh không chạy mã tải về (không eval, không pipe vào shell)', () => {
     // Bỏ chuỗi HƯỚNG DẪN cách gọi script (`curl ... install.sh | sh -s --`) - đó là văn bản in ra
     // cho người dùng, không phải lệnh script tự chạy.
-    const body = code(sh, /^\s*#/).replaceAll('https://tsudev.com/install.sh | sh -s --', '');
+    const body = code(sh, /^\s*#/).replaceAll('https://tsumind.com/install.sh | sh -s --', '');
     expect(body).not.toMatch(/\beval\b/);
     expect(body).not.toMatch(/\|\s*(ba)?sh\b/);
     expect(body).not.toMatch(/\bsource\b|^\s*\.\s/m);
@@ -61,7 +61,12 @@ describe('install.sh / install.ps1', () => {
   });
 
   test('mã winget trong install.ps1 = mã winget ĐÃ có trong danh bạ /apps', () => {
-    const inScript = [...ps.matchAll(/'tsudev-[a-z]+' = '([^']+)'/g)].map((m) => m[1]).sort();
+    const rows = [...ps.matchAll(/^\s*'(tsu[a-z0-9-]+)' = '([^']+)'/gm)];
+    const inScript = rows.map((m) => m[2]).sort();
+    // Tên gói (khoá) = tên gói Scoop của chính app đó (WEB-0004) - người dùng gõ cùng một tên cho cả hai kênh.
+    for (const [, name, id] of rows) {
+      expect(ECOSYSTEM_APPS.find((a) => a.winget === id)?.scoop).toBe(name);
+    }
     const inData = ECOSYSTEM_APPS.map((a) => a.winget)
       .filter((x): x is string => Boolean(x))
       .sort();

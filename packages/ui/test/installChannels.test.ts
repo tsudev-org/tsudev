@@ -25,8 +25,6 @@ const EXCEPTIONS: Record<string, string> = {
     'D6 - La bàn là app Android độc quyền: APK có chữ ký + trang sản phẩm, không có kênh lệnh',
   qulythuchi:
     'Phiếu 20261118-QT3 - chưa có bản cài (P10 của qulythuchi); bản web qulythuchi.tsudev.com/app dùng ngay. Gỡ khi có gói',
-  tmylink:
-    'Phiếu 20261203-WEB2 - mới ra mắt website, chưa có bản cài (Windows P8, Android P9: "Sắp có"). Gỡ khi có gói winget/scoop',
 };
 
 const hasAnyChannel = (app: EcoApp) =>

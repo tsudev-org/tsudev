@@ -77,30 +77,30 @@ Có sẵn trong Windows, không cần thêm nguồn:
 
 \`\`\`powershell
 scoop bucket add tsumind https://github.com/tsumind-org/scoop-bucket
-scoop install tsumind/tsudev-trafficmonitor
+scoop install tsumind/tsutramon
 \`\`\`
 
-Có trong bucket: tsudev-trafficmonitor, tsuswico, tsucwico, tsucontact, tsudev-files, lotus-share. Cập nhật: \`scoop update *\`.
+Có trong bucket: tsutramon, tsuswico, tsucwico, tsucontact, tsudisk, tsufiles, tsutmylink, sound-db, lotus-share. Cập nhật: \`scoop update *\`.
 
 ## Homebrew (macOS)
 
 \`\`\`bash
-brew install --cask tsumind-org/tap/tsudev-files
+brew install --cask tsumind-org/tap/tsufiles
 \`\`\`
 
-Có trong tap: tsudev-files, lotus-share.
+Có trong tap: tsufiles, lotus-share, sound-db.
 
 ## APT / DNF (Ubuntu, Debian, Fedora)
 
-Kho \`pkg.tsudev.com\` ký GPG; apt và dnf tự kiểm chữ ký. Thêm kho một lần:
+Kho \`pkg.tsumind.com\` ký GPG; apt và dnf tự kiểm chữ ký. Thêm kho một lần:
 
 \`\`\`bash
-curl -fsSL https://pkg.tsudev.com/tsudev-archive-keyring.gpg | sudo tee /usr/share/keyrings/tsudev.gpg >/dev/null
-echo "deb [signed-by=/usr/share/keyrings/tsudev.gpg] https://pkg.tsudev.com/apt stable main" | sudo tee /etc/apt/sources.list.d/tsudev.list >/dev/null
+curl -fsSL https://pkg.tsumind.com/tsumind-archive-keyring.gpg | sudo tee /usr/share/keyrings/tsumind.gpg >/dev/null
+echo "deb [signed-by=/usr/share/keyrings/tsumind.gpg] https://pkg.tsumind.com/apt stable main" | sudo tee /etc/apt/sources.list.d/tsumind.list >/dev/null
 sudo apt update && sudo apt install lotus-share
 \`\`\`
 
-Fedora: \`sudo curl -fsSLo /etc/yum.repos.d/tsudev.repo https://pkg.tsudev.com/rpm/tsudev.repo && sudo dnf install lotus-share\`.
+Fedora: \`sudo curl -fsSLo /etc/yum.repos.d/tsumind.repo https://pkg.tsumind.com/rpm/tsumind.repo && sudo dnf install lotus-share\`.
 
 Có trong kho: lotus-share, tsudev-luyen-go-phim (x86-64). Vân tay khoá ký: \`3883 10F4 7FA8 224D 76C0  A9C7 9745 B6AF 3EA3 3C74\`.
 
