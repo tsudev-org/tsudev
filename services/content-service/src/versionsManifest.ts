@@ -17,6 +17,8 @@
  *   VERSIONS_SIGNING_KEY           PEM PKCS#8 Ed25519 đã base64 hoá
  *   VERSIONS_SIGNING_KEY_ID        kid (mặc định `tsu-versions-2026`)
  *   VERSIONS_SIGNING_KEYS_RETIRED  kid:<base64 PEM>,... - chỉ công bố trong JWKS khi xoay khoá
+ *   VERSIONS_SIGNING_KEYS_NEXT     kid:<base64 PEM CÔNG KHAI>,... - khoá KẾ TIẾP (XK1): công bố trước trong JWKS để
+ *                                  app ghim thêm, máy chủ CHƯA ký bằng nó (khoá riêng không nằm trên Render)
  *
  * Production THIẾU khoá ⇒ ba đường trên trả 503, service VẪN khởi động. Khác bản phát
  * hành (thiếu khoá thì từ chối khởi động) có chủ đích: thiếu bản kê thì app giữ bản đệm và
@@ -131,7 +133,11 @@ function loadKey(): Key | null {
 
 function loadRetired(): Array<[string, Uint8Array]> {
   const out: Array<[string, Uint8Array]> = []
-  for (const entry of String(process.env.VERSIONS_SIGNING_KEYS_RETIRED || '')
+  // RETIRED (khoá cũ, còn kiểm bản đệm) và NEXT (khoá kế tiếp, app ghim trước) cùng một dạng, cùng chỉ để CÔNG BỐ.
+  const raw = [process.env.VERSIONS_SIGNING_KEYS_RETIRED, process.env.VERSIONS_SIGNING_KEYS_NEXT]
+    .filter(Boolean)
+    .join(',')
+  for (const entry of raw
     .split(/[,\n]/)
     .map((s) => s.trim())
     .filter(Boolean)) {

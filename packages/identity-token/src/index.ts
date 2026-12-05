@@ -114,6 +114,21 @@ export function readSecret(
   return s;
 }
 
+/**
+ * Khoá dùng để KIỂM: khoá hiện hành rồi `<TÊN>_PREV` (XK1 - xoay không gián đoạn). Bên ký (Worker) chỉ ký bằng
+ * khoá hiện hành; bên kiểm (Render) nhận cả hai trong lúc Worker chuyển sang khoá mới, xong thì xoá `_PREV`.
+ * Khoá hiện hành thiếu ⇒ mảng rỗng: `_PREV` một mình KHÔNG đủ để bật xác thực (fail closed như `readSecret`).
+ */
+export function readSecrets(
+  env: Record<string, string | undefined>,
+  zone: Zone = 'main'
+): string[] {
+  const cur = readSecret(env, zone);
+  if (!cur) return [];
+  const prev = env[`${ZONE_SECRET_ENV[zone]}_PREV`];
+  return prev && prev.length >= MIN_SECRET_LEN && prev !== cur ? [cur, prev] : [cur];
+}
+
 /** Ký một khẳng định. Chạy được cả trên Node lẫn Cloudflare Workers (jose dùng WebCrypto). */
 export async function signIdentity(
   claims: IdentityClaims,
@@ -156,6 +171,19 @@ export async function verifyIdentity(
   } catch {
     return null;
   }
+}
+
+/** Kiểm bằng từng khoá trong `secrets` (hiện hành trước, `_PREV` sau); khớp khoá nào trả claims của khoá đó. */
+export async function verifyIdentityAny(
+  token: string,
+  secrets: string[],
+  zone: Zone = 'main'
+): Promise<IdentityClaims | null> {
+  for (const s of secrets) {
+    const c = await verifyIdentity(token, s, zone);
+    if (c) return c;
+  }
+  return null;
 }
 
 export * from './access';

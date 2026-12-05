@@ -212,7 +212,14 @@ curl -fsS -X POST "https://tsudev.com/api/versions/raise/<ma-san-pham>/github" \
 dùng chung `RELEASE_SIGNING_KEY` (lộ một khoá không được cho phép giả cả bản cài lẫn lệnh khoá app). Thiếu ở production
 ⇒ ba đường bản kê trả 503 nhưng backend VẪN khởi động (khác khoá bản phát hành: thiếu bản kê thì app giữ bản đệm,
 không ai bị chặn). Bản gốc: `~/.config/tsudev/keys/tsu-versions-2026.env` (quyền 600) - sao lưu cùng chỗ với
-`RELEASE_SIGNING_KEY`. Xoay khoá: phát bản app ghim CẢ khoá mới, chuyển khoá cũ vào `..._RETIRED`, rồi mới thay.
+`RELEASE_SIGNING_KEY`. Xoay khoá (XK1, 05/12/2026): đặt khoá CÔNG KHAI kế tiếp vào `VERSIONS_SIGNING_KEYS_NEXT` (`kid:<base64 PEM>`) ⇒ JWKS công bố
+cả hai, máy chủ vẫn ký bằng khoá hiện hành; phát bản app ghim CẢ khoá mới; rồi đổi `VERSIONS_SIGNING_KEY(_ID)` sang khoá mới,
+chuyển khoá cũ vào `..._RETIRED`, bỏ `..._NEXT`.
+
+**Bí mật nội bộ dùng chung Worker ↔ Render** (`INTERNAL_IDENTITY_SECRET(_ID|_CONSOLE)`, `INTERNAL_API_TOKEN`,
+`EDGE_SIGNING_KEY`, `POST_VIEWS_TOKEN`, `RELEASE_INTEGRITY_TOKEN`): bên kiểm (Render) nhận thêm `<TÊN>_PREV`. Thứ tự xoay:
+Render đặt `<TÊN>_PREV` = cũ + `<TÊN>` = mới ⇒ Worker đặt `<TÊN>` = mới ⇒ đo ⇒ xoá `_PREV` ở Render. `_PREV` một mình không
+bật được xác thực (test `services/content-service/test/xoayPrev.test.ts`).
 
 ## Cổng `X-Tsu-App` và nhật ký an ninh (INT1-b, 26/11/2026)
 
